@@ -9,13 +9,13 @@ export type DiscoveryShip = {
   id: string;
   slug: string;
   name: string;
-  className: string;
+  shipClass: string | null;
   type: string;
-  launched: string;
+  launchedYear: number | null;
   image: string;
   siteSlug: string;
   siteName: string;
-  summary: string;
+  teaser: string | null;
 };
 
 export type CommunityPreviewPost = {
@@ -46,6 +46,12 @@ const excerptText = (text: string, maxLength = 150) => {
   if (text.length <= maxLength) return text;
 
   return `${text.slice(0, maxLength).trimEnd()}...`;
+};
+
+const cleanOptionalText = (text: string | null) => {
+  const cleanedText = text?.trim().replace(/\s+/g, " ");
+
+  return cleanedText || null;
 };
 
 const mapCommunityPost = (post: {
@@ -85,6 +91,7 @@ export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
       typeLabel: true,
       launchedYear: true,
       heroImageUrl: true,
+      whyVisit: true,
       summary: true,
       site: {
         select: {
@@ -105,13 +112,17 @@ export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
     id: ship.id,
     slug: ship.slug,
     name: ship.name,
-    className: ship.shipClass ?? "Class unknown",
-    type: ship.typeLabel ?? formatShipType(ship.type),
-    launched: ship.launchedYear?.toString() ?? "Unknown",
+    shipClass: cleanOptionalText(ship.shipClass),
+    type: cleanOptionalText(ship.typeLabel) ?? formatShipType(ship.type),
+    launchedYear: ship.launchedYear,
     image: ship.heroImageUrl ?? "/placeholder-ship.svg",
     siteSlug: ship.site.slug,
     siteName: ship.site.name,
-    summary: ship.summary,
+    teaser: (() => {
+      const teaser = cleanOptionalText(ship.whyVisit) ?? cleanOptionalText(ship.summary);
+
+      return teaser ? excerptText(teaser, 140) : null;
+    })(),
   }));
 }
 

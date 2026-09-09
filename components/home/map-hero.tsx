@@ -50,16 +50,20 @@ export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; disc
 
             <div className="mt-5 grid gap-3">
               {visibleDiscoveryShips.map((ship) => (
-                <article key={ship.id} className="flex gap-4 rounded-2xl border border-slate-200 p-3 transition hover:border-sky-300 hover:shadow-sm">
-                  <Link href={`/ships/${ship.slug}`} className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-800">
+                <article key={ship.id} className="flex gap-3 rounded-2xl border border-slate-200 p-3 transition hover:border-sky-300 hover:shadow-sm sm:gap-4">
+                  <Link href={`/ships/${ship.slug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-800 sm:w-24">
                     <Image src={ship.image} alt="" fill className="object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={`/ships/${ship.slug}`} className="font-black text-slate-950 hover:text-sky-800 hover:underline">{ship.name}</Link>
-                    <p className="mt-1 truncate text-sm text-slate-500">{ship.type} | {ship.className}</p>
-                    <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-slate-600"><CalendarDays className="size-3.5" /> Launched {ship.launched}</p>
+                    <div className="flex items-start justify-between gap-2">
+                      <Link href={`/ships/${ship.slug}`} className="font-black leading-5 text-slate-950 hover:text-sky-800 hover:underline">{ship.name}</Link>
+                      <button type="button" onClick={() => setSelectedSiteSlug(ship.siteSlug)} className="shrink-0 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100">Map</button>
+                    </div>
+                    <p className="mt-1 text-sm leading-5 text-slate-500">{[ship.type, ship.shipClass].filter(Boolean).join(" · ")}</p>
+                    <p className="mt-1 text-xs font-semibold leading-5 text-slate-600">At {ship.siteName}.</p>
+                    {ship.launchedYear !== null && <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600"><CalendarDays className="size-3.5" /> Launched {ship.launchedYear}</p>}
+                    {ship.teaser && <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-600">{ship.teaser}</p>}
                   </div>
-                  <button type="button" onClick={() => setSelectedSiteSlug(ship.siteSlug)} className="self-center rounded-full bg-sky-50 px-3 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100">Map</button>
                 </article>
               ))}
             </div>
