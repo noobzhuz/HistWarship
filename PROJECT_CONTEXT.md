@@ -35,18 +35,21 @@ Completed milestones:
 - Seeded development dataset for initial sites, ships, tags, demo user, and demo community posts.
 - Database-backed home page, map page, ship detail pages, site detail pages, and community preview page.
 - Combined search API and client search UI for museum sites and ships.
+- Search result polish, including normalized hull-number matching and direct-match-first ordering.
 - Leaflet map showing museum-site markers with ship links.
+- Random Discovery enrichment with visitor-facing ship context and non-ranked daily rotation/shuffling.
 - Enriched ship and museum-site detail pages using existing schema fields for visitor planning, status, deeper descriptions, and sources.
 
 Immediate next priorities:
 
-- Continue UI polish for map/search/detail pages.
+- Continue focused UI polish where it materially improves discovery or detail pages.
 - Expand curated content and imagery beyond the representative enriched seed records.
 - Decide the first authenticated workflow before enabling posting, commenting, uploads, or edit proposals.
 - Replace placeholder images/content where better curated assets are available.
 
 Intentionally deferred:
 
+- Map popup polish and map filters.
 - Ratings and popularity rankings.
 - Check-ins, visited tracking, and public collection mechanics.
 - AI translation.
@@ -76,6 +79,8 @@ Keep implementation aligned with these product rules:
 - Map markers represent museum sites/POIs, never individual ships.
 - Search must support both museum sites and ships.
 - Ship search results should lead directly to ship pages.
+- Museum-site search results should lead directly to site pages.
+- Search and Random Discovery are discovery aids, not popularity rankings or recommendation systems.
 - Guests can browse, search, and read.
 - Users must log in before posting, commenting, uploading, or submitting edits.
 - V1 should not implement ratings, check-ins, visited tracking, or AI translation.
@@ -102,7 +107,11 @@ Client Components must not import Prisma. Prisma access belongs in server pages,
 
 Search uses an API route.
 
-The search input is client-side and calls `/api/search`. The API route performs Prisma queries and returns serialized site/ship results. This keeps search interactive while preserving the server-only Prisma boundary.
+The search input is client-side and calls `/api/search`. The API route performs Prisma queries and returns serialized site/ship results, so Prisma remains server-side. Search covers museum sites and ships; each result links directly to its corresponding site or ship page.
+
+Hull-number search is normalized.
+
+Equivalent query formats such as `BB-59`, `BB59`, `bb59`, and `bb 59` can resolve the canonical ship record when applicable. Results prioritize direct entity matches and normalized hull-number matches over broad location-only matches. Ordering does not use popularity, ratings, rankings, or personalized recommendations.
 
 Leaflet receives serialized plain data.
 
@@ -133,7 +142,7 @@ Keep detailed setup instructions in `README.md`, not here.
 
 Currently implemented:
 
-- `/`: database-backed home page with map hero, embedded combined search, random discovery list, and community preview.
+- `/`: database-backed home page with map hero, embedded combined search, Random Discovery, and community preview. Random Discovery shows up to three ships, uses `whyVisit` for visitor-facing context when available and falls back to `summary`, rotates daily without ranking, and supports Shuffle.
 - `/map`: full Leaflet map showing museum-site markers and marker popups with ship links.
 - `/sites/[slug]`: database-backed museum site page with hero, location, about content, visitor planning information, accessibility notes, visit duration, visit status, an external location link, ships present, and sources when available.
 - `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a placeholder discussions section.
@@ -228,7 +237,7 @@ Do not treat seed data as production truth. It exists to keep development screen
 Near-term V1 work should focus on completing discovery rather than expanding into social features too early:
 
 - Continue expanding curated ship and site content beyond the representative enriched records.
-- Improve map browsing, search ergonomics, and mobile polish.
+- Improve mobile and detail-page polish where needed; map popup polish and map filters remain deferred.
 - Refine practical visitor information as reliable source material becomes available.
 - Clarify auth architecture before enabling community write actions.
 - Add source attribution and official links where available.
@@ -243,10 +252,11 @@ Current known gaps to remember:
 - Most seed records remain sparse; USS Massachusetts and Battleship Cove are the representative enriched verification records.
 - `galleryImages` exists in the schema but is not surfaced in the UI.
 - Ship technical information renders supported scalar values, including year-like numbers without thousands separators.
+- Map popup polish is intentionally deferred; the current popup remains acceptable for this milestone.
 - Map filters are not implemented.
-- Search has basic substring matching; alternate-name array matching is exact.
+- Search remains lightweight rather than full-text or fuzzy search; alternate-name array matching remains exact.
 - Community UI remains preview/read-only despite the broader schema, and some panels retain placeholder-oriented copy for later phases.
-- Auth, uploads, posting, commenting, edit proposal submission, moderation, and production storage workflows are not wired into the UI.
+- Auth, community write actions, uploads, edit proposal submission, moderation, and production storage workflows are not wired into the UI.
 - Ratings, rankings, visited tracking, AI translation, and per-ship map markers remain intentionally excluded.
 - `docs/PRD_CN.md` appears encoding-corrupted/mojibake in the current checkout.
 
