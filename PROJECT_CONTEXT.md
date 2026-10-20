@@ -27,7 +27,7 @@ When documents disagree, prefer the schema for implemented data shape, the code 
 
 ## 3. Current Development Phase
 
-Current milestone: V1 discovery foundation.
+Current milestone: V1 auth foundation.
 
 Completed milestones:
 
@@ -39,12 +39,13 @@ Completed milestones:
 - Leaflet map showing museum-site markers with ship links.
 - Random Discovery enrichment with visitor-facing ship context and non-ranked daily rotation/shuffling.
 - Enriched ship and museum-site detail pages using existing schema fields for visitor planning, status, deeper descriptions, and sources.
+- Supabase Auth foundation with email magic-link sign-in, cookie-backed sessions, logout, auth-aware navigation, application-side `UserProfile` provisioning, and callback support for default-template PKCE codes or token hashes.
 
 Immediate next priorities:
 
 - Continue focused UI polish where it materially improves discovery or detail pages.
 - Expand curated content and imagery beyond the representative enriched seed records.
-- Decide the first authenticated workflow before enabling posting, commenting, uploads, or edit proposals.
+- Plan the first community write workflow separately from the completed auth foundation.
 - Replace placeholder images/content where better curated assets are available.
 
 Intentionally deferred:
@@ -63,7 +64,7 @@ Current repository status:
 - Builds successfully
 - Lint passes
 - Prisma migration complete
-- Supabase integration complete
+- Supabase database and Auth integration complete
 - Database-backed pages implemented
 - Mock data removed
 - Seed data verified
@@ -148,10 +149,12 @@ Currently implemented:
 - `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a placeholder discussions section.
 - `/community`: database-backed read-only preview of published discussion/trip-report posts. It explicitly states posting is not active.
 - `/api/search`: combined museum-site and ship search endpoint.
+- `/auth/login`: email magic-link sign-in request.
+- `/auth/check-email`: neutral confirmation after requesting a sign-in link.
+- `/auth/callback`: exchanges a default-template PKCE code or verifies a token hash, verifies the current user, provisions `UserProfile`, and establishes the cookie-backed session.
 
 Not currently implemented:
 
-- Authentication UI/workflows.
 - User posting, commenting, uploads, or edit proposal submission.
 - Real moderation tools.
 - Production image management through Supabase Storage.
@@ -195,8 +198,11 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/community-data.ts` loads community page posts.
 - `app/api/search/route.ts` handles combined site/ship search.
 - Ship and site detail pages query Prisma directly in server components.
+- `lib/supabase/server.ts` creates cookie-aware Supabase clients for server code.
+- `lib/supabase/middleware.ts` and root `middleware.ts` refresh Auth cookies without performing authorization or Prisma queries.
+- `lib/auth.ts` verifies identities and maps verified Supabase user IDs to Prisma profiles.
 
-Supabase Auth and Supabase Storage are part of the intended stack, but user-facing auth/storage flows are not currently implemented.
+Supabase Auth is implemented for email magic-link sign-in and logout. The hosted default `ConfirmationURL` flow returns a PKCE code to the server callback, while token-hash callbacks remain supported for future custom templates. Authenticated identity uses the invariant `UserProfile.id === Supabase Auth user.id`; profiles are provisioned application-side using only the verified user ID. Supabase Storage remains unimplemented. The hosted default-template flow passed manual Auth Foundation acceptance testing.
 
 ## 13. Community State
 
@@ -208,6 +214,7 @@ Currently implemented:
 - Posts support `DISCUSSION`, `ARTICLE`, and `TRIP_REPORT` types.
 - Comments and nested replies exist in the schema.
 - Seeded demo posts appear in home/community previews.
+- Guests can create an account or sign in, and authenticated state appears in the header and community messaging.
 
 Not currently implemented:
 
@@ -215,7 +222,7 @@ Not currently implemented:
 - Commenting.
 - Editing/deleting community content in the UI.
 - Moderation interfaces.
-- Auth-gated participation.
+- Auth-gated participation and all community write actions.
 
 Demo-labeled posts are development preview content, not real community activity.
 
@@ -239,7 +246,7 @@ Near-term V1 work should focus on completing discovery rather than expanding int
 - Continue expanding curated ship and site content beyond the representative enriched records.
 - Improve mobile and detail-page polish where needed; map popup polish and map filters remain deferred.
 - Refine practical visitor information as reliable source material becomes available.
-- Clarify auth architecture before enabling community write actions.
+- Design and review the first auth-gated community workflow before enabling any writes.
 - Add source attribution and official links where available.
 
 Deferred V2+ items include user image uploads, AI translation, edit proposal UI, larger moderation tools, and personal collections. Personal collections should not become public rankings.
@@ -256,7 +263,8 @@ Current known gaps to remember:
 - Map filters are not implemented.
 - Search remains lightweight rather than full-text or fuzzy search; alternate-name array matching remains exact.
 - Community UI remains preview/read-only despite the broader schema, and some panels retain placeholder-oriented copy for later phases.
-- Auth, community write actions, uploads, edit proposal submission, moderation, and production storage workflows are not wired into the UI.
+- Community write actions, uploads, edit proposal submission, moderation, and production storage workflows are not wired into the UI.
+- The built-in Supabase email provider remains development-only, with organization-member recipient restrictions and a low email rate.
 - Ratings, rankings, visited tracking, AI translation, and per-ship map markers remain intentionally excluded.
 - `docs/PRD_CN.md` appears encoding-corrupted/mojibake in the current checkout.
 

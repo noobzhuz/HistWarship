@@ -4,6 +4,8 @@ A Next.js discovery experience for preserved naval vessels and the museum sites 
 
 The app uses the Next.js App Router with Prisma-backed data from Supabase/PostgreSQL. Development seed data lives in `prisma/seed.ts` and `prisma/seed-data.ts`.
 
+Supabase Auth provides email magic-link sign-in. Prisma remains the only application-data access layer; the browser does not write application tables through the Supabase Data API.
+
 ## Included routes
 
 - `/` - home, featured content, and combined site/ship search
@@ -16,7 +18,7 @@ Map markers represent museum sites, never individual vessels. Search results inc
 
 ## Local setup
 
-Install Node.js 20.9 or newer, then run:
+Install Node.js 22 or newer, then run:
 
 ```powershell
 Copy-Item .env.example .env
@@ -28,6 +30,36 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+Configure these environment values before testing authentication:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL="https://your-project-ref.supabase.co"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your-supabase-publishable-key"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+```
+
+The publishable key is intended for public clients. Do not add a Supabase service-role key; Auth uses the signed-in user's session and application data continues to use the server-only Prisma database connection.
+
+## Supabase Auth setup
+
+Warship Explorer is configured to test a hosted Supabase project with the built-in email provider and unchanged default email templates. This development path does not require a custom domain, custom SMTP provider, or email-template changes, and was verified during Auth Foundation acceptance testing.
+
+In the Supabase Dashboard:
+
+1. Enable the Email provider.
+2. Set the local Site URL to `http://localhost:3000`.
+3. Add the exact redirect URL `http://localhost:3000/auth/callback`.
+4. Add the exact production callback URL separately when deploying.
+5. Leave the default Confirm signup and Magic Link templates unchanged. Their `{{ .ConfirmationURL }}` links verify at Supabase and return a PKCE authorization code to `/auth/callback`.
+
+Supabase's built-in email provider is intended only for development. It sends only to email addresses belonging to members of the project's Supabase organization and is currently limited to two messages per hour per project. Use the project owner's email or another organization-member address for testing.
+
+The Supabase project used by Auth must be the same environment addressed by `DATABASE_URL` and `DIRECT_URL`, so the verified Auth user ID can also identify its Prisma `UserProfile` record.
+
+To test locally, open `/auth/login`, request a link, and open the email in the same browser. The PKCE verifier is stored in that browser's cookies. The callback exchanges the returned authorization code, verifies the current user, creates the `UserProfile` when missing, and redirects to the read-only community page.
+
+The callback also retains `token_hash` plus `type=email` support for a future custom-template flow.
 
 ## Checks
 
