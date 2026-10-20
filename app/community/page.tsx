@@ -6,6 +6,7 @@ import { Map, MessageCircle, MessagesSquare, NotebookText, Ship } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getViewer } from "@/lib/auth";
 import { getCommunityPagePosts, type CommunityPostCard } from "@/lib/community-data";
 
 export const dynamic = "force-dynamic";
@@ -75,7 +76,7 @@ function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText:
 }
 
 export default async function CommunityPage() {
-  const community = await getCommunityPagePosts();
+  const [community, viewer] = await Promise.all([getCommunityPagePosts(), getViewer()]);
   const hasPosts = community.discussions.length > 0 || community.tripReports.length > 0;
   const sections: CommunitySection[] = [
     {
@@ -119,6 +120,24 @@ export default async function CommunityPage() {
           </Card>
         ))}
       </div>
+
+      <Card className="mx-auto mt-12 max-w-3xl border-sky-200 bg-sky-50">
+        <CardContent className="text-center">
+          <h2 className="text-2xl font-black tracking-tight text-slate-950">
+            {viewer ? "You are signed in" : "Join Warship Explorer"}
+          </h2>
+          <p className="mt-3 leading-7 text-slate-600">
+            {viewer
+              ? "Discussions remain read-only while participation tools are being prepared."
+              : "Sign in to establish your account. Posting and commenting are not available yet."}
+          </p>
+          {!viewer && (
+            <Button asChild className="mt-5">
+              <Link href="/auth/login">Sign in</Link>
+            </Button>
+          )}
+        </CardContent>
+      </Card>
 
       {!hasPosts && (
         <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
