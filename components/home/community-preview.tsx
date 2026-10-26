@@ -21,7 +21,11 @@ function PreviewPostList({ posts, emptyText }: { posts: CommunityPreviewPost[]; 
     <div className="mt-5 space-y-4">
       {posts.map((post) => (
         <article key={post.id} className="rounded-2xl border border-slate-200 p-4">
-          <h4 className="font-black text-slate-950">{post.title}</h4>
+          <h4 className="font-black text-slate-950">
+            <Link href={`/community/posts/${post.id}`} className="hover:text-sky-800 hover:underline">
+              {post.title}
+            </Link>
+          </h4>
           <p className="mt-2 text-sm leading-6 text-slate-600">{post.excerpt}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold text-slate-500">
             <span>{post.authorName}</span>

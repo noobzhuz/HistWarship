@@ -27,19 +27,20 @@ When documents disagree, prefer the schema for implemented data shape, the code 
 
 ## 3. Current Development Phase
 
-Current milestone: V1 auth foundation.
+Current milestone: V1 community development.
 
 Completed milestones:
 
 - Database schema for users, museum sites, ships, posts, tags, comments, and edit proposals.
 - Seeded development dataset for initial sites, ships, tags, demo user, and demo community posts.
-- Database-backed home page, map page, ship detail pages, site detail pages, and community preview page.
+- Database-backed home page, map page, ship detail pages, site detail pages, community listing, and public post detail pages.
 - Combined search API and client search UI for museum sites and ships.
 - Search result polish, including normalized hull-number matching and direct-match-first ordering.
 - Leaflet map showing museum-site markers with ship links.
 - Random Discovery enrichment with visitor-facing ship context and non-ranked daily rotation/shuffling.
 - Enriched ship and museum-site detail pages using existing schema fields for visitor planning, status, deeper descriptions, and sources.
 - Supabase Auth foundation with email magic-link sign-in, cookie-backed sessions, logout, auth-aware navigation, application-side `UserProfile` provisioning, and callback support for default-template PKCE codes or token hashes.
+- Public read-only community post details with published-only data access and links from community and home previews.
 
 Immediate next priorities:
 
@@ -147,7 +148,8 @@ Currently implemented:
 - `/map`: full Leaflet map showing museum-site markers and marker popups with ship links.
 - `/sites/[slug]`: database-backed museum site page with hero, location, about content, visitor planning information, accessibility notes, visit duration, visit status, an external location link, ships present, and sources when available.
 - `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a placeholder discussions section.
-- `/community`: database-backed read-only preview of published discussion/trip-report posts. It explicitly states posting is not active.
+- `/community`: database-backed read-only listing of published discussion/trip-report posts with links to full posts. It explicitly states posting is not active.
+- `/community/posts/[id]`: public, server-rendered detail page for published posts; unknown and unpublished IDs return 404.
 - `/api/search`: combined museum-site and ship search endpoint.
 - `/auth/login`: email magic-link sign-in request.
 - `/auth/check-email`: neutral confirmation after requesting a sign-in link.
@@ -195,7 +197,7 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/prisma.ts` creates/reuses the Prisma client.
 - `lib/map-data.ts` loads serialized map site data.
 - `lib/home-data.ts` loads random discovery ships and community preview posts.
-- `lib/community-data.ts` loads community page posts.
+- `lib/community-data.ts` loads published community listings and published-only post details.
 - `app/api/search/route.ts` handles combined site/ship search.
 - Ship and site detail pages query Prisma directly in server components.
 - `lib/supabase/server.ts` creates cookie-aware Supabase clients for server code.
@@ -213,7 +215,8 @@ Currently implemented:
 - Posts can be associated with ships, museum sites, or neither.
 - Posts support `DISCUSSION`, `ARTICLE`, and `TRIP_REPORT` types.
 - Comments and nested replies exist in the schema.
-- Seeded demo posts appear in home/community previews.
+- Seeded demo posts appear in home/community previews and can be read in full.
+- Guests and authenticated users can read published post detail pages.
 - Guests can create an account or sign in, and authenticated state appears in the header and community messaging.
 
 Not currently implemented:
@@ -262,7 +265,7 @@ Current known gaps to remember:
 - Map popup polish is intentionally deferred; the current popup remains acceptable for this milestone.
 - Map filters are not implemented.
 - Search remains lightweight rather than full-text or fuzzy search; alternate-name array matching remains exact.
-- Community UI remains preview/read-only despite the broader schema, and some panels retain placeholder-oriented copy for later phases.
+- Community UI remains read-only despite the broader schema, and some panels retain placeholder-oriented copy for later phases.
 - Community write actions, uploads, edit proposal submission, moderation, and production storage workflows are not wired into the UI.
 - The built-in Supabase email provider remains development-only, with organization-member recipient restrictions and a low email rate.
 - Ratings, rankings, visited tracking, AI translation, and per-ship map markers remain intentionally excluded.
