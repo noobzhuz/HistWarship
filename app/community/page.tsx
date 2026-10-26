@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { Map, MessageCircle, MessagesSquare, NotebookText, Ship } from "lucide-react";
+import { ArrowRight, Map, MessageCircle, MessagesSquare, NotebookText, Ship } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,7 +47,11 @@ function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText:
             <Badge className="bg-slate-100 text-slate-700">{post.targetKind}</Badge>
             <span className="text-xs font-semibold text-slate-500">{post.createdAtLabel}</span>
           </div>
-          <h3 className="mt-3 text-xl font-black tracking-tight text-slate-950">{post.title}</h3>
+          <h3 className="mt-3 text-xl font-black tracking-tight text-slate-950">
+            <Link href={`/community/posts/${post.id}`} className="hover:text-sky-800 hover:underline">
+              {post.title}
+            </Link>
+          </h3>
           <p className="mt-3 leading-7 text-slate-600">{post.excerpt}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-slate-500">
             <span>{post.authorName}</span>
@@ -69,6 +73,12 @@ function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText:
               ))}
             </div>
           )}
+          <Link
+            href={`/community/posts/${post.id}`}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky-800 hover:underline"
+          >
+            Read post <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </article>
       ))}
     </div>

@@ -1,5 +1,6 @@
 import { ContentStatus, PostType } from "@prisma/client";
 import type { ShipType } from "@prisma/client";
+import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
 
@@ -22,6 +23,27 @@ export type CommunityPostCard = {
 export type CommunityPageData = {
   discussions: CommunityPostCard[];
   tripReports: CommunityPostCard[];
+};
+
+export type CommunityPostDetail = {
+  id: string;
+  title: string;
+  body: string;
+  type: PostType;
+  authorName: string;
+  createdAt: Date;
+  tags: Array<{
+    slug: string;
+    name: string;
+  }>;
+  ship: {
+    slug: string;
+    name: string;
+  } | null;
+  site: {
+    slug: string;
+    name: string;
+  } | null;
 };
 
 const formatShipType = (type: ShipType) =>
@@ -150,3 +172,59 @@ export async function getCommunityPagePosts(): Promise<CommunityPageData> {
     tripReports: posts.filter((post) => post.type === PostType.TRIP_REPORT).map(mapCommunityPost),
   };
 }
+
+export const getPublishedCommunityPostById = cache(
+  async (id: string): Promise<CommunityPostDetail | null> => {
+    const post = await prisma.post.findFirst({
+      where: {
+        id,
+        status: ContentStatus.PUBLISHED,
+      },
+      select: {
+        id: true,
+        title: true,
+        body: true,
+        type: true,
+        createdAt: true,
+        author: {
+          select: {
+            displayName: true,
+          },
+        },
+        tags: {
+          select: {
+            slug: true,
+            name: true,
+          },
+          orderBy: { name: "asc" },
+        },
+        ship: {
+          select: {
+            slug: true,
+            name: true,
+          },
+        },
+        site: {
+          select: {
+            slug: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    if (!post) return null;
+
+    return {
+      id: post.id,
+      title: post.title,
+      body: post.body,
+      type: post.type,
+      authorName: post.author.displayName?.trim() || "Community contributor",
+      createdAt: post.createdAt,
+      tags: post.tags,
+      ship: post.ship,
+      site: post.site,
+    };
+  },
+);
