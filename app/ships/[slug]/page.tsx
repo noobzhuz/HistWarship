@@ -306,7 +306,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
             <p className="mt-3 text-slate-600">Ship-specific community conversations will appear here in a later phase.</p>
           </section>
         </div>
-        {site && <aside><Card className="overflow-hidden"><div className="relative aspect-video"><Image src={siteImage} alt="" fill className="object-cover" /></div><CardContent><p className="text-sm font-bold uppercase tracking-widest text-sky-800">Where to visit</p><h2 className="mt-2 text-xl font-black">{site.name}</h2><p className="mt-2 flex gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" /> {siteLocation}</p><Button asChild className="mt-5 w-full"><Link href={`/sites/${site.slug}`}>View museum site</Link></Button></CardContent></Card></aside>}
+        {site && <aside><Card className="overflow-hidden"><div className="relative aspect-video"><Image src={siteImage} alt="" fill className="object-cover" /></div><CardContent><p className="text-sm font-bold uppercase tracking-widest text-sky-800">Where to visit</p><h2 className="mt-2 text-xl font-black">{site.name}</h2><p className="mt-2 flex gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" /> {siteLocation}</p><div className="mt-5 grid gap-3"><Button asChild className="w-full"><Link href={`/sites/${site.slug}`}>View museum site</Link></Button><Button asChild variant="outline" className="w-full"><Link href={`/map?site=${encodeURIComponent(site.slug)}`}><MapPin className="size-4" /> View on map</Link></Button></div></CardContent></Card></aside>}
       </div>
     </div>
   );
