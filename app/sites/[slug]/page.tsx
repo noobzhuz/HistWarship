@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Accessibility,
-  ArrowLeft,
   CalendarDays,
   Clock3,
   ExternalLink,
@@ -77,23 +76,6 @@ const formatVisitDuration = (minutes: number | null) => {
   return `About ${hours} hr ${remainingMinutes} min`;
 };
 
-const buildLocationLink = (site: {
-  address: string | null;
-  latitude: { toString(): string };
-  longitude: { toString(): string };
-}) => {
-  const address = cleanText(site.address);
-
-  if (address) {
-    return `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
-  }
-
-  const latitude = site.latitude.toString();
-  const longitude = site.longitude.toString();
-
-  return `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=16/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`;
-};
-
 const normalizeComparableText = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase("en");
 
 const formatSiteLocation = (site: {
@@ -106,6 +88,7 @@ const getSiteBySlug = (slug: string) =>
   prisma.museumSite.findUnique({
     where: { slug },
     select: {
+      slug: true,
       name: true,
       summary: true,
       description: true,
@@ -113,8 +96,6 @@ const getSiteBySlug = (slug: string) =>
       region: true,
       country: true,
       address: true,
-      latitude: true,
-      longitude: true,
       visitorInfo: true,
       accessibilityNotes: true,
       visitDurationMinutes: true,
@@ -228,7 +209,6 @@ export default async function SiteDetailPage({ params }: PageProps) {
   const wikipediaUrl = cleanText(site.wikipediaUrl);
   const statusSourceUrl = cleanText(site.statusSourceUrl);
   const visitDuration = formatVisitDuration(site.visitDurationMinutes);
-  const locationLink = buildLocationLink(site);
   const statusUpdatedAt = formatDate(site.statusUpdatedAt);
   const expectedReopenDate = formatDate(site.expectedReopenDate);
   const expectedReopenText = cleanText(site.expectedReopenText);
@@ -239,7 +219,6 @@ export default async function SiteDetailPage({ params }: PageProps) {
     Boolean(expectedReopen) ||
     Boolean(statusUpdatedAt) ||
     Boolean(statusSourceUrl);
-  const showVisitorInformation = Boolean(address || visitorInfo || accessibilityNotes || visitDuration || officialWebsite);
   const sourceLinks = [
     officialWebsite ? { label: "Official website", href: officialWebsite } : null,
     wikipediaUrl ? { label: "Wikipedia", href: wikipediaUrl } : null,
@@ -264,9 +243,6 @@ export default async function SiteDetailPage({ params }: PageProps) {
         <Image src={siteImage} alt="" fill priority className="object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
         <div className="relative mx-auto flex min-h-[430px] max-w-7xl flex-col justify-end px-5 py-12 text-white lg:px-8">
-          <Button asChild variant="ghost" className="mb-auto w-fit bg-black/20 text-white hover:bg-white/15">
-            <Link href="/map"><ArrowLeft className="size-4" /> Back to map</Link>
-          </Button>
           <Badge className="mb-4 w-fit bg-amber-300 text-slate-950"><MapPin className="mr-1 size-3" /> Museum site</Badge>
           <h1 className="max-w-4xl text-4xl font-black tracking-tight sm:text-6xl">{site.name}</h1>
           <p className="mt-4 flex items-center gap-2 text-lg text-slate-200"><MapPin className="size-5" /> {siteLocation}</p>
@@ -339,35 +315,33 @@ export default async function SiteDetailPage({ params }: PageProps) {
           )}
         </main>
 
-        {showVisitorInformation && (
-          <aside>
-            <Card className="sticky top-6 overflow-hidden bg-slate-950 text-white">
-              <CardContent>
-                <p className="text-sm font-bold uppercase tracking-widest text-amber-300">Plan your visit</p>
-                {address && (
-                  <div className="mt-5">
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Address</p>
-                    <p className="mt-2 flex gap-2 text-sm leading-6 text-slate-200"><MapPin className="mt-1 size-4 shrink-0" /> {address}</p>
-                  </div>
-                )}
-                {visitDuration && (
-                  <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-slate-200"><Clock3 className="size-4" /> {visitDuration}</p>
-                )}
-                {visitorInfo && <p className="mt-5 whitespace-pre-line text-sm leading-7 text-slate-300">{visitorInfo}</p>}
-                {accessibilityNotes && (
-                  <div className="mt-6 border-t border-slate-700 pt-5">
-                    <p className="flex items-center gap-2 text-sm font-bold text-white"><Accessibility className="size-4" /> Accessibility</p>
-                    <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-300">{accessibilityNotes}</p>
-                  </div>
-                )}
-                <div className="mt-6 grid gap-3">
-                  {officialWebsite && <Button asChild className="w-full"><a href={officialWebsite} target="_blank" rel="noreferrer">Official website <ExternalLink className="size-4" /></a></Button>}
-                  <Button asChild variant="outline" className="w-full"><a href={locationLink} target="_blank" rel="noreferrer">View location <ExternalLink className="size-4" /></a></Button>
+        <aside>
+          <Card className="sticky top-6 overflow-hidden bg-slate-950 text-white">
+            <CardContent>
+              <p className="text-sm font-bold uppercase tracking-widest text-amber-300">Plan your visit</p>
+              {address && (
+                <div className="mt-5">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Address</p>
+                  <p className="mt-2 flex gap-2 text-sm leading-6 text-slate-200"><MapPin className="mt-1 size-4 shrink-0" /> {address}</p>
                 </div>
-              </CardContent>
-            </Card>
-          </aside>
-        )}
+              )}
+              {visitDuration && (
+                <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-slate-200"><Clock3 className="size-4" /> {visitDuration}</p>
+              )}
+              {visitorInfo && <p className="mt-5 whitespace-pre-line text-sm leading-7 text-slate-300">{visitorInfo}</p>}
+              {accessibilityNotes && (
+                <div className="mt-6 border-t border-slate-700 pt-5">
+                  <p className="flex items-center gap-2 text-sm font-bold text-white"><Accessibility className="size-4" /> Accessibility</p>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-300">{accessibilityNotes}</p>
+                </div>
+              )}
+              <div className="mt-6 grid gap-3">
+                {officialWebsite && <Button asChild className="w-full"><a href={officialWebsite} target="_blank" rel="noreferrer">Official website <ExternalLink className="size-4" /></a></Button>}
+                <Button asChild variant="outline" className="w-full"><Link href={`/map?site=${encodeURIComponent(site.slug)}`}><MapPin className="size-4" /> View on map</Link></Button>
+              </div>
+            </CardContent>
+          </Card>
+        </aside>
       </div>
     </div>
   );

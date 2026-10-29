@@ -55,15 +55,16 @@ function MapController({ sites, selectedSiteSlug }: { sites: AtlasMapSite[]; sel
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       map.invalidateSize();
-      fitGlobalView(map, sites);
+      const selectedSite = sites.find((site) => site.slug === selectedSiteSlug);
+
+      if (selectedSite) {
+        map.flyTo(selectedSite.coordinates, 7, { duration: 1.1 });
+      } else {
+        fitGlobalView(map, sites);
+      }
     }, 0);
 
     return () => window.clearTimeout(timeout);
-  }, [map, sites]);
-
-  useEffect(() => {
-    const site = sites.find((candidate) => candidate.slug === selectedSiteSlug);
-    if (site) map.flyTo(site.coordinates, 7, { duration: 1.1 });
   }, [map, selectedSiteSlug, sites]);
 
   return null;
