@@ -25,6 +25,17 @@ export type CommunityPageData = {
   tripReports: CommunityPostCard[];
 };
 
+export type CommunityPostTargetOptions = {
+  ships: Array<{
+    id: string;
+    label: string;
+  }>;
+  sites: Array<{
+    id: string;
+    label: string;
+  }>;
+};
+
 export type CommunityPostDetail = {
   id: string;
   title: string;
@@ -170,6 +181,43 @@ export async function getCommunityPagePosts(): Promise<CommunityPageData> {
   return {
     discussions: posts.filter((post) => post.type === PostType.DISCUSSION).map(mapCommunityPost),
     tripReports: posts.filter((post) => post.type === PostType.TRIP_REPORT).map(mapCommunityPost),
+  };
+}
+
+export async function getCommunityPostTargetOptions(): Promise<CommunityPostTargetOptions> {
+  const [ships, sites] = await Promise.all([
+    prisma.ship.findMany({
+      select: {
+        id: true,
+        name: true,
+        site: {
+          select: {
+            name: true,
+          },
+        },
+      },
+      orderBy: { name: "asc" },
+    }),
+    prisma.museumSite.findMany({
+      select: {
+        id: true,
+        name: true,
+        city: true,
+        country: true,
+      },
+      orderBy: { name: "asc" },
+    }),
+  ]);
+
+  return {
+    ships: ships.map((ship) => ({
+      id: ship.id,
+      label: `${ship.name} — ${ship.site.name}`,
+    })),
+    sites: sites.map((site) => ({
+      id: site.id,
+      label: `${site.name} — ${[site.city, site.country].filter(Boolean).join(", ")}`,
+    })),
   };
 }
 
