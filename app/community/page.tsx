@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Community" };
 const futureSpaces = [
   { icon: Ship, title: "Ship discussions", text: "Read questions and shared knowledge connected to individual vessel pages." },
   { icon: MessageCircle, title: "Museum conversations", text: "Follow visit planning, exhibits, preservation work, and local context." },
-  { icon: MessagesSquare, title: "Friendly participation", text: "Posting will require an account later, while reading remains open to everyone." },
+  { icon: MessagesSquare, title: "Friendly participation", text: "Signed-in members can start discussions, while reading remains open to everyone." },
 ];
 
 type CommunitySection = {
@@ -113,7 +113,7 @@ export default async function CommunityPage() {
           A place for curious visitors and knowledgeable enthusiasts.
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          This page previews published discussions and trip reports from the database. Posting is not active in V1 yet, and demo-labeled posts are preview content rather than real community activity.
+          Read published discussions and trip reports, or sign in to start a plain-text discussion connected to a ship, museum site, or the wider community.
         </p>
       </div>
 
@@ -138,14 +138,14 @@ export default async function CommunityPage() {
           </h2>
           <p className="mt-3 leading-7 text-slate-600">
             {viewer
-              ? "Discussions remain read-only while participation tools are being prepared."
-              : "Sign in to establish your account. Posting and commenting are not available yet."}
+              ? "Share a question or useful knowledge with visitors and enthusiasts."
+              : "Sign in to start a discussion. Reading remains open to everyone, while commenting is not available yet."}
           </p>
-          {!viewer && (
-            <Button asChild className="mt-5">
-              <Link href="/auth/login">Sign in</Link>
-            </Button>
-          )}
+          <Button asChild className="mt-5">
+            <Link href={viewer ? "/community/posts/new" : "/auth/login"}>
+              {viewer ? "Start a discussion" : "Sign in to post"}
+            </Link>
+          </Button>
         </CardContent>
       </Card>
 
@@ -153,7 +153,7 @@ export default async function CommunityPage() {
         <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
           <h2 className="text-2xl font-black tracking-tight text-slate-950">No published community posts yet.</h2>
           <p className="mt-3 leading-7 text-slate-600">
-            Reading will remain open to guests. Posting, commenting, uploads, and edit proposals are planned for later work and are not implemented here.
+            Signed-in members can start the first discussion. Commenting, uploads, and edit proposals remain unavailable.
           </p>
         </div>
       )}
@@ -170,7 +170,6 @@ export default async function CommunityPage() {
                   <h2 id={`${title.toLowerCase().replaceAll(" ", "-")}-heading`} className="text-xl font-black text-slate-950">
                     {title}
                   </h2>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Preview only</span>
                 </div>
                 <p className="mt-3 leading-7 text-slate-600">{text}</p>
                 <PostList posts={posts} emptyText={emptyText} />

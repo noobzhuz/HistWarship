@@ -44,7 +44,9 @@ function PreviewPostList({ posts, emptyText }: { posts: CommunityPreviewPost[]; 
           )}
         </article>
       ))}
-      <p className="flex items-center gap-2 text-sm font-semibold text-slate-500"><Map className="size-4" /> Demo-labeled posts are preview content, not real community activity.</p>
+      <Link href="/community" className="inline-flex text-sm font-bold text-sky-800 hover:underline">
+        Explore the community
+      </Link>
     </div>
   );
 }
@@ -54,7 +56,7 @@ export function CommunityPreview({ preview }: { preview: CommunityPreviewData })
   {
     title: "Recent Discussions",
     icon: MessageCircle,
-    text: "Discussion previews will appear here as the community experience is introduced.",
+    text: "Questions and shared knowledge from the Warship Explorer community.",
     emptyText: "No published discussion previews yet.",
     posts: preview.discussions,
   },
@@ -72,16 +74,15 @@ export function CommunityPreview({ preview }: { preview: CommunityPreviewData })
       <div className="max-w-2xl">
         <p className="text-sm font-bold uppercase tracking-widest text-sky-800">Community preview</p>
         <h2 id="community-preview-heading" className="mt-2 text-3xl font-black tracking-tight text-slate-950">Stories and practical knowledge, below the map</h2>
-        <p className="mt-4 leading-7 text-slate-600">These are demo placeholders, not real community activity. Future discussions will remain connected to ships, museums, preservation, and visiting experiences.</p>
+        <p className="mt-4 leading-7 text-slate-600">Read published discussions connected to ships, museums, preservation, and visiting experiences. Signed-in members can start a discussion.</p>
       </div>
       <div className="mt-9 grid gap-6 md:grid-cols-2">
         {previews.map(({ title, icon: Icon, text, emptyText, posts }) => (
-          <Card key={title} className="border-dashed">
+          <Card key={title}>
             <CardContent>
               <span className="grid size-12 place-items-center rounded-2xl bg-sky-100 text-sky-800"><Icon className="size-6" /></span>
               <div className="mt-5 flex items-center gap-2">
                 <h3 className="text-xl font-black text-slate-950">{title}</h3>
-                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Preview only</span>
               </div>
               <p className="mt-3 leading-7 text-slate-600">{text}</p>
               <PreviewPostList posts={posts} emptyText={emptyText} />

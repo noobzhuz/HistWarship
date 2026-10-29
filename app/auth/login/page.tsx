@@ -46,9 +46,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           {viewer ? (
             <div className="mt-6 rounded-2xl border border-sky-200 bg-sky-50 p-5">
               <p className="font-bold text-slate-950">You are already signed in as {viewer.displayName ?? "Member"}.</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Community participation tools are not available yet.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">You can now start a public community discussion.</p>
               <Button asChild className="mt-5">
-                <Link href="/community">Return to community</Link>
+                <Link href="/community/posts/new">Start a discussion</Link>
               </Button>
             </div>
           ) : (
