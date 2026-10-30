@@ -27,6 +27,10 @@ type CommunitySection = {
   posts: CommunityPostCard[];
 };
 
+type CommunityPageProps = {
+  searchParams: Promise<{ deleted?: string | string[] }>;
+};
+
 function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText: string }) {
   if (posts.length === 0) {
     return (
@@ -85,9 +89,14 @@ function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText:
   );
 }
 
-export default async function CommunityPage() {
-  const [community, viewer] = await Promise.all([getCommunityPagePosts(), getViewer()]);
+export default async function CommunityPage({ searchParams }: CommunityPageProps) {
+  const [community, viewer, query] = await Promise.all([
+    getCommunityPagePosts(),
+    getViewer(),
+    searchParams,
+  ]);
   const hasPosts = community.discussions.length > 0 || community.tripReports.length > 0;
+  const showDeletedMessage = query.deleted === "1";
   const sections: CommunitySection[] = [
     {
       title: "Published discussions",
@@ -116,6 +125,12 @@ export default async function CommunityPage() {
           Read published discussions and trip reports, or sign in to start a plain-text discussion connected to a ship, museum site, or the wider community.
         </p>
       </div>
+
+      {showDeletedMessage && (
+        <p role="status" className="mx-auto mt-8 max-w-3xl rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-semibold text-emerald-800">
+          Your discussion was deleted and is no longer publicly visible.
+        </p>
+      )}
 
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {futureSpaces.map(({ icon: Icon, title, text }) => (
