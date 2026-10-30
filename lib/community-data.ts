@@ -38,6 +38,7 @@ export type CommunityPostTargetOptions = {
 
 export type CommunityPostDetail = {
   id: string;
+  authorId: string;
   title: string;
   body: string;
   type: PostType;
@@ -55,6 +56,14 @@ export type CommunityPostDetail = {
     slug: string;
     name: string;
   } | null;
+};
+
+export type EditableCommunityDiscussion = {
+  id: string;
+  title: string;
+  body: string;
+  shipId: string | null;
+  siteId: string | null;
 };
 
 const formatShipType = (type: ShipType) =>
@@ -221,6 +230,27 @@ export async function getCommunityPostTargetOptions(): Promise<CommunityPostTarg
   };
 }
 
+export async function getOwnedPublishedDiscussionForEdit(
+  id: string,
+  authorId: string,
+): Promise<EditableCommunityDiscussion | null> {
+  return prisma.post.findFirst({
+    where: {
+      id,
+      authorId,
+      type: PostType.DISCUSSION,
+      status: ContentStatus.PUBLISHED,
+    },
+    select: {
+      id: true,
+      title: true,
+      body: true,
+      shipId: true,
+      siteId: true,
+    },
+  });
+}
+
 export const getPublishedCommunityPostById = cache(
   async (id: string): Promise<CommunityPostDetail | null> => {
     const post = await prisma.post.findFirst({
@@ -230,6 +260,7 @@ export const getPublishedCommunityPostById = cache(
       },
       select: {
         id: true,
+        authorId: true,
         title: true,
         body: true,
         type: true,
@@ -265,6 +296,7 @@ export const getPublishedCommunityPostById = cache(
 
     return {
       id: post.id,
+      authorId: post.authorId,
       title: post.title,
       body: post.body,
       type: post.type,

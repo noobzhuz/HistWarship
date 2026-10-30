@@ -13,7 +13,7 @@ The core domain distinction is:
 - Ships are the main content entities users want to discover and read about.
 - Museum sites are geographic places and points of interest. Map markers represent museum sites/POIs, not individual ships.
 
-The current app supports browsing seeded museum sites and ships, exploring them on a Leaflet map, searching across both entity types, reading published community content, and creating authenticated plain-text discussions.
+The current app supports browsing seeded museum sites and ships, exploring them on a Leaflet map, searching across both entity types, reading published community content, and creating and managing authenticated plain-text discussions.
 
 ## 2. Source Of Truth
 
@@ -42,6 +42,7 @@ Completed milestones:
 - Supabase Auth foundation with email magic-link sign-in, cookie-backed sessions, logout, auth-aware navigation, application-side `UserProfile` provisioning, and callback support for default-template PKCE codes or token hashes.
 - Public read-only community post details with published-only data access and links from community and home previews.
 - Authenticated creation of immediately published plain-text discussions with optional ship or museum-site associations and basic application-level posting safeguards.
+- Author-only editing and soft deletion of published discussions, with ownership and publication constraints enforced in database mutations.
 
 Immediate next priorities:
 
@@ -152,6 +153,7 @@ Currently implemented:
 - `/community`: database-backed listing of published discussion/trip-report posts with links to full posts and an authenticated discussion-creation entry point.
 - `/community/posts/[id]`: public, server-rendered detail page for published posts; unknown and unpublished IDs return 404.
 - `/community/posts/new`: authenticated discussion creation page supporting a ship, museum site, or general discussion target.
+- `/community/posts/[id]/edit`: author-only editing for published discussions.
 - `/api/search`: combined museum-site and ship search endpoint.
 - `/auth/login`: email magic-link sign-in request.
 - `/auth/check-email`: neutral confirmation after requesting a sign-in link.
@@ -159,7 +161,7 @@ Currently implemented:
 
 Not currently implemented:
 
-- Comments, post editing/deletion, user uploads, or edit proposal submission.
+- Comments, user uploads, or edit proposal submission.
 - Real moderation tools.
 - Production image management through Supabase Storage.
 
@@ -201,6 +203,7 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/home-data.ts` loads random discovery ships and community preview posts.
 - `lib/community-data.ts` loads published community listings and published-only post details.
 - `app/community/posts/new/actions.ts` authenticates, validates, rate-checks, and creates public discussions through a Server Action.
+- `app/community/posts/[id]/actions.ts` authorizes conditional edits and soft deletion of published discussions through Server Actions.
 - `app/api/search/route.ts` handles combined site/ship search.
 - Ship and site detail pages query Prisma directly in server components.
 - `lib/supabase/server.ts` creates cookie-aware Supabase clients for server code.
@@ -223,12 +226,13 @@ Currently implemented:
 - Guests can create an account or sign in, and authenticated state appears in the header and community messaging.
 - Authenticated users can publish plain-text discussions associated with one ship, one museum site, or neither.
 - Post authors, type, and publication status are set server-side from verified identity and application rules.
+- Authors can edit the title, body, and association of their own published discussions or soft-delete them from public view.
 
 Not currently implemented:
 
 - Creating articles or trip reports.
 - Commenting.
-- Editing/deleting community content in the UI.
+- Restoring or permanently deleting community content in the UI.
 - Moderation interfaces.
 - Other deferred community write actions.
 
@@ -270,7 +274,7 @@ Current known gaps to remember:
 - Map popup polish is intentionally deferred; the current popup remains acceptable for this milestone.
 - Map filters are not implemented.
 - Search remains lightweight rather than full-text or fuzzy search; alternate-name array matching remains exact.
-- Community writing is limited to new plain-text discussions; comments, editing, deletion, uploads, and moderation UI remain unavailable.
+- Community writing is limited to plain-text discussions; authors may edit or soft-delete their own published discussions, while comments, recovery, permanent deletion, uploads, and moderation UI remain unavailable.
 - Discussion creation uses basic per-user application-level safeguards: one post per 60 seconds, five per hour, twenty per day, and duplicate title/body rejection within ten minutes. Without a dedicated rate-limit store or schema support, these safeguards do not guarantee distributed or concurrency-proof enforcement.
 - `Post.status` defaults to `PUBLISHED` in the schema; the current creation action explicitly sets `PUBLISHED` rather than relying on that default.
 - Callback-time `UserProfile` provisioning remains separate from mutation-time authorization; post creation requires an existing profile and never provisions one.

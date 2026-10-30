@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, MapPin, Ship as ShipIcon, UserRound } from "lucide-react";
+import { ArrowLeft, CalendarDays, MapPin, Pencil, Ship as ShipIcon, UserRound } from "lucide-react";
 
+import { DeletePostControl } from "@/app/community/posts/[id]/delete-post-control";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getViewer } from "@/lib/auth";
 import {
   getPublishedCommunityPostById,
   type CommunityPostDetail,
@@ -12,6 +15,7 @@ import {
 
 type PageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ updated?: string | string[] }>;
 };
 
 export const dynamic = "force-dynamic";
@@ -48,11 +52,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function CommunityPostPage({ params }: PageProps) {
-  const { id } = await params;
-  const post = await getPublishedCommunityPostById(id);
+export default async function CommunityPostPage({ params, searchParams }: PageProps) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const [post, viewer] = await Promise.all([
+    getPublishedCommunityPostById(id),
+    getViewer(),
+  ]);
 
   if (!post) notFound();
+
+  const canManage = post.type === "DISCUSSION" && viewer?.id === post.authorId;
+  const showUpdatedMessage = query.updated === "1";
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12 sm:py-16 lg:px-8">
@@ -63,6 +73,12 @@ export default async function CommunityPostPage({ params }: PageProps) {
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to community
       </Link>
+
+      {showUpdatedMessage && (
+        <p role="status" className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
+          Your discussion was updated.
+        </p>
+      )}
 
       <article className="mt-8">
         <header>
@@ -135,6 +151,26 @@ export default async function CommunityPostPage({ params }: PageProps) {
                   </span>
                 </Link>
               )}
+            </div>
+          </section>
+        )}
+
+        {canManage && (
+          <section className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-6" aria-labelledby="manage-discussion-heading">
+            <h2 id="manage-discussion-heading" className="text-lg font-black text-slate-950">
+              Manage your discussion
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Update this discussion or remove it from public view.
+            </p>
+            <div className="mt-5 flex flex-wrap items-start gap-3">
+              <Button asChild variant="outline">
+                <Link href={`/community/posts/${post.id}/edit`}>
+                  <Pencil className="size-4" aria-hidden="true" />
+                  Edit discussion
+                </Link>
+              </Button>
+              <DeletePostControl postId={post.id} />
             </div>
           </section>
         )}
