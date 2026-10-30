@@ -13,7 +13,7 @@ The core domain distinction is:
 - Ships are the main content entities users want to discover and read about.
 - Museum sites are geographic places and points of interest. Map markers represent museum sites/POIs, not individual ships.
 
-The current app supports browsing seeded museum sites and ships, exploring them on a Leaflet map, searching across both entity types, reading published community content, and creating and managing authenticated plain-text discussions.
+The current app supports browsing seeded museum sites and ships, exploring them on a Leaflet map, searching across both entity types, reading published community content, creating and managing authenticated plain-text discussions, and creating or managing owned top-level comments and one-level replies.
 
 ## 2. Source Of Truth
 
@@ -43,12 +43,13 @@ Completed milestones:
 - Public read-only community post details with published-only data access and links from community and home previews.
 - Authenticated creation of immediately published plain-text discussions with optional ship or museum-site associations and basic application-level posting safeguards.
 - Author-only editing and soft deletion of published discussions, with ownership and publication constraints enforced in database mutations.
+- Public reading, authenticated creation, and author-only editing or soft deletion of published plain-text top-level comments and one-level replies on published posts.
 
 Immediate next priorities:
 
 - Continue focused UI polish where it materially improves discovery or detail pages.
 - Expand curated content and imagery beyond the representative enriched seed records.
-- Plan later community participation features separately from the completed minimal discussion creation workflow.
+- Complete final acceptance of the staged community-comments workflow before expanding community scope.
 - Replace placeholder images/content where better curated assets are available.
 
 Intentionally deferred:
@@ -151,7 +152,7 @@ Currently implemented:
 - `/sites/[slug]`: database-backed museum site page with hero, location, about content, visitor planning information, accessibility notes, visit duration, visit status, an external location link, ships present, and sources when available.
 - `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a placeholder discussions section.
 - `/community`: database-backed listing of published discussion/trip-report posts with links to full posts and an authenticated discussion-creation entry point.
-- `/community/posts/[id]`: public, server-rendered detail page for published posts; unknown and unpublished IDs return 404.
+- `/community/posts/[id]`: public, server-rendered detail page for published posts and their visible comment threads; unknown and unpublished IDs return 404.
 - `/community/posts/new`: authenticated discussion creation page supporting a ship, museum site, or general discussion target.
 - `/community/posts/[id]/edit`: author-only editing for published discussions.
 - `/api/search`: combined museum-site and ship search endpoint.
@@ -161,7 +162,7 @@ Currently implemented:
 
 Not currently implemented:
 
-- Comments, user uploads, or edit proposal submission.
+- User uploads or edit proposal submission.
 - Real moderation tools.
 - Production image management through Supabase Storage.
 
@@ -202,6 +203,8 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/map-data.ts` loads serialized map site data.
 - `lib/home-data.ts` loads random discovery ships and community preview posts.
 - `lib/community-data.ts` loads published community listings and published-only post details.
+- `lib/community-comments/data.ts` loads visible comment threads only when their post is published, including neutral tombstones for deleted parents that retain visible replies.
+- `app/community/posts/[id]/comments/actions.ts` authenticates, validates, creates, authorizes edits, and soft-deletes top-level comments or one-level replies through Server Actions.
 - `app/community/posts/new/actions.ts` authenticates, validates, rate-checks, and creates public discussions through a Server Action.
 - `app/community/posts/[id]/actions.ts` authorizes conditional edits and soft deletion of published discussions through Server Actions.
 - `app/api/search/route.ts` handles combined site/ship search.
@@ -214,7 +217,7 @@ Supabase Auth is implemented for email magic-link sign-in and logout. The hosted
 
 ## 13. Community State
 
-The database schema supports broader community content, while the current write surface is intentionally limited to new discussions.
+The database schema supports broader community content, while the current write surface is limited to discussions, top-level comments, and one-level replies.
 
 Currently implemented:
 
@@ -227,11 +230,13 @@ Currently implemented:
 - Authenticated users can publish plain-text discussions associated with one ship, one museum site, or neither.
 - Post authors, type, and publication status are set server-side from verified identity and application rules.
 - Authors can edit the title, body, and association of their own published discussions or soft-delete them from public view.
+- Everyone can read visible comment threads on published posts, and authenticated users with an existing profile can publish plain-text top-level comments or reply to published top-level comments.
+- Comment authors can edit the body or soft-delete their own published top-level comments and replies while their parent post remains published.
 
 Not currently implemented:
 
 - Creating articles or trip reports.
-- Commenting.
+- Restoring or permanently deleting comments.
 - Restoring or permanently deleting community content in the UI.
 - Moderation interfaces.
 - Other deferred community write actions.
@@ -258,7 +263,7 @@ Near-term V1 work should focus on completing discovery rather than expanding int
 - Continue expanding curated ship and site content beyond the representative enriched records.
 - Improve mobile and detail-page polish where needed; map popup polish and map filters remain deferred.
 - Refine practical visitor information as reliable source material becomes available.
-- Design commenting and later community write workflows separately from minimal discussion creation.
+- Complete final acceptance of community comments, then return to focused discovery and content improvements.
 - Add source attribution and official links where available.
 
 Deferred V2+ items include user image uploads, AI translation, edit proposal UI, larger moderation tools, and personal collections. Personal collections should not become public rankings.
@@ -274,7 +279,8 @@ Current known gaps to remember:
 - Map popup polish is intentionally deferred; the current popup remains acceptable for this milestone.
 - Map filters are not implemented.
 - Search remains lightweight rather than full-text or fuzzy search; alternate-name array matching remains exact.
-- Community writing is limited to plain-text discussions; authors may edit or soft-delete their own published discussions, while comments, recovery, permanent deletion, uploads, and moderation UI remain unavailable.
+- Community writing is limited to plain-text discussions, top-level comments, and one-level replies; authors may edit or soft-delete their own published content, while recovery, permanent deletion, uploads, and moderation UI remain unavailable.
+- Comment creation uses basic application-level safeguards: one comment per 15 seconds, twenty per hour, fifty per day, and exact normalized duplicate rejection within ten minutes for the same author, post, and parent context. Serializable transactions reduce common races but do not guarantee distributed or concurrency-proof enforcement.
 - Discussion creation uses basic per-user application-level safeguards: one post per 60 seconds, five per hour, twenty per day, and duplicate title/body rejection within ten minutes. Without a dedicated rate-limit store or schema support, these safeguards do not guarantee distributed or concurrency-proof enforcement.
 - `Post.status` defaults to `PUBLISHED` in the schema; the current creation action explicitly sets `PUBLISHED` rather than relying on that default.
 - Callback-time `UserProfile` provisioning remains separate from mutation-time authorization; post creation requires an existing profile and never provisions one.
