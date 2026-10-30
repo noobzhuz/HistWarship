@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, MapPin, Pencil, Ship as ShipIcon, UserRound } from "lucide-react";
 
 import { DeletePostControl } from "@/app/community/posts/[id]/delete-post-control";
+import { CommentsSection } from "@/app/community/posts/[id]/comments/comments-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getViewer } from "@/lib/auth";
+import { getPublishedCommentThreadsForPost } from "@/lib/community-comments/data";
 import {
   getPublishedCommunityPostById,
   type CommunityPostDetail,
@@ -15,7 +17,10 @@ import {
 
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ updated?: string | string[] }>;
+  searchParams: Promise<{
+    updated?: string | string[];
+    comment?: string | string[];
+  }>;
 };
 
 export const dynamic = "force-dynamic";
@@ -61,8 +66,17 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
 
   if (!post) notFound();
 
+  const commentThreads = await getPublishedCommentThreadsForPost(id, viewer?.id ?? null);
+
   const canManage = post.type === "DISCUSSION" && viewer?.id === post.authorId;
   const showUpdatedMessage = query.updated === "1";
+  const commentSuccessMessage = query.comment === "created"
+    ? "Your comment was posted."
+    : query.comment === "updated"
+      ? "Your comment was updated."
+      : query.comment === "deleted"
+        ? "Your comment was deleted."
+        : null;
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12 sm:py-16 lg:px-8">
@@ -175,6 +189,13 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
           </section>
         )}
       </article>
+
+      <CommentsSection
+        postId={post.id}
+        threads={commentThreads ?? []}
+        viewerName={viewer ? viewer.displayName?.trim() || "Community contributor" : null}
+        successMessage={commentSuccessMessage}
+      />
     </div>
   );
 }
