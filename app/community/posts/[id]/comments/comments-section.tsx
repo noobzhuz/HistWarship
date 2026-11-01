@@ -3,8 +3,10 @@ import { MessageCircle, UserRound } from "lucide-react";
 
 import { CommentForm } from "@/app/community/posts/[id]/comments/comment-form";
 import { CommentManagementControls } from "@/app/community/posts/[id]/comments/comment-management-controls";
+import { CommentTargetHighlighter } from "@/app/community/posts/[id]/comments/comment-target-highlighter";
 import { Card, CardContent } from "@/components/ui/card";
 import type { CommunityCommentThread } from "@/lib/community-comments/data";
+import { commentAnchorId } from "@/lib/community-comments/links";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -34,6 +36,7 @@ export function CommentsSection({
 
   return (
     <section id="comments" className="mt-14 scroll-mt-20" aria-labelledby="comments-heading">
+      <CommentTargetHighlighter />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-sky-800">Community conversation</p>
@@ -75,7 +78,11 @@ export function CommentsSection({
       ) : (
         <ol className="mt-6 space-y-4">
           {threads.map((thread) => (
-            <li key={thread.id} className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
+            <li
+              key={thread.id}
+              id={commentAnchorId(thread.id)}
+              className="comment-anchor-target scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6"
+            >
               {thread.kind === "published" ? (
                 <article>
                   <header className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
@@ -110,7 +117,11 @@ export function CommentsSection({
               {thread.replies.length > 0 && (
                 <ol className="mt-4 ml-4 space-y-3 border-l border-slate-200 pl-4 sm:ml-8 sm:pl-6" aria-label="Replies">
                   {thread.replies.map((reply) => (
-                    <li key={reply.id}>
+                    <li
+                      key={reply.id}
+                      id={commentAnchorId(reply.id)}
+                      className="comment-anchor-target scroll-mt-24 rounded-2xl"
+                    >
                       <article className="rounded-2xl bg-slate-50 p-4 sm:p-5">
                         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
                           <span className="inline-flex items-center gap-2 font-bold text-slate-800">

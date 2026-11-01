@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Anchor } from "lucide-react";
+import { Anchor, UserRound } from "lucide-react";
 
 import { logout } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
@@ -30,9 +30,15 @@ export async function SiteHeader() {
           ))}
           {viewer ? (
             <div className="ml-1 flex items-center gap-1 sm:ml-2 sm:gap-2">
-              <span className="hidden text-sm font-semibold text-slate-300 md:inline">
-                {viewer.displayName ?? "Member"}
-              </span>
+              <Link
+                href="/account/activity"
+                aria-label="My activity"
+                title="My activity"
+                className="inline-flex items-center gap-2 rounded-full px-2.5 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white sm:px-3"
+              >
+                <UserRound className="size-4" aria-hidden="true" />
+                <span className="hidden sm:inline">My activity</span>
+              </Link>
               <form action={logout}>
                 <Button type="submit" variant="ghost" className="text-slate-200 hover:bg-white/10 hover:text-white">
                   Log out
