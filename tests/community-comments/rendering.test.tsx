@@ -9,6 +9,14 @@ import {
 } from "../../app/community/posts/[id]/comments/comment-management-controls";
 import { CommentsSection } from "../../app/community/posts/[id]/comments/comments-section";
 import { EditCommentFormView } from "../../app/community/posts/[id]/comments/edit-comment-form";
+import { getCommentTargetId } from "../../app/community/posts/[id]/comments/comment-target-highlighter";
+
+test("comment target hashes resolve without accepting unrelated or malformed fragments", () => {
+  assert.equal(getCommentTargetId("#comment-comment-id"), "comment-comment-id");
+  assert.equal(getCommentTargetId("#comment-reply%2Did"), "comment-reply-id");
+  assert.equal(getCommentTargetId("#comments"), null);
+  assert.equal(getCommentTargetId("#comment-%E0%A4%A"), null);
+});
 
 test("parent and reply rendering escape HTML-like content as inert text", () => {
   const html = renderToStaticMarkup(
@@ -38,6 +46,8 @@ test("parent and reply rendering escape HTML-like content as inert text", () => 
   assert.match(html, /&lt;script&gt;alert/);
   assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.ok(html.indexOf("Parent author") < html.indexOf("Reply author"));
+  assert.match(html, /id="comment-parent-id" class="comment-anchor-target[^"]*"><article>/);
+  assert.match(html, /id="comment-reply-id" class="comment-anchor-target[^"]*"><article/);
   assert.doesNotMatch(html, />Reply</);
   assert.doesNotMatch(html, />Edit<|>Delete</);
 });
@@ -65,6 +75,9 @@ test("deleted parents render a neutral tombstone followed by published replies",
   assert.match(html, /Comment deleted/);
   assert.match(html, /A visible reply/);
   assert.match(html, /Reply author/);
+  assert.match(html, /id="comment-deleted-parent" class="comment-anchor-target[^"]*"><p/);
+  assert.match(html, /id="comment-visible-reply" class="comment-anchor-target[^"]*"><article/);
+  assert.doesNotMatch(html, /deleted parent body|deleted parent author/i);
   assert.doesNotMatch(html, />Reply</);
 });
 

@@ -44,6 +44,7 @@ Completed milestones:
 - Authenticated creation of immediately published plain-text discussions with optional ship or museum-site associations and basic application-level posting safeguards.
 - Author-only editing and soft deletion of published discussions, with ownership and publication constraints enforced in database mutations.
 - Public reading, authenticated creation, and author-only editing or soft deletion of published plain-text top-level comments and one-level replies on published posts.
+- A private, server-rendered My Activity dashboard for authenticated members to review their published discussions, publicly visible comments or replies, and responses from other members.
 
 Immediate next priorities:
 
@@ -155,6 +156,7 @@ Currently implemented:
 - `/community/posts/[id]`: public, server-rendered detail page for published posts and their visible comment threads; unknown and unpublished IDs return 404.
 - `/community/posts/new`: authenticated discussion creation page supporting a ship, museum site, or general discussion target.
 - `/community/posts/[id]/edit`: author-only editing for published discussions.
+- `/account/activity`: authenticated My Activity dashboard with cursor-paginated My Discussions, My Comments, and Responses to Me tabs.
 - `/api/search`: combined museum-site and ship search endpoint.
 - `/auth/login`: email magic-link sign-in request.
 - `/auth/check-email`: neutral confirmation after requesting a sign-in link.
@@ -204,6 +206,7 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/home-data.ts` loads random discovery ships and community preview posts.
 - `lib/community-data.ts` loads published community listings and published-only post details.
 - `lib/community-comments/data.ts` loads visible comment threads only when their post is published, including neutral tombstones for deleted parents that retain visible replies.
+- `lib/account-activity.ts` loads viewer-scoped published discussions, publicly visible comments or replies, and published responses from other members with validated cursor pagination.
 - `app/community/posts/[id]/comments/actions.ts` authenticates, validates, creates, authorizes edits, and soft-deletes top-level comments or one-level replies through Server Actions.
 - `app/community/posts/new/actions.ts` authenticates, validates, rate-checks, and creates public discussions through a Server Action.
 - `app/community/posts/[id]/actions.ts` authorizes conditional edits and soft deletion of published discussions through Server Actions.
@@ -232,6 +235,7 @@ Currently implemented:
 - Authors can edit the title, body, and association of their own published discussions or soft-delete them from public view.
 - Everyone can read visible comment threads on published posts, and authenticated users with an existing profile can publish plain-text top-level comments or reply to published top-level comments.
 - Comment authors can edit the body or soft-delete their own published top-level comments and replies while their parent post remains published.
+- Authenticated members with an existing profile can review their published discussions, publicly visible comments or replies, and published responses from other members from the private My Activity dashboard. Comment and response items deep-link to stable anchors in the public conversation.
 
 Not currently implemented:
 

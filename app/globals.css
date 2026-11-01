@@ -26,6 +26,34 @@ a {
   text-underline-offset: 3px;
 }
 
+@keyframes comment-target-highlight {
+  0%,
+  12% {
+    background-color: rgb(224 242 254 / 82%);
+    box-shadow: 0 0 0 3px rgb(125 211 252 / 40%);
+  }
+
+  100% {
+    background-color: rgb(224 242 254 / 0%);
+    box-shadow: 0 0 0 2px rgb(125 211 252 / 0%);
+  }
+}
+
+.comment-anchor-target > :first-child {
+  border-radius: 1rem;
+}
+
+.comment-anchor-target.comment-target-highlight > :first-child {
+  animation: comment-target-highlight 5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comment-anchor-target.comment-target-highlight > :first-child {
+    animation-duration: 150ms;
+    animation-timing-function: linear;
+  }
+}
+
 .atlas-marker {
   background: transparent;
   border: 0;
