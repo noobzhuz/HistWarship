@@ -1,6 +1,12 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import {
+  startTransition,
+  useActionState,
+  useState,
+  type FormEvent,
+  type FormEventHandler,
+} from "react";
 
 import { createDiscussion, type CreateDiscussionState } from "@/app/community/posts/new/actions";
 import { Button } from "@/components/ui/button";
@@ -15,25 +21,47 @@ const initialState: CreateDiscussionState = {
 type CreatePostFormProps = {
   authorName: string;
   targets: CommunityPostTargetOptions;
+  initialTarget?: string;
+  targetWarning?: string | null;
 };
 
-export function CreatePostForm({ authorName, targets }: CreatePostFormProps) {
-  const [state, formAction, isPending] = useActionState(createDiscussion, initialState);
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [target, setTarget] = useState("");
+type CreatePostFormViewProps = {
+  authorName: string;
+  targets: CommunityPostTargetOptions;
+  state: CreateDiscussionState;
+  isPending: boolean;
+  title: string;
+  body: string;
+  target: string;
+  targetWarning: string | null;
+  onTitleChange: (value: string) => void;
+  onBodyChange: (value: string) => void;
+  onTargetChange: (value: string) => void;
+  onSubmit: FormEventHandler<HTMLFormElement>;
+};
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-
-    startTransition(() => {
-      formAction(formData);
-    });
-  };
-
+export function CreatePostFormView({
+  authorName,
+  targets,
+  state,
+  isPending,
+  title,
+  body,
+  target,
+  targetWarning,
+  onTitleChange,
+  onBodyChange,
+  onTargetChange,
+  onSubmit,
+}: CreatePostFormViewProps) {
   return (
-    <form onSubmit={handleSubmit} className="mt-8 space-y-7">
+    <form onSubmit={onSubmit} className="mt-8 space-y-7">
+      {targetWarning && (
+        <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">
+          {targetWarning}
+        </p>
+      )}
+
       {state.message && (
         <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
           {state.message}
@@ -53,7 +81,7 @@ export function CreatePostForm({ authorName, targets }: CreatePostFormProps) {
             maxLength={120}
             required
             value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            onChange={(event) => onTitleChange(event.target.value)}
             aria-invalid={Boolean(state.fieldErrors.title)}
             aria-describedby={state.fieldErrors.title ? "title-error" : "title-help"}
             className="mt-2"
@@ -82,7 +110,7 @@ export function CreatePostForm({ authorName, targets }: CreatePostFormProps) {
             maxLength={10_000}
             required
             value={body}
-            onChange={(event) => setBody(event.target.value)}
+            onChange={(event) => onBodyChange(event.target.value)}
             aria-invalid={Boolean(state.fieldErrors.body)}
             aria-describedby={state.fieldErrors.body ? "body-error" : "body-help"}
             className="mt-2 w-full rounded-3xl border border-slate-300 bg-white px-5 py-4 text-base leading-7 text-slate-950 outline-none placeholder:text-slate-500 focus:border-sky-700 focus:ring-2 focus:ring-sky-200"
@@ -107,7 +135,7 @@ export function CreatePostForm({ authorName, targets }: CreatePostFormProps) {
             id="target"
             name="target"
             value={target}
-            onChange={(event) => setTarget(event.target.value)}
+            onChange={(event) => onTargetChange(event.target.value)}
             aria-invalid={Boolean(state.fieldErrors.target)}
             aria-describedby={state.fieldErrors.target ? "target-error" : "target-help"}
             className="mt-2 h-12 w-full rounded-full border border-slate-300 bg-white px-5 text-base text-slate-950 outline-none focus:border-sky-700 focus:ring-2 focus:ring-sky-200"
@@ -160,5 +188,43 @@ export function CreatePostForm({ authorName, targets }: CreatePostFormProps) {
         </div>
       </fieldset>
     </form>
+  );
+}
+
+export function CreatePostForm({
+  authorName,
+  targets,
+  initialTarget = "",
+  targetWarning = null,
+}: CreatePostFormProps) {
+  const [state, formAction, isPending] = useActionState(createDiscussion, initialState);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [target, setTarget] = useState(initialTarget);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+
+    startTransition(() => {
+      formAction(formData);
+    });
+  };
+
+  return (
+    <CreatePostFormView
+      authorName={authorName}
+      targets={targets}
+      state={state}
+      isPending={isPending}
+      title={title}
+      body={body}
+      target={target}
+      targetWarning={targetWarning}
+      onTitleChange={setTitle}
+      onBodyChange={setBody}
+      onTargetChange={setTarget}
+      onSubmit={handleSubmit}
+    />
   );
 }

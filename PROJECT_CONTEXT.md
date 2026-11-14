@@ -45,6 +45,8 @@ Completed milestones:
 - Author-only editing and soft deletion of published discussions, with ownership and publication constraints enforced in database mutations.
 - Public reading, authenticated creation, and author-only editing or soft deletion of published plain-text top-level comments and one-level replies on published posts.
 - A private, server-rendered My Activity dashboard for authenticated members to review their published discussions, publicly visible comments or replies, and responses from other members.
+- Bounded related-community previews on ship and museum-site pages, with validated entity-filtered Community browsing and cursor pagination.
+- Contextual discussion entry links from ship and museum-site pages, with server-resolved target preselection that retains the existing mutation-time validation and posting safeguards.
 
 Immediate next priorities:
 
@@ -150,11 +152,11 @@ Currently implemented:
 
 - `/`: database-backed home page with map hero, embedded combined search, Random Discovery, and community preview. Random Discovery shows up to three ships, uses `whyVisit` for visitor-facing context when available and falls back to `summary`, rotates daily without ranking, and supports Shuffle.
 - `/map`: full Leaflet map showing museum-site markers and marker popups with ship links.
-- `/sites/[slug]`: database-backed museum site page with hero, location, about content, visitor planning information, accessibility notes, visit duration, visit status, an external location link, ships present, and sources when available.
-- `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a placeholder discussions section.
-- `/community`: database-backed listing of published discussion/trip-report posts with links to full posts and an authenticated discussion-creation entry point.
+- `/sites/[slug]`: database-backed museum site page with hero, location, about content, visitor planning information, accessibility notes, visit duration, visit status, an external location link, ships present, sources, and a compact preview of directly associated published community posts.
+- `/ships/[slug]`: database-backed ship page with hero, summary, expanded facts, overview, why-visit content, visit status, visitor notes, history, technical information, sources, museum site link, and a compact preview of directly associated published community posts.
+- `/community`: database-backed listing of published discussion/trip-report posts with links to full posts and an authenticated discussion-creation entry point. Validated `ship` or `site` query filters provide exact-association chronological views with cursor pagination.
 - `/community/posts/[id]`: public, server-rendered detail page for published posts and their visible comment threads; unknown and unpublished IDs return 404.
-- `/community/posts/new`: authenticated discussion creation page supporting a ship, museum site, or general discussion target.
+- `/community/posts/new`: authenticated discussion creation page supporting a ship, museum site, or general discussion target. Validated `ship` or `site` slug hints can preselect an existing database target without bypassing mutation-time checks.
 - `/community/posts/[id]/edit`: author-only editing for published discussions.
 - `/account/activity`: authenticated My Activity dashboard with cursor-paginated My Discussions, My Comments, and Responses to Me tabs.
 - `/api/search`: combined museum-site and ship search endpoint.
@@ -204,7 +206,7 @@ Current backend behavior is mostly server-rendered data access plus one API rout
 - `lib/prisma.ts` creates/reuses the Prisma client.
 - `lib/map-data.ts` loads serialized map site data.
 - `lib/home-data.ts` loads random discovery ships and community preview posts.
-- `lib/community-data.ts` loads published community listings and published-only post details.
+- `lib/community-data.ts` loads published community listings, exact ship/site previews, validated filtered listings, and published-only post details.
 - `lib/community-comments/data.ts` loads visible comment threads only when their post is published, including neutral tombstones for deleted parents that retain visible replies.
 - `lib/account-activity.ts` loads viewer-scoped published discussions, publicly visible comments or replies, and published responses from other members with validated cursor pagination.
 - `app/community/posts/[id]/comments/actions.ts` authenticates, validates, creates, authorizes edits, and soft-deletes top-level comments or one-level replies through Server Actions.

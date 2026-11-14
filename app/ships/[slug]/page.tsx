@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 import type { ShipType } from "@prisma/client";
 
+import { RelatedCommunitySection } from "@/components/community/related-community-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getRelatedCommunityPreview } from "@/lib/community-data";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -143,6 +145,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const ship = await getShipBySlug(slug);
   if (!ship) notFound();
+  const communityPosts = await getRelatedCommunityPreview({ kind: "ship", id: ship.id });
 
   const site = ship.site;
   const shipImage = ship.heroImageUrl ?? "/placeholder-ship.svg";
@@ -301,10 +304,12 @@ export default async function ShipDetailPage({ params }: PageProps) {
             </section>
           )}
 
-          <section className="mt-12 rounded-3xl border border-dashed border-slate-300 bg-white p-8">
-            <h2 className="text-2xl font-black">Discussions</h2>
-            <p className="mt-3 text-slate-600">Ship-specific community conversations will appear here in a later phase.</p>
-          </section>
+          <RelatedCommunitySection
+            entityKind="ship"
+            entityName={ship.name}
+            entitySlug={ship.slug}
+            posts={communityPosts}
+          />
         </div>
         {site && <aside><Card className="overflow-hidden"><div className="relative aspect-video"><Image src={siteImage} alt="" fill className="object-cover" /></div><CardContent><p className="text-sm font-bold uppercase tracking-widest text-sky-800">Where to visit</p><h2 className="mt-2 text-xl font-black">{site.name}</h2><p className="mt-2 flex gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" /> {siteLocation}</p><div className="mt-5 grid gap-3"><Button asChild className="w-full"><Link href={`/sites/${site.slug}`}>View museum site</Link></Button><Button asChild variant="outline" className="w-full"><Link href={`/map?site=${encodeURIComponent(site.slug)}`}><MapPin className="size-4" /> View on map</Link></Button></div></CardContent></Card></aside>}
       </div>
