@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 import type { OpenStatus, PreservationStatus, ShipType } from "@prisma/client";
 
+import { RelatedCommunitySection } from "@/components/community/related-community-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getRelatedCommunityPreview } from "@/lib/community-data";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -88,6 +90,7 @@ const getSiteBySlug = (slug: string) =>
   prisma.museumSite.findUnique({
     where: { slug },
     select: {
+      id: true,
       slug: true,
       name: true,
       summary: true,
@@ -197,6 +200,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const site = await getSiteBySlug(slug);
   if (!site) notFound();
+  const communityPosts = await getRelatedCommunityPreview({ kind: "site", id: site.id });
 
   const siteImage = site.heroImageUrl ?? "/placeholder-site.svg";
   const siteLocation = formatSiteLocation(site);
@@ -313,6 +317,13 @@ export default async function SiteDetailPage({ params }: PageProps) {
               {hasText(site.sourceNotes) && <p className="mt-5 whitespace-pre-line leading-8 text-slate-600">{site.sourceNotes}</p>}
             </section>
           )}
+
+          <RelatedCommunitySection
+            entityKind="site"
+            entityName={site.name}
+            entitySlug={site.slug}
+            posts={communityPosts}
+          />
         </main>
 
         <aside>

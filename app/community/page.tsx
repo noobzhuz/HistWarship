@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, Map, MessageCircle, MessagesSquare, NotebookText, Ship } from "lucide-react";
 
+import { FilteredCommunityResults } from "@/components/community/filtered-community-results";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getViewer } from "@/lib/auth";
-import { getCommunityPagePosts, type CommunityPostCard } from "@/lib/community-data";
+import {
+  getCommunityEntityTarget,
+  getCommunityPagePosts,
+  getFilteredCommunityPosts,
+  parseCommunityCursor,
+  parseCommunityEntityFilter,
+  type CommunityPostCard,
+} from "@/lib/community-data";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +37,12 @@ type CommunitySection = {
 };
 
 type CommunityPageProps = {
-  searchParams: Promise<{ deleted?: string | string[] }>;
+  searchParams: Promise<{
+    deleted?: string | string[];
+    ship?: string | string[];
+    site?: string | string[];
+    cursor?: string | string[];
+  }>;
 };
 
 function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText: string }) {
@@ -90,10 +104,28 @@ function PostList({ posts, emptyText }: { posts: CommunityPostCard[]; emptyText:
 }
 
 export default async function CommunityPage({ searchParams }: CommunityPageProps) {
-  const [community, viewer, query] = await Promise.all([
+  const query = await searchParams;
+  const parsedFilter = parseCommunityEntityFilter(query);
+
+  if (parsedFilter.kind === "invalid") notFound();
+
+  if (parsedFilter.kind === "valid") {
+    const target = await getCommunityEntityTarget(parsedFilter.filter);
+
+    if (!target) notFound();
+
+    const cursor = parseCommunityCursor(query.cursor);
+
+    if (query.cursor !== undefined && !cursor) notFound();
+
+    const page = await getFilteredCommunityPosts(target, cursor);
+
+    return <FilteredCommunityResults target={target} page={page} />;
+  }
+
+  const [community, viewer] = await Promise.all([
     getCommunityPagePosts(),
     getViewer(),
-    searchParams,
   ]);
   const hasPosts = community.discussions.length > 0 || community.tripReports.length > 0;
   const showDeletedMessage = query.deleted === "1";

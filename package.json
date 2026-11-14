@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "test:activity": "tsx --tsconfig tests/tsconfig.json --test tests/account-activity/index.test.ts",
     "test:comments": "tsx --tsconfig tests/tsconfig.json --test tests/community-comments/index.test.ts",
+    "test:integration": "tsx --tsconfig tests/tsconfig.json --test tests/community-integration/index.test.ts",
     "prisma:generate": "prisma generate"
   },
   "dependencies": {

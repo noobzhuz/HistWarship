@@ -10,9 +10,9 @@ Supabase Auth provides email magic-link sign-in. Prisma remains the only applica
 
 - `/` - home, featured content, and combined site/ship search
 - `/map` - full Leaflet map with museum-site POI markers
-- `/sites/[slug]` - museum site details and ships present
-- `/ships/[slug]` - individual preserved ship details
-- `/community` - read-only community placeholder
+- `/sites/[slug]` - museum site details, ships present, and directly related community posts
+- `/ships/[slug]` - individual preserved ship details and directly related community posts
+- `/community` - published community posts, including validated ship/site filtered views
 
 Map markers represent museum sites, never individual vessels. Search results include both sites and ships.
 
@@ -66,6 +66,9 @@ The callback also retains `token_hash` plus `type=email` support for a future cu
 ```powershell
 npm run lint
 npm run build
+npm run test:integration
+npm run test:activity
+npm run test:comments
 ```
 
 Useful manual checks:

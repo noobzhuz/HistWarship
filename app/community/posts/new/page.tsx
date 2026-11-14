@@ -6,18 +6,31 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import { CreatePostForm } from "@/app/community/posts/new/create-post-form";
 import { Card, CardContent } from "@/components/ui/card";
 import { getViewer } from "@/lib/auth";
-import { getCommunityPostTargetOptions } from "@/lib/community-data";
+import {
+  getCommunityPostTargetOptions,
+  getDiscussionCreationContext,
+} from "@/lib/community-data";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Start a discussion" };
 
-export default async function NewCommunityPostPage() {
-  const viewer = await getViewer();
+type NewCommunityPostPageProps = {
+  searchParams: Promise<{
+    ship?: string | string[];
+    site?: string | string[];
+  }>;
+};
+
+export default async function NewCommunityPostPage({ searchParams }: NewCommunityPostPageProps) {
+  const [viewer, query] = await Promise.all([getViewer(), searchParams]);
 
   if (!viewer) redirect("/auth/login");
 
-  const targets = await getCommunityPostTargetOptions();
+  const [targets, context] = await Promise.all([
+    getCommunityPostTargetOptions(),
+    getDiscussionCreationContext(query),
+  ]);
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12 sm:py-16 lg:px-8">
@@ -42,7 +55,12 @@ export default async function NewCommunityPostPage() {
             Ask a question or share useful knowledge about preserved ships, museum visits, naval history, or preservation work.
           </p>
 
-          <CreatePostForm authorName={viewer.displayName?.trim() || "Community contributor"} targets={targets} />
+          <CreatePostForm
+            authorName={viewer.displayName?.trim() || "Community contributor"}
+            targets={targets}
+            initialTarget={context.initialTarget}
+            targetWarning={context.warning}
+          />
         </CardContent>
       </Card>
     </div>
