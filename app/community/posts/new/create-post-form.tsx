@@ -184,7 +184,9 @@ export function CreatePostFormView({
           <Button type="submit" size="lg" disabled={isPending}>
             {isPending ? "Publishing…" : "Publish discussion"}
           </Button>
-          <p className="text-sm text-slate-500">Comments, editing, and uploads are not available yet.</p>
+          <p className="text-sm text-slate-500">
+            You can comment on published posts and edit your eligible discussions and comments. Image uploads and edit proposals are not available.
+          </p>
         </div>
       </fieldset>
     </form>

@@ -13,6 +13,10 @@ Supabase Auth provides email magic-link sign-in. Prisma remains the only applica
 - `/sites/[slug]` - museum site details, ships present, and directly related community posts
 - `/ships/[slug]` - individual preserved ship details and directly related community posts
 - `/community` - published community posts, including validated ship/site filtered views
+- `/community/posts/[id]` - published post details with visible comment threads
+- `/community/posts/new` - authenticated discussion creation
+- `/community/posts/[id]/edit` - author-only editing for eligible published discussions
+- `/account/activity` - authenticated discussions, comments, and responses dashboard
 
 Map markers represent museum sites, never individual vessels. Search results include both sites and ships.
 
@@ -57,7 +61,7 @@ Supabase's built-in email provider is intended only for development. It sends on
 
 The Supabase project used by Auth must be the same environment addressed by `DATABASE_URL` and `DIRECT_URL`, so the verified Auth user ID can also identify its Prisma `UserProfile` record.
 
-To test locally, open `/auth/login`, request a link, and open the email in the same browser. The PKCE verifier is stored in that browser's cookies. The callback exchanges the returned authorization code, verifies the current user, creates the `UserProfile` when missing, and redirects to the read-only community page.
+To test locally, open `/auth/login`, request a link, and open the email in the same browser. The PKCE verifier is stored in that browser's cookies. The callback exchanges the returned authorization code, verifies the current user, creates the `UserProfile` when missing, and redirects to Community, where signed-in members can create discussions and comment on published posts.
 
 The callback also retains `token_hash` plus `type=email` support for a future custom-template flow.
 
