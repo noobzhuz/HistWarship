@@ -19,6 +19,7 @@ The current app supports browsing seeded museum sites and ships, exploring them 
 
 - `prisma/schema.prisma` = database/data model truth
 - `docs/PRD_EN.md` = product direction and V1/V2/V3 intent
+- `docs/CONTENT_STANDARDS.md` = Step 8 launch content, research, status freshness, and curated-image standards
 - `PROJECT_CONTEXT.md` = current implementation context
 - `README.md` = setup, commands, and basic usage
 - Git history = detailed change history
