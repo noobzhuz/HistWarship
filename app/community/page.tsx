@@ -185,8 +185,8 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
           </h2>
           <p className="mt-3 leading-7 text-slate-600">
             {viewer
-              ? "Share a question or useful knowledge with visitors and enthusiasts."
-              : "Sign in to start a discussion. Reading remains open to everyone, while commenting is not available yet."}
+              ? "Start discussions, comment on published posts, and edit your eligible discussions and comments."
+              : "Read published discussions and comments, or sign in to join the conversation."}
           </p>
           <Button asChild className="mt-5">
             <Link href={viewer ? "/community/posts/new" : "/auth/login"}>
@@ -200,7 +200,7 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
         <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
           <h2 className="text-2xl font-black tracking-tight text-slate-950">No published community posts yet.</h2>
           <p className="mt-3 leading-7 text-slate-600">
-            Signed-in members can start the first discussion. Commenting, uploads, and edit proposals remain unavailable.
+            Signed-in members can start the first discussion and comment on published posts. Image uploads and edit proposals remain unavailable.
           </p>
         </div>
       )}

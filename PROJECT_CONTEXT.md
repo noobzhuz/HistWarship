@@ -27,7 +27,7 @@ When documents disagree, prefer the schema for implemented data shape, the code 
 
 ## 3. Current Development Phase
 
-Current milestone: V1 community development.
+Current milestone: Step 8 V1 content readiness.
 
 Completed milestones:
 
@@ -40,7 +40,7 @@ Completed milestones:
 - Random Discovery enrichment with visitor-facing ship context and non-ranked daily rotation/shuffling.
 - Enriched ship and museum-site detail pages using existing schema fields for visitor planning, status, deeper descriptions, and sources.
 - Supabase Auth foundation with email magic-link sign-in, cookie-backed sessions, logout, auth-aware navigation, application-side `UserProfile` provisioning, and callback support for default-template PKCE codes or token hashes.
-- Public read-only community post details with published-only data access and links from community and home previews.
+- Public community post details with published-only data access, visible comment threads, and links from community and home previews.
 - Authenticated creation of immediately published plain-text discussions with optional ship or museum-site associations and basic application-level posting safeguards.
 - Author-only editing and soft deletion of published discussions, with ownership and publication constraints enforced in database mutations.
 - Public reading, authenticated creation, and author-only editing or soft deletion of published plain-text top-level comments and one-level replies on published posts.
@@ -52,7 +52,7 @@ Immediate next priorities:
 
 - Continue focused UI polish where it materially improves discovery or detail pages.
 - Expand curated content and imagery beyond the representative enriched seed records.
-- Complete final acceptance of the staged community-comments workflow before expanding community scope.
+- Apply the approved launch-quality standards to the existing seeded ship and museum-site catalog.
 - Replace placeholder images/content where better curated assets are available.
 
 Intentionally deferred:
@@ -269,7 +269,7 @@ Near-term V1 work should focus on completing discovery rather than expanding int
 - Continue expanding curated ship and site content beyond the representative enriched records.
 - Improve mobile and detail-page polish where needed; map popup polish and map filters remain deferred.
 - Refine practical visitor information as reliable source material becomes available.
-- Complete final acceptance of community comments, then return to focused discovery and content improvements.
+- Apply the approved launch-quality standards across the current seeded catalog before expanding catalog scope.
 - Add source attribution and official links where available.
 
 Deferred V2+ items include user image uploads, AI translation, edit proposal UI, larger moderation tools, and personal collections. Personal collections should not become public rankings.
