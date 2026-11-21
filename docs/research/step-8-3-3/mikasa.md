@@ -130,5 +130,7 @@ All sources were checked on 2026-11-20.
 - [x] Current status is dated and source-qualified.
 - [x] Access wording avoids promising a specific room or deck.
 - [x] Unsupported values remain unset.
-- [ ] Streamlined editorial approval completed.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

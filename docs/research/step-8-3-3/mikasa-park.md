@@ -108,5 +108,7 @@ All sources were checked on 2026-11-20. The latest city construction entry was d
 - [x] Visitor and accessibility guidance distinguishes park and ship responsibilities.
 - [x] No hours, prices, duration, or completion date is hard-coded into durable copy.
 - [x] Unsupported values remain unset.
-- [ ] Streamlined editorial approval completed.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

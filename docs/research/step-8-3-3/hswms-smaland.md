@@ -69,7 +69,7 @@ Maritiman is currently closed for regular visits between seasons and has announc
 - `preservationStatus`: `PRESERVED`
 - `openStatus`: `TEMPORARILY_CLOSED`
 - `statusNote`: `Maritiman is closed for regular visits between seasons and has announced reopening on 26 March 2027. Off-season group bookings may be available; verify the current calendar before traveling.`
-- `statusSourceUrl`: `https://maritiman.se/en/thank-you-a-wonderful-season`
+- `statusSourceUrl`: `https://www.maritiman.se/en/thank-you-a-wonderful-season`
 - `statusUpdatedAt`: `2026-11-20`
 - `expectedReopenDate`: `2027-03-26`
 - `expectedReopenText`: `Regular public visits are announced to resume on Good Friday, 26 March 2027; recheck before travel.`
@@ -115,8 +115,8 @@ The expected date is an operator announcement, not a guarantee. Recheck it befor
 | S3 | Swedish National Military Museums, military traditions reference | 2 | https://sfhm.se/wp-content/uploads/2023/01/SFHM_Forsvarets_traditioner_original_2022-03-30.pdf | Cold War weapons and class context |
 | S4 | Maritiman, fleet | 1 | https://www.maritiman.se/en/fleet | Collection relationship and current ten-vessel description |
 | S5 | Maritiman, Swedish Military Heritage | 1 | https://www.maritiman.se/en/maritime-cultural-heritage/smha-swedish-military-heritage | National-interest preservation context |
-| S6 | Maritiman, season closure notice | 1 | https://maritiman.se/en/thank-you-a-wonderful-season | Current closure and announced reopening date |
-| S7 | Maritiman, home page | 1 | https://maritiman.se/en | Current closed-season status and off-season bookings |
+| S6 | Maritiman, season closure notice | 1 | https://www.maritiman.se/en/thank-you-a-wonderful-season | Current closure and announced reopening date |
+| S7 | Maritiman, home page | 1 | https://www.maritiman.se/en | Current closed-season status and off-season bookings |
 | S8 | Maritiman, Important Information | 1 | https://www.maritiman.se/en/planning-your-visit/important-information | Thresholds, ladders, wheelchair limitation, guide dogs, construction effects |
 | S9 | Wikipedia, HSwMS Småland | 4, supplementary | https://en.wikipedia.org/wiki/HSwMS_Sm%C3%A5land_(J19) | Supplementary reader link only |
 
@@ -136,5 +136,7 @@ All sources were checked on 2026-11-20.
 - [x] Seasonal closure is distinguished from off-season group bookings.
 - [x] Access wording does not promise a route or generalize beyond official guidance.
 - [x] Encoding and catalog-name handling are explicit.
-- [ ] Streamlined editorial approval completed.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

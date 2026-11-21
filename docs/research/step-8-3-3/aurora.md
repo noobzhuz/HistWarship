@@ -132,6 +132,8 @@ All sources were checked on 2026-11-20.
 - [x] Proposed copy is original and visitor-oriented.
 - [x] Current access is dated and source-qualified.
 - [x] Contested revolutionary wording is avoided.
-- [ ] Class/type terminology decision approved.
-- [ ] Streamlined editorial approval completed.
+- [x] Class/type terminology decision approved: retain `Pallada class` and explain the official `Diana type` terminology in `sourceNotes`.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

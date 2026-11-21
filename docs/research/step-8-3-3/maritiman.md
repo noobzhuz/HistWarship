@@ -50,11 +50,11 @@ Maritiman states that its entrance, café, and ships are listed in Sweden's TD a
 - `visitDurationMinutes`: leave unset
 - `openStatus`: `TEMPORARILY_CLOSED`
 - `statusNote`: `Maritiman is closed for regular visits between seasons and has announced reopening on 26 March 2027. Off-season group bookings may be available, and nearby construction can affect the approach; check current guidance before traveling.`
-- `statusSourceUrl`: `https://maritiman.se/en/thank-you-a-wonderful-season`
+- `statusSourceUrl`: `https://www.maritiman.se/en/thank-you-a-wonderful-season`
 - `statusUpdatedAt`: `2026-11-20`
 - `expectedReopenDate`: `2027-03-26`
 - `expectedReopenText`: `Regular public visits are announced to resume on Good Friday, 26 March 2027; recheck before travel.`
-- `officialWebsite`: `https://maritiman.se/en`
+- `officialWebsite`: `https://www.maritiman.se/en`
 - `wikipediaUrl`: leave unset; official sources are sufficient
 - Proposed `sourceNotes`: `Museum identity, fleet, address, visitor programme, access limitations, and seasonal status were checked against Maritiman's official pages on 2026-11-20. Editorial summary by Warship Explorer; verify the reopening date, construction approach, and current ship routes before traveling.`
 
@@ -94,10 +94,10 @@ The expected date is operator-supplied and time-sensitive. Recheck before implem
 | S1 | Maritiman, fleet | 1 | https://www.maritiman.se/en/fleet | Current ten-vessel collection and vessel roles |
 | S2 | Maritiman, Important Information | 1 | https://www.maritiman.se/en/planning-your-visit/important-information | Address, transport, access limitations, guide dogs, construction effects, published coordinates |
 | S3 | Maritiman, planning your visit | 1 | https://www.maritiman.se/en/planning-your-visit | Address and practical planning |
-| S4 | Maritiman, activities on board | 1 | https://maritiman.se/en/activities-board | Seasonal self-guided and guided programme model |
-| S5 | Maritiman, season closure notice | 1 | https://maritiman.se/en/thank-you-a-wonderful-season | Current closure and announced 2027 reopening |
-| S6 | Maritiman, home page | 1 | https://maritiman.se/en | Current closed status and off-season group/event availability |
-| S7 | Maritiman, opening hours | 1 | https://maritiman.se/en/planning-your-visit/opening-hours | 2026 season calendar |
+| S4 | Maritiman, activities on board | 1 | https://www.maritiman.se/en/activities-board | Seasonal self-guided and guided programme model |
+| S5 | Maritiman, season closure notice | 1 | https://www.maritiman.se/en/thank-you-a-wonderful-season | Current closure and announced 2027 reopening |
+| S6 | Maritiman, home page | 1 | https://www.maritiman.se/en | Current closed status and off-season group/event availability |
+| S7 | Maritiman, opening hours | 1 | https://www.maritiman.se/en/planning-your-visit/opening-hours | 2026 season calendar |
 
 All sources were checked on 2026-11-20.
 
@@ -114,5 +114,7 @@ All sources were checked on 2026-11-20.
 - [x] Accessibility wording distinguishes known limits from unknown facility details.
 - [x] No hours, prices, duration, or construction completion is invented.
 - [x] Proposed copy is original and visitor-oriented.
-- [ ] Streamlined editorial approval completed.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

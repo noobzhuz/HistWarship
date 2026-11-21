@@ -372,6 +372,15 @@ test("Småland and Maritiman preserve Unicode and the approved seasonal closure"
   assert.equal(ship.hullNumber, "J19");
   assert.equal(ship.openStatus, "TEMPORARILY_CLOSED");
   assert.equal(site.openStatus, "TEMPORARILY_CLOSED");
+  assert.equal(site.officialWebsite, "https://www.maritiman.se/en");
+  assert.equal(
+    site.statusSourceUrl,
+    "https://www.maritiman.se/en/thank-you-a-wonderful-season",
+  );
+  assert.equal(
+    ship.statusSourceUrl,
+    "https://www.maritiman.se/en/thank-you-a-wonderful-season",
+  );
   assert.equal(ship.expectedReopenDate?.toISOString(), maritimanExpectedReopenIso);
   assert.equal(site.expectedReopenDate?.toISOString(), maritimanExpectedReopenIso);
   assert.match(ship.expectedReopenText ?? "", /26 March 2027/i);
@@ -424,6 +433,23 @@ test("the controlled updater scopes Step 8.3.3 to exactly the approved six recor
   assert.equal(
     packageJson.scripts?.["db:update:step-8-3-3"],
     "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-3",
+  );
+});
+
+test("the focused Step 8.3.4 updater scopes URL cleanup to Maritiman and Småland", () => {
+  const updaterSource = readFileSync("prisma/update-catalog-step-8-3-1.ts", "utf8");
+
+  assert.match(
+    updaterSource,
+    /"step-8-3-4-urls":\s*\{\s*siteSlugs:\s*\["maritiman"\],\s*shipSlugs:\s*\["hswms-smaland"\]/,
+  );
+  assert.match(
+    updaterSource,
+    /officialWebsite:\s*siteSeed\.officialWebsite,\s*statusSourceUrl:\s*siteSeed\.statusSourceUrl/,
+  );
+  assert.match(
+    updaterSource,
+    /data:\s*\{\s*statusSourceUrl:\s*shipSeed\.statusSourceUrl\s*\}/,
   );
 });
 

@@ -26,6 +26,10 @@ const BATCHES = {
     siteSlugs: ["mikasa-park", "aurora-museum-ship", "maritiman"],
     shipSlugs: ["mikasa", "aurora", "hswms-smaland"],
   },
+  "step-8-3-4-urls": {
+    siteSlugs: ["maritiman"],
+    shipSlugs: ["hswms-smaland"],
+  },
 } as const;
 
 type BatchName = keyof typeof BATCHES;
@@ -39,6 +43,7 @@ const requestedBatch = getOption("batch") ?? "step-8-3-1";
 assert.ok(requestedBatch in BATCHES, `Unknown catalog update batch: ${requestedBatch}.`);
 
 const BATCH_NAME = requestedBatch as BatchName;
+const IS_FOCUSED_URL_CLEANUP = BATCH_NAME === "step-8-3-4-urls";
 const TARGET_SITE_SLUGS: readonly string[] = BATCHES[BATCH_NAME].siteSlugs;
 const TARGET_SHIP_SLUGS: readonly string[] = BATCHES[BATCH_NAME].shipSlugs;
 
@@ -191,6 +196,22 @@ const shipInvariantView = (ship: Awaited<ReturnType<typeof readTargetShips>>[num
   createdAt: ship.createdAt,
 });
 
+const focusedSiteProtectedView = (
+  site: Awaited<ReturnType<typeof readTargetSites>>[number],
+) =>
+  Object.fromEntries(
+    Object.entries(site).filter(
+      ([field]) => !["officialWebsite", "statusSourceUrl", "updatedAt"].includes(field),
+    ),
+  );
+
+const focusedShipProtectedView = (
+  ship: Awaited<ReturnType<typeof readTargetShips>>[number],
+) =>
+  Object.fromEntries(
+    Object.entries(ship).filter(([field]) => !["statusSourceUrl", "updatedAt"].includes(field)),
+  );
+
 const assertMappedFields = (
   actual: MuseumSite | Ship,
   expected: JsonRecord,
@@ -281,7 +302,50 @@ const createSnapshot = async (
   return path.relative(process.cwd(), snapshotPath);
 };
 
-const applyCatalogUpdates = async (tx: TransactionClient) => {
+const applyCatalogUpdates = async (
+  tx: TransactionClient,
+  beforeSites: Awaited<ReturnType<typeof readTargetSites>>,
+  beforeShips: Awaited<ReturnType<typeof readTargetShips>>,
+) => {
+  if (IS_FOCUSED_URL_CLEANUP) {
+    const siteSeed = targetSiteSeeds[0];
+    const shipSeed = targetShipSeeds[0];
+    const databaseSite = beforeSites[0];
+    const databaseShip = beforeShips[0];
+
+    assert.equal(siteSeed.slug, "maritiman");
+    assert.equal(shipSeed.slug, "hswms-smaland");
+    assert.equal(databaseSite.slug, siteSeed.slug);
+    assert.equal(databaseShip.slug, shipSeed.slug);
+
+    let siteWrites = 0;
+    let shipWrites = 0;
+
+    if (
+      databaseSite.officialWebsite !== siteSeed.officialWebsite ||
+      databaseSite.statusSourceUrl !== siteSeed.statusSourceUrl
+    ) {
+      await tx.museumSite.update({
+        where: { slug: siteSeed.slug },
+        data: {
+          officialWebsite: siteSeed.officialWebsite,
+          statusSourceUrl: siteSeed.statusSourceUrl,
+        },
+      });
+      siteWrites = 1;
+    }
+
+    if (databaseShip.statusSourceUrl !== shipSeed.statusSourceUrl) {
+      await tx.ship.update({
+        where: { slug: shipSeed.slug },
+        data: { statusSourceUrl: shipSeed.statusSourceUrl },
+      });
+      shipWrites = 1;
+    }
+
+    return { siteWrites, shipWrites };
+  }
+
   for (const site of targetSiteSeeds) {
     await tx.museumSite.update({
       where: { slug: site.slug },
@@ -295,6 +359,8 @@ const applyCatalogUpdates = async (tx: TransactionClient) => {
       data: getShipCatalogUpdateData(ship),
     });
   }
+
+  return { siteWrites: targetSiteSeeds.length, shipWrites: targetShipSeeds.length };
 };
 
 const verifyApprovedContent = (
@@ -333,7 +399,7 @@ async function main() {
       validateTargets(beforeSites, beforeShips);
       const snapshotPath = await createSnapshot(projectRef, beforeSites, beforeShips);
 
-      await applyCatalogUpdates(tx);
+      const writeCounts = await applyCatalogUpdates(tx, beforeSites, beforeShips);
 
       const [afterSites, afterShips, otherCatalogAfter, communityAfter] = await Promise.all([
         readTargetSites(tx),
@@ -355,6 +421,18 @@ async function main() {
         beforeShips.map(shipInvariantView),
         "A protected Ship identity, image, or relationship changed.",
       );
+      if (IS_FOCUSED_URL_CLEANUP) {
+        assert.deepEqual(
+          afterSites.map(focusedSiteProtectedView),
+          beforeSites.map(focusedSiteProtectedView),
+          "A Maritiman field outside the approved URL cleanup changed.",
+        );
+        assert.deepEqual(
+          afterShips.map(focusedShipProtectedView),
+          beforeShips.map(focusedShipProtectedView),
+          "An HSwMS Småland field outside the approved URL cleanup changed.",
+        );
+      }
       assert.deepEqual(otherCatalogAfter, otherCatalogBefore, "An out-of-scope catalog record changed.");
       assert.deepEqual(communityAfter, communityBefore, "Community or profile data changed.");
 
@@ -364,6 +442,7 @@ async function main() {
         updatedShips: afterShips.map(({ id, slug }) => ({ id, slug })),
         otherCatalog: otherCatalogAfter,
         communityCounts: communityAfter.counts,
+        writeCounts,
       };
     },
     {
@@ -376,6 +455,9 @@ async function main() {
   console.log(`Snapshot: ${result.snapshotPath}`);
   console.log(`Updated MuseumSites: ${result.updatedSites.map((site) => site.slug).join(", ")}.`);
   console.log(`Updated Ships: ${result.updatedShips.map((ship) => ship.slug).join(", ")}.`);
+  console.log(
+    `Database writes: MuseumSites=${result.writeCounts.siteWrites}, Ships=${result.writeCounts.shipWrites}.`,
+  );
   console.log(
     `Unchanged out-of-scope catalog: ${result.otherCatalog.siteCount} MuseumSites and ${result.otherCatalog.shipCount} Ships.`,
   );

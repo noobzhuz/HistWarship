@@ -1,7 +1,7 @@
 # Step 8.3.3 — Japan, Russia, and Sweden content research index
 
 - Research date: 2026-11-20
-- State: Research complete; awaiting streamlined editorial review
+- State: Research, streamlined editorial review, Seed implementation, and controlled database verification complete
 - Scope: Three existing Ships and three existing MuseumSites only
 
 ## Method
@@ -16,7 +16,7 @@ A dated status is a research finding, not a live guarantee. `OPEN` means an offi
 | --- | --- | --- | --- | --- |
 | Mikasa | [mikasa.md](mikasa.md) | **Ready** | `OPEN`, checked 2026-11-20 | Mikasa Preservation Society history, specifications, visitor guide, and FAQ |
 | Mikasa Park | [mikasa-park.md](mikasa-park.md) | **Ready** | `OPEN` with construction restrictions, checked 2026-11-20 | Yokosuka City park and renewal pages; Mikasa Preservation Society |
-| Aurora | [aurora.md](aurora.md) | **Needs Review** | `OPEN`, checked 2026-11-20 | Central Naval Museum history, milestones, structure, exhibition, and visitor rules |
+| Aurora | [aurora.md](aurora.md) | **Needs Review — resolved** | `OPEN`, checked 2026-11-20 | Central Naval Museum history, milestones, structure, exhibition, and visitor rules |
 | Aurora Museum Ship | [aurora-museum-ship.md](aurora-museum-ship.md) | **Ready** | `OPEN`, checked 2026-11-20 | Central Naval Museum branch, current exhibition, and visitor-rules pages |
 | HSwMS Småland | [hswms-smaland.md](hswms-smaland.md) | **Ready** | `TEMPORARILY_CLOSED` for regular visits; reopening announced for 2027-03-26 | Maritiman vessel, seasonal programme, and closure pages; Swedish military-heritage material |
 | Maritiman | [maritiman.md](maritiman.md) | **Ready** | `TEMPORARILY_CLOSED` for regular visits; reopening announced for 2027-03-26 | Maritiman fleet, visitor-planning, accessibility, hours, and closure pages |
@@ -26,6 +26,8 @@ A dated status is a research finding, not a live guarantee. `OPEN` means an offi
 Only one item requires a content decision before implementation:
 
 - **Aurora class/type terminology:** the current catalog uses `Pallada class`, the common English-language class name. The Central Naval Museum describes Aurora in Russian as the last first-rank cruiser of the `Diana type`, listing Pallada, Diana, and Aurora. Both conventions refer to the same three-ship group. Recommendation: retain `Pallada class` for English catalog continuity, keep `Protected cruiser` as the vessel type, and explain the official museum's `Diana type` terminology in `sourceNotes`. No schema change is required.
+
+Resolution: streamlined editorial review approved that recommendation. The implemented Seed retains `Pallada class` and records the official museum's `Diana type` terminology in `sourceNotes`.
 
 The following consequential matters are resolved by current official evidence and do not need a product decision:
 
@@ -76,5 +78,7 @@ For Maritiman and Småland, a future update should store both `expectedReopenDat
 - [x] Access claims are cautious and source-qualified.
 - [x] Unknown or unsupported values remain unset.
 - [x] Exception review is limited to material decisions.
-- [x] No seed, database, schema, application, dependency, image, or coordinate changes were made.
-- [ ] Streamlined editorial review completed.
+- [x] The research phase itself made no seed, database, schema, application, dependency, image, or coordinate changes.
+- [x] Streamlined editorial review completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
