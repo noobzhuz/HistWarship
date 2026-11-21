@@ -22,6 +22,10 @@ const BATCHES = {
     siteSlugs: ["hms-belfast-site", "portsmouth-historic-dockyard"],
     shipSlugs: ["hms-belfast", "hms-victory"],
   },
+  "step-8-3-3": {
+    siteSlugs: ["mikasa-park", "aurora-museum-ship", "maritiman"],
+    shipSlugs: ["mikasa", "aurora", "hswms-smaland"],
+  },
 } as const;
 
 type BatchName = keyof typeof BATCHES;

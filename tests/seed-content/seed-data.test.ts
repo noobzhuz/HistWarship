@@ -25,6 +25,10 @@ const reviewedAtIso = "2026-11-19T12:00:00.000Z";
 const approvedUkShipSlugs = ["hms-belfast", "hms-victory"] as const;
 const approvedUkSiteSlugs = ["hms-belfast-site", "portsmouth-historic-dockyard"] as const;
 const ukReviewedAtIso = "2026-11-20T12:00:00.000Z";
+const approvedStep833ShipSlugs = ["mikasa", "aurora", "hswms-smaland"] as const;
+const approvedStep833SiteSlugs = ["mikasa-park", "aurora-museum-ship", "maritiman"] as const;
+const step833ReviewedAtIso = "2026-11-20T12:00:00.000Z";
+const maritimanExpectedReopenIso = "2027-03-26T12:00:00.000Z";
 
 const getShip = (slug: (typeof approvedShipSlugs)[number]) => {
   const ship = ships.find((candidate) => candidate.slug === slug);
@@ -51,6 +55,20 @@ const getUkSite = (slug: (typeof approvedUkSiteSlugs)[number]) => {
   const site = sites.find((candidate) => candidate.slug === slug);
 
   assert.ok(site, `Missing approved UK museum site seed record: ${slug}`);
+  return site;
+};
+
+const getStep833Ship = (slug: (typeof approvedStep833ShipSlugs)[number]) => {
+  const ship = ships.find((candidate) => candidate.slug === slug);
+
+  assert.ok(ship, `Missing approved Step 8.3.3 ship seed record: ${slug}`);
+  return ship;
+};
+
+const getStep833Site = (slug: (typeof approvedStep833SiteSlugs)[number]) => {
+  const site = sites.find((candidate) => candidate.slug === slug);
+
+  assert.ok(site, `Missing approved Step 8.3.3 museum site seed record: ${slug}`);
   return site;
 };
 
@@ -276,12 +294,145 @@ test("ship details use a nationality-neutral identifier label", () => {
   assert.doesNotMatch(source, /label: "Hull number"/);
 });
 
-test("catalog records outside the approved U.S. and UK batches remain byte-for-byte equivalent as data", () => {
-  const approvedSiteSet = new Set<string>([...approvedSiteSlugs, ...approvedUkSiteSlugs]);
-  const approvedShipSet = new Set<string>([...approvedShipSlugs, ...approvedUkShipSlugs]);
+test("the Step 8.3.3 records retain their canonical identities and associations", () => {
+  assert.equal(sites.length, 7);
+  assert.equal(ships.length, 9);
+  assert.deepEqual(getStep833Site("mikasa-park").shipSlugs, ["mikasa"]);
+  assert.deepEqual(getStep833Site("aurora-museum-ship").shipSlugs, ["aurora"]);
+  assert.deepEqual(getStep833Site("maritiman").shipSlugs, ["hswms-smaland"]);
+  assert.equal(getStep833Ship("mikasa").siteSlug, "mikasa-park");
+  assert.equal(getStep833Ship("aurora").siteSlug, "aurora-museum-ship");
+  assert.equal(getStep833Ship("hswms-smaland").siteSlug, "maritiman");
+});
+
+test("all six Step 8.3.3 records contain approved content and dated official status evidence", () => {
+  for (const slug of approvedStep833SiteSlugs) {
+    const site = getStep833Site(slug);
+
+    assert.equal(site.statusUpdatedAt?.toISOString(), step833ReviewedAtIso);
+    assert.match(site.statusSourceUrl ?? "", /^https:\/\//);
+    assert.ok(site.description);
+    assert.ok(site.address);
+    assert.ok(site.visitorInfo);
+    assert.ok(site.accessibilityNotes);
+    assert.ok(site.officialWebsite);
+    assert.ok(site.sourceNotes?.includes("2026-11-20"));
+  }
+
+  for (const slug of approvedStep833ShipSlugs) {
+    const ship = getStep833Ship(slug);
+
+    assert.equal(ship.statusUpdatedAt?.toISOString(), step833ReviewedAtIso);
+    assert.match(ship.statusSourceUrl ?? "", /^https:\/\//);
+    assert.ok(ship.overview);
+    assert.ok(ship.whyVisit);
+    assert.ok(ship.history);
+    assert.ok(ship.technicalInfo);
+    assert.ok(ship.visitorNotes);
+    assert.ok(ship.officialWebsite);
+    assert.ok(ship.sourceNotes?.includes("2026-11-20"));
+    assert.doesNotMatch(ship.summary, /currently open|open to visitors|visitors can enter/i);
+  }
+});
+
+test("Mikasa and Mikasa Park keep independently sourced visitor statuses", () => {
+  const ship = getStep833Ship("mikasa");
+  const site = getStep833Site("mikasa-park");
+
+  assert.equal(ship.openStatus, "OPEN");
+  assert.equal(site.openStatus, "OPEN");
+  assert.equal(ship.statusSourceUrl, "https://kinenkan-mikasa.or.jp/en/visitors.html");
+  assert.equal(site.statusSourceUrl, "https://www.city.yokosuka.kanagawa.jp/5560/park/renewal.html");
+  assert.notEqual(ship.statusSourceUrl, site.statusSourceUrl);
+  assert.match(ship.statusNote ?? "", /upper levels|28 to 31 December/i);
+  assert.match(site.statusNote ?? "", /some areas are restricted|entrance route changed/i);
+  assert.doesNotMatch(site.statusNote ?? "", /unrestricted|fully open/i);
+});
+
+test("Aurora retains the approved English classification and explains official terminology", () => {
+  const ship = getStep833Ship("aurora");
+  const site = getStep833Site("aurora-museum-ship");
+
+  assert.equal(ship.className, "Pallada class");
+  assert.equal(ship.type, "Protected cruiser");
+  assert.match(ship.sourceNotes ?? "", /Diana type/i);
+  assert.match(ship.sourceNotes ?? "", /three-ship group commonly called the Pallada class/i);
+  assert.match(ship.technicalInfo?.classificationContext?.toString() ?? "", /same three-ship group/i);
+  assert.match(ship.visitorNotes ?? "", /only with a companion and only on the upper deck/i);
+  assert.match(site.accessibilityNotes ?? "", /only with a companion and only to the upper deck/i);
+  assert.doesNotMatch(ship.history ?? "", /signal(?:led)? the (?:attack|storming)|caused the revolution/i);
+});
+
+test("Småland and Maritiman preserve Unicode and the approved seasonal closure", () => {
+  const ship = getStep833Ship("hswms-smaland");
+  const site = getStep833Site("maritiman");
+
+  assert.equal(ship.name, "HSwMS Småland");
+  assert.doesNotMatch(ship.name, /SmÃ|�/);
+  assert.equal(ship.hullNumber, "J19");
+  assert.equal(ship.openStatus, "TEMPORARILY_CLOSED");
+  assert.equal(site.openStatus, "TEMPORARILY_CLOSED");
+  assert.equal(ship.expectedReopenDate?.toISOString(), maritimanExpectedReopenIso);
+  assert.equal(site.expectedReopenDate?.toISOString(), maritimanExpectedReopenIso);
+  assert.match(ship.expectedReopenText ?? "", /26 March 2027/i);
+  assert.match(site.expectedReopenText ?? "", /26 March 2027/i);
+  assert.match(ship.visitorNotes ?? "", /do not constitute ordinary public opening/i);
+  assert.match(site.visitorInfo ?? "", /should not be treated as general admission/i);
+  assert.doesNotMatch(`${ship.summary} ${ship.overview} ${ship.history}`, /world'?s first|first in the world/i);
+  assert.doesNotMatch(`${ship.overview} ${ship.visitorNotes}`, /Lampedusa|2020/i);
+});
+
+test("Step 8.3.3 mappings preserve status dates, reopening fields, and logical idempotency", () => {
+  for (const slug of approvedStep833SiteSlugs) {
+    const site = getStep833Site(slug);
+    const first = getSiteCatalogUpdateData(site);
+    const second = getSiteCatalogUpdateData(site);
+
+    assert.equal(first.statusUpdatedAt?.toISOString(), step833ReviewedAtIso);
+    assert.deepEqual(first, second);
+  }
+
+  for (const slug of approvedStep833ShipSlugs) {
+    const ship = getStep833Ship(slug);
+    const first = getShipCatalogUpdateData(ship);
+    const second = getShipCatalogUpdateData(ship);
+
+    assert.equal(first.statusUpdatedAt?.toISOString(), step833ReviewedAtIso);
+    assert.deepEqual(first, second);
+  }
+
+  assert.equal(
+    getSiteCatalogUpdateData(getStep833Site("maritiman")).expectedReopenDate?.toISOString(),
+    maritimanExpectedReopenIso,
+  );
+  assert.equal(
+    getShipCatalogUpdateData(getStep833Ship("hswms-smaland")).expectedReopenDate?.toISOString(),
+    maritimanExpectedReopenIso,
+  );
+});
+
+test("the controlled updater scopes Step 8.3.3 to exactly the approved six records", () => {
+  const updaterSource = readFileSync("prisma/update-catalog-step-8-3-1.ts", "utf8");
+  const packageJson = JSON.parse(readFileSync("package.json", "utf8")) as {
+    scripts?: Record<string, string>;
+  };
+
+  assert.match(
+    updaterSource,
+    /"step-8-3-3":\s*\{\s*siteSlugs:\s*\["mikasa-park", "aurora-museum-ship", "maritiman"\],\s*shipSlugs:\s*\["mikasa", "aurora", "hswms-smaland"\]/,
+  );
+  assert.equal(
+    packageJson.scripts?.["db:update:step-8-3-3"],
+    "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-3",
+  );
+});
+
+test("catalog records outside Step 8.3.3 remain byte-for-byte equivalent as data", () => {
+  const approvedSiteSet = new Set<string>(approvedStep833SiteSlugs);
+  const approvedShipSet = new Set<string>(approvedStep833ShipSlugs);
   const otherSites = sites.filter((site) => !approvedSiteSet.has(site.slug));
   const otherShips = ships.filter((ship) => !approvedShipSet.has(ship.slug));
 
-  assert.equal(digest(otherSites), "6849721448cbf6eb48866327f0f5760d8c062aae446c2422322650b2ac3f65e4");
-  assert.equal(digest(otherShips), "3c49d0ea2e9ce01d21bbe766f13255f82f0f10090ab3f734389886df2975217b");
+  assert.equal(digest(otherSites), "af736bfc8356db26332bdf037b06249462829eceec979c7937e86d3af0b112dc");
+  assert.equal(digest(otherShips), "266920682821dd287bdbf0519cb73290822ff90add805964c0b41e45ac5eec1e");
 });
