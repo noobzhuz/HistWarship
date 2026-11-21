@@ -37,7 +37,7 @@ export type SeedShip = {
   image: string;
   hullNumber?: string;
   commissionedYear?: number;
-  decommissionedYear?: number;
+  decommissionedYear?: number | null;
   preservationStatus?: "PRESERVED" | "PARTIALLY_PRESERVED" | "RESTORATION" | "DISPLAY_ONLY" | "UNKNOWN";
   openStatus?: "OPEN" | "TEMPORARILY_CLOSED" | "EXTERIOR_ONLY" | "MEMORIAL_ONLY" | "CLOSED" | "UNKNOWN";
   statusNote?: string;
@@ -57,6 +57,9 @@ export type SeedShip = {
 
 // Noon UTC keeps this date on November 19 in UTC and U.S. display time zones.
 const US_CONTENT_REVIEWED_AT = new Date("2026-11-19T12:00:00.000Z");
+
+// Noon UTC keeps this date on November 20 in UTC and U.S. display time zones.
+const UK_CONTENT_REVIEWED_AT = new Date("2026-11-20T12:00:00.000Z");
 
 export const sites: SeedMuseumSite[] = [
   {
@@ -110,9 +113,20 @@ export const sites: SeedMuseumSite[] = [
     city: "London",
     country: "United Kingdom",
     coordinates: [51.5066, -0.0816],
-    summary: "The preserved Town-class cruiser moored on the River Thames near Tower Bridge.",
+    summary: "Imperial War Museums' preserved Town-class cruiser on the River Thames, offering a shipboard museum experience in central London.",
     image: "/placeholder-site.svg",
     shipSlugs: ["hms-belfast"],
+    description: "HMS Belfast is both the museum site and its principal historic object: a preserved Royal Navy light cruiser moored on the Thames. The ship's interpretation connects twentieth-century naval operations with the work, living conditions, and organization of the people aboard. The central London setting makes Belfast easy to combine with other heritage visits, but the experience remains a route through a historic warship rather than a conventional level-floor museum.",
+    address: "The Queen's Walk, London SE1 2JH, United Kingdom",
+    visitorInfo: "Book or check current admission through Imperial War Museums before traveling. The route can include ladders, low or restricted clearances, and overhead and floor-level hazards. Tour formats and available areas vary, so use the official booking and access pages for date-specific information.",
+    accessibilityNotes: "Access varies by route and date. Imperial War Museums currently describes both routes requiring vertical ladders and a one-level guided option designed for visitors with restricted mobility, while warning that step-free access may be unavailable on some dates. This does not establish that the whole ship is either accessible or inaccessible. Visitors with access requirements should review the selected date and contact the museum when needed.",
+    visitDurationMinutes: null,
+    officialWebsite: "https://www.iwm.org.uk/visits/hms-belfast",
+    sourceNotes: "Museum identity, address, visitor route, and access guidance were checked against Imperial War Museums sources. Current admission was verified through IWM's official ticket portal on 2026-11-20. Editorial summary by Warship Explorer; confirm date-specific access before traveling.",
+    openStatus: "OPEN",
+    statusNote: "Admission is available, but visitor routes and step-free access can vary by date. Check IWM's booking calendar and access guidance before traveling.",
+    statusUpdatedAt: UK_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://tickets.iwm.org.uk/category/58812?branches_branchID=2996",
   },
   {
     id: "site-victory",
@@ -121,9 +135,21 @@ export const sites: SeedMuseumSite[] = [
     city: "Portsmouth",
     country: "United Kingdom",
     coordinates: [50.8019, -1.1094],
-    summary: "A major naval heritage destination and home of HMS Victory.",
+    summary: "A multi-attraction naval heritage destination in Portsmouth, bringing HMS Victory together with historic ships, museums, galleries, and live conservation.",
     image: "/placeholder-site.svg",
     shipSlugs: ["hms-victory"],
+    description: "Portsmouth Historic Dockyard presents several centuries of British naval history across preserved ships, purpose-built museums, historic buildings, galleries, and working conservation areas. HMS Victory is the catalog's associated ship, but it forms one part of a much larger destination that also includes other vessels and museum attractions. The site lets visitors compare different periods and kinds of naval experience in one location. Because attraction access and ticket coverage vary, planning should begin with the official attraction, ticket, and opening pages.",
+    address: "Victory Gate, HM Naval Base, Portsmouth PO1 3LJ, United Kingdom",
+    visitorInfo: "Enter through Victory Gate and check current opening information for each intended attraction. Ticket products cover different numbers of ships or museums, so do not assume that every admission option includes the full site. Some experiences are in Gosport and may involve separate transport arrangements. Review the official travel page for rail, parking, and access details before traveling.",
+    accessibilityNotes: "Accessibility varies substantially by attraction. The official guide lists level-access galleries and facilities as well as historic ships with stairs, low ceilings, uneven floors, and other constraints. HMS Victory has a limited wheelchair route subject to availability, and conservation can make that route unavailable on certain dates. Visitors with access requirements should consult the attraction-specific guidance and contact the Dockyard before visiting when necessary.",
+    visitDurationMinutes: null,
+    officialWebsite: "https://historicdockyard.co.uk/",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Portsmouth_Historic_Dockyard",
+    sourceNotes: "Site identity, address, attractions, tickets, travel, and accessibility were checked against Portsmouth Historic Dockyard's official pages on 2026-11-20. HMS Victory's preservation context was cross-checked with Royal Navy Museums. Editorial summary by Warship Explorer; verify current attraction access and ticket coverage before traveling.",
+    openStatus: "OPEN",
+    statusNote: "The Dockyard is operating, but attraction hours, ticket coverage, transport links, and conservation-related access can vary. Check the official opening and ticket pages before traveling.",
+    statusUpdatedAt: UK_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://historicdockyard.co.uk/plan-your-visit/opening-times/",
   },
   {
     id: "site-mikasa",
@@ -303,8 +329,30 @@ export const ships: SeedShip[] = [
     launched: 1938,
     country: "United Kingdom",
     siteSlug: "hms-belfast-site",
-    summary: "A Royal Navy cruiser with service from the Arctic convoys to the Korean War.",
+    summary: "A preserved Town-class light cruiser whose service links the Arctic convoys, the Battle of North Cape, D-Day, and the Korean War.",
     image: "/placeholder-ship.svg",
+    hullNumber: "C35",
+    commissionedYear: 1939,
+    decommissionedYear: 1963,
+    preservationStatus: "PRESERVED",
+    openStatus: "OPEN",
+    statusNote: "Visitor routes and step-free access can vary by date. Check IWM's current booking and access guidance before traveling.",
+    statusUpdatedAt: UK_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://tickets.iwm.org.uk/category/58812?branches_branchID=2996",
+    overview: "HMS Belfast is a Royal Navy Town-class light cruiser launched in 1938 and preserved on the River Thames. Her service spans some of the most demanding naval operations of the Second World War, followed by postwar deployment in East Asia and combat during the Korean War. Now part of Imperial War Museums, the ship connects large-scale naval events with the work and living conditions of the people who operated a complex twentieth-century warship.",
+    whyVisit: "Seeing Belfast in person makes the cruiser's scale and tightly layered design tangible in a way that plans and photographs cannot. The current visitor experience interprets command, weapons, engineering, medical, and living functions across the ship, while the Thames setting places a major preserved warship within central London. Routes differ in physical difficulty and availability, so no particular deck or compartment should be assumed open without checking current guidance.",
+    history: "Launched in Belfast in March 1938 and commissioned in August 1939, HMS Belfast was badly damaged by a magnetic mine only months into the Second World War. After extensive repair and reconstruction, she escorted Arctic convoys, helped engage Scharnhorst at the Battle of North Cape, and supported the Normandy landings with naval gunfire. She later served in East Asia and during the Korean War. Retired from Royal Navy service in 1963, she was saved from disposal, opened to the public in London in 1971, and became part of Imperial War Museums in 1978.",
+    technicalInfo: {
+      identifier: "Pennant number C35",
+      lengthOverall: "About 613 ft / 187 m",
+      displacementContext: "11,553 tons in the Imperial War Museums source",
+      mainBattery: "Twelve 6-inch guns",
+      complementContext: "About 950 in IWM visitor interpretation; crew size varied by period and role",
+    },
+    visitorNotes: "HMS Belfast is a historic warship with ladders, restricted clearances, and overhead and floor-level hazards. Current admission is available, but routes and step-free access can vary by date and by tour. Consult IWM's current access information and booking calendar before traveling, especially for mobility or other access requirements.",
+    officialWebsite: "https://www.iwm.org.uk/visits/hms-belfast",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/HMS_Belfast",
+    sourceNotes: "History and visitor interpretation were checked against Imperial War Museums, with dimensions cross-checked against National Historic Ships UK. Current admission and route guidance were reviewed on 2026-11-20. Editorial summary by Warship Explorer; confirm current access with IWM before traveling.",
   },
   {
     id: "ship-victory",
@@ -315,8 +363,30 @@ export const ships: SeedShip[] = [
     launched: 1765,
     country: "United Kingdom",
     siteSlug: "portsmouth-historic-dockyard",
-    summary: "Nelson's flagship at Trafalgar and the oldest commissioned warship in the world.",
+    summary: "Nelson's flagship at Trafalgar, preserved at Portsmouth as a still-commissioned Royal Navy first-rate undergoing major conservation.",
     image: "/placeholder-ship.svg",
+    commissionedYear: 1778,
+    decommissionedYear: null,
+    preservationStatus: "RESTORATION",
+    openStatus: "OPEN",
+    statusNote: "HMS Victory remains open during major conservation, but scaffolding, temporary closures, restricted views, and accessible-route availability can change. Check the official attraction and accessibility pages before traveling.",
+    statusUpdatedAt: UK_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://historicdockyard.co.uk/attractions/hms-victory/",
+    overview: "HMS Victory is a wooden first-rate ship of the line completed in 1765. Her long career included service in the American War of Independence and the French Revolutionary and Napoleonic Wars, but she is best known as Vice-Admiral Lord Nelson's flagship at the Battle of Trafalgar in 1805. Victory remains a commissioned Royal Navy ship and is preserved in Portsmouth's No. 2 dry dock. The ship is now both a historic vessel and an active conservation site, revealing how a large Georgian warship was built, operated, repaired, and interpreted across more than two and a half centuries.",
+    whyVisit: "Victory offers a direct encounter with the scale, crowded working environment, and layered construction of a Georgian first-rate. The current experience combines the ship's Trafalgar story with views of a major live conservation project, making preservation itself part of the visit. Scaffolding and temporary route changes mean that particular decks, cabins, or views should not be promised in advance.",
+    history: "Completed at Chatham in 1765, HMS Victory spent her early years in reserve and was first commissioned in 1778 before serving in major late-eighteenth-century conflicts. In 1805 she led one of the British columns at Trafalgar as Nelson's flagship. Victory later took on harbor and ceremonial roles, entered No. 2 dry dock at Portsmouth in 1922, and opened officially to the public in 1928. She remains in commission and continues as the flagship of the First Sea Lord while Royal Navy Museums carries out a long-term structural conservation programme.",
+    technicalInfo: {
+      commissioningContext: "First commissioned in 1778; later commissioned for multiple active periods and remains commissioned",
+      length: "227 ft",
+      displacement: "About 3,500 tons",
+      armamentAtTrafalgar: "104 guns",
+      complementAtTrafalgar: "821",
+      speed: "9 knots on the official visitor facts page",
+    },
+    visitorNotes: "HMS Victory remains open during major conservation, but scaffolding surrounds and extends aboard the ship, and some areas or views may be temporarily restricted. The historic route includes stairs, rope banisters, low and narrow openings, low light, and uneven floors. Check the official attraction and accessibility pages before traveling; current official guidance says wheelchair access and route availability can change during the work.",
+    officialWebsite: "https://historicdockyard.co.uk/attractions/hms-victory/",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/HMS_Victory",
+    sourceNotes: "History, first commissioning, continuing commission, and selected specifications were checked against Royal Navy Museums, Royal Navy, and Historic England sources. Current conservation, admission, and access guidance were reviewed on Portsmouth Historic Dockyard's official pages on 2026-11-20. Editorial summary by Warship Explorer; confirm current routes before traveling.",
   },
   {
     id: "ship-mikasa",

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { ships, sites } from "../../prisma/seed-data";
@@ -21,6 +22,9 @@ const approvedSiteSlugs = [
   "battleship-cove",
 ] as const;
 const reviewedAtIso = "2026-11-19T12:00:00.000Z";
+const approvedUkShipSlugs = ["hms-belfast", "hms-victory"] as const;
+const approvedUkSiteSlugs = ["hms-belfast-site", "portsmouth-historic-dockyard"] as const;
+const ukReviewedAtIso = "2026-11-20T12:00:00.000Z";
 
 const getShip = (slug: (typeof approvedShipSlugs)[number]) => {
   const ship = ships.find((candidate) => candidate.slug === slug);
@@ -33,6 +37,20 @@ const getSite = (slug: (typeof approvedSiteSlugs)[number]) => {
   const site = sites.find((candidate) => candidate.slug === slug);
 
   assert.ok(site, `Missing approved museum site seed record: ${slug}`);
+  return site;
+};
+
+const getUkShip = (slug: (typeof approvedUkShipSlugs)[number]) => {
+  const ship = ships.find((candidate) => candidate.slug === slug);
+
+  assert.ok(ship, `Missing approved UK ship seed record: ${slug}`);
+  return ship;
+};
+
+const getUkSite = (slug: (typeof approvedUkSiteSlugs)[number]) => {
+  const site = sites.find((candidate) => candidate.slug === slug);
+
+  assert.ok(site, `Missing approved UK museum site seed record: ${slug}`);
   return site;
 };
 
@@ -163,12 +181,107 @@ test("USS Joseph P. Kennedy Jr. technical facts retain explicit as-built context
   assert.equal(technicalInfo?.complementAsBuilt, "367");
 });
 
-test("out-of-scope catalog seed records remain byte-for-byte equivalent as data", () => {
-  const approvedSiteSet = new Set<string>(approvedSiteSlugs);
-  const approvedShipSet = new Set<string>(approvedShipSlugs);
+test("the approved UK records retain their canonical slugs and associations", () => {
+  assert.equal(sites.length, 7);
+  assert.equal(ships.length, 9);
+  assert.deepEqual(getUkSite("hms-belfast-site").shipSlugs, ["hms-belfast"]);
+  assert.deepEqual(getUkSite("portsmouth-historic-dockyard").shipSlugs, ["hms-victory"]);
+  assert.equal(getUkShip("hms-belfast").siteSlug, "hms-belfast-site");
+  assert.equal(getUkShip("hms-victory").siteSlug, "portsmouth-historic-dockyard");
+});
+
+test("all four UK records contain approved content and dated official status evidence", () => {
+  for (const slug of approvedUkSiteSlugs) {
+    const site = getUkSite(slug);
+
+    assert.equal(site.openStatus, "OPEN");
+    assert.equal(site.statusUpdatedAt?.toISOString(), ukReviewedAtIso);
+    assert.match(site.statusSourceUrl ?? "", /^https:\/\//);
+    assert.ok(site.description);
+    assert.ok(site.visitorInfo);
+    assert.ok(site.accessibilityNotes);
+    assert.ok(site.sourceNotes?.includes("2026-11-20"));
+    assert.equal(site.visitDurationMinutes, null);
+  }
+
+  for (const slug of approvedUkShipSlugs) {
+    const ship = getUkShip(slug);
+
+    assert.equal(ship.openStatus, "OPEN");
+    assert.equal(ship.statusUpdatedAt?.toISOString(), ukReviewedAtIso);
+    assert.match(ship.statusSourceUrl ?? "", /^https:\/\//);
+    assert.ok(ship.overview);
+    assert.ok(ship.whyVisit);
+    assert.ok(ship.history);
+    assert.ok(ship.visitorNotes);
+    assert.ok(ship.sourceNotes?.includes("2026-11-20"));
+  }
+});
+
+test("HMS Belfast content keeps access claims date- and route-specific", () => {
+  const ship = getUkShip("hms-belfast");
+  const site = getUkSite("hms-belfast-site");
+
+  assert.equal(ship.hullNumber, "C35");
+  assert.doesNotMatch(ship.summary, /open to visitors|wheelchair accessible|guided tour/i);
+  assert.match(ship.visitorNotes ?? "", /routes and step-free access can vary by date and by tour/i);
+  assert.match(site.accessibilityNotes ?? "", /varies by route and date/i);
+  assert.doesNotMatch(site.visitorInfo ?? "", /large bags|footwear/i);
+  assert.doesNotMatch(site.visitorInfo ?? "", /includes? (a|the) guided tour/i);
+});
+
+test("HMS Victory distinguishes first commission, continuing commission, restoration, and access", () => {
+  const victory = getUkShip("hms-victory");
+
+  assert.equal(victory.commissionedYear, 1778);
+  assert.equal(victory.decommissionedYear, null);
+  assert.equal(victory.preservationStatus, "RESTORATION");
+  assert.equal(victory.openStatus, "OPEN");
+  assert.match(victory.history ?? "", /first commissioned in 1778/i);
+  assert.match(victory.history ?? "", /remains in commission/i);
+  assert.match(victory.technicalInfo?.commissioningContext?.toString() ?? "", /remains commissioned/i);
+  assert.equal(victory.technicalInfo?.armamentAtTrafalgar, "104 guns");
+  assert.equal(victory.technicalInfo?.complementAtTrafalgar, "821");
+  assert.match(victory.statusNote ?? "", /temporary closures|restricted views/i);
+  assert.doesNotMatch(victory.whyVisit ?? "", /every deck|all cabins|unrestricted/i);
+});
+
+test("UK seed mappings preserve review dates, null clearing, and logical idempotency", () => {
+  for (const slug of approvedUkSiteSlugs) {
+    const site = getUkSite(slug);
+    const first = getSiteCatalogUpdateData(site);
+    const second = getSiteCatalogUpdateData(site);
+
+    assert.equal(first.statusUpdatedAt?.toISOString(), ukReviewedAtIso);
+    assert.equal(first.visitDurationMinutes, null);
+    assert.deepEqual(first, second);
+  }
+
+  for (const slug of approvedUkShipSlugs) {
+    const ship = getUkShip(slug);
+    const first = getShipCatalogUpdateData(ship);
+    const second = getShipCatalogUpdateData(ship);
+
+    assert.equal(first.statusUpdatedAt?.toISOString(), ukReviewedAtIso);
+    assert.deepEqual(first, second);
+  }
+
+  assert.equal(getShipCatalogUpdateData(getUkShip("hms-victory")).decommissionedYear, null);
+});
+
+test("ship details use a nationality-neutral identifier label", () => {
+  const source = readFileSync("app/ships/[slug]/page.tsx", "utf8");
+
+  assert.match(source, /label: "Hull \/ pennant number"/);
+  assert.doesNotMatch(source, /label: "Hull number"/);
+});
+
+test("catalog records outside the approved U.S. and UK batches remain byte-for-byte equivalent as data", () => {
+  const approvedSiteSet = new Set<string>([...approvedSiteSlugs, ...approvedUkSiteSlugs]);
+  const approvedShipSet = new Set<string>([...approvedShipSlugs, ...approvedUkShipSlugs]);
   const otherSites = sites.filter((site) => !approvedSiteSet.has(site.slug));
   const otherShips = ships.filter((ship) => !approvedShipSet.has(ship.slug));
 
-  assert.equal(digest(otherSites), "86893cbb6b53c43d241f7e933ceca49f8cdada8b5e11a23004092276ff590bc8");
-  assert.equal(digest(otherShips), "a50809a30236fdedb0f0a097ecbdeaebca0d3483ea75135648125e79a00d3f4f");
+  assert.equal(digest(otherSites), "6849721448cbf6eb48866327f0f5760d8c062aae446c2422322650b2ac3f65e4");
+  assert.equal(digest(otherShips), "3c49d0ea2e9ce01d21bbe766f13255f82f0f10090ab3f734389886df2975217b");
 });

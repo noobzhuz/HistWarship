@@ -175,7 +175,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
   ].filter((link): link is { label: string; href: string } => link !== null);
   const showSources = sourceLinks.length > 0 || hasText(ship.sourceNotes);
   const rawKeyFacts: Array<InfoItem | null> = [
-    hullNumber ? { label: "Hull number", value: hullNumber } : null,
+    hullNumber ? { label: "Hull / pennant number", value: hullNumber } : null,
     shipClass ? { label: "Class", value: shipClass } : null,
     { label: "Vessel type", value: shipType },
     countryName ? { label: "Country", value: countryName } : null,
