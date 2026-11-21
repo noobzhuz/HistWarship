@@ -15,6 +15,7 @@
     "test:integration": "tsx --tsconfig tests/tsconfig.json --test tests/community-integration/index.test.ts",
     "test:seed-content": "tsx --tsconfig tests/tsconfig.json --test tests/seed-content/index.test.ts",
     "db:update:step-8-3-1": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts",
+    "db:update:step-8-3-2": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-2",
     "prisma:generate": "prisma generate"
   },
   "dependencies": {

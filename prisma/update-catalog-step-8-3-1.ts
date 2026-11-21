@@ -8,17 +8,35 @@ import { Prisma, PrismaClient, type MuseumSite, type Ship } from "@prisma/client
 import { ships, sites } from "./seed-data";
 import { getShipCatalogUpdateData, getSiteCatalogUpdateData } from "./seed-mappings";
 
-const BATCH_NAME = "step-8-3-1";
-const TARGET_SITE_SLUGS = [
-  "united-states-naval-shipbuilding-museum",
-  "battleship-cove",
-] as const;
-const TARGET_SHIP_SLUGS = [
-  "uss-salem",
-  "uss-massachusetts",
-  "uss-lionfish",
-  "uss-joseph-p-kennedy-jr",
-] as const;
+const BATCHES = {
+  "step-8-3-1": {
+    siteSlugs: ["united-states-naval-shipbuilding-museum", "battleship-cove"],
+    shipSlugs: [
+      "uss-salem",
+      "uss-massachusetts",
+      "uss-lionfish",
+      "uss-joseph-p-kennedy-jr",
+    ],
+  },
+  "step-8-3-2": {
+    siteSlugs: ["hms-belfast-site", "portsmouth-historic-dockyard"],
+    shipSlugs: ["hms-belfast", "hms-victory"],
+  },
+} as const;
+
+type BatchName = keyof typeof BATCHES;
+
+const getOption = (name: string) => {
+  const prefix = `--${name}=`;
+  return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length);
+};
+
+const requestedBatch = getOption("batch") ?? "step-8-3-1";
+assert.ok(requestedBatch in BATCHES, `Unknown catalog update batch: ${requestedBatch}.`);
+
+const BATCH_NAME = requestedBatch as BatchName;
+const TARGET_SITE_SLUGS: readonly string[] = BATCHES[BATCH_NAME].siteSlugs;
+const TARGET_SHIP_SLUGS: readonly string[] = BATCHES[BATCH_NAME].shipSlugs;
 
 type TransactionClient = Prisma.TransactionClient;
 type JsonRecord = Record<string, unknown>;
@@ -59,6 +77,15 @@ const getSupabaseProjectRef = () => {
     directProjectRef,
     "DATABASE_URL and DIRECT_URL identify different Supabase projects.",
   );
+
+  const expectedProjectRef = getOption("expected-project-ref");
+  if (expectedProjectRef) {
+    assert.equal(
+      databaseProjectRef,
+      expectedProjectRef,
+      "Configured database does not match the explicitly authorized Supabase project.",
+    );
+  }
 
   return databaseProjectRef;
 };
