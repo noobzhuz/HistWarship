@@ -106,5 +106,7 @@ All sources were checked on 2026-11-20.
 - [x] Accessibility wording distinguishes a documented limitation from broader unknowns.
 - [x] No hours, prices, or unsupported duration is embedded in durable copy.
 - [x] Proposed copy is original.
-- [ ] Streamlined editorial approval completed.
+- [x] Streamlined editorial approval completed.
+- [x] Approved Seed implementation completed.
+- [x] Controlled Supabase update and persisted-data verification completed.
 - [ ] Image and attribution approved in the later imagery phase.

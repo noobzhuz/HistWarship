@@ -52,8 +52,8 @@ Completed milestones:
 Immediate next priorities:
 
 - Continue focused UI polish where it materially improves discovery or detail pages.
-- Expand curated content and imagery beyond the representative enriched seed records.
-- Apply the approved launch-quality standards to the existing seeded ship and museum-site catalog.
+- Maintain the completed factual enrichment across all existing 9 Ships and 7 MuseumSites.
+- Curate launch-ready imagery for the existing catalog under the approved image and attribution policy.
 - Replace placeholder images/content where better curated assets are available.
 
 Intentionally deferred:
@@ -257,7 +257,7 @@ Seed data is for local/development preview only.
 - `prisma/seed-data.ts` contains the canonical seed records for current development.
 - `prisma/seed.ts` maps those records into Prisma models using upserts.
 - Seed data currently includes 7 museum sites and 9 ships.
-- USS Massachusetts is the representative enriched ship record, and Battleship Cove is the representative enriched museum-site record used to verify deeper detail-page content.
+- All existing 9 Ships and 7 MuseumSites have received Step 8.3 factual enrichment and meet the approved essential content standard.
 - Seed logic also creates tags, one demo user, and demo community posts.
 - Placeholder images currently point to `/placeholder-site.svg` and `/placeholder-ship.svg`.
 
@@ -267,10 +267,10 @@ Do not treat seed data as production truth. It exists to keep development screen
 
 Near-term V1 work should focus on completing discovery rather than expanding into social features too early:
 
-- Continue expanding curated ship and site content beyond the representative enriched records.
+- Maintain factual accuracy and source freshness across the enriched 9-Ship, 7-MuseumSite launch catalog without expanding its scope during Step 8.
 - Improve mobile and detail-page polish where needed; map popup polish and map filters remain deferred.
 - Refine practical visitor information as reliable source material becomes available.
-- Apply the approved launch-quality standards across the current seeded catalog before expanding catalog scope.
+- Complete curated imagery and the separately deferred coordinate QA before expanding catalog scope.
 - Add source attribution and official links where available.
 
 Deferred V2+ items include user image uploads, AI translation, edit proposal UI, larger moderation tools, and personal collections. Personal collections should not become public rankings.
@@ -280,7 +280,7 @@ Deferred V2+ items include user image uploads, AI translation, edit proposal UI,
 Current known gaps to remember:
 
 - `heroImageUrl` is used, but most seed records still point to placeholder SVGs.
-- Most seed records remain sparse; USS Massachusetts and Battleship Cove are the representative enriched verification records.
+- All 9 Ship and 7 MuseumSite seed records have completed factual enrichment; curated imagery and separate coordinate QA remain outstanding.
 - `galleryImages` exists in the schema but is not surfaced in the UI.
 - Ship technical information renders supported scalar values, including year-like numbers without thousands separators.
 - Map popup polish is intentionally deferred; the current popup remains acceptable for this milestone.
