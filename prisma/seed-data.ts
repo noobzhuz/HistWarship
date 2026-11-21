@@ -12,12 +12,13 @@ export type SeedMuseumSite = {
   address?: string;
   visitorInfo?: string;
   accessibilityNotes?: string;
-  visitDurationMinutes?: number;
+  visitDurationMinutes?: number | null;
   officialWebsite?: string;
   wikipediaUrl?: string;
   sourceNotes?: string;
   openStatus?: "OPEN" | "TEMPORARILY_CLOSED" | "EXTERIOR_ONLY" | "MEMORIAL_ONLY" | "CLOSED" | "UNKNOWN";
   statusNote?: string;
+  statusUpdatedAt?: Date;
   statusSourceUrl?: string;
   expectedReopenText?: string;
   expectedReopenDate?: Date;
@@ -40,6 +41,7 @@ export type SeedShip = {
   preservationStatus?: "PRESERVED" | "PARTIALLY_PRESERVED" | "RESTORATION" | "DISPLAY_ONLY" | "UNKNOWN";
   openStatus?: "OPEN" | "TEMPORARILY_CLOSED" | "EXTERIOR_ONLY" | "MEMORIAL_ONLY" | "CLOSED" | "UNKNOWN";
   statusNote?: string;
+  statusUpdatedAt?: Date;
   statusSourceUrl?: string;
   expectedReopenText?: string;
   expectedReopenDate?: Date;
@@ -50,7 +52,11 @@ export type SeedShip = {
   visitorNotes?: string;
   officialWebsite?: string;
   wikipediaUrl?: string;
+  sourceNotes?: string;
 };
+
+// Noon UTC keeps this date on November 19 in UTC and U.S. display time zones.
+const US_CONTENT_REVIEWED_AT = new Date("2026-11-19T12:00:00.000Z");
 
 export const sites: SeedMuseumSite[] = [
   {
@@ -60,9 +66,19 @@ export const sites: SeedMuseumSite[] = [
     city: "Quincy, Massachusetts",
     country: "United States",
     coordinates: [42.2442, -70.9692],
-    summary: "A shipbuilding museum centered on the preserved heavy cruiser USS Salem.",
+    summary: "A Quincy museum aboard USS Salem that connects the preserved heavy cruiser with the history of the Fore River Shipyard where she was built.",
     image: "/placeholder-site.svg",
     shipSlugs: ["uss-salem"],
+    description: "The United States Naval Shipbuilding Museum interprets naval construction and service from a surviving postwar heavy cruiser in the former Fore River Shipyard. USS Salem is the central experience, supported by exhibits on the yard, military history, weapons, and ship models. The setting gives visitors two connected stories: how a large warship operated and how Quincy's shipbuilding workforce produced vessels for the U.S. Navy.",
+    address: "549 South Street, Pier 3, Quincy, MA 02169, United States",
+    visitorInfo: "The museum operates seasonally and currently offers self-guided visits; guided tours and group arrangements depend on advance booking and guide availability. Check the official visitor page for current dates, admission, tour arrangements, and transit details before traveling.",
+    accessibilityNotes: "Current official guidance describing physical accessibility aboard USS Salem was not located during this review. Visitors with mobility or access requirements should contact the museum before traveling; missing published guidance is not evidence that the museum is inaccessible.",
+    officialWebsite: "https://www.uss-salem.org/visit/",
+    sourceNotes: "Museum identity, visitor guidance, and exhibits were checked against the United States Naval Shipbuilding Museum's official site on 2026-11-19. USS Salem history was cross-checked with the Naval History and Heritage Command. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
+    openStatus: "OPEN",
+    statusNote: "The museum operates seasonally. Confirm current dates, tour availability, and ship access on the official visitor page before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.uss-salem.org/visit/",
   },
   {
     id: "site-battleship-cove",
@@ -71,20 +87,21 @@ export const sites: SeedMuseumSite[] = [
     city: "Fall River, Massachusetts",
     country: "United States",
     coordinates: [41.7066, -71.1633],
-    summary: "A waterfront museum with a varied fleet spanning battleships, submarines, and destroyers.",
+    summary: "A Fall River waterfront museum where visitors can compare a preserved battleship, destroyer, submarine, and smaller naval craft in one collection.",
     image: "/placeholder-site.svg",
     shipSlugs: ["uss-massachusetts", "uss-lionfish", "uss-joseph-p-kennedy-jr"],
-    description: "Centered on USS Massachusetts, Battleship Cove brings several preserved naval vessels together on the Fall River waterfront. The collection gives visitors an approachable look at life aboard ships of very different sizes and roles.",
+    description: "Battleship Cove presents several kinds of twentieth-century naval vessel side by side. USS Massachusetts anchors the collection, joined by USS Joseph P. Kennedy Jr., USS Lionfish, PT boats, and other craft. The varied fleet makes the site especially useful for understanding differences in vessel scale, crew environment, and mission rather than viewing one ship in isolation.",
     address: "5 Water Street, Fall River, MA 02721, United States",
-    visitorInfo: "Allow time to explore multiple vessels, with ladders, narrow passageways, and outdoor waterfront areas. Seasonal access and special events can affect what is open, so check the museum website before traveling.",
-    accessibilityNotes: "Access varies by vessel and may involve steep ladders or confined spaces. Visitors with mobility needs should review the museum's current accessibility guidance or contact the museum before visiting.",
-    visitDurationMinutes: 180,
+    visitorInfo: "Exploring the historic ships can involve outdoor waterfront conditions, steep ladders, narrow passageways, small doors, and deck obstructions. Current routes, operating dates, and vessel access may change, so review the official hours, tour maps, and safety guidance before traveling. Parking information is available on the official directions page.",
+    accessibilityNotes: "The museum publishes accessible-parking information, while its ship-safety guidance notes steep ladders, narrow passageways, small doors, and other physical obstacles. This is not a complete vessel-by-vessel accessibility assessment; visitors with mobility or other access requirements should contact Battleship Cove for current guidance before visiting.",
+    visitDurationMinutes: null,
     officialWebsite: "https://www.battleshipcove.org/",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Battleship_Cove",
-    sourceNotes: "Development/demo summary based on the museum's public visitor information. Confirm current access and operating details with Battleship Cove.",
+    sourceNotes: "Collection, visitor, safety, and address information were checked against Battleship Cove's official site on 2026-11-19. National Historic Landmark listings were checked against the National Park Service. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
     openStatus: "OPEN",
-    statusNote: "Operating schedules and vessel access can vary by season, weather, maintenance, and special events. Check the official website for current details.",
-    statusSourceUrl: "https://www.battleshipcove.org/visit",
+    statusNote: "Operating dates and vessel routes can vary. Check Battleship Cove's official hours, tour maps, and safety guidance before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.battleshipcove.org/hours-and-admission",
   },
   {
     id: "site-belfast",
@@ -153,8 +170,29 @@ export const ships: SeedShip[] = [
     launched: 1947,
     country: "United States",
     siteSlug: "united-states-naval-shipbuilding-museum",
-    summary: "The world's only preserved Des Moines-class heavy cruiser and a landmark of Quincy shipbuilding.",
+    summary: "The sole surviving Des Moines-class heavy cruiser, preserved at the Quincy shipyard where she was built after service as a U.S. fleet flagship.",
     image: "/placeholder-ship.svg",
+    hullNumber: "CA-139",
+    commissionedYear: 1949,
+    decommissionedYear: 1959,
+    preservationStatus: "PRESERVED",
+    openStatus: "OPEN",
+    statusNote: "The museum operates seasonally, and tour arrangements or interpreted areas may change. Check the official visitor page before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.uss-salem.org/visit/",
+    overview: "USS Salem is a post-Second World War heavy cruiser built at Quincy's Fore River yard. Her large hull, rapid-firing 8-inch main battery, and command facilities reflect the final development of the U.S. Navy's gun-armed heavy cruiser. Today the ship anchors the United States Naval Shipbuilding Museum, connecting Salem's naval career with the history of the industrial yard that constructed her.",
+    whyVisit: "Seeing Salem in person makes the scale and complexity of the last U.S. heavy-cruiser design easier to grasp. When included in the museum's current interpretation and available route, command, weapons, machinery, and crew areas connect the ship's systems to daily life aboard. Her location in the shipyard where she was built also gives the visit an unusually direct connection to naval construction.",
+    history: "Launched in 1947 and commissioned in 1949, USS Salem served principally with the Atlantic and Mediterranean fleets, including repeated duty as Sixth Fleet flagship. Her service included relief assistance after the 1953 Ionian Islands earthquake. She was decommissioned in 1959, removed from the naval register in 1991, and transferred to Quincy for preservation in 1994.",
+    technicalInfo: {
+      length: "717 ft",
+      maximumSpeed: "33 knots",
+      mainBattery: "Nine 8-inch/55 guns in three triple turrets",
+      complement: "1,738 (official as-built reference)",
+    },
+    visitorNotes: "The museum currently offers self-guided visits, with guided tours available by advance arrangement and guide availability. Interpreted areas and the available route can change, so confirm current schedules, access, and group arrangements on the official visitor page before traveling.",
+    officialWebsite: "https://www.uss-salem.org/exhibits/uss-salem/",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/USS_Salem_(CA-139)",
+    sourceNotes: "Service history and specifications are based on the Naval History and Heritage Command. Visitor information was checked against the United States Naval Shipbuilding Museum on 2026-11-19. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
   },
   {
     id: "ship-massachusetts",
@@ -165,29 +203,29 @@ export const ships: SeedShip[] = [
     launched: 1941,
     country: "United States",
     siteSlug: "battleship-cove",
-    summary: "A World War II battleship preserved as the centerpiece of Battleship Cove.",
+    summary: "A South Dakota-class battleship preserved at Battleship Cove after combat service in both the Atlantic and Pacific during the Second World War.",
     image: "/placeholder-ship.svg",
     hullNumber: "BB-59",
     commissionedYear: 1942,
     decommissionedYear: 1947,
     preservationStatus: "PRESERVED",
     openStatus: "OPEN",
-    statusNote: "Visit details can change by season or for special events; check Battleship Cove before planning a trip.",
-    statusSourceUrl: "https://www.battleshipcove.org/visit",
-    overview: "USS Massachusetts is a South Dakota-class battleship preserved on the Fall River waterfront. Visitors can explore a major World War II capital ship in the setting of a larger naval museum.",
-    whyVisit: "Big Mamie is worth seeing in person for her scale, preserved battleship spaces, and setting among several other historic vessels at Battleship Cove.",
-    visitorNotes: "Plan enough time for ladders, narrow passageways, and multiple decks. Comfortable shoes are helpful, and visitors with mobility needs should review current access guidance before arriving.",
-    history: "Commissioned in 1942, USS Massachusetts served in World War II in both the Atlantic and Pacific. After decommissioning in 1947, she was preserved in Massachusetts and opened as a museum ship.",
+    statusNote: "Operating dates and the visitor route can change. Check Battleship Cove's current hours, tour map, and safety guidance before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.battleshipcove.org/hours-and-admission",
+    overview: "USS Massachusetts combines the scale of a fast battleship with a service history spanning the North African landings and major Pacific operations. Her nine 16-inch guns, armored hull, and large crew make the demands of operating a capital ship tangible. Preserved in Fall River since 1965, she is the central vessel in a museum collection that also includes a destroyer and a submarine.",
+    whyVisit: "The visit conveys the size and density of a Second World War battleship in a way plans and photographs cannot. Seeing Massachusetts beside smaller vessels at Battleship Cove also makes the different roles, living conditions, and proportions of a battleship, destroyer, and submarine easier to compare.",
+    visitorNotes: "Battleship Cove currently includes Massachusetts on its self-guided ship route. Historic warships can involve steep ladders, narrow passageways, small doors, and deck obstructions; check the museum's current tour map, safety guidance, and operating information before traveling.",
+    history: "Commissioned in 1942, USS Massachusetts first saw combat during Operation Torch off Casablanca. She then transferred to the Pacific, supporting carrier and amphibious operations through the end of the war and earning 11 battle stars. Decommissioned in 1947, she remained in reserve until being removed from the naval register in 1962 and transferred to Massachusetts for preservation in 1965.",
     technicalInfo: {
-      hullNumber: "BB-59",
-      class: "South Dakota class",
-      lengthFeet: 681,
-      mainBattery: "9 x 16-inch guns",
-      commissioned: 1942,
-      decommissioned: 1947,
+      standardDisplacement: "35,000 tons",
+      length: "680 ft 10 in",
+      maximumSpeed: "27 knots",
+      mainBattery: "Nine 16-inch/45 guns in three triple turrets",
     },
-    officialWebsite: "https://www.battleshipcove.org/uss-massachusetts",
+    officialWebsite: "https://www.battleshipcove.org/uss-massachusetts-bb59",
     wikipediaUrl: "https://en.wikipedia.org/wiki/USS_Massachusetts_(BB-59)",
+    sourceNotes: "Service history and specifications are based on the Naval History and Heritage Command. Visitor information was checked against Battleship Cove on 2026-11-19. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
   },
   {
     id: "ship-lionfish",
@@ -198,8 +236,29 @@ export const ships: SeedShip[] = [
     launched: 1943,
     country: "United States",
     siteSlug: "battleship-cove",
-    summary: "A Balao-class fleet submarine open to visitors alongside Battleship Cove's surface ships.",
+    summary: "A preserved Balao-class submarine at Battleship Cove, representing the U.S. fleet submarines that carried the Pacific undersea campaign late in the Second World War.",
     image: "/placeholder-ship.svg",
+    hullNumber: "SS-298",
+    commissionedYear: 1944,
+    decommissionedYear: 1953,
+    preservationStatus: "PRESERVED",
+    openStatus: "OPEN",
+    statusNote: "Lionfish is currently included on Battleship Cove's ship tour, but schedules and the visitor route can change. Check the official hours and tour map before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.battleshipcove.org/hours-and-admission",
+    overview: "USS Lionfish entered service late in 1944 and completed two Pacific war patrols before the end of the Second World War. She later returned briefly to active service and served as a reserve training submarine before preservation. Displayed beside much larger surface ships at Battleship Cove, Lionfish provides a compact counterpoint to the battleship and destroyer collection.",
+    whyVisit: "Lionfish's narrow hull and tightly concentrated machinery, weapons, and crew functions make the physical constraints of a fleet submarine easier to understand. Her position beside Massachusetts and Joseph P. Kennedy Jr. also lets visitors compare three very different naval roles and scales in one museum setting.",
+    history: "Launched in 1943 and commissioned in 1944, USS Lionfish carried out two Pacific war patrols in 1945. She was decommissioned in 1946, returned to service from 1951 to 1953, and then supported reserve training in Providence. Battleship Cove records that she was placed on permanent display in 1973.",
+    technicalInfo: {
+      length: "311 ft 9 in",
+      surfaceSpeed: "20.25 knots",
+      torpedoArmament: "Ten 21-inch tubes",
+      complement: "66 (official as-built reference)",
+    },
+    visitorNotes: "Battleship Cove currently includes Lionfish on a combined self-guided route with USS Joseph P. Kennedy Jr. Conditions and access can change; consult the museum's current tour map, safety guidance, and operating information before traveling.",
+    officialWebsite: "https://www.battleshipcove.org/uss-lionfish-ss298",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/USS_Lionfish",
+    sourceNotes: "Service history and specifications are based on the Naval History and Heritage Command and Battleship Cove's official ship history. Visitor information was checked against Battleship Cove on 2026-11-19. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
   },
   {
     id: "ship-joseph-p-kennedy-jr",
@@ -210,8 +269,30 @@ export const ships: SeedShip[] = [
     launched: 1945,
     country: "United States",
     siteSlug: "battleship-cove",
-    summary: "A Gearing-class destroyer preserved at Battleship Cove after Cold War and Korean War-era service.",
+    summary: "A preserved Gearing-class destroyer whose service connected the Korean War, Cold War fleet modernization, the Cuban Missile Crisis, and U.S. spaceflight recovery operations.",
     image: "/placeholder-ship.svg",
+    hullNumber: "DD-850",
+    commissionedYear: 1945,
+    decommissionedYear: 1973,
+    preservationStatus: "PRESERVED",
+    openStatus: "OPEN",
+    statusNote: "The destroyer is currently included on Battleship Cove's ship tour, but schedules and the visitor route can change. Check the official hours and tour map before traveling.",
+    statusUpdatedAt: US_CONTENT_REVIEWED_AT,
+    statusSourceUrl: "https://www.battleshipcove.org/hours-and-admission",
+    overview: "USS Joseph P. Kennedy Jr. entered service just after the Second World War and went on to a varied Cold War career. Her Korean War deployment, FRAM modernization, Cuban quarantine duty, and space-program support show how a destroyer designed in the 1940s adapted to new missions. Now preserved at Battleship Cove, she also houses the Admiral Arleigh Burke National Destroyer Museum.",
+    whyVisit: "The ship offers a human-scale contrast to the much larger USS Massachusetts and shows how destroyers combined speed, weapons, sensors, and varied assignments in a compact hull. Her preserved setting also helps visitors see the physical consequences of adapting a late-war design for anti-submarine and Cold War service.",
+    history: "Launched and commissioned in 1945, USS Joseph P. Kennedy Jr. later served in the Korean War, underwent a major FRAM I modernization, participated in the 1962 Cuban quarantine, and supported U.S. crewed-spaceflight recovery work. She was decommissioned in 1973 and acquired for preservation at Battleship Cove the following year.",
+    technicalInfo: {
+      configurationContext: "Selected specifications are as built; the ship was later modernized under FRAM I",
+      lengthAsBuilt: "390 ft 6 in",
+      maximumSpeedAsBuilt: "35 knots",
+      mainBatteryAsBuilt: "Six 5-inch/38 guns",
+      complementAsBuilt: "367",
+    },
+    visitorNotes: "Battleship Cove currently includes the destroyer on a combined self-guided route with USS Lionfish. Routes and access can change; consult the museum's current tour map, safety guidance, and operating information before traveling.",
+    officialWebsite: "https://www.battleshipcove.org/uss-joseph-p-kennedy-jr-dd850",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/USS_Joseph_P._Kennedy_Jr.",
+    sourceNotes: "Service history and specifications are based on the Naval History and Heritage Command, Battleship Cove, and National Park Service heritage material. Visitor information was checked against Battleship Cove on 2026-11-19. Editorial summary by Warship Explorer; verify current access with the museum before traveling.",
   },
   {
     id: "ship-belfast",

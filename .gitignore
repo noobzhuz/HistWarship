@@ -3,5 +3,6 @@
 /out
 /.env
 /.env.local
+/.local/
 *.tsbuildinfo
 next-env.d.ts

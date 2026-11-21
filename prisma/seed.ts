@@ -1,6 +1,7 @@
 import { ContentStatus, PostType, PrismaClient, ShipType } from "@prisma/client";
 
 import { ships, sites } from "./seed-data";
+import { getShipEnrichmentData, getSiteEnrichmentData } from "./seed-mappings";
 
 const prisma = new PrismaClient();
 const demoUserId = "00000000-0000-4000-8000-000000000001";
@@ -53,41 +54,6 @@ const getSeedShipName = (ship: (typeof ships)[number]) => {
 
   return ship.name;
 };
-
-const getSiteEnrichmentData = (site: (typeof sites)[number]) => ({
-  description: site.description,
-  address: site.address,
-  visitorInfo: site.visitorInfo,
-  accessibilityNotes: site.accessibilityNotes,
-  visitDurationMinutes: site.visitDurationMinutes,
-  officialWebsite: site.officialWebsite,
-  wikipediaUrl: site.wikipediaUrl,
-  sourceNotes: site.sourceNotes,
-  openStatus: site.openStatus,
-  statusNote: site.statusNote,
-  statusSourceUrl: site.statusSourceUrl,
-  expectedReopenText: site.expectedReopenText,
-  expectedReopenDate: site.expectedReopenDate,
-});
-
-const getShipEnrichmentData = (ship: (typeof ships)[number]) => ({
-  hullNumber: ship.hullNumber,
-  commissionedYear: ship.commissionedYear,
-  decommissionedYear: ship.decommissionedYear,
-  preservationStatus: ship.preservationStatus,
-  openStatus: ship.openStatus,
-  statusNote: ship.statusNote,
-  statusSourceUrl: ship.statusSourceUrl,
-  expectedReopenText: ship.expectedReopenText,
-  expectedReopenDate: ship.expectedReopenDate,
-  overview: ship.overview,
-  whyVisit: ship.whyVisit,
-  history: ship.history,
-  technicalInfo: ship.technicalInfo,
-  visitorNotes: ship.visitorNotes,
-  officialWebsite: ship.officialWebsite,
-  wikipediaUrl: ship.wikipediaUrl,
-});
 
 const requireSeedTarget = (target: { id: string } | undefined, label: string) => {
   if (!target) {
