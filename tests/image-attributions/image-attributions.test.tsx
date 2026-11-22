@@ -6,9 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { ImageCredit } from "@/components/image-credit";
 import {
-  imageAttributionEntries,
+  getHeroImageAltText,
   getHeroImageObjectClass,
   getImageAttribution,
+  imageAttributionEntries,
 } from "@/lib/image-attributions";
 import { ships, sites } from "@/prisma/seed-data";
 
@@ -70,6 +71,20 @@ test("manifest provenance, URLs, dates, and permitted licenses are complete", ()
       assertHttpsUrl(attribution.originalSourceUrl, `${imagePath} original source`);
     }
   }
+});
+
+test("all 16 attributed heroes have concise meaningful alt text with a fallback", () => {
+  for (const [imagePath, attribution] of imageAttributionEntries) {
+    assert.ok(attribution.altText.trim(), `${imagePath} needs Hero alt text.`);
+    assert.ok(attribution.altText.length >= 30, `${imagePath} alt text is too generic.`);
+    assert.doesNotMatch(attribution.altText, /copyright|creative commons|\bCC BY\b|license/i);
+    assert.equal(getHeroImageAltText(imagePath, "Fallback image description"), attribution.altText);
+  }
+
+  assert.equal(
+    getHeroImageAltText("/placeholder-ship.svg", "Fallback image description"),
+    "Fallback image description",
+  );
 });
 
 test("production provenance matches the exact editorially approved candidates", () => {
@@ -143,13 +158,14 @@ test("license distribution and ShareAlike derivative metadata match the approved
   });
 });
 
-test("photo credits render visible source, license, photo date, and modification details", () => {
+test("photo credits render visible title, creator, source, license, date, and modification details", () => {
   const imagePath = "/images/ships/uss-massachusetts/hero.webp";
   const attribution = getImageAttribution(imagePath);
   assert.ok(attribution);
 
   const html = renderToStaticMarkup(<ImageCredit imagePath={imagePath} />);
   assert.match(html, /Photo:/);
+  assert.ok(html.includes(attribution.imageTitle));
   assert.ok(html.includes(attribution.creator));
   assert.ok(html.includes(attribution.sourcePageUrl.replaceAll("&", "&amp;")));
   assert.ok(html.includes(attribution.licenseUrl));
@@ -160,6 +176,33 @@ test("photo credits render visible source, license, photo date, and modification
   assert.match(html, /<summary/);
   assert.match(html, /max-w-\[calc\(100%-2rem\)\]/);
   assert.match(html, /break-words/);
+});
+
+test("all image titles are visible and older-license titles retain their approved wording", () => {
+  const olderLicenseTitles: Record<string, string> = {
+    "/images/ships/uss-joseph-p-kennedy-jr/hero.webp": "Joseph P. Kennedy on 2 Oct 2017",
+    "/images/sites/battleship-cove/hero.webp": "Battleship Cove",
+    "/images/sites/portsmouth-historic-dockyard/hero.webp": "Victory Gate, HMNB Portsmouth",
+    "/images/ships/aurora/hero.webp": "Navy Day, Saint Petersburg, Russia - 48513609036",
+    "/images/sites/aurora-museum-ship/hero.webp": "Navy Day, Saint Petersburg, Russia - 48513613216",
+    "/images/ships/hswms-smaland/hero.webp": "Smaland W Göteborg 22-07-2022 (1)",
+  };
+
+  for (const [imagePath, attribution] of imageAttributionEntries) {
+    const html = renderToStaticMarkup(<ImageCredit imagePath={imagePath} />);
+    assert.ok(html.includes(attribution.imageTitle), `${imagePath} must visibly render its title.`);
+    assert.ok(html.includes(attribution.creator), `${imagePath} must retain its creator.`);
+    assert.ok(html.includes(attribution.sourcePageUrl.replaceAll("&", "&amp;")));
+    assert.ok(html.includes(attribution.licenseUrl));
+    assert.ok(html.includes(attribution.changes));
+  }
+
+  for (const [imagePath, approvedTitle] of Object.entries(olderLicenseTitles)) {
+    const attribution = getImageAttribution(imagePath);
+    assert.ok(attribution);
+    assert.equal(attribution.imageTitle, approvedTitle);
+    assert.ok(renderToStaticMarkup(<ImageCredit imagePath={imagePath} />).includes(approvedTitle));
+  }
 });
 
 test("unknown images retain the existing no-credit fallback", () => {
@@ -191,6 +234,19 @@ test("detail heroes keep photo credits in flow on narrow viewports", () => {
   }
   assert.match(shipPage, /min-h-\[360px\].*sm:min-h-\[460px\]/);
   assert.match(sitePage, /min-h-\[330px\].*sm:min-h-\[430px\]/);
+});
+
+test("Ship and MuseumSite detail heroes use attributed alt text instead of empty alt attributes", () => {
+  const shipPage = readFileSync("app/ships/[slug]/page.tsx", "utf8");
+  const sitePage = readFileSync("app/sites/[slug]/page.tsx", "utf8");
+
+  assert.match(shipPage, /const shipImageAlt = getHeroImageAltText\(shipImage,/);
+  assert.match(shipPage, /<Image src=\{shipImage\} alt=\{shipImageAlt\}/);
+  assert.doesNotMatch(shipPage, /<Image src=\{shipImage\} alt=""/);
+
+  assert.match(sitePage, /const siteImageAlt = getHeroImageAltText\(siteImage,/);
+  assert.match(sitePage, /<Image src=\{siteImage\} alt=\{siteImageAlt\}/);
+  assert.doesNotMatch(sitePage, /<Image src=\{siteImage\} alt=""/);
 });
 
 test("the controlled image updater is limited to hero paths for the 16 catalog records", () => {

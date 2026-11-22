@@ -5,6 +5,7 @@ export type ImageAttribution = {
   entitySlug: string;
   creator: string;
   imageTitle: string;
+  altText: string;
   sourcePageUrl: string;
   originalSourceUrl: string | null;
   originalAssetUrl: string;
@@ -25,6 +26,11 @@ const attributionByPath = imageAttributions as Record<string, ImageAttribution>;
 
 export const getImageAttribution = (imagePath: string | null | undefined) =>
   imagePath ? attributionByPath[imagePath] ?? null : null;
+
+export const getHeroImageAltText = (
+  imagePath: string | null | undefined,
+  fallbackAltText: string,
+) => getImageAttribution(imagePath)?.altText ?? fallbackAltText;
 
 export const getHeroImageObjectClass = (imagePath: string | null | undefined) =>
   getImageAttribution(imagePath)?.displayFit === "contain"
