@@ -14,11 +14,13 @@ import {
 } from "lucide-react";
 import type { OpenStatus, PreservationStatus, ShipType } from "@prisma/client";
 
+import { ImageCredit } from "@/components/image-credit";
 import { RelatedCommunitySection } from "@/components/community/related-community-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRelatedCommunityPreview } from "@/lib/community-data";
+import { getHeroImageObjectClass } from "@/lib/image-attributions";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -244,9 +246,10 @@ export default async function SiteDetailPage({ params }: PageProps) {
   return (
     <div className="pb-20">
       <section className="relative min-h-[430px] overflow-hidden bg-slate-950">
-        <Image src={siteImage} alt="" fill priority className="object-cover opacity-45" />
+        <Image src={siteImage} alt="" fill priority className={`${getHeroImageObjectClass(siteImage)} opacity-45`} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-        <div className="relative mx-auto flex min-h-[430px] max-w-7xl flex-col justify-end px-5 py-12 text-white lg:px-8">
+        <ImageCredit imagePath={siteImage} className="relative z-20 mx-4 mt-4 sm:absolute sm:right-6 sm:top-6 sm:mx-0 sm:mt-0" />
+        <div className="relative mx-auto flex min-h-[330px] max-w-7xl flex-col justify-end px-5 py-12 text-white sm:min-h-[430px] lg:px-8">
           <Badge className="mb-4 w-fit bg-amber-300 text-slate-950"><MapPin className="mr-1 size-3" /> Museum site</Badge>
           <h1 className="max-w-4xl text-4xl font-black tracking-tight sm:text-6xl">{site.name}</h1>
           <p className="mt-4 flex items-center gap-2 text-lg text-slate-200"><MapPin className="size-5" /> {siteLocation}</p>

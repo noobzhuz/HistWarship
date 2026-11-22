@@ -14,11 +14,13 @@ import {
 } from "lucide-react";
 import type { ShipType } from "@prisma/client";
 
+import { ImageCredit } from "@/components/image-credit";
 import { RelatedCommunitySection } from "@/components/community/related-community-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRelatedCommunityPreview } from "@/lib/community-data";
+import { getHeroImageObjectClass } from "@/lib/image-attributions";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -191,9 +193,10 @@ export default async function ShipDetailPage({ params }: PageProps) {
   return (
     <div className="pb-20">
       <section className="relative min-h-[460px] overflow-hidden bg-slate-950">
-        <Image src={shipImage} alt="" fill priority className="object-cover opacity-50" />
+        <Image src={shipImage} alt="" fill priority className={`${getHeroImageObjectClass(shipImage)} opacity-50`} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-        <div className="relative mx-auto flex min-h-[460px] max-w-7xl flex-col justify-end px-5 py-12 text-white lg:px-8">
+        <ImageCredit imagePath={shipImage} className="relative z-20 mx-4 mt-4 sm:absolute sm:right-6 sm:top-6 sm:mx-0 sm:mt-0" />
+        <div className="relative mx-auto flex min-h-[360px] max-w-7xl flex-col justify-end px-5 py-12 text-white sm:min-h-[460px] lg:px-8">
           {site && <Button asChild variant="ghost" className="mb-auto w-fit bg-black/20 text-white hover:bg-white/15"><Link href={`/sites/${site.slug}`}><ArrowLeft className="size-4" /> Back to museum site</Link></Button>}
           <Badge className="mb-4 w-fit">{shipType}</Badge>
           <h1 className="text-5xl font-black tracking-tight sm:text-7xl">{ship.name}</h1>

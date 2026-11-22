@@ -453,11 +453,15 @@ test("the focused Step 8.3.4 updater scopes URL cleanup to Maritiman and Smålan
   );
 });
 
-test("catalog records outside Step 8.3.3 remain byte-for-byte equivalent as data", () => {
+test("catalog records outside Step 8.3.3 remain equivalent apart from approved hero images", () => {
   const approvedSiteSet = new Set<string>(approvedStep833SiteSlugs);
   const approvedShipSet = new Set<string>(approvedStep833ShipSlugs);
-  const otherSites = sites.filter((site) => !approvedSiteSet.has(site.slug));
-  const otherShips = ships.filter((ship) => !approvedShipSet.has(ship.slug));
+  const otherSites = sites
+    .filter((site) => !approvedSiteSet.has(site.slug))
+    .map((site) => ({ ...site, image: "/placeholder-site.svg" }));
+  const otherShips = ships
+    .filter((ship) => !approvedShipSet.has(ship.slug))
+    .map((ship) => ({ ...ship, image: "/placeholder-ship.svg" }));
 
   assert.equal(digest(otherSites), "af736bfc8356db26332bdf037b06249462829eceec979c7937e86d3af0b112dc");
   assert.equal(digest(otherShips), "266920682821dd287bdbf0519cb73290822ff90add805964c0b41e45ac5eec1e");

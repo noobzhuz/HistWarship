@@ -30,6 +30,28 @@ const BATCHES = {
     siteSlugs: ["maritiman"],
     shipSlugs: ["hswms-smaland"],
   },
+  "step-8-4-2-images": {
+    siteSlugs: [
+      "united-states-naval-shipbuilding-museum",
+      "battleship-cove",
+      "hms-belfast-site",
+      "portsmouth-historic-dockyard",
+      "mikasa-park",
+      "aurora-museum-ship",
+      "maritiman",
+    ],
+    shipSlugs: [
+      "uss-salem",
+      "uss-massachusetts",
+      "uss-lionfish",
+      "uss-joseph-p-kennedy-jr",
+      "hms-belfast",
+      "hms-victory",
+      "mikasa",
+      "aurora",
+      "hswms-smaland",
+    ],
+  },
 } as const;
 
 type BatchName = keyof typeof BATCHES;
@@ -44,6 +66,7 @@ assert.ok(requestedBatch in BATCHES, `Unknown catalog update batch: ${requestedB
 
 const BATCH_NAME = requestedBatch as BatchName;
 const IS_FOCUSED_URL_CLEANUP = BATCH_NAME === "step-8-3-4-urls";
+const IS_FOCUSED_IMAGE_UPDATE = BATCH_NAME === "step-8-4-2-images";
 const TARGET_SITE_SLUGS: readonly string[] = BATCHES[BATCH_NAME].siteSlugs;
 const TARGET_SHIP_SLUGS: readonly string[] = BATCHES[BATCH_NAME].shipSlugs;
 
@@ -212,6 +235,20 @@ const focusedShipProtectedView = (
     Object.entries(ship).filter(([field]) => !["statusSourceUrl", "updatedAt"].includes(field)),
   );
 
+const imageSiteProtectedView = (
+  site: Awaited<ReturnType<typeof readTargetSites>>[number],
+) =>
+  Object.fromEntries(
+    Object.entries(site).filter(([field]) => !["heroImageUrl", "updatedAt"].includes(field)),
+  );
+
+const imageShipProtectedView = (
+  ship: Awaited<ReturnType<typeof readTargetShips>>[number],
+) =>
+  Object.fromEntries(
+    Object.entries(ship).filter(([field]) => !["heroImageUrl", "updatedAt"].includes(field)),
+  );
+
 const assertMappedFields = (
   actual: MuseumSite | Ship,
   expected: JsonRecord,
@@ -307,6 +344,37 @@ const applyCatalogUpdates = async (
   beforeSites: Awaited<ReturnType<typeof readTargetSites>>,
   beforeShips: Awaited<ReturnType<typeof readTargetShips>>,
 ) => {
+  if (IS_FOCUSED_IMAGE_UPDATE) {
+    let siteWrites = 0;
+    let shipWrites = 0;
+
+    for (const seed of targetSiteSeeds) {
+      const databaseSite = beforeSites.find((site) => site.slug === seed.slug);
+      assert.ok(databaseSite);
+      if (databaseSite.heroImageUrl !== seed.image) {
+        await tx.museumSite.update({
+          where: { slug: seed.slug },
+          data: { heroImageUrl: seed.image },
+        });
+        siteWrites += 1;
+      }
+    }
+
+    for (const seed of targetShipSeeds) {
+      const databaseShip = beforeShips.find((ship) => ship.slug === seed.slug);
+      assert.ok(databaseShip);
+      if (databaseShip.heroImageUrl !== seed.image) {
+        await tx.ship.update({
+          where: { slug: seed.slug },
+          data: { heroImageUrl: seed.image },
+        });
+        shipWrites += 1;
+      }
+    }
+
+    return { siteWrites, shipWrites };
+  }
+
   if (IS_FOCUSED_URL_CLEANUP) {
     const siteSeed = targetSiteSeeds[0];
     const shipSeed = targetShipSeeds[0];
@@ -374,12 +442,26 @@ const verifyApprovedContent = (
     const databaseSite = databaseSiteBySlug.get(seed.slug);
     assert.ok(databaseSite);
     assertMappedFields(databaseSite, getSiteCatalogUpdateData(seed), `MuseumSite ${seed.slug}`);
+    if (IS_FOCUSED_IMAGE_UPDATE) {
+      assert.equal(
+        databaseSite.heroImageUrl,
+        seed.image,
+        `Persisted image mismatch for MuseumSite ${seed.slug}.`,
+      );
+    }
   }
 
   for (const seed of targetShipSeeds) {
     const databaseShip = databaseShipBySlug.get(seed.slug);
     assert.ok(databaseShip);
     assertMappedFields(databaseShip, getShipCatalogUpdateData(seed), `Ship ${seed.slug}`);
+    if (IS_FOCUSED_IMAGE_UPDATE) {
+      assert.equal(
+        databaseShip.heroImageUrl,
+        seed.image,
+        `Persisted image mismatch for Ship ${seed.slug}.`,
+      );
+    }
   }
 };
 
@@ -411,16 +493,29 @@ async function main() {
       validateTargets(afterSites, afterShips);
       verifyApprovedContent(afterSites, afterShips);
 
-      assert.deepEqual(
-        afterSites.map(siteInvariantView),
-        beforeSites.map(siteInvariantView),
-        "A protected MuseumSite identity, coordinate, image, or relationship changed.",
-      );
-      assert.deepEqual(
-        afterShips.map(shipInvariantView),
-        beforeShips.map(shipInvariantView),
-        "A protected Ship identity, image, or relationship changed.",
-      );
+      if (!IS_FOCUSED_IMAGE_UPDATE) {
+        assert.deepEqual(
+          afterSites.map(siteInvariantView),
+          beforeSites.map(siteInvariantView),
+          "A protected MuseumSite identity, coordinate, image, or relationship changed.",
+        );
+        assert.deepEqual(
+          afterShips.map(shipInvariantView),
+          beforeShips.map(shipInvariantView),
+          "A protected Ship identity, image, or relationship changed.",
+        );
+      } else {
+        assert.deepEqual(
+          afterSites.map(imageSiteProtectedView),
+          beforeSites.map(imageSiteProtectedView),
+          "A MuseumSite field outside the approved hero-image update changed.",
+        );
+        assert.deepEqual(
+          afterShips.map(imageShipProtectedView),
+          beforeShips.map(imageShipProtectedView),
+          "A Ship field outside the approved hero-image update changed.",
+        );
+      }
       if (IS_FOCUSED_URL_CLEANUP) {
         assert.deepEqual(
           afterSites.map(focusedSiteProtectedView),
