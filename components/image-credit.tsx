@@ -22,16 +22,18 @@ export function ImageCredit({
         className,
       )}
     >
-      <p>
-        Photo:{" "}
+      <p className="min-w-0">
         <a
           href={attribution.sourcePageUrl}
           target="_blank"
           rel="noreferrer"
           className="break-words font-semibold text-white underline decoration-white/50 underline-offset-2 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          {attribution.creator} <ExternalLink className="inline size-3" aria-hidden="true" />
-        </a>{" "}
+          {attribution.imageTitle} <ExternalLink className="inline size-3" aria-hidden="true" />
+        </a>
+      </p>
+      <p>
+        Photo: <span className="font-semibold text-white">{attribution.creator}</span>{" "}
         ·{" "}
         <a
           href={attribution.licenseUrl}

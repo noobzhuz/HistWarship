@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRelatedCommunityPreview } from "@/lib/community-data";
-import { getHeroImageObjectClass } from "@/lib/image-attributions";
+import { getHeroImageAltText, getHeroImageObjectClass } from "@/lib/image-attributions";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -205,6 +205,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
   const communityPosts = await getRelatedCommunityPreview({ kind: "site", id: site.id });
 
   const siteImage = site.heroImageUrl ?? "/placeholder-site.svg";
+  const siteImageAlt = getHeroImageAltText(siteImage, `${site.name} museum site`);
   const siteLocation = formatSiteLocation(site);
   const description = cleanText(site.description);
   const showDescription = description && normalizeComparableText(description) !== normalizeComparableText(site.summary);
@@ -246,7 +247,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
   return (
     <div className="pb-20">
       <section className="relative min-h-[430px] overflow-hidden bg-slate-950">
-        <Image src={siteImage} alt="" fill priority className={`${getHeroImageObjectClass(siteImage)} opacity-45`} />
+        <Image src={siteImage} alt={siteImageAlt} fill priority className={`${getHeroImageObjectClass(siteImage)} opacity-45`} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
         <ImageCredit imagePath={siteImage} className="relative z-20 mx-4 mt-4 sm:absolute sm:right-6 sm:top-6 sm:mx-0 sm:mt-0" />
         <div className="relative mx-auto flex min-h-[330px] max-w-7xl flex-col justify-end px-5 py-12 text-white sm:min-h-[430px] lg:px-8">
