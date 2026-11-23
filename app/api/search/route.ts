@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { ShipType } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { foldSearchText, getSearchQueryVariants } from "@/lib/search-normalization";
 
 const MIN_QUERY_LENGTH = 2;
 const RESULT_LIMIT = 8;
@@ -15,7 +16,7 @@ const formatShipType = (type: ShipType) =>
 
 const formatLocation = (parts: Array<string | null>) => parts.filter(Boolean).join(", ");
 
-const normalizeText = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+const normalizeText = foldSearchText;
 
 const normalizeHullNumber = (value: string) => value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -65,6 +66,7 @@ export async function GET(request: Request) {
   }
 
   const normalizedQuery = normalizeText(query);
+  const queryVariants = getSearchQueryVariants(query);
   const normalizedHullQuery = normalizeHullNumber(query);
   const hullNumberFilters = getHullNumberVariants(query).map((variant) => ({
     hullNumber: { contains: variant, mode: "insensitive" as const },
@@ -108,7 +110,7 @@ export async function GET(request: Request) {
 
   const [directSites, broadSites, directShips, broadShips] = await Promise.all([
     prisma.museumSite.findMany({
-      where: { name: { contains: query, mode: "insensitive" } },
+      where: { OR: queryVariants.map((variant) => ({ name: { contains: variant, mode: "insensitive" as const } })) },
       select: siteSelect,
       orderBy: { name: "asc" },
       take: RESULT_LIMIT,
@@ -116,7 +118,7 @@ export async function GET(request: Request) {
     prisma.museumSite.findMany({
       where: {
         OR: [
-          { name: { contains: query, mode: "insensitive" } },
+          ...queryVariants.map((variant) => ({ name: { contains: variant, mode: "insensitive" as const } })),
           { city: { contains: query, mode: "insensitive" } },
           { region: { contains: query, mode: "insensitive" } },
           { country: { contains: query, mode: "insensitive" } },
@@ -129,8 +131,8 @@ export async function GET(request: Request) {
     prisma.ship.findMany({
       where: {
         OR: [
-          { name: { contains: query, mode: "insensitive" } },
-          { alternateNames: { has: query } },
+          ...queryVariants.map((variant) => ({ name: { contains: variant, mode: "insensitive" as const } })),
+          ...queryVariants.map((variant) => ({ alternateNames: { has: variant } })),
           ...hullNumberFilters,
         ],
       },
@@ -141,9 +143,9 @@ export async function GET(request: Request) {
     prisma.ship.findMany({
       where: {
         OR: [
-          { name: { contains: query, mode: "insensitive" } },
+          ...queryVariants.map((variant) => ({ name: { contains: variant, mode: "insensitive" as const } })),
           // TODO: Prisma's array filter only supports exact alternate-name matches here.
-          { alternateNames: { has: query } },
+          ...queryVariants.map((variant) => ({ alternateNames: { has: variant } })),
           ...hullNumberFilters,
           { shipClass: { contains: query, mode: "insensitive" } },
           { typeLabel: { contains: query, mode: "insensitive" } },

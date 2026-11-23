@@ -1,0 +1,34 @@
+const NON_DECOMPOSING_LATIN_CHARACTERS: Record<string, string> = {
+  "\u00e6": "ae",
+  "\u00f0": "d",
+  "\u0142": "l",
+  "\u00f8": "o",
+  "\u00df": "ss",
+  "\u00fe": "th",
+};
+
+const SEARCH_TOKEN_ALIASES: Record<string, string> = {
+  blyskawica: "b\u0142yskawica",
+  saelen: "s\u00e6len",
+  smaland: "sm\u00e5land",
+};
+
+export const foldSearchText = (value: string) =>
+  value
+    .trim()
+    .toLocaleLowerCase("en")
+    .replace(/[\u00e6\u00f0\u0142\u00f8\u00df\u00fe]/g, (character) => NON_DECOMPOSING_LATIN_CHARACTERS[character])
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+
+export const getSearchQueryVariants = (query: string) => {
+  const trimmed = query.trim();
+  const folded = foldSearchText(trimmed);
+  const unicodeAlias = folded
+    .split(" ")
+    .map((token) => SEARCH_TOKEN_ALIASES[token] ?? token)
+    .join(" ");
+
+  return [...new Set([trimmed, unicodeAlias])].filter(Boolean);
+};

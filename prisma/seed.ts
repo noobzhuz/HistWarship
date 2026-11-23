@@ -1,7 +1,8 @@
-import { ContentStatus, PostType, PrismaClient, ShipType } from "@prisma/client";
+import { ContentStatus, PostType, PrismaClient } from "@prisma/client";
 
 import { ships, sites } from "./seed-data";
 import { getShipEnrichmentData, getSiteEnrichmentData } from "./seed-mappings";
+import { mapShipType } from "./ship-type-mapping";
 
 const prisma = new PrismaClient();
 const demoUserId = "00000000-0000-4000-8000-000000000001";
@@ -20,32 +21,6 @@ const titleCaseTag = (slug: string) =>
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-
-const mapShipType = (type: string): ShipType => {
-  const normalizedType = type.toLowerCase();
-
-  if (normalizedType.includes("cruiser")) {
-    return ShipType.CRUISER;
-  }
-
-  if (normalizedType.includes("battleship")) {
-    return ShipType.BATTLESHIP;
-  }
-
-  if (normalizedType === "submarine") {
-    return ShipType.SUBMARINE;
-  }
-
-  if (normalizedType === "ship of the line") {
-    return ShipType.SAILING_WARSHIP;
-  }
-
-  if (normalizedType === "destroyer") {
-    return ShipType.DESTROYER;
-  }
-
-  return ShipType.OTHER;
-};
 
 const getSeedShipName = (ship: (typeof ships)[number]) => {
   if (ship.slug === "hswms-smaland") {
@@ -109,12 +84,12 @@ async function main() {
       update: {
         name: getSeedShipName(ship),
         summary: ship.summary,
-        shipClass: ship.className,
+        shipClass: ship.className ?? null,
         type: mapShipType(ship.type),
         typeLabel: ship.type,
         nation: ship.country,
         country: ship.country,
-        launchedYear: ship.launched,
+        launchedYear: ship.launched ?? null,
         heroImageUrl: ship.image,
         siteId: site.id,
         ...getShipEnrichmentData(ship),
@@ -123,12 +98,12 @@ async function main() {
         slug: ship.slug,
         name: getSeedShipName(ship),
         summary: ship.summary,
-        shipClass: ship.className,
+        shipClass: ship.className ?? null,
         type: mapShipType(ship.type),
         typeLabel: ship.type,
         nation: ship.country,
         country: ship.country,
-        launchedYear: ship.launched,
+        launchedYear: ship.launched ?? null,
         heroImageUrl: ship.image,
         siteId: site.id,
         ...getShipEnrichmentData(ship),

@@ -1,10 +1,10 @@
 # Warship Explorer Content Standards
 
-Status: Step 8 working standard for V1 launch content research and approval.
+Status: V1 working standard for enriched content and controlled Basic-tier catalog expansion.
 
 This document translates the V1 product requirements into practical content, research, status, and image standards for the existing launch catalog. It is subordinate to `docs/PRD_EN.md`, which remains the primary product source of truth.
 
-The standards are designed for the current Prisma models, seed pipeline, and Ship and MuseumSite detail pages. They do not authorize a schema migration, catalog expansion, image download, or factual content change by themselves.
+The standards are designed for the current Prisma models, seed pipeline, and Ship and MuseumSite detail pages. They define the approved Basic and Enriched publication tiers, but do not authorize any particular catalog insertion, image download, database write, or factual content change by themselves.
 
 ## 1. Purpose and principles
 
@@ -48,7 +48,7 @@ The Prisma `MuseumSite` model supports:
 - Images: `heroImageUrl`, `galleryImages`.
 - Relationships: Ships and Community posts.
 
-The current MuseumSite page renders the visitor-facing fields above except raw coordinates and `galleryImages`; coordinates are used by the map flow instead. Empty optional sections are omitted. The seed pipeline does not currently carry `region`, `statusUpdatedAt`, or `galleryImages`.
+The current MuseumSite page renders the visitor-facing fields above except raw coordinates and `galleryImages`; coordinates are used by the map flow instead. Empty optional sections are omitted. The seed pipeline carries status review dates but does not currently carry `region` or `galleryImages`.
 
 ### 2.2 Ship support
 
@@ -63,13 +63,34 @@ The Prisma `Ship` model supports:
 - Images: `heroImageUrl`, `galleryImages`.
 - Relationships: One required MuseumSite and optional Community posts.
 
-The current Ship page renders the narrative fields, scalar technical values, source links, status, hero image, and associated site. It does not render `alternateNames` or `galleryImages`. The seed pipeline does not currently carry `alternateNames`, ship `sourceNotes`, ship `statusUpdatedAt`, or `galleryImages`.
+The current Ship page renders the narrative fields, scalar technical values, source links, status, hero image, and associated site. It does not render `alternateNames` or `galleryImages`. The seed pipeline carries ship source notes and status review dates but does not currently carry `alternateNames` or `galleryImages`.
 
 Ship visitor content should complement rather than duplicate the MuseumSite page. The site remains authoritative for address, general accessibility, visit duration, and current venue information; `visitorNotes` should focus on the individual vessel.
 
+### 2.3 Publication tiers
+
+Warship Explorer supports two content-completeness tiers without a Prisma tier column:
+
+- **Basic** records are verified public discovery records. They support map, search, Random Discovery, entity pages, and community relationships, but are not presented as complete visitor guides.
+- **Enriched** records meet the fuller visitor-oriented requirements in sections 3 and 4, including Why Visit or site description/planning content and separately approved licensed imagery.
+
+Tier is an editorial readiness classification recorded in research and approval documentation, not a database field. Missing optional content must be omitted from the page, not replaced with invented facts. The existing nine Ships and seven MuseumSites remain Enriched.
+
+#### Basic Ship publication requirements
+
+A Basic Ship must have a verified name and stable slug, a verified MuseumSite association, country or nation, the closest existing `ShipType` plus a precise `typeLabel`, an original one- or two-sentence summary, an authoritative source with research date, and a deliberate status disposition. Non-`UNKNOWN` status still requires dated official evidence. The technical fallback is `/placeholder-ship.svg` until licensed imagery is separately approved.
+
+Class, launch and service dates, overview, Why Visit, history, technical specifications, and ship-specific visitor notes may remain unset. If provided, they must meet the same verification and copyright-safe writing rules as Enriched content. A Basic record must never imply onboard access merely because the vessel is publicly discoverable.
+
+#### Basic MuseumSite publication requirements
+
+A Basic MuseumSite must have a verified identity and stable slug, city and country, source-qualified coordinates that represent the site/POI rather than an individual ship, verified Ship relationships, an original short summary, an authoritative visitor link with research date, and a deliberate status disposition. Non-`UNKNOWN` status requires dated official evidence. The technical fallback is `/placeholder-site.svg` until licensed imagery is separately approved.
+
+Address, full description, visitor planning, accessibility notes, and visit duration may remain unset. Missing accessibility guidance is unknown information, not evidence of inaccessibility. Coordinate provenance and coordinate QA are mandatory before insertion even though the record is Basic.
+
 ## 3. Ship content requirements
 
-### 3.1 Essential Ship content
+### 3.1 Essential Enriched Ship content
 
 | Content | Current field or relationship | Launch standard |
 | --- | --- | --- |
@@ -84,7 +105,7 @@ Ship visitor content should complement rather than duplicate the MuseumSite page
 | Source coverage | URL fields, `sourceNotes`, research worksheet | Record an official or institutional source where available, at least one reliable historical source, and the research date. Missing official sources must be documented rather than invented. |
 | Hero image readiness | `heroImageUrl`, attribution manifest | Use a relevant V1-approved image with complete provenance and license review. A placeholder is not launch-ready. |
 
-### 3.2 Recommended Ship content
+### 3.2 Recommended Enriched Ship content
 
 | Content | Current field | Standard |
 | --- | --- | --- |
@@ -129,7 +150,7 @@ When access varies, use cautious wording such as “the visit can convey the shi
 
 ## 4. MuseumSite content requirements
 
-### 4.1 Essential MuseumSite content
+### 4.1 Essential Enriched MuseumSite content
 
 | Content | Current field or relationship | Launch standard |
 | --- | --- | --- |
@@ -146,7 +167,7 @@ When access varies, use cautious wording such as “the visit can convey the shi
 | Source coverage | URL fields, `sourceNotes`, worksheet | Record visitor and historical sources plus research dates. |
 | Hero image readiness | `heroImageUrl`, attribution manifest | Use a relevant V1-approved site image with complete provenance and license review. A placeholder is not launch-ready. |
 
-### 4.2 Recommended MuseumSite content
+### 4.2 Recommended Enriched MuseumSite content
 
 | Content | Current field | Standard |
 | --- | --- | --- |
@@ -486,48 +507,41 @@ MuseumSite:
 - Reviewer and date:
 ```
 
-## 9. Launch catalog policy
+## 9. Launch and expansion catalog policy
 
-The Step 8 launch scope is fixed:
+- The existing 9 Ships and 7 MuseumSites remain Enriched.
+- New public records may be Basic after meeting section 2.3 and passing a controlled research, review, implementation, and verification batch.
+- A researched and documented `UNKNOWN` value is acceptable when information cannot be responsibly established.
+- Basic placeholders are deliberate technical fallbacks. They do not qualify a record as Enriched or satisfy Enriched image readiness.
+- Map markers continue to represent MuseumSites/POIs, never individual Ships. Shared sites must be reused rather than duplicated.
+- Catalog waves and the 49-Ship/37-site checkpoint are implementation milestones, not collection limits. Worldwide discovery continues without an arbitrary numerical ceiling.
+- Eligible vessel types remain those established by `docs/PRD_EN.md`; Basic does not narrow the PRD.
 
-- Enrich all existing 9 Ships and 7 MuseumSites.
-- Do not add ships or sites during Step 8.
-- Every launch record must meet the applicable essential content standard.
-- A researched and documented `UNKNOWN` value is acceptable when the information cannot be responsibly established.
-- Sparse records are not launch-ready merely because their routes render without error.
-- Placeholder imagery does not meet final launch quality.
-- Work may proceed in research batches, but the launch gate applies consistently to all 16 records.
-
-This policy protects Discovery First: map, search, site cards, and Random Discovery may expose any current record, so unfinished records cannot be hidden behind a “featured” subset without a separate approved product change.
+This policy protects Discovery First: map, search, site cards, and Random Discovery may expose any current record. Basic records therefore need useful summaries and honest unknowns even when optional narrative sections are absent.
 
 ## 10. Approval and QA checklist
 
 Before approving a record:
 
-- [ ] Essential fields meet the relevant entity standard.
+- [ ] Essential fields meet the approved Basic or Enriched entity standard.
 - [ ] Facts are traceable to the worksheet.
 - [ ] Editorial text is original and visitor-oriented.
-- [ ] Why Visit is experiential rather than a historical duplicate.
+- [ ] For an Enriched Ship, Why Visit is experiential rather than a historical duplicate; a Basic Ship may omit it.
 - [ ] Status fields follow the freshness policy.
 - [ ] Unknowns are not presented as confirmed negatives.
 - [ ] Official and status URLs resolve to the intended entity and information.
 - [ ] Time-sensitive claims have research dates.
-- [ ] Image rights and attribution are approved, or the record remains explicitly image-pending.
+- [ ] Enriched image rights and attribution are approved, or a Basic record uses the approved entity placeholder.
 - [ ] Relationships, Unicode, names, and slugs are correct.
 - [ ] The rendered page is reviewed at mobile and desktop sizes during final QA.
 
-## 11. Future implementation support identified by this standard
+## 11. Implementation support and boundaries
 
-The content standard fits the current Prisma schema, but later Step 8 implementation will need small, focused support in the existing pipeline:
+The two tiers fit the current Prisma schema. Nullable class and launch-year facts must remain nullable in Seed and controlled-insertion types; `typeLabel` carries precise vessel terminology when the existing enum is broader. Approved alternate names may support recognition and ASCII search without changing the displayed Unicode name.
 
-- Add `statusUpdatedAt` to both seed types and upsert mappings before non-`UNKNOWN` launch statuses can meet the freshness policy through seeding.
-- Add ship `sourceNotes` to the Ship seed type and mapping before researched ship attribution can be seeded.
-- Add MuseumSite `region` if location normalization uses the existing schema field.
-- Add `alternateNames` only where Step 8.3 research establishes a real need.
-- Create the approved static image-attribution manifest and, if required, a visible credit treatment during curated-image work.
-- Do not populate `galleryImages` unless gallery rendering and attribution are separately approved.
+Basic insertions require a separate allowlisted, transactional updater with deterministic identity, duplicate and relationship checks, pre-update snapshots, project-identity verification, readback, isolation checks, and zero-write idempotent reruns. The full development Seed is not an expansion mechanism because it also manages demonstration community data.
 
-These are incremental data-pipeline or presentation changes. None requires a Prisma schema migration, new dependency, content-management system, or broad refactor.
+Do not add a tier column, CMS, search service, dependency, or schema migration without a separately demonstrated need. Do not populate `galleryImages` unless gallery rendering and attribution are separately approved.
 
 ## 12. Decisions for later Step 8 phases
 
