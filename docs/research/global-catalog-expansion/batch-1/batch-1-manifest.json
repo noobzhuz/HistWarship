@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "batchKey": "global-catalog-expansion-batch-1",
+  "researchDate": "2026-11-23",
+  "contentTier": "Basic",
+  "payloadPreparationApproved": true,
+  "executionAuthorized": false,
+  "expectedProjectRef": "ddsyfvmbxowseykvyozf",
+  "statusTimestampPolicy": "Use 2026-11-23T12:00:00.000Z for the approved date-only review value so UTC conversion cannot shift the recorded research date.",
+  "placeholders": {
+    "ship": "/placeholder-ship.svg",
+    "site": "/placeholder-site.svg"
+  },
+  "sourceRegistry": {
+    "portsmouth-opening": {
+      "publisher": "Portsmouth Historic Dockyard",
+      "url": "https://historicdockyard.co.uk/plan-your-visit/opening-times/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Current attraction-specific opening information for HMS Warrior and HMS M.33"]
+    },
+    "warrior-official": {
+      "publisher": "Portsmouth Historic Dockyard",
+      "url": "https://historicdockyard.co.uk/attractions/hms-warrior/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "1860 launch", "iron-hulled armoured type", "current visitor operation"]
+    },
+    "warrior-preservation": {
+      "publisher": "Royal Navy Museums",
+      "url": "https://www.royalnavymuseums.org.uk/visit-us/portsmouth-historic-dockyard/hms-warrior",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Restored original ship", "museum association", "visitor-facing identity"]
+    },
+    "m33-official": {
+      "publisher": "Portsmouth Historic Dockyard",
+      "url": "https://historicdockyard.co.uk/attractions/hms-m-33/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "monitor type", "1915 construction", "Gallipoli service", "current visitor operation"]
+    },
+    "mary-rose-visit": {
+      "publisher": "Mary Rose Trust",
+      "url": "https://maryrose.org/visit/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Museum association", "current visitor operation", "display in a museum rather than onboard access"]
+    },
+    "mary-rose-conservation": {
+      "publisher": "Mary Rose Trust",
+      "url": "https://maryrose.org/discover/conservation/the-ship/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Original surviving starboard hull", "1982 recovery", "conservation history"]
+    },
+    "mary-rose-authenticity": {
+      "publisher": "Mary Rose Trust",
+      "url": "https://maryrose.org/why-were-not-rebuilding-the-mary-rose/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Authentic surviving Tudor timbers", "partial hull", "decision not to reconstruct missing side"]
+    },
+    "chatham-visit": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/plan-your-visit/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Site identity", "three-ship association", "Western Avenue visitor entrance"]
+    },
+    "chatham-opening": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/plan-your-visit/opening-times-directions/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Current winter closure", "Mission Christmas limitation", "2027-02-11 announced reopening", "Western Avenue entrance", "ME4 4TY"]
+    },
+    "chatham-map": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/wp-content/uploads/2025/02/The-Historic-Dockyard-Chatham-Visitor-Map-web.pdf",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Visitor entrance and attraction footprint"]
+    },
+    "chatham-coordinate": {
+      "publisher": "Geograph / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_Dockyard,_Chatham_-_geograph.org.uk_-_716144.jpg",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Geolocated visitor entrance at Western Avenue"]
+    },
+    "cavalier-official": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/attractions/hms-cavalier/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "CA-class destroyer", "1944 launch", "preservation", "site association"]
+    },
+    "ocelot-official": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/attractions/hm-submarine-ocelot/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Official name", "Oberon class", "1962 launch", "preservation", "normally timed visitor tours"]
+    },
+    "gannet-official": {
+      "publisher": "Chatham Historic Dockyard Trust",
+      "url": "https://thedockyard.co.uk/attractions/hms-gannet/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "Osprey/Doterel class", "1878 launch", "largely original hull", "restoration to an 1880s appearance"]
+    },
+    "charlestown-official": {
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Site identity", "USS Constitution and USS Cassin Young associations", "current visitor operation"]
+    },
+    "charlestown-directions": {
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/bost/planyourvisit/directions.htm",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Building 5 visitor-center address", "Gate 1 visitor route", "Constitution Road GPS guidance"]
+    },
+    "charlestown-building-5": {
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/places/building-5-cny.htm",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Building 5 is the visitor center adjacent to Gate 1"]
+    },
+    "charlestown-coordinate": {
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/12772773132",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Building 5 visitor-center point"]
+    },
+    "constitution-visitor": {
+      "publisher": "United States Navy",
+      "url": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Commissioned identity", "Charlestown association", "current public tours", "security and operational caveats"]
+    },
+    "constitution-history": {
+      "publisher": "Naval History and Heritage Command",
+      "url": "https://www.history.navy.mil/browse-by-topic/ships/original-frigates/uss-constitution-americas-ship-of-state/background-for-media/brief-history.html",
+      "reviewedAt": "2026-11-23",
+      "supports": ["1797 launch", "original-frigate identity", "documented major restorations and preservation continuity"]
+    },
+    "cassin-young-official": {
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/bost/learn/historyculture/usscassinyoung.htm",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "DD-793", "Fletcher class", "preservation", "Charlestown association"]
+    },
+    "cassin-young-hours": {
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/bost/planyourvisit/basicinfo.htm",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Off-season closure from November 12 through May 28", "seasonal operation"]
+    },
+    "kure-official": {
+      "publisher": "Japan Ministry of Defense",
+      "url": "https://www.mod.go.jp/j/press/exhibition/index.html",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Museum identity", "official address", "current operation", "actual decommissioned submarine", "interior visitor access"]
+    },
+    "kure-notice": {
+      "publisher": "Japan Maritime Self-Defense Force Kure District",
+      "url": "https://www.mod.go.jp/msdf/kure/kure_museum/index.html",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Planned 2027 repainting", "museum and submarine interior remain open during work", "temporary parking cautions"]
+    },
+    "akishio-government-english": {
+      "publisher": "Japan Tourism Agency, Ministry of Land, Infrastructure, Transport and Tourism",
+      "url": "https://www.mlit.go.jp/tagengo-db/R2-01782.html",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Akishio SS-579 identity", "Yūshio class", "1985 launch", "2004 retirement", "museum association"]
+    },
+    "kure-coordinate": {
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/170619754",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Museum building footprint at the official address"]
+    },
+    "anmm-visit": {
+      "publisher": "Australian National Maritime Museum",
+      "url": "https://www.sea.museum/en/visit",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Site identity", "official address", "current museum operation", "temporary daily vessel-availability caveats"]
+    },
+    "anmm-coordinate": {
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/16598528",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Main museum building footprint at 2 Murray Street"]
+    },
+    "vampire-official": {
+      "publisher": "Australian National Maritime Museum",
+      "url": "https://www.sea.museum/en/whats-on/our-fleet/hmas-vampire",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Official HMAS Vampire (II) name", "Daring class", "D11", "1956 launch", "museum association", "current open-daily listing and caveats"]
+    },
+    "onslow-official": {
+      "publisher": "Australian National Maritime Museum",
+      "url": "https://www.sea.museum/en/whats-on/our-fleet/hmas-onslow",
+      "reviewedAt": "2026-11-23",
+      "supports": ["Identity", "Oberon class", "pennant 60", "1968 launch", "museum association", "current open-daily listing and caveats"]
+    }
+  },
+  "existingSiteReuse": {
+    "slug": "portsmouth-historic-dockyard",
+    "action": "reuse-without-update",
+    "existingIdPolicy": "Resolve the existing database ID by slug; do not generate or replace it.",
+    "preserve": ["id", "name", "summary", "description", "coordinates", "status", "visitor information", "hero image", "HMS Victory association"],
+    "newShipSlugs": ["hms-warrior-1860", "hms-m33", "mary-rose"],
+    "conflictReview": "No identity conflict. The existing Enriched site remains canonical and receives no update payload."
+  },
+  "sites": [
+    {
+      "proposedRecord": {
+        "id": "catalog-site-historic-dockyard-chatham",
+        "slug": "historic-dockyard-chatham",
+        "name": "The Historic Dockyard Chatham",
+        "summary": "A preserved Royal Navy dockyard where three original historic vessels—HMS Cavalier, HM Submarine Ocelot, and HMS Gannet—anchor a broader shipbuilding and maritime-heritage site.",
+        "city": "Chatham",
+        "country": "United Kingdom",
+        "latitude": "51.396450",
+        "longitude": "0.529500",
+        "officialWebsite": "https://thedockyard.co.uk/",
+        "sourceNotes": "Identity, associations, visitor entrance, and seasonal operation were checked against Chatham Historic Dockyard Trust on 2026-11-23. Original Warship Explorer summary. The normal attraction and historic ships are in winter closure; a separate Christmas event does not provide ordinary ship access.",
+        "openStatus": "TEMPORARILY_CLOSED",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://thedockyard.co.uk/plan-your-visit/opening-times-directions/",
+        "heroImageUrl": "/placeholder-site.svg"
+      },
+      "verifiedAddress": "Western Avenue, Chatham, Kent ME4 4TY, United Kingdom",
+      "coordinateQA": {
+        "kind": "public visitor entrance",
+        "sourceRefs": ["chatham-opening", "chatham-map", "chatham-coordinate"],
+        "result": "The point marks the Western Avenue visitor entrance and car-park approach. It is not the Main Gate off Dock Road, which the operator says is for tenants and residents only."
+      },
+      "shipSlugs": ["hms-cavalier", "hms-ocelot", "hms-gannet-1878"],
+      "statusResearch": {
+        "announcedReopeningDate": "2027-02-11",
+        "caution": "Treat the date as an announcement, not a guarantee. Refresh status before insertion or public release."
+      },
+      "sourceRefs": ["chatham-visit", "chatham-opening", "chatham-map", "chatham-coordinate"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-site-charlestown-navy-yard",
+        "slug": "charlestown-navy-yard",
+        "name": "Charlestown Navy Yard",
+        "summary": "A former U.S. Navy shipyard within Boston National Historical Park, home to the commissioned sailing frigate USS Constitution and the museum destroyer USS Cassin Young.",
+        "city": "Boston",
+        "country": "United States",
+        "latitude": "42.373250",
+        "longitude": "-71.056600",
+        "officialWebsite": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+        "sourceNotes": "Site identity, Building 5 visitor-center location, and both ship associations were checked against the U.S. National Park Service on 2026-11-23. Original Warship Explorer summary. Site operation does not imply that both Ships are open; each has an independent status source.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+        "heroImageUrl": "/placeholder-site.svg"
+      },
+      "verifiedAddress": "Charlestown Navy Yard Visitor Center, Building 5, Constitution Road, Charlestown, MA 02129, United States",
+      "coordinateQA": {
+        "kind": "visitor center beside public Gate 1",
+        "sourceRefs": ["charlestown-directions", "charlestown-building-5", "charlestown-coordinate"],
+        "result": "The point marks Building 5, the NPS visitor center immediately inside Gate 1, rather than a ship berth or general Navy Yard centroid."
+      },
+      "shipSlugs": ["uss-constitution", "uss-cassin-young"],
+      "statusResearch": {
+        "caution": "The grounds, visitor center, and individual Ships have different schedules. Use the linked NPS page for current planning."
+      },
+      "sourceRefs": ["charlestown-official", "charlestown-directions", "charlestown-building-5", "charlestown-coordinate"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-site-jmsdf-kure-museum",
+        "slug": "jmsdf-kure-museum",
+        "name": "JMSDF Kure Museum",
+        "summary": "The Japan Maritime Self-Defense Force's Kure museum, pairing exhibitions on submarines and minesweeping with the preserved Yūshio-class submarine Akishio.",
+        "city": "Kure",
+        "country": "Japan",
+        "latitude": "34.242220",
+        "longitude": "132.555360",
+        "officialWebsite": "https://www.mod.go.jp/msdf/kure/kure_museum/index.html",
+        "sourceNotes": "Museum identity, address, current opening information, and the Akishio association were checked against Japan Ministry of Defense and government visitor sources on 2026-11-23. Original Warship Explorer summary. A planned 2027 exterior repaint may obstruct exterior views, but the official notice says the museum and submarine interior will remain open.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.mod.go.jp/j/press/exhibition/index.html",
+        "heroImageUrl": "/placeholder-site.svg"
+      },
+      "verifiedAddress": "5-32 Takaramachi, Kure, Hiroshima 737-0029, Japan",
+      "coordinateQA": {
+        "kind": "museum building footprint",
+        "sourceRefs": ["kure-official", "kure-coordinate"],
+        "result": "The OpenStreetMap building footprint matches the Ministry of Defense street address and the shared museum/submarine visitor complex."
+      },
+      "shipSlugs": ["js-akishio"],
+      "statusResearch": {
+        "futureWorkPeriod": "2027-01-06 through 2027-03-12",
+        "caution": "The official notice says exterior repainting may hide parts of the submarine and change parking arrangements, while the museum and submarine interior remain open."
+      },
+      "sourceRefs": ["kure-official", "kure-notice", "akishio-government-english", "kure-coordinate"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-site-australian-national-maritime-museum",
+        "slug": "australian-national-maritime-museum",
+        "name": "Australian National Maritime Museum",
+        "summary": "Australia's national maritime museum at Darling Harbour, where the preserved destroyer HMAS Vampire (II) and submarine HMAS Onslow form part of a wider waterfront fleet.",
+        "city": "Sydney",
+        "country": "Australia",
+        "latitude": "-33.869380",
+        "longitude": "151.198740",
+        "officialWebsite": "https://www.sea.museum/en/visit",
+        "sourceNotes": "Museum identity, address, current operation, and the two ship associations were checked against the Australian National Maritime Museum on 2026-11-23. Original Warship Explorer summary. Individual vessel access can change for installation work, tides, heat, maintenance, or safety and should be confirmed on the day.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.sea.museum/en/visit",
+        "heroImageUrl": "/placeholder-site.svg"
+      },
+      "verifiedAddress": "2 Murray Street, Darling Harbour, Sydney NSW 2000, Australia",
+      "coordinateQA": {
+        "kind": "main museum building footprint",
+        "sourceRefs": ["anmm-visit", "anmm-coordinate"],
+        "result": "The point lies on the main museum building at the operator's published 2 Murray Street address, within the waterfront visitor precinct serving both Ships."
+      },
+      "shipSlugs": ["hmas-vampire", "hmas-onslow"],
+      "statusResearch": {
+        "caution": "OPEN reflects the operating MuseumSite. It is not a real-time promise that every vessel is boardable throughout the day."
+      },
+      "sourceRefs": ["anmm-visit", "anmm-coordinate", "vampire-official", "onslow-official"],
+      "uncertainties": []
+    }
+  ],
+  "ships": [
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hms-warrior-1860",
+        "slug": "hms-warrior-1860",
+        "name": "HMS Warrior",
+        "alternateNames": ["HMS Warrior 1860"],
+        "summary": "Launched in 1860, HMS Warrior is a restored original iron-hulled armoured frigate at Portsmouth, illustrating the Royal Navy's transition from wooden sailing warships to steam-powered iron construction.",
+        "type": "FRIGATE",
+        "typeLabel": "Armoured frigate",
+        "country": "United Kingdom",
+        "siteSlug": "portsmouth-historic-dockyard",
+        "launchedYear": 1860,
+        "officialWebsite": "https://historicdockyard.co.uk/attractions/hms-warrior/",
+        "sourceNotes": "Identity, type, launch year, preservation continuity, Portsmouth association, and current operation were checked against Portsmouth Historic Dockyard and Royal Navy Museums on 2026-11-23. Original Warship Explorer summary; check current routes before travel.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://historicdockyard.co.uk/attractions/hms-warrior/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Restored/reconstructed original",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["warrior-official", "warrior-preservation", "portsmouth-opening"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hms-m33",
+        "slug": "hms-m33",
+        "name": "HMS M.33",
+        "alternateNames": ["HMS M33"],
+        "summary": "HMS M.33 is a surviving 1915 Royal Navy monitor preserved at Portsmouth, built for shallow-water bombardment and deployed in the Gallipoli campaign.",
+        "type": "OTHER",
+        "typeLabel": "Monitor",
+        "country": "United Kingdom",
+        "siteSlug": "portsmouth-historic-dockyard",
+        "launchedYear": 1915,
+        "officialWebsite": "https://historicdockyard.co.uk/attractions/hms-m-33/",
+        "sourceNotes": "Identity, monitor type, 1915 construction, Gallipoli context, Portsmouth association, and current operation were checked against Portsmouth Historic Dockyard on 2026-11-23. Original Warship Explorer summary; ship routes and lift availability can change.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://historicdockyard.co.uk/attractions/hms-m-33/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["m33-official", "portsmouth-opening"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-mary-rose",
+        "slug": "mary-rose",
+        "name": "Mary Rose",
+        "summary": "Mary Rose is the conserved original surviving starboard hull of Henry VIII's Tudor warship, raised in 1982 and displayed with recovered objects in a purpose-built Portsmouth museum. Visitors view the remains from museum galleries rather than boarding an intact ship.",
+        "type": "SAILING_WARSHIP",
+        "typeLabel": "Tudor warship",
+        "country": "United Kingdom",
+        "siteSlug": "portsmouth-historic-dockyard",
+        "officialWebsite": "https://maryrose.org/visit/",
+        "sourceNotes": "Identity, original-vessel continuity, partial surviving hull, museum display, Portsmouth association, and current operation were checked against the Mary Rose Trust on 2026-11-23. Original Warship Explorer summary. This record represents preserved archaeological remains, not a boardable reconstructed ship.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://maryrose.org/visit/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PARTIALLY_PRESERVED",
+      "sourceRefs": ["mary-rose-visit", "mary-rose-conservation", "mary-rose-authenticity"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hms-cavalier",
+        "slug": "hms-cavalier",
+        "name": "HMS Cavalier",
+        "summary": "HMS Cavalier is a preserved 1944 CA-class destroyer at Chatham and the National Destroyer Memorial, representing Royal Navy destroyer service in the Second World War and postwar era.",
+        "type": "DESTROYER",
+        "typeLabel": "Destroyer",
+        "country": "United Kingdom",
+        "siteSlug": "historic-dockyard-chatham",
+        "shipClass": "CA class",
+        "launchedYear": 1944,
+        "officialWebsite": "https://thedockyard.co.uk/attractions/hms-cavalier/",
+        "sourceNotes": "Identity, CA-class type, 1944 launch, preservation, memorial role, Chatham association, and current seasonal closure were checked against Chatham Historic Dockyard Trust on 2026-11-23. Original Warship Explorer summary.",
+        "openStatus": "TEMPORARILY_CLOSED",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://thedockyard.co.uk/plan-your-visit/opening-times-directions/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["cavalier-official", "chatham-opening"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hms-ocelot",
+        "slug": "hms-ocelot",
+        "name": "HM Submarine Ocelot",
+        "alternateNames": ["HMS Ocelot"],
+        "summary": "HM Submarine Ocelot is a preserved Oberon-class submarine launched at Chatham in 1962, the last Royal Navy warship built at the dockyard.",
+        "type": "SUBMARINE",
+        "typeLabel": "Submarine",
+        "country": "United Kingdom",
+        "siteSlug": "historic-dockyard-chatham",
+        "shipClass": "Oberon class",
+        "launchedYear": 1962,
+        "officialWebsite": "https://thedockyard.co.uk/attractions/hm-submarine-ocelot/",
+        "sourceNotes": "Official name, identity, Oberon class, 1962 launch, preservation, Chatham association, ordinary timed-tour access, and current seasonal closure were checked against Chatham Historic Dockyard Trust on 2026-11-23. Original Warship Explorer summary. Current closure is independently sourced and not inferred from the site's ordinary operation.",
+        "openStatus": "TEMPORARILY_CLOSED",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://thedockyard.co.uk/plan-your-visit/opening-times-directions/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["ocelot-official", "chatham-opening"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hms-gannet-1878",
+        "slug": "hms-gannet-1878",
+        "name": "HMS Gannet",
+        "summary": "HMS Gannet is a restored original 1878 sail-and-steam sloop at Chatham, presented in an 1880s appearance while retaining a largely original hull.",
+        "type": "SAILING_WARSHIP",
+        "typeLabel": "Sail-and-steam sloop",
+        "country": "United Kingdom",
+        "siteSlug": "historic-dockyard-chatham",
+        "shipClass": "Osprey/Doterel class",
+        "launchedYear": 1878,
+        "officialWebsite": "https://thedockyard.co.uk/attractions/hms-gannet/",
+        "sourceNotes": "Identity, class, 1878 launch, preservation continuity, restoration extent, Chatham association, and current seasonal closure were checked against Chatham Historic Dockyard Trust on 2026-11-23. Original Warship Explorer summary; restored appearance is not represented as wholly original fabric.",
+        "openStatus": "TEMPORARILY_CLOSED",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://thedockyard.co.uk/plan-your-visit/opening-times-directions/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Restored/reconstructed original",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["gannet-official", "chatham-opening"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-uss-constitution",
+        "slug": "uss-constitution",
+        "name": "USS Constitution",
+        "alternateNames": ["Old Ironsides"],
+        "summary": "Launched in 1797, USS Constitution is a restored original sailing frigate and commissioned U.S. Navy ship preserved at Charlestown Navy Yard.",
+        "type": "SAILING_WARSHIP",
+        "typeLabel": "Sailing frigate",
+        "country": "United States",
+        "siteSlug": "charlestown-navy-yard",
+        "launchedYear": 1797,
+        "officialWebsite": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/",
+        "sourceNotes": "Identity, 1797 launch, commissioned status, documented major restoration, preservation continuity, Charlestown association, and current visitor operation were checked against the U.S. Navy and Naval History and Heritage Command on 2026-11-23. Original Warship Explorer summary; tours remain subject to Navy operational, security, weather, and holiday limits.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Restored/reconstructed original",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["constitution-visitor", "constitution-history", "charlestown-official"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-uss-cassin-young",
+        "slug": "uss-cassin-young",
+        "name": "USS Cassin Young",
+        "summary": "USS Cassin Young (DD-793) is an original preserved Fletcher-class destroyer that served in the Second World War and postwar U.S. Navy, now interpreted by the National Park Service at Charlestown Navy Yard.",
+        "type": "DESTROYER",
+        "typeLabel": "Destroyer",
+        "country": "United States",
+        "siteSlug": "charlestown-navy-yard",
+        "hullNumber": "DD-793",
+        "shipClass": "Fletcher class",
+        "launchedYear": 1943,
+        "officialWebsite": "https://www.nps.gov/bost/learn/historyculture/usscassinyoung.htm",
+        "sourceNotes": "Identity, DD-793, Fletcher class, 1943 construction and launch, preservation, Charlestown association, and current off-season closure were checked against the U.S. National Park Service on 2026-11-23. Original Warship Explorer summary. The ship is closed November 12 through May 28 and can also close for weather or tides in season.",
+        "openStatus": "TEMPORARILY_CLOSED",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.nps.gov/bost/planyourvisit/basicinfo.htm",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["cassin-young-official", "cassin-young-hours", "charlestown-official"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-js-akishio",
+        "slug": "js-akishio",
+        "name": "Akishio (SS-579)",
+        "alternateNames": ["JS Akishio", "Akishio"],
+        "summary": "Akishio (SS-579) is the preserved Yūshio-class submarine displayed beside JMSDF Kure Museum, where the actual vessel supports interpretation of Japanese submarine service.",
+        "type": "SUBMARINE",
+        "typeLabel": "Diesel-electric submarine",
+        "country": "Japan",
+        "siteSlug": "jmsdf-kure-museum",
+        "hullNumber": "SS-579",
+        "shipClass": "Yūshio class",
+        "launchedYear": 1985,
+        "officialWebsite": "https://www.mod.go.jp/msdf/kure/kure_museum/index.html",
+        "sourceNotes": "Identity, SS-579, Yūshio class, 1985 launch, 2004 retirement, preservation, museum association, and current visitor access were checked against Japanese government sources on 2026-11-23. Original Warship Explorer summary. Official English material uses Akishio SS-579 without an English service prefix; the requested JS Akishio form remains an alternate search name.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.mod.go.jp/j/press/exhibition/index.html",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["kure-official", "kure-notice", "akishio-government-english"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hmas-vampire",
+        "slug": "hmas-vampire",
+        "name": "HMAS Vampire (II)",
+        "alternateNames": ["HMAS Vampire"],
+        "summary": "HMAS Vampire (II) is a preserved Australian-built Daring-class destroyer launched in 1956 and displayed with the Australian National Maritime Museum's waterfront fleet in Sydney.",
+        "type": "DESTROYER",
+        "typeLabel": "Destroyer",
+        "country": "Australia",
+        "siteSlug": "australian-national-maritime-museum",
+        "hullNumber": "D11",
+        "shipClass": "Daring class",
+        "launchedYear": 1956,
+        "officialWebsite": "https://www.sea.museum/en/whats-on/our-fleet/hmas-vampire",
+        "sourceNotes": "Official name, identity, Daring class, D11, 1956 launch, preservation, museum association, and current open-daily listing were checked against the Australian National Maritime Museum on 2026-11-23. Original Warship Explorer summary. Same-day access can change for installation work, tides, heat, maintenance, or safety.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.sea.museum/en/whats-on/our-fleet/hmas-vampire",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["vampire-official", "anmm-visit"],
+      "uncertainties": []
+    },
+    {
+      "proposedRecord": {
+        "id": "catalog-ship-hmas-onslow",
+        "slug": "hmas-onslow",
+        "name": "HMAS Onslow",
+        "summary": "HMAS Onslow is a preserved Oberon-class submarine launched in 1968 and displayed with the Australian National Maritime Museum's waterfront fleet in Sydney.",
+        "type": "SUBMARINE",
+        "typeLabel": "Submarine",
+        "country": "Australia",
+        "siteSlug": "australian-national-maritime-museum",
+        "hullNumber": "60",
+        "shipClass": "Oberon class",
+        "launchedYear": 1968,
+        "officialWebsite": "https://www.sea.museum/en/whats-on/our-fleet/hmas-onslow",
+        "sourceNotes": "Identity, Oberon class, pennant 60, 1968 launch, preservation, museum association, and current open-daily listing were checked against the Australian National Maritime Museum on 2026-11-23. Original Warship Explorer summary. Same-day access can change for installation work, tides, heat, maintenance, or safety.",
+        "openStatus": "OPEN",
+        "statusUpdatedAt": "2026-11-23T12:00:00.000Z",
+        "statusSourceUrl": "https://www.sea.museum/en/whats-on/our-fleet/hmas-onslow",
+        "heroImageUrl": "/placeholder-ship.svg"
+      },
+      "authenticity": "Original preserved vessel",
+      "proposedPrismaPreservationStatus": "PRESERVED",
+      "sourceRefs": ["onslow-official", "anmm-visit"],
+      "uncertainties": []
+    }
+  ],
+  "validationExpectations": {
+    "shipCount": 11,
+    "newSiteCount": 4,
+    "reusedSiteSlugs": ["portsmouth-historic-dockyard"],
+    "shipSlugs": [
+      "hms-warrior-1860",
+      "hms-m33",
+      "mary-rose",
+      "hms-cavalier",
+      "hms-ocelot",
+      "hms-gannet-1878",
+      "uss-constitution",
+      "uss-cassin-young",
+      "js-akishio",
+      "hmas-vampire",
+      "hmas-onslow"
+    ],
+    "newSiteSlugs": [
+      "historic-dockyard-chatham",
+      "charlestown-navy-yard",
+      "jmsdf-kure-museum",
+      "australian-national-maritime-museum"
+    ],
+    "unknownStatusRecords": [],
+    "remoteWritesAuthorized": false
+  }
+}

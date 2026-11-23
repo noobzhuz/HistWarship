@@ -5,6 +5,7 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 
 import {
   getCanonicalDigest,
+  getCanonicalSiteDigest,
   type BasicCatalogShip,
   type BasicCatalogSite,
   type CatalogInsertionAdapter,
@@ -14,6 +15,10 @@ import {
 } from "./catalog-insertion";
 
 type CatalogClient = PrismaClient | Prisma.TransactionClient;
+
+export const CATALOG_INSERTION_TRANSACTION_OPTIONS = {
+  timeout: 30_000,
+} as const;
 
 const requiredText = (value: string | null, field: string, slug: string) => {
   if (!value) throw new Error(`Persisted ${slug} is missing required Basic field ${field}.`);
@@ -27,6 +32,7 @@ const canonicalSiteFromRow = (site: {
   summary: string;
   city: string | null;
   country: string;
+  address: string | null;
   latitude: Prisma.Decimal;
   longitude: Prisma.Decimal;
   officialWebsite: string | null;
@@ -42,6 +48,7 @@ const canonicalSiteFromRow = (site: {
   summary: site.summary,
   city: requiredText(site.city, "city", site.slug),
   country: site.country,
+  ...(site.address ? { address: site.address } : {}),
   latitude: site.latitude.toString(),
   longitude: site.longitude.toString(),
   officialWebsite: requiredText(site.officialWebsite, "officialWebsite", site.slug),
@@ -115,7 +122,7 @@ export const createPrismaCatalogInsertionAdapter = (
         slug: site.slug,
         name: site.name,
         canonicalDigest: targetSiteSlugs.has(site.slug)
-          ? getCanonicalDigest(canonicalSiteFromRow(site))
+          ? getCanonicalSiteDigest(canonicalSiteFromRow(site))
           : getCanonicalDigest(site),
       }));
       const shipSnapshots: CatalogRecordSnapshot[] = ships.map((ship) => ({
@@ -163,16 +170,48 @@ export const createPrismaCatalogInsertionAdapter = (
   return {
     ...rootAdapter,
     writePrivateSnapshot: async (state) => {
+      const [sites, ships, profileCount, postCount, commentCount, tagCount, proposalCount] = await Promise.all([
+        rootClient.museumSite.findMany({ orderBy: { slug: "asc" } }),
+        rootClient.ship.findMany({ orderBy: { slug: "asc" } }),
+        rootClient.userProfile.count(),
+        rootClient.post.count(),
+        rootClient.comment.count(),
+        rootClient.postTag.count(),
+        rootClient.editProposal.count(),
+      ]);
       const directory = path.join(".local", "catalog-snapshots");
       await mkdir(directory, { recursive: true });
       const filename = `${batch.key}-${new Date().toISOString().replaceAll(":", "-")}.json`;
       const relativePath = path.join(directory, filename);
-      await writeFile(relativePath, `${JSON.stringify(state, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
+      const snapshot = {
+        formatVersion: 1,
+        batch: batch.key,
+        expectedProjectRef: batch.expectedProjectRef,
+        capturedAt: new Date().toISOString(),
+        catalog: { sites, ships },
+        counts: {
+          sites: sites.length,
+          ships: ships.length,
+          profiles: profileCount,
+          posts: postCount,
+          comments: commentCount,
+          tags: tagCount,
+          proposals: proposalCount,
+        },
+        fingerprints: {
+          outOfScopeCatalog: state.catalogIsolationDigest,
+          community: state.communityIsolationDigest,
+        },
+      };
+      await writeFile(relativePath, `${JSON.stringify(snapshot, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
       return relativePath;
     },
-    transaction: async (work) => rootClient.$transaction(async (transactionClient) => {
-      const transactionAdapter = buildAdapter(transactionClient);
-      return work(transactionAdapter);
-    }),
+    transaction: async (work) => rootClient.$transaction(
+      async (transactionClient) => {
+        const transactionAdapter = buildAdapter(transactionClient);
+        return work(transactionAdapter);
+      },
+      CATALOG_INSERTION_TRANSACTION_OPTIONS,
+    ),
   };
 };
