@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-22",
+  "coordinatePolicy": "All proposed coordinates are preliminary MuseumSite centroids and require official-entrance or site-footprint QA before implementation.",
+  "candidates": [
+    {
+      "shipName": "USS Salem", "shipSlug": "uss-salem", "shipCountry": "United States", "shipType": "Heavy cruiser",
+      "museumSiteKey": "united-states-naval-shipbuilding-museum", "museumSiteName": "United States Naval Shipbuilding Museum", "city": "Quincy, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.uss-salem.org/visit/", "identityLocationSourceUrl": "https://www.uss-salem.org/visit/",
+      "coordinates": { "latitude": 42.2442, "longitude": -70.9692, "sourceUrl": "https://www.openstreetmap.org/search?query=United%20States%20Naval%20Shipbuilding%20Museum", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.uss-salem.org/visit/", "reviewedAt": "2026-11-19", "note": "Seasonal operation; date-specific access must be rechecked." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "USS Massachusetts (BB-59)", "shipSlug": "uss-massachusetts", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "battleship-cove", "museumSiteName": "Battleship Cove", "city": "Fall River, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.battleshipcove.org/", "identityLocationSourceUrl": "https://www.battleshipcove.org/ships/uss-massachusetts/",
+      "coordinates": { "latitude": 41.7066, "longitude": -71.1633, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20Cove", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.battleshipcove.org/hours-and-admission", "reviewedAt": "2026-11-19", "note": "Operating dates and vessel routes vary." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "USS Lionfish (SS-298)", "shipSlug": "uss-lionfish", "shipCountry": "United States", "shipType": "Submarine",
+      "museumSiteKey": "battleship-cove", "museumSiteName": "Battleship Cove", "city": "Fall River, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.battleshipcove.org/", "identityLocationSourceUrl": "https://www.battleshipcove.org/ships/uss-lionfish/",
+      "coordinates": { "latitude": 41.7066, "longitude": -71.1633, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20Cove", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.battleshipcove.org/hours-and-admission", "reviewedAt": "2026-11-19", "note": "Site evidence supports public operation; exact submarine route remains date-dependent." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "USS Joseph P. Kennedy Jr. (DD-850)", "shipSlug": "uss-joseph-p-kennedy-jr", "shipCountry": "United States", "shipType": "Destroyer",
+      "museumSiteKey": "battleship-cove", "museumSiteName": "Battleship Cove", "city": "Fall River, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.battleshipcove.org/", "identityLocationSourceUrl": "https://www.battleshipcove.org/ships/uss-joseph-p-kennedy-jr/",
+      "coordinates": { "latitude": 41.7066, "longitude": -71.1633, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20Cove", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.battleshipcove.org/hours-and-admission", "reviewedAt": "2026-11-19", "note": "Operating dates and vessel routes vary." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "HMS Belfast", "shipSlug": "hms-belfast", "shipCountry": "United Kingdom", "shipType": "Light cruiser",
+      "museumSiteKey": "hms-belfast-site", "museumSiteName": "HMS Belfast", "city": "London", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://www.iwm.org.uk/visits/hms-belfast", "identityLocationSourceUrl": "https://www.iwm.org.uk/visits/hms-belfast",
+      "coordinates": { "latitude": 51.5066, "longitude": -0.0816, "sourceUrl": "https://www.openstreetmap.org/search?query=HMS%20Belfast%20London", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://tickets.iwm.org.uk/category/58812?branches_branchID=2996", "reviewedAt": "2026-11-20", "note": "Routes and step-free access vary by date." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "HMS Victory", "shipSlug": "hms-victory", "shipCountry": "United Kingdom", "shipType": "Ship of the line",
+      "museumSiteKey": "portsmouth-historic-dockyard", "museumSiteName": "Portsmouth Historic Dockyard", "city": "Portsmouth", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://historicdockyard.co.uk/attractions/hms-victory/", "identityLocationSourceUrl": "https://historicdockyard.co.uk/attractions/hms-victory/",
+      "coordinates": { "latitude": 50.8019, "longitude": -1.1094, "sourceUrl": "https://www.openstreetmap.org/search?query=Portsmouth%20Historic%20Dockyard", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://historicdockyard.co.uk/plan-your-visit/opening-times/", "reviewedAt": "2026-11-20", "note": "Conservation work affects appearance and routes without implying closure." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "Mikasa", "shipSlug": "mikasa", "shipCountry": "Japan", "shipType": "Pre-dreadnought battleship",
+      "museumSiteKey": "mikasa-park", "museumSiteName": "Mikasa Park", "city": "Yokosuka", "siteCountry": "Japan",
+      "officialVisitorUrl": "https://www.kinenkan-mikasa.or.jp/en/", "identityLocationSourceUrl": "https://www.kinenkan-mikasa.or.jp/en/",
+      "coordinates": { "latitude": 35.2851, "longitude": 139.6744, "sourceUrl": "https://www.openstreetmap.org/search?query=Memorial%20Ship%20Mikasa", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.kinenkan-mikasa.or.jp/en/guide.html", "reviewedAt": "2026-11-20", "note": "Ship access is independent from partial park construction restrictions." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "Aurora", "shipSlug": "aurora", "shipCountry": "Russia", "shipType": "Protected cruiser",
+      "museumSiteKey": "aurora-museum-ship", "museumSiteName": "Aurora Museum Ship", "city": "Saint Petersburg", "siteCountry": "Russia",
+      "officialVisitorUrl": "https://navalmuseum.ru/filials/cruiser_aurora", "identityLocationSourceUrl": "https://navalmuseum.ru/filials/cruiser_aurora",
+      "coordinates": { "latitude": 59.9555, "longitude": 30.3378, "sourceUrl": "https://www.openstreetmap.org/search?query=Cruiser%20Aurora%20Saint%20Petersburg", "precision": "existing-canonical" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://navalmuseum.ru/filials/cruiser_aurora", "reviewedAt": "2026-11-20", "note": "Check current museum notices before travel." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+    {
+      "shipName": "HSwMS Småland", "shipSlug": "hswms-smaland", "shipCountry": "Sweden", "shipType": "Destroyer",
+      "museumSiteKey": "maritiman", "museumSiteName": "Maritiman", "city": "Gothenburg", "siteCountry": "Sweden",
+      "officialVisitorUrl": "https://www.maritiman.se/en/fleet/destroyer-smaland", "identityLocationSourceUrl": "https://www.maritiman.se/en/fleet/destroyer-smaland",
+      "coordinates": { "latitude": 57.7092, "longitude": 11.9596, "sourceUrl": "https://www.openstreetmap.org/search?query=Maritiman%20Gothenburg", "precision": "existing-canonical" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://www.maritiman.se/en/thank-you-a-wonderful-season", "reviewedAt": "2026-11-20", "note": "Regular public admission is announced to resume 2027-03-26; pre-booked activities are distinct." },
+      "catalogState": "existing", "contentTier": "Enriched", "priority": "Existing", "uncertainties": []
+    },
+
+    {
+      "shipName": "USS Constitution", "shipSlug": "uss-constitution", "shipCountry": "United States", "shipType": "Sailing frigate",
+      "museumSiteKey": "charlestown-navy-yard", "museumSiteName": "Charlestown Navy Yard", "city": "Boston, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/linkId/100000046752003/", "identityLocationSourceUrl": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+      "coordinates": { "latitude": 42.3721, "longitude": -71.0566, "sourceUrl": "https://www.openstreetmap.org/search?query=Charlestown%20Navy%20Yard", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/linkId/100000046752003/", "reviewedAt": "2026-11-22", "note": "Official hours and security requirements are date-dependent." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Cassin Young", "shipSlug": "uss-cassin-young", "shipCountry": "United States", "shipType": "Destroyer",
+      "museumSiteKey": "charlestown-navy-yard", "museumSiteName": "Charlestown Navy Yard", "city": "Boston, Massachusetts", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.nps.gov/bost/planyourvisit/basicinfo.htm", "identityLocationSourceUrl": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+      "coordinates": { "latitude": 42.3721, "longitude": -71.0566, "sourceUrl": "https://www.openstreetmap.org/search?query=Charlestown%20Navy%20Yard", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.nps.gov/bost/planyourvisit/basicinfo.htm", "reviewedAt": "2026-11-22", "note": "NPS identifies the ship and site; date-specific onboard access needs implementation-time confirmation." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current onboard access", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Nautilus", "shipSlug": "uss-nautilus", "shipCountry": "United States", "shipType": "Submarine",
+      "museumSiteKey": "submarine-force-museum", "museumSiteName": "Submarine Force Museum", "city": "Groton, Connecticut", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html", "identityLocationSourceUrl": "https://www.history.navy.mil/browse-by-topic/ships/submarines/uss-nautilus.html",
+      "coordinates": { "latitude": 41.3889, "longitude": -72.0876, "sourceUrl": "https://www.openstreetmap.org/search?query=Submarine%20Force%20Museum%20Groton", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html", "reviewedAt": "2026-11-22", "note": "Official museum hours; temporary vessel restrictions remain possible." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Midway", "shipSlug": "uss-midway", "shipCountry": "United States", "shipType": "Aircraft carrier",
+      "museumSiteKey": "uss-midway-museum", "museumSiteName": "USS Midway Museum", "city": "San Diego, California", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.midway.org/visit/know-before-you-go", "identityLocationSourceUrl": "https://www.midway.org/",
+      "coordinates": { "latitude": 32.7137, "longitude": -117.175, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Midway%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.midway.org/visit/know-before-you-go", "reviewedAt": "2026-11-22", "note": "Use current visitor guidance for hours and route limitations." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Iowa", "shipSlug": "uss-iowa", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "battleship-iowa-museum", "museumSiteName": "Battleship IOWA Museum", "city": "Los Angeles, California", "siteCountry": "United States",
+      "officialVisitorUrl": "https://pacificbattleship.com/visit/", "identityLocationSourceUrl": "https://pacificbattleship.com/battleshipussiowa",
+      "coordinates": { "latitude": 33.7423, "longitude": -118.2775, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20Iowa%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://pacificbattleship.com/visit/", "reviewedAt": "2026-11-22", "note": "Recheck daily access and event restrictions." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Missouri", "shipSlug": "uss-missouri", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "battleship-missouri-memorial", "museumSiteName": "Battleship Missouri Memorial", "city": "Pearl Harbor, Hawaii", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.ussmissouri.org/visit", "identityLocationSourceUrl": "https://ussmissouri.org/visit/directions",
+      "coordinates": { "latitude": 21.362, "longitude": -157.9534, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20Missouri%20Memorial", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.ussmissouri.org/visit", "reviewedAt": "2026-11-22", "note": "Pearl Harbor security and shuttle arrangements require current guidance." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Yorktown", "shipSlug": "uss-yorktown-cv-10", "shipCountry": "United States", "shipType": "Aircraft carrier",
+      "museumSiteKey": "patriots-point", "museumSiteName": "Patriots Point Naval & Maritime Museum", "city": "Mount Pleasant, South Carolina", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.patriotspoint.org/visit/hours-operation", "identityLocationSourceUrl": "https://www.patriotspoint.org/explore/uss-yorktown",
+      "coordinates": { "latitude": 32.7907, "longitude": -79.908, "sourceUrl": "https://www.openstreetmap.org/search?query=Patriots%20Point%20Naval%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.patriotspoint.org/visit/hours-operation", "reviewedAt": "2026-11-22", "note": "Site operation does not imply every route is available." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Laffey", "shipSlug": "uss-laffey-dd-724", "shipCountry": "United States", "shipType": "Destroyer",
+      "museumSiteKey": "patriots-point", "museumSiteName": "Patriots Point Naval & Maritime Museum", "city": "Mount Pleasant, South Carolina", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.patriotspoint.org/explore/uss-laffey", "identityLocationSourceUrl": "https://www.patriotspoint.org/explore/uss-laffey",
+      "coordinates": { "latitude": 32.7907, "longitude": -79.908, "sourceUrl": "https://www.openstreetmap.org/search?query=Patriots%20Point%20Naval%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://www.patriotspoint.org/sites/default/files/press-releases/LaffeyOkinawaPR26.pdf", "reviewedAt": "2026-11-22", "note": "Official 2026 notice says the ship is closed for maintenance; no reopening date assumed." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Reopening date", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS North Carolina", "shipSlug": "uss-north-carolina", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "battleship-north-carolina", "museumSiteName": "Battleship North Carolina", "city": "Wilmington, North Carolina", "siteCountry": "United States",
+      "officialVisitorUrl": "https://battleshipnc.com/visit/", "identityLocationSourceUrl": "https://battleshipnc.com/",
+      "coordinates": { "latitude": 34.2366, "longitude": -77.9543, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20North%20Carolina", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://battleshipnc.com/visit/", "reviewedAt": "2026-11-22", "note": "Check current admission and weather notices." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Alabama", "shipSlug": "uss-alabama", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "uss-alabama-battleship-memorial-park", "museumSiteName": "USS Alabama Battleship Memorial Park", "city": "Mobile, Alabama", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.ussalabama.com/", "identityLocationSourceUrl": "https://www.ussalabama.com/explore/uss-alabama/",
+      "coordinates": { "latitude": 30.6818, "longitude": -88.0147, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Alabama%20Battleship%20Memorial%20Park", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.ussalabama.com/", "reviewedAt": "2026-11-22", "note": "Weather and maintenance may affect routes." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Drum", "shipSlug": "uss-drum", "shipCountry": "United States", "shipType": "Submarine",
+      "museumSiteKey": "uss-alabama-battleship-memorial-park", "museumSiteName": "USS Alabama Battleship Memorial Park", "city": "Mobile, Alabama", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.ussalabama.com/explore/uss-drum/", "identityLocationSourceUrl": "https://www.ussalabama.com/explore/uss-drum/",
+      "coordinates": { "latitude": 30.6818, "longitude": -88.0147, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Alabama%20Battleship%20Memorial%20Park", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.ussalabama.com/explore/uss-drum/", "reviewedAt": "2026-11-22", "note": "Identity and site are official; confirm current onboard access separately." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current onboard access", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Wisconsin", "shipSlug": "uss-wisconsin", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "nauticus", "museumSiteName": "Nauticus", "city": "Norfolk, Virginia", "siteCountry": "United States",
+      "officialVisitorUrl": "https://nauticus.org/explore/battleship-exhibits/about-the-battleship/", "identityLocationSourceUrl": "https://nauticus.org/explore/battleship-exhibits/about-the-battleship/",
+      "coordinates": { "latitude": 36.8489, "longitude": -76.295, "sourceUrl": "https://www.openstreetmap.org/search?query=Nauticus%20Norfolk", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://nauticus.org/visit/", "reviewedAt": "2026-11-22", "note": "Ticket and route options vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS New Jersey", "shipSlug": "uss-new-jersey", "shipCountry": "United States", "shipType": "Battleship",
+      "museumSiteKey": "battleship-new-jersey-museum", "museumSiteName": "Battleship New Jersey Museum", "city": "Camden, New Jersey", "siteCountry": "United States",
+      "officialVisitorUrl": "https://battleshipnewjersey.org/visit/visitor-information/", "identityLocationSourceUrl": "https://battleshipnewjersey.org/",
+      "coordinates": { "latitude": 39.9395, "longitude": -75.1333, "sourceUrl": "https://www.openstreetmap.org/search?query=Battleship%20New%20Jersey%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://battleshipnewjersey.org/visit/visitor-information/", "reviewedAt": "2026-11-22", "note": "Use current tour calendar." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Hornet", "shipSlug": "uss-hornet-cv-12", "shipCountry": "United States", "shipType": "Aircraft carrier",
+      "museumSiteKey": "uss-hornet-sea-air-space-museum", "museumSiteName": "USS Hornet Sea, Air & Space Museum", "city": "Alameda, California", "siteCountry": "United States",
+      "officialVisitorUrl": "https://uss-hornet.org/visit/", "identityLocationSourceUrl": "https://uss-hornet.org/",
+      "coordinates": { "latitude": 37.7729, "longitude": -122.3029, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Hornet%20Museum%20Alameda", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://uss-hornet.org/visit/", "reviewedAt": "2026-11-22", "note": "Recheck museum calendar and event closures." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Lexington", "shipSlug": "uss-lexington-cv-16", "shipCountry": "United States", "shipType": "Aircraft carrier",
+      "museumSiteKey": "uss-lexington-museum", "museumSiteName": "USS Lexington Museum", "city": "Corpus Christi, Texas", "siteCountry": "United States",
+      "officialVisitorUrl": "https://usslexington.com/visit/", "identityLocationSourceUrl": "https://usslexington.com/",
+      "coordinates": { "latitude": 27.8149, "longitude": -97.3892, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Lexington%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://usslexington.com/visit/", "reviewedAt": "2026-11-22", "note": "Recheck weather and event notices." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Intrepid", "shipSlug": "uss-intrepid-cv-11", "shipCountry": "United States", "shipType": "Aircraft carrier",
+      "museumSiteKey": "intrepid-museum", "museumSiteName": "Intrepid Museum", "city": "New York, New York", "siteCountry": "United States",
+      "officialVisitorUrl": "https://intrepidmuseum.org/plan-your-visit", "identityLocationSourceUrl": "https://intrepidmuseum.org/exhibitions/permanent-exhibitions/aircraft-carrier-intrepid",
+      "coordinates": { "latitude": 40.7645, "longitude": -73.9995, "sourceUrl": "https://www.openstreetmap.org/search?query=Intrepid%20Museum%20New%20York", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://intrepidmuseum.org/plan-your-visit", "reviewedAt": "2026-11-22", "note": "Individual exhibits may have separate restrictions." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Growler", "shipSlug": "uss-growler-ssg-577", "shipCountry": "United States", "shipType": "Submarine",
+      "museumSiteKey": "intrepid-museum", "museumSiteName": "Intrepid Museum", "city": "New York, New York", "siteCountry": "United States",
+      "officialVisitorUrl": "https://intrepidmuseum.org/faqs", "identityLocationSourceUrl": "https://intrepidmuseum.org/exhibitions/temporary-exhibitions/view-from-deep-growler",
+      "coordinates": { "latitude": 40.7645, "longitude": -73.9995, "sourceUrl": "https://www.openstreetmap.org/search?query=Intrepid%20Museum%20New%20York", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://intrepidmuseum.org/faqs", "reviewedAt": "2026-11-22", "note": "Submarine entry has physical and operational restrictions; verify before travel." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+
+    {
+      "shipName": "HMS Warrior", "shipSlug": "hms-warrior-1860", "shipCountry": "United Kingdom", "shipType": "Armoured frigate",
+      "museumSiteKey": "portsmouth-historic-dockyard", "museumSiteName": "Portsmouth Historic Dockyard", "city": "Portsmouth", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://historicdockyard.co.uk/attractions/hms-warrior/", "identityLocationSourceUrl": "https://historicdockyard.co.uk/attractions/hms-warrior/",
+      "coordinates": { "latitude": 50.8019, "longitude": -1.1094, "sourceUrl": "https://www.openstreetmap.org/search?query=Portsmouth%20Historic%20Dockyard", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://historicdockyard.co.uk/buy-your-tickets/", "reviewedAt": "2026-11-22", "note": "Ticket products and attraction availability vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Confirm exact current ticket inclusion at implementation"]
+    },
+    {
+      "shipName": "HMS M.33", "shipSlug": "hms-m33", "shipCountry": "United Kingdom", "shipType": "Monitor",
+      "museumSiteKey": "portsmouth-historic-dockyard", "museumSiteName": "Portsmouth Historic Dockyard", "city": "Portsmouth", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://historicdockyard.co.uk/attractions/hms-m-33/", "identityLocationSourceUrl": "https://historicdockyard.co.uk/attractions/hms-m-33/",
+      "coordinates": { "latitude": 50.8019, "longitude": -1.1094, "sourceUrl": "https://www.openstreetmap.org/search?query=Portsmouth%20Historic%20Dockyard", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://historicdockyard.co.uk/buy-your-tickets/", "reviewedAt": "2026-11-22", "note": "Ticket products and attraction availability vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Confirm exact current ticket inclusion at implementation"]
+    },
+    {
+      "shipName": "HMS Alliance", "shipSlug": "hms-alliance", "shipCountry": "United Kingdom", "shipType": "Submarine",
+      "museumSiteKey": "royal-navy-submarine-museum", "museumSiteName": "Royal Navy Museums: Submarines", "city": "Gosport", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://www.royalnavymuseums.org.uk/visit-us/submarine-museum/hms-alliance", "identityLocationSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/submarine-museum/hms-alliance",
+      "coordinates": { "latitude": 50.7884, "longitude": -1.1197, "sourceUrl": "https://www.openstreetmap.org/search?query=Royal%20Navy%20Submarine%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.royalnavymuseums.org.uk/visit-us/submarine-museum/hms-alliance", "reviewedAt": "2026-11-22", "note": "Official page says open year-round; barriers may occur during conservation." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMS Caroline", "shipSlug": "hms-caroline", "shipCountry": "United Kingdom", "shipType": "Light cruiser",
+      "museumSiteKey": "hms-caroline-belfast", "museumSiteName": "Royal Navy Museums: HMS Caroline", "city": "Belfast", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://www.royalnavymuseums.org.uk/visit-us/hms-caroline", "identityLocationSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hms-caroline",
+      "coordinates": { "latitude": 54.6173, "longitude": -5.8981, "sourceUrl": "https://www.openstreetmap.org/search?query=HMS%20Caroline%20Belfast", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hms-caroline", "reviewedAt": "2026-11-22", "note": "Guided and free-flow arrangements vary seasonally." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMS Cavalier", "shipSlug": "hms-cavalier", "shipCountry": "United Kingdom", "shipType": "Destroyer",
+      "museumSiteKey": "historic-dockyard-chatham", "museumSiteName": "The Historic Dockyard Chatham", "city": "Chatham", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://thedockyard.co.uk/attractions/hms-cavalier/", "identityLocationSourceUrl": "https://thedockyard.co.uk/attractions/hms-cavalier/",
+      "coordinates": { "latitude": 51.3964, "longitude": 0.5277, "sourceUrl": "https://www.openstreetmap.org/search?query=Historic%20Dockyard%20Chatham", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://thedockyard.co.uk/plan-your-visit/", "reviewedAt": "2026-11-22", "note": "Current site season and vessel routes must be checked." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMS Ocelot", "shipSlug": "hms-ocelot", "shipCountry": "United Kingdom", "shipType": "Submarine",
+      "museumSiteKey": "historic-dockyard-chatham", "museumSiteName": "The Historic Dockyard Chatham", "city": "Chatham", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://thedockyard.co.uk/plan-your-visit/tours-and-talks/", "identityLocationSourceUrl": "https://thedockyard.co.uk/plan-your-visit/",
+      "coordinates": { "latitude": 51.3964, "longitude": 0.5277, "sourceUrl": "https://www.openstreetmap.org/search?query=Historic%20Dockyard%20Chatham", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://thedockyard.co.uk/plan-your-visit/tours-and-talks/", "reviewedAt": "2026-11-22", "note": "Site confirms the historic fleet; current submarine-tour availability needs date-specific confirmation." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current onboard tour status", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Maillé-Brézé", "shipSlug": "maille-breze", "shipCountry": "France", "shipType": "Destroyer escort",
+      "museumSiteKey": "maille-breze-nantes", "museumSiteName": "Maillé-Brézé Naval Museum", "city": "Nantes", "siteCountry": "France",
+      "officialVisitorUrl": "https://www.maillebreze.com/en", "identityLocationSourceUrl": "https://www.maillebreze.com/en",
+      "coordinates": { "latitude": 47.205, "longitude": -1.572, "sourceUrl": "https://www.openstreetmap.org/search?query=Maille%20Breze%20Nantes", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.maillebreze.com/en/c-plan-your-visit/opening-hours-8509", "reviewedAt": "2026-11-22", "note": "Visits are guided and schedules vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Preferred English type label", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Le Redoutable", "shipSlug": "le-redoutable-s611", "shipCountry": "France", "shipType": "Ballistic missile submarine",
+      "museumSiteKey": "cite-de-la-mer", "museumSiteName": "La Cité de la Mer", "city": "Cherbourg-en-Cotentin", "siteCountry": "France",
+      "officialVisitorUrl": "https://www.citedelamer.com/en/espaces/redoutable/", "identityLocationSourceUrl": "https://www.citedelamer.com/en/espaces/redoutable/",
+      "coordinates": { "latitude": 49.646, "longitude": -1.617, "sourceUrl": "https://www.openstreetmap.org/search?query=La%20Cite%20de%20la%20Mer%20Cherbourg", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.citedelamer.com/informations-pratiques/tarifs-horaires/", "reviewedAt": "2026-11-22", "note": "Official rules exclude children under five from the submarine route." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "U-995", "shipSlug": "u-995", "shipCountry": "Germany", "shipType": "Submarine",
+      "museumSiteKey": "laboe-naval-memorial", "museumSiteName": "Laboe Naval Memorial and Technical Museum U-995", "city": "Laboe", "siteCountry": "Germany",
+      "officialVisitorUrl": "https://deutscher-marinebund.de/marine-ehrenmal-u-995/preise-oeffnungszeiten/", "identityLocationSourceUrl": "https://deutscher-marinebund.de/marine-ehrenmal-u-995/technisches-museum-u-995/",
+      "coordinates": { "latitude": 54.4128, "longitude": 10.228, "sourceUrl": "https://www.openstreetmap.org/search?query=U-995%20Laboe", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://deutscher-marinebund.de/service/haeufige-fragen-faq/", "reviewedAt": "2026-11-22", "note": "Official FAQ says the museum is open daily; tower and upper deck are restricted." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Wilhelm Bauer", "shipSlug": "wilhelm-bauer-u-2540", "shipCountry": "Germany", "shipType": "Submarine",
+      "museumSiteKey": "wilhelm-bauer-museum", "museumSiteName": "Technikmuseum U-Boot Wilhelm Bauer", "city": "Bremerhaven", "siteCountry": "Germany",
+      "officialVisitorUrl": "https://uboot-wilhelm-bauer.de/en/start/", "identityLocationSourceUrl": "https://www.bremerhaven.de/en/tourism/museums-adventure-worlds/submarine-wilhelm-bauer.21815.html",
+      "coordinates": { "latitude": 53.5414, "longitude": 8.5778, "sourceUrl": "https://www.openstreetmap.org/search?query=U-Boot%20Wilhelm%20Bauer%20Bremerhaven", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://uboot-wilhelm-bauer.de/en/start/", "reviewedAt": "2026-11-22", "note": "Identity and visitor purpose are clear; a dated opening schedule was not captured." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current opening schedule", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "ORP Błyskawica", "shipSlug": "orp-blyskawica", "shipCountry": "Poland", "shipType": "Destroyer",
+      "museumSiteKey": "polish-naval-museum-gdynia", "museumSiteName": "Naval Museum in Gdynia", "city": "Gdynia", "siteCountry": "Poland",
+      "officialVisitorUrl": "https://muzeummw.pl/en/price-list-and-opening-hours/", "identityLocationSourceUrl": "https://muzeummw.pl/en/price-list-and-opening-hours/",
+      "coordinates": { "latitude": 54.5189, "longitude": 18.55, "sourceUrl": "https://www.openstreetmap.org/search?query=ORP%20Blyskawica%20Gdynia", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://muzeummw.pl/en/price-list-and-opening-hours/", "reviewedAt": "2026-11-22", "note": "Official source reports closure and modernization through the winter; city notice gives 2027-03-31." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Post-modernization access scope", "Reopening confirmation"]
+    },
+    {
+      "shipName": "Vasa", "shipSlug": "vasa", "shipCountry": "Sweden", "shipType": "17th-century warship",
+      "museumSiteKey": "vasa-museum", "museumSiteName": "Vasa Museum", "city": "Stockholm", "siteCountry": "Sweden",
+      "officialVisitorUrl": "https://www.vasamuseet.se/en/visit/before-you-visit", "identityLocationSourceUrl": "https://vasamuseet.org/visit/guided-tours",
+      "coordinates": { "latitude": 59.328, "longitude": 18.0915, "sourceUrl": "https://www.openstreetmap.org/search?query=Vasa%20Museum%20Stockholm", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.vasamuseet.se/en/visit/before-you-visit", "reviewedAt": "2026-11-22", "note": "The preserved ship is viewed within the museum; do not imply boarding." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Map ShipType to OTHER with precise typeLabel", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HSwMS Nordkaparen", "shipSlug": "hswms-nordkaparen", "shipCountry": "Sweden", "shipType": "Submarine",
+      "museumSiteKey": "maritiman", "museumSiteName": "Maritiman", "city": "Gothenburg", "siteCountry": "Sweden",
+      "officialVisitorUrl": "https://www.maritiman.se/en/fleet/submarine-nordkaparen", "identityLocationSourceUrl": "https://www.maritiman.se/en/fleet/submarine-nordkaparen",
+      "coordinates": { "latitude": 57.7092, "longitude": 11.9596, "sourceUrl": "https://www.openstreetmap.org/search?query=Maritiman%20Gothenburg", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://www.maritiman.se/en/thank-you-a-wonderful-season", "reviewedAt": "2026-11-22", "note": "Regular public admission is announced to resume 2027-03-26; pre-booked activities are distinct." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Confirm vessel-specific route on reopening"]
+    },
+    {
+      "shipName": "Georgios Averof", "shipSlug": "georgios-averof", "shipCountry": "Greece", "shipType": "Armoured cruiser",
+      "museumSiteKey": "hellenic-maritime-heritage-park", "museumSiteName": "Hellenic Maritime Heritage Park", "city": "Palaio Faliro", "siteCountry": "Greece",
+      "officialVisitorUrl": "https://averof.hellenicnavy.gr/en/information/useful-information/", "identityLocationSourceUrl": "https://averof.hellenicnavy.gr/en/contact/",
+      "coordinates": { "latitude": 37.934, "longitude": 23.6834, "sourceUrl": "https://www.openstreetmap.org/search?query=Georgios%20Averof%20Palaio%20Faliro", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://averof.hellenicnavy.gr/en/information/useful-information/", "reviewedAt": "2026-11-22", "note": "Official visitor guidance lists hours and active construction restrictions." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HDMS Peder Skram", "shipSlug": "hdms-peder-skram", "shipCountry": "Denmark", "shipType": "Frigate",
+      "museumSiteKey": "museum-ships-holmen", "museumSiteName": "Museum Ships at Holmen", "city": "Copenhagen", "siteCountry": "Denmark",
+      "officialVisitorUrl": "https://en.natmus.dk/museums-and-palaces/the-ships/", "identityLocationSourceUrl": "https://www.visitcopenhagen.com/copenhagen/planning/peder-skram-gdk410506",
+      "coordinates": { "latitude": 55.6868, "longitude": 12.6106, "sourceUrl": "https://www.openstreetmap.org/search?query=Peder%20Skram%20Holmen%20Copenhagen", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://en.natmus.dk/museums-and-palaces/the-ships/", "reviewedAt": "2026-11-22", "note": "National Museum confirms the collection; current opening dates need a fresh local-language check." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Current opening calendar", "Canonical site address", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HDMS Sælen", "shipSlug": "hdms-saelen", "shipCountry": "Denmark", "shipType": "Submarine",
+      "museumSiteKey": "museum-ships-holmen", "museumSiteName": "Museum Ships at Holmen", "city": "Copenhagen", "siteCountry": "Denmark",
+      "officialVisitorUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-submarine-saelen", "identityLocationSourceUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-submarine-saelen",
+      "coordinates": { "latitude": 55.6868, "longitude": 12.6106, "sourceUrl": "https://www.openstreetmap.org/search?query=Saelen%20Holmen%20Copenhagen", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-submarine-saelen", "reviewedAt": "2026-11-22", "note": "Official page identifies visitor access but its rendered address/status is inconsistent and needs review." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Current opening calendar", "Page address anomaly", "Coordinate entrance QA pending"]
+    },
+
+    {
+      "shipName": "JS Akishio", "shipSlug": "js-akishio", "shipCountry": "Japan", "shipType": "Submarine",
+      "museumSiteKey": "jmsdf-kure-museum", "museumSiteName": "JMSDF Kure Museum", "city": "Kure", "siteCountry": "Japan",
+      "officialVisitorUrl": "https://www.mlit.go.jp/tagengo-db/en/R2-01782.html", "identityLocationSourceUrl": "https://www.mlit.go.jp/kankocho/cruise/detail/041/documents/kanko.pdf",
+      "coordinates": { "latitude": 34.2412, "longitude": 132.5558, "sourceUrl": "https://www.openstreetmap.org/search?query=JMSDF%20Kure%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.mlit.go.jp/tagengo-db/en/R2-01782.html", "reviewedAt": "2026-11-22", "note": "Government sources establish the exhibit; current museum operating notice requires Japanese-language verification." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current opening status", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "ROCS Te Yang", "shipSlug": "rocs-te-yang", "shipCountry": "Taiwan", "shipType": "Destroyer",
+      "museumSiteKey": "te-yang-destroyer-museum", "museumSiteName": "Navy Destroyer Museum", "city": "Tainan", "siteCountry": "Taiwan",
+      "officialVisitorUrl": "https://historic.tainan.gov.tw/index.php?id=166&index=1&lang=en&option=module&task=pageinfo", "identityLocationSourceUrl": "https://historic.tainan.gov.tw/index.php?id=166&index=1&lang=en&option=module&task=pageinfo",
+      "coordinates": { "latitude": 22.9915, "longitude": 120.1598, "sourceUrl": "https://www.openstreetmap.org/search?query=Te%20Yang%20Destroyer%20Museum%20Tainan", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://historic.tainan.gov.tw/index.php?id=166&index=1&lang=en&option=module&task=pageinfo", "reviewedAt": "2026-11-22", "note": "Municipal page establishes public museum use but displayed event/pricing details are old; verify current operator notice." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Current hours and access", "Preferred country-label policy", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "ROKS Seoul", "shipSlug": "roks-seoul-ff-952", "shipCountry": "South Korea", "shipType": "Frigate",
+      "museumSiteKey": "seoul-battleship-park", "museumSiteName": "Seoul Battleship Park", "city": "Seoul", "siteCountry": "South Korea",
+      "officialVisitorUrl": "https://english.visitseoul.net/attractions/seoul-battleship-park/ENP023466", "identityLocationSourceUrl": "https://hangang.seoul.go.kr/www/contents/803.do?mid=527",
+      "coordinates": { "latitude": 37.5534, "longitude": 126.8937, "sourceUrl": "https://www.openstreetmap.org/search?query=Seoul%20Battleship%20Park", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://english.visitseoul.net/attractions/seoul-battleship-park/ENP023466", "reviewedAt": "2026-11-22", "note": "Official tourism page was updated in 2026; individual ship areas still need route confirmation." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Vessel-specific accessibility", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "INS Kursura", "shipSlug": "ins-kursura", "shipCountry": "India", "shipType": "Submarine",
+      "museumSiteKey": "ins-kursura-submarine-museum", "museumSiteName": "INS Kursura Submarine Museum", "city": "Visakhapatnam", "siteCountry": "India",
+      "officialVisitorUrl": "https://visakhapatnam.ap.gov.in/tourist-place/sub-marine-museum/", "identityLocationSourceUrl": "https://visakhapatnam.ap.gov.in/tourist-place/sub-marine-museum/",
+      "coordinates": { "latitude": 17.7173, "longitude": 83.3301, "sourceUrl": "https://www.openstreetmap.org/search?query=INS%20Kursura%20Submarine%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://visakhapatnam.ap.gov.in/tourist-place/sub-marine-museum/", "reviewedAt": "2026-11-22", "note": "District source establishes a public attraction but does not provide a sufficiently fresh operational notice." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave A", "uncertainties": ["Current hours and accessibility", "Canonical spelling Kursura/Kurusura", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "INS Khukri", "shipSlug": "ins-khukri-p49", "shipCountry": "India", "shipType": "Corvette",
+      "museumSiteKey": "ins-khukri-vessel-museum", "museumSiteName": "INS Khukri Vessel Museum", "city": "Diu", "siteCountry": "India",
+      "officialVisitorUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/", "identityLocationSourceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "coordinates": { "latitude": 20.7196, "longitude": 70.9874, "sourceUrl": "https://www.openstreetmap.org/search?query=INS%20Khukri%20Vessel%20Diu", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/", "reviewedAt": "2026-11-22", "note": "District page publishes visitor procedures; distinguish the vessel from the separate memorial." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Canonical venue name", "Vessel-versus-memorial coordinate", "Accessibility evidence"]
+    },
+    {
+      "shipName": "KRI Pasopati", "shipSlug": "kri-pasopati", "shipCountry": "Indonesia", "shipType": "Submarine",
+      "museumSiteKey": "surabaya-submarine-monument", "museumSiteName": "Submarine Monument", "city": "Surabaya", "siteCountry": "Indonesia",
+      "officialVisitorUrl": "https://www.indonesia.travel/id/en/destination/java/east-java/submarine-monument-surabaya", "identityLocationSourceUrl": "https://www.indonesia.travel/id/en/destination/java/east-java/submarine-monument-surabaya",
+      "coordinates": { "latitude": -7.2654, "longitude": 112.7502, "sourceUrl": "https://www.openstreetmap.org/search?query=Submarine%20Monument%20Surabaya", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.indonesia.travel/id/en/destination/java/east-java/submarine-monument-surabaya", "reviewedAt": "2026-11-22", "note": "National tourism source supports identity; current operator schedule is not established." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Current operator and access", "Accessibility guidance", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HTMS Maeklong", "shipSlug": "htms-maeklong", "shipCountry": "Thailand", "shipType": "Escort vessel",
+      "museumSiteKey": "chulachomklao-fort", "museumSiteName": "Chulachomklao Fort", "city": "Phra Samut Chedi, Samut Prakan", "siteCountry": "Thailand",
+      "officialVisitorUrl": null, "identityLocationSourceUrl": "https://en.wikipedia.org/wiki/HTMS_Maeklong",
+      "coordinates": { "latitude": 13.539, "longitude": 100.584, "sourceUrl": "https://www.openstreetmap.org/search?query=HTMS%20Maeklong%20Chulachomklao%20Fort", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": null, "reviewedAt": "2026-11-22", "note": "No current Royal Thai Navy visitor source was verified in this pass." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Authoritative identity and visitor source required", "Current access", "Coordinates"]
+    },
+    {
+      "shipName": "PLAN Anshan", "shipSlug": "plan-anshan", "shipCountry": "China", "shipType": "Destroyer",
+      "museumSiteKey": "qingdao-naval-museum", "museumSiteName": "Chinese Naval Museum", "city": "Qingdao", "siteCountry": "China",
+      "officialVisitorUrl": null, "identityLocationSourceUrl": "https://en.wikipedia.org/wiki/Chinese_destroyer_Anshan_(101)",
+      "coordinates": { "latitude": 36.0585, "longitude": 120.318, "sourceUrl": "https://www.openstreetmap.org/search?query=Chinese%20Naval%20Museum%20Qingdao", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": null, "reviewedAt": "2026-11-22", "note": "No adequate current official visitor source was verified." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Official source required", "Current access", "Canonical English naming", "Coordinates"]
+    },
+
+    {
+      "shipName": "HMAS Vampire", "shipSlug": "hmas-vampire", "shipCountry": "Australia", "shipType": "Destroyer",
+      "museumSiteKey": "australian-national-maritime-museum", "museumSiteName": "Australian National Maritime Museum", "city": "Sydney", "siteCountry": "Australia",
+      "officialVisitorUrl": "https://www.sea.museum/en/whats-on/our-fleet", "identityLocationSourceUrl": "https://www.sea.museum/en/whats-on/exhibitions/action-stations",
+      "coordinates": { "latitude": -33.8692, "longitude": 151.1984, "sourceUrl": "https://www.openstreetmap.org/search?query=Australian%20National%20Maritime%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.sea.museum/en/whats-on/our-fleet", "reviewedAt": "2026-11-22", "note": "Official fleet page warns vessels can close temporarily for maintenance or safety." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMAS Onslow", "shipSlug": "hmas-onslow", "shipCountry": "Australia", "shipType": "Submarine",
+      "museumSiteKey": "australian-national-maritime-museum", "museumSiteName": "Australian National Maritime Museum", "city": "Sydney", "siteCountry": "Australia",
+      "officialVisitorUrl": "https://www.sea.museum/en/whats-on/our-fleet", "identityLocationSourceUrl": "https://www.sea.museum/en/whats-on/exhibitions/action-stations",
+      "coordinates": { "latitude": -33.8692, "longitude": 151.1984, "sourceUrl": "https://www.openstreetmap.org/search?query=Australian%20National%20Maritime%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.sea.museum/en/whats-on/our-fleet", "reviewedAt": "2026-11-22", "note": "Official fleet page lists access but warns of temporary closures; confined-space limitations apply." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMAS Diamantina", "shipSlug": "hmas-diamantina", "shipCountry": "Australia", "shipType": "Frigate",
+      "museumSiteKey": "queensland-maritime-museum", "museumSiteName": "Queensland Maritime Museum", "city": "Brisbane", "siteCountry": "Australia",
+      "officialVisitorUrl": "https://queenslandmaritimemuseum.com.au/", "identityLocationSourceUrl": "https://en.wikipedia.org/wiki/HMAS_Diamantina_(K377)",
+      "coordinates": { "latitude": -27.4817, "longitude": 153.0269, "sourceUrl": "https://www.openstreetmap.org/search?query=Queensland%20Maritime%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://queenslandmaritimemuseum.com.au/", "reviewedAt": "2026-11-22", "note": "A current official vessel-access statement was not captured." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Primary identity page", "Current vessel access", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMAS Ovens", "shipSlug": "hmas-ovens", "shipCountry": "Australia", "shipType": "Submarine",
+      "museumSiteKey": "wa-maritime-museum", "museumSiteName": "WA Maritime Museum", "city": "Fremantle", "siteCountry": "Australia",
+      "officialVisitorUrl": "https://visit.museum.wa.gov.au/maritime", "identityLocationSourceUrl": "https://museum.wa.gov.au/museums/maritime/index/index.html",
+      "coordinates": { "latitude": -32.0548, "longitude": 115.739, "sourceUrl": "https://www.openstreetmap.org/search?query=WA%20Maritime%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://museum.wa.gov.au/museums/maritime/index/index.html", "reviewedAt": "2026-11-22", "note": "Official page currently states HMAS Ovens is temporarily closed." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Reopening date", "Coordinate entrance QA pending"]
+    },
+
+    {
+      "shipName": "Brazilian submarine Riachuelo (S-22)", "shipSlug": "riachuelo-s22", "shipCountry": "Brazil", "shipType": "Submarine",
+      "museumSiteKey": "espaco-cultural-da-marinha", "museumSiteName": "Espaço Cultural da Marinha", "city": "Rio de Janeiro", "siteCountry": "Brazil",
+      "officialVisitorUrl": "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha", "identityLocationSourceUrl": "https://www.marinha.mil.br/dphdm/node/233",
+      "coordinates": { "latitude": -22.897, "longitude": -43.173, "sourceUrl": "https://www.openstreetmap.org/search?query=Espaco%20Cultural%20da%20Marinha%20Rio", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha", "reviewedAt": "2026-11-22", "note": "Brazilian Navy lists the submarine museum as open; severe weather can close the site." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Portuguese editorial review", "Accessibility", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "ARA Presidente Sarmiento", "shipSlug": "ara-presidente-sarmiento", "shipCountry": "Argentina", "shipType": "Training ship",
+      "museumSiteKey": "presidente-sarmiento-museum-ship", "museumSiteName": "Buque Museo Fragata ARA Presidente Sarmiento", "city": "Buenos Aires", "siteCountry": "Argentina",
+      "officialVisitorUrl": "https://www.argentina.gob.ar/armada/museos/buque-presidente-sarmiento", "identityLocationSourceUrl": "https://www.argentina.gob.ar/armada/museos/buque-presidente-sarmiento",
+      "coordinates": { "latitude": -34.6087, "longitude": -58.3655, "sourceUrl": "https://www.openstreetmap.org/search?query=Fragata%20Sarmiento%20Buenos%20Aires", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.argentina.gob.ar/armada/museos/buque-presidente-sarmiento", "reviewedAt": "2026-11-22", "note": "Official naval page establishes identity; current opening status was not established." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Current public access", "Accessibility", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "BAP Abtao", "shipSlug": "bap-abtao", "shipCountry": "Peru", "shipType": "Submarine",
+      "museumSiteKey": "submarine-abtao-museum", "museumSiteName": "Museo de Sitio Naval Submarino Abtao", "city": "Callao", "siteCountry": "Peru",
+      "officialVisitorUrl": "https://museosubmarinoabtao.com/", "identityLocationSourceUrl": "https://museosubmarinoabtao.com/",
+      "coordinates": { "latitude": -12.0596, "longitude": -77.1506, "sourceUrl": "https://www.openstreetmap.org/search?query=Submarino%20Abtao%20Callao", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://museosubmarinoabtao.com/", "reviewedAt": "2026-11-22", "note": "Museum publishes current hours; governance and access details require independent review." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Accessibility", "Institutional-source cross-check", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Huáscar", "shipSlug": "huascar", "shipCountry": "Chile", "shipType": "Ironclad monitor",
+      "museumSiteKey": "huascar-historic-relic", "museumSiteName": "Huáscar Historic Relic", "city": "Talcahuano", "siteCountry": "Chile",
+      "officialVisitorUrl": "https://www.armada.cl/formularios-de-visitas/segunda-zona-naval/formulario-de-visitas-r-h-huascar", "identityLocationSourceUrl": "https://www.armada.cl/unidades-navales/superficie/reliquia-historica/rh-huascar",
+      "coordinates": { "latitude": -36.7057, "longitude": -73.1123, "sourceUrl": "https://www.openstreetmap.org/search?query=Monitor%20Huascar%20Talcahuano", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.armada.cl/formularios-de-visitas/segunda-zona-naval/formulario-de-visitas-r-h-huascar", "reviewedAt": "2026-11-22", "note": "Visits occur inside a naval base with booking, mobility, baggage, and photography restrictions." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Release-time booking verification", "Coordinate visitor-entry QA pending"]
+    },
+
+    {
+      "shipName": "SAS Assegaai", "shipSlug": "sas-assegaai", "shipCountry": "South Africa", "shipType": "Submarine",
+      "museumSiteKey": "sas-assegaai-submarine-museum", "museumSiteName": "SAS Assegaai Submarine Museum", "city": "Simon's Town", "siteCountry": "South Africa",
+      "officialVisitorUrl": "https://www.assegaai-submarine.co.za/", "identityLocationSourceUrl": "https://navalheritagetrust.co.za/sas-assegaai/",
+      "coordinates": { "latitude": -34.1928, "longitude": 18.4373, "sourceUrl": "https://www.openstreetmap.org/search?query=SAS%20Assegaai%20Submarine%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.assegaai-submarine.co.za/", "reviewedAt": "2026-11-22", "note": "Guided submarine tours operate; steep steps, hatches, and confined spaces are documented." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Wave B", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "INS Gal", "shipSlug": "ins-gal", "shipCountry": "Israel", "shipType": "Submarine",
+      "museumSiteKey": "clandestine-immigration-naval-museum", "museumSiteName": "Clandestine Immigration and Naval Museum", "city": "Haifa", "siteCountry": "Israel",
+      "officialVisitorUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en", "identityLocationSourceUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en",
+      "coordinates": { "latitude": 32.8301, "longitude": 34.9714, "sourceUrl": "https://www.openstreetmap.org/search?query=Clandestine%20Immigration%20Naval%20Museum%20Haifa", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en", "reviewedAt": "2026-11-22", "note": "Institutional page supports the exhibit and usual schedule; release-time operations require separate verification." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Deferred", "uncertainties": ["Current operations and travel conditions", "Official Ministry of Defense source", "Coordinate entrance QA pending"]
+    },
+
+    {
+      "shipName": "Mary Rose", "shipSlug": "mary-rose", "shipCountry": "United Kingdom", "shipType": "Historic sailing warship",
+      "museumSiteKey": "portsmouth-historic-dockyard", "museumSiteName": "Portsmouth Historic Dockyard", "city": "Portsmouth", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://maryrose.org/visit/", "identityLocationSourceUrl": "https://www.rmg.co.uk/stories/maritime-history/mary-rose",
+      "coordinates": { "latitude": 50.8019, "longitude": -1.1094, "sourceUrl": "https://maryrose.org/visit/directions-parking/", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://maryrose.org/visit/", "reviewedAt": "2026-11-22", "note": "The surviving original hull is displayed in a purpose-built museum; this is not a boardable intact ship." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Define visitor-facing terminology for partial surviving hull"]
+    },
+    {
+      "shipName": "HMS Trincomalee", "shipSlug": "hms-trincomalee", "shipCountry": "United Kingdom", "shipType": "Sailing frigate",
+      "museumSiteKey": "royal-navy-museums-hartlepool", "museumSiteName": "Royal Navy Museums: Hartlepool", "city": "Hartlepool", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee", "identityLocationSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+      "coordinates": { "latitude": 54.6904, "longitude": -1.2073, "sourceUrl": "https://www.openstreetmap.org/search?query=HMS%20Trincomalee%20Hartlepool", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee", "reviewedAt": "2026-11-22", "note": "Official museum page presents the restored original ship as a visitor attraction." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMS Unicorn", "shipSlug": "hms-unicorn-1824", "shipCountry": "United Kingdom", "shipType": "Sailing frigate",
+      "museumSiteKey": "hms-unicorn-dundee", "museumSiteName": "HMS Unicorn", "city": "Dundee", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://www.hmsunicorn.org.uk/", "identityLocationSourceUrl": "https://www.hmsunicorn.org.uk/on-board/history/",
+      "coordinates": { "latitude": 56.4606, "longitude": -2.9655, "sourceUrl": "https://www.openstreetmap.org/search?query=HMS%20Unicorn%20Dundee", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.hmsunicorn.org.uk/", "reviewedAt": "2026-11-22", "note": "The operator identifies the original 1824 ship and current museum experience." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "USS Constellation", "shipSlug": "uss-constellation-1854", "shipCountry": "United States", "shipType": "Sloop-of-war",
+      "museumSiteKey": "historic-ships-baltimore", "museumSiteName": "Historic Ships in Baltimore", "city": "Baltimore, Maryland", "siteCountry": "United States",
+      "officialVisitorUrl": "https://historicships.org/visit/tickets", "identityLocationSourceUrl": "https://historicships.org/explore",
+      "coordinates": { "latitude": 39.2853, "longitude": -76.6107, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20Constellation%20Baltimore", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://historicships.org/visit/tickets", "reviewedAt": "2026-11-22", "note": "Record explicitly as the 1854 sloop-of-war, not the 1797 frigate." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Canonical naming must prevent 1797/1854 identity confusion", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HMS Gannet", "shipSlug": "hms-gannet-1878", "shipCountry": "United Kingdom", "shipType": "Sloop-of-war",
+      "museumSiteKey": "historic-dockyard-chatham", "museumSiteName": "The Historic Dockyard Chatham", "city": "Chatham", "siteCountry": "United Kingdom",
+      "officialVisitorUrl": "https://thedockyard.co.uk/attractions/hms-gannet/", "identityLocationSourceUrl": "https://thedockyard.co.uk/attractions/hms-gannet/",
+      "coordinates": { "latitude": 51.3964, "longitude": 0.5277, "sourceUrl": "https://www.openstreetmap.org/search?query=Historic%20Dockyard%20Chatham", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://thedockyard.co.uk/attractions/hms-gannet/", "reviewedAt": "2026-11-22", "note": "Admission includes the restored original sail-and-steam warship." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": []
+    },
+    {
+      "shipName": "Jarramas", "shipSlug": "jarramas", "shipCountry": "Sweden", "shipType": "Training ship",
+      "museumSiteKey": "swedish-naval-museum-karlskrona", "museumSiteName": "Swedish Naval Museum", "city": "Karlskrona", "siteCountry": "Sweden",
+      "officialVisitorUrl": "https://www.marinmuseum.se/en/visit/the-museum-ships/jarramas", "identityLocationSourceUrl": "https://www.marinmuseum.se/en/about-the-naval-museum/about-the-museum",
+      "coordinates": { "latitude": 56.1629, "longitude": 15.5969, "sourceUrl": "https://www.openstreetmap.org/search?query=Marinmuseum%20Karlskrona", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships", "reviewedAt": "2026-11-22", "note": "The ship is part of the official museum fleet; onboard access is seasonal and event-dependent." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current onboard schedule", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Gorch Fock I", "shipSlug": "gorch-fock-i", "shipCountry": "Germany", "shipType": "Training ship",
+      "museumSiteKey": "gorch-fock-i-museum", "museumSiteName": "Gorch Fock I Museum Ship", "city": "Stralsund", "siteCountry": "Germany",
+      "officialVisitorUrl": "https://www.gorchfock1.de/", "identityLocationSourceUrl": "https://www.visit-mv.com/destinations/a-gorch-fock-1",
+      "coordinates": { "latitude": 54.3155, "longitude": 13.0975, "sourceUrl": "https://www.openstreetmap.org/search?query=Gorch%20Fock%20I%20Stralsund", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.gorchfock1.de/", "reviewedAt": "2026-11-22", "note": "Official tourism evidence establishes the original 1933 museum ship; current hours need verification." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current opening schedule", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "U.S. Brig Niagara", "shipSlug": "us-brig-niagara", "shipCountry": "United States", "shipType": "Sailing brig",
+      "museumSiteKey": "erie-maritime-museum", "museumSiteName": "Erie Maritime Museum", "city": "Erie, Pennsylvania", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.eriemaritimemuseum.org/", "identityLocationSourceUrl": "https://www.eriemaritimemuseum.org/research-topics/us-brig-niagara",
+      "coordinates": { "latitude": 42.1367, "longitude": -80.0912, "sourceUrl": "https://www.openstreetmap.org/search?query=Erie%20Maritime%20Museum", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.eriemaritimemuseum.org/blog/journey-of-the-us-brig-niagara", "reviewedAt": "2026-11-22", "note": "The current vessel returned from major repairs in 2026; visitor access needs a current museum notice." },
+      "catalogState": "excluded", "contentTier": "Not publishable", "priority": "Excluded", "uncertainties": ["Present vessel is primarily reconstruction with some original non-structural timber", "Current access", "Coordinate entrance QA pending"],
+      "exclusionReason": "Product review concluded that the present vessel is predominantly a modern reconstruction with insufficient original-vessel continuity for the PRD collection policy. Research evidence is retained, but no Ship or MuseumSite record is authorized solely for this candidate."
+    },
+    {
+      "shipName": "USS LST-325", "shipSlug": "uss-lst-325", "shipCountry": "United States", "shipType": "Amphibious landing ship",
+      "museumSiteKey": "uss-lst-ship-memorial", "museumSiteName": "USS LST Ship Memorial", "city": "Evansville, Indiana", "siteCountry": "United States",
+      "officialVisitorUrl": "https://lstmemorial.org/", "identityLocationSourceUrl": "https://lstmemorial.org/",
+      "coordinates": { "latitude": 37.9673, "longitude": -87.5745, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20LST-325%20Evansville", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://lstmemorial.org/", "reviewedAt": "2026-11-22", "note": "Seasonal schedule and cruises can move the vessel away from its home berth." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Coordinate home-berth QA pending"]
+    },
+    {
+      "shipName": "USS LST-393", "shipSlug": "uss-lst-393", "shipCountry": "United States", "shipType": "Amphibious landing ship",
+      "museumSiteKey": "uss-lst-393-veterans-museum", "museumSiteName": "USS LST 393 Veterans Museum", "city": "Muskegon, Michigan", "siteCountry": "United States",
+      "officialVisitorUrl": "https://www.lst393.org/visit-us/tours.html", "identityLocationSourceUrl": "https://www.lst393.org/visit-us/tours.html",
+      "coordinates": { "latitude": 43.2193, "longitude": -86.2539, "sourceUrl": "https://www.openstreetmap.org/search?query=USS%20LST%20393%20Muskegon", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://www.lst393.org/visit-us/tours.html", "reviewedAt": "2026-11-22", "note": "The published 2026 public season ended in September; no off-season access assumed." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Next public season", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HNLMS Abraham Crijnssen", "shipSlug": "hnlms-abraham-crijnssen", "shipCountry": "Netherlands", "shipType": "Minesweeper",
+      "museumSiteKey": "dutch-navy-museum", "museumSiteName": "Dutch Navy Museum", "city": "Den Helder", "siteCountry": "Netherlands",
+      "officialVisitorUrl": "https://www.marinemuseum.nl/en/ships/", "identityLocationSourceUrl": "https://www.marinemuseum.nl/en/ships/",
+      "coordinates": { "latitude": 52.9644, "longitude": 4.7707, "sourceUrl": "https://www.openstreetmap.org/search?query=Marinemuseum%20Den%20Helder", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.marinemuseum.nl/en/ships/", "reviewedAt": "2026-11-22", "note": "Official fleet page confirms preservation; verify current onboard access separately." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current onboard access", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "HDMS Sehested", "shipSlug": "hdms-sehested", "shipCountry": "Denmark", "shipType": "Missile boat",
+      "museumSiteKey": "museum-ships-holmen", "museumSiteName": "Museum Ships at Holmen", "city": "Copenhagen", "siteCountry": "Denmark",
+      "officialVisitorUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-torpedo-boat-sehested", "identityLocationSourceUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-torpedo-boat-sehested",
+      "coordinates": { "latitude": 55.6868, "longitude": 12.6106, "sourceUrl": "https://www.openstreetmap.org/search?query=Sehested%20Holmen%20Copenhagen", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://nationalmuseetsskibe.dk/en/experiences/the-torpedo-boat-sehested", "reviewedAt": "2026-11-22", "note": "Official collection page confirms the preserved vessel; rendered address/status data needs local review." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current opening calendar", "Page address anomaly"]
+    },
+    {
+      "shipName": "INS Mivtach", "shipSlug": "ins-mivtach", "shipCountry": "Israel", "shipType": "Missile boat",
+      "museumSiteKey": "clandestine-immigration-naval-museum", "museumSiteName": "Clandestine Immigration and Naval Museum", "city": "Haifa", "siteCountry": "Israel",
+      "officialVisitorUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en", "identityLocationSourceUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en",
+      "coordinates": { "latitude": 32.8301, "longitude": 34.9714, "sourceUrl": "https://www.openstreetmap.org/search?query=Clandestine%20Immigration%20Naval%20Museum%20Haifa", "precision": "existing-site-preliminary-association" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en", "reviewedAt": "2026-11-22", "note": "Institutional page confirms the naval exhibit; release-time operation requires separate verification." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Confirm vessel meets product threshold for larger missile boats", "Current operations and travel conditions"]
+    },
+    {
+      "shipName": "HMCS Sackville", "shipSlug": "hmcs-sackville", "shipCountry": "Canada", "shipType": "Corvette",
+      "museumSiteKey": "hmcs-sackville-halifax", "museumSiteName": "HMCS Sackville at Sackville Landing", "city": "Halifax, Nova Scotia", "siteCountry": "Canada",
+      "officialVisitorUrl": "https://www.cnmt.ca/visit-the-ship", "identityLocationSourceUrl": "https://www.cnmt.ca/visit-the-ship",
+      "coordinates": { "latitude": 44.6485, "longitude": -63.5711, "sourceUrl": "https://www.openstreetmap.org/search?query=HMCS%20Sackville%20Halifax", "precision": "preliminary-seasonal-berth" },
+      "currentAccess": { "status": "TEMPORARILY_CLOSED", "evidenceUrl": "https://www.cnmt.ca/visit-the-ship", "reviewedAt": "2026-11-22", "note": "The official public season is summer; the ship normally moves to the naval dockyard in winter." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Seasonal marker policy", "Next opening date", "Winter berth is not the visitor location"]
+    },
+    {
+      "shipName": "HMAS Castlemaine", "shipSlug": "hmas-castlemaine", "shipCountry": "Australia", "shipType": "Corvette",
+      "museumSiteKey": "hmas-castlemaine-museum", "museumSiteName": "HMAS Castlemaine Museum Ship", "city": "Williamstown, Victoria", "siteCountry": "Australia",
+      "officialVisitorUrl": "https://hmascastlemaine.org.au/", "identityLocationSourceUrl": "https://hmascastlemaine.org.au/",
+      "coordinates": { "latitude": -37.8612, "longitude": 144.9055, "sourceUrl": "https://www.openstreetmap.org/search?query=HMAS%20Castlemaine%20Williamstown", "precision": "preliminary-site-centroid" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://hmascastlemaine.org.au/", "reviewedAt": "2026-11-22", "note": "Operator presents the preserved original vessel as a public museum; verify exact opening days before implementation." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Opening-day freshness", "Coordinate entrance QA pending"]
+    }
+  ],
+  "authenticityReview": {
+    "scope": "Every candidate is classified as an authentic original by default unless listed in an override. Ordinary conservation does not by itself turn an original into a reconstruction.",
+    "defaultClassification": "Original preserved vessel",
+    "classificationOverrides": {
+      "uss-constitution": "Restored/reconstructed original",
+      "hms-victory": "Restored/reconstructed original",
+      "mikasa": "Restored/reconstructed original",
+      "aurora": "Restored/reconstructed original",
+      "hms-warrior-1860": "Restored/reconstructed original",
+      "vasa": "Restored/reconstructed original",
+      "huascar": "Restored/reconstructed original",
+      "hms-trincomalee": "Restored/reconstructed original",
+      "uss-constellation-1854": "Restored/reconstructed original",
+      "hms-gannet-1878": "Restored/reconstructed original",
+      "gorch-fock-i": "Restored/reconstructed original",
+      "hnlms-abraham-crijnssen": "Restored/reconstructed original",
+      "hmas-castlemaine": "Restored/reconstructed original",
+      "us-brig-niagara": "Modern replica"
+    }
+  },
+  "excludedScopeEntries": [
+    {
+      "name": "U.S. Brig Niagara", "location": "Erie, Pennsylvania, United States", "classification": "Modern replica",
+      "sourceUrl": "https://www.eriemaritimemuseum.org/research-topics/us-brig-niagara", "reason": "The present vessel is predominantly a modern reconstruction with insufficient original-vessel continuity for the collection policy. Its candidate record and original research evidence are retained, but it is excluded from publication."
+    },
+    {
+      "name": "Golden Hinde", "location": "London, United Kingdom", "classification": "Modern replica",
+      "sourceUrl": "https://www.goldenhinde.co.uk/", "reason": "A modern reconstruction without original-vessel preservation continuity; excluded under the clarified sailing-warship rule."
+    },
+    {
+      "name": "Hermione", "location": "Rochefort, France", "classification": "Modern replica",
+      "sourceUrl": "https://fregate-hermione.com/", "reason": "A newly constructed replica of the eighteenth-century frigate, not the surviving original vessel."
+    },
+    {
+      "name": "Götheborg of Sweden", "location": "Gothenburg, Sweden", "classification": "Modern replica",
+      "sourceUrl": "https://www.gotheborg.se/", "reason": "A modern reconstruction of the lost East Indiaman and also based on a civilian merchant vessel."
+    },
+    {
+      "name": "HMB Endeavour replica", "location": "Sydney, Australia", "classification": "Modern replica",
+      "sourceUrl": "https://www.sea.museum/en/whats-on/our-fleet", "reason": "The museum explicitly identifies it as a replica; the original vessel does not survive in this exhibit."
+    },
+    {
+      "name": "Duyfken replica", "location": "Sydney, Australia", "classification": "Modern replica",
+      "sourceUrl": "https://www.sea.museum/en/whats-on/our-fleet", "reason": "The museum explicitly identifies it as a replica, and the represented vessel was civilian rather than naval."
+    },
+    {
+      "name": "Surprise (ex-HMS Rose replica)", "location": "San Diego, United States", "classification": "Modern replica",
+      "sourceUrl": "https://sdmaritime.org/visit/the-ships/surprise/", "reason": "A twentieth-century replica/reproduction without continuity from the historical HMS Rose."
+    }
+  ]
+}

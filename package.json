@@ -15,6 +15,8 @@
     "test:integration": "tsx --tsconfig tests/tsconfig.json --test tests/community-integration/index.test.ts",
     "test:images": "tsx --tsconfig tests/tsconfig.json --test tests/image-attributions/index.test.ts",
     "test:seed-content": "tsx --tsconfig tests/tsconfig.json --test tests/seed-content/index.test.ts",
+    "test:catalog-expansion": "tsx --tsconfig tests/tsconfig.json --test tests/catalog-expansion/index.test.ts",
+    "catalog:insert:dry-run": "tsx prisma/catalog-insertion-dry-run.ts",
     "db:update:step-8-3-1": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts",
     "db:update:step-8-3-2": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-2",
     "db:update:step-8-3-3": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-3",

@@ -28,9 +28,9 @@ export type SeedShip = {
   id: string;
   slug: string;
   name: string;
-  className: string;
+  className?: string;
   type: string;
-  launched: number;
+  launched?: number;
   country: string;
   siteSlug: string;
   summary: string;

@@ -1,0 +1,324 @@
+import { createHash } from "node:crypto";
+
+import type { OpenStatus, ShipType } from "@prisma/client";
+
+export type BasicCatalogSite = {
+  id: string;
+  slug: string;
+  name: string;
+  summary: string;
+  city: string;
+  country: string;
+  latitude: string;
+  longitude: string;
+  officialWebsite: string;
+  sourceNotes: string;
+  openStatus: OpenStatus;
+  statusUpdatedAt?: Date;
+  statusSourceUrl?: string;
+  heroImageUrl: "/placeholder-site.svg";
+};
+
+export type BasicCatalogShip = {
+  id: string;
+  slug: string;
+  name: string;
+  summary: string;
+  type: ShipType;
+  typeLabel: string;
+  country: string;
+  siteSlug: string;
+  officialWebsite: string;
+  sourceNotes: string;
+  openStatus: OpenStatus;
+  statusUpdatedAt?: Date;
+  statusSourceUrl?: string;
+  heroImageUrl: "/placeholder-ship.svg";
+  alternateNames?: string[];
+  hullNumber?: string;
+  shipClass?: string;
+  launchedYear?: number;
+};
+
+export type CatalogInsertionBatch = {
+  key: string;
+  expectedProjectRef: string;
+  reusedSiteSlugs: string[];
+  sites: BasicCatalogSite[];
+  ships: BasicCatalogShip[];
+};
+
+export type CatalogRecordSnapshot = {
+  id: string;
+  slug: string;
+  name: string;
+  canonicalDigest: string;
+  siteSlug?: string;
+};
+
+export type CatalogState = {
+  sites: CatalogRecordSnapshot[];
+  ships: CatalogRecordSnapshot[];
+  catalogIsolationDigest: string;
+  communityIsolationDigest: string;
+};
+
+export type CatalogInsertionPlan = {
+  siteInserts: BasicCatalogSite[];
+  shipInserts: BasicCatalogShip[];
+  reusedSiteSlugs: string[];
+  skippedSiteSlugs: string[];
+  skippedShipSlugs: string[];
+  writeCount: number;
+};
+
+export type ApprovedBatchScope = {
+  expectedProjectRef: string;
+  newSiteSlugs: readonly string[];
+  reusedSiteSlugs: readonly string[];
+  shipSlugs: readonly string[];
+};
+
+export const approvedCatalogInsertionScopes: Record<string, ApprovedBatchScope> = {
+  "phase-2a-infrastructure-fixture": {
+    expectedProjectRef: "local-fixture",
+    newSiteSlugs: ["phase-2a-fixture-harbor"],
+    reusedSiteSlugs: [],
+    shipSlugs: ["phase-2a-fixture-destroyer", "phase-2a-fixture-submarine"],
+  },
+  "phase-2a-existing-site-fixture": {
+    expectedProjectRef: "local-fixture",
+    newSiteSlugs: [],
+    reusedSiteSlugs: ["phase-2a-existing-fixture-site"],
+    shipSlugs: ["phase-2a-reused-site-ship"],
+  },
+};
+
+const stableValue = (value: unknown): unknown => {
+  if (value instanceof Date) return value.toISOString();
+  if (Array.isArray(value)) return value.map(stableValue);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value)
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([key, item]) => [key, stableValue(item)]),
+    );
+  }
+  return value;
+};
+
+export const getCanonicalDigest = (value: unknown) =>
+  createHash("sha256").update(JSON.stringify(stableValue(value))).digest("hex");
+
+export const getCatalogSiteId = (slug: string) => `catalog-site-${slug}`;
+export const getCatalogShipId = (slug: string) => `catalog-ship-${slug}`;
+
+const assertUnique = (values: string[], label: string) => {
+  const duplicate = values.find((value, index) => values.indexOf(value) !== index);
+  if (duplicate) throw new Error(`Duplicate ${label}: ${duplicate}`);
+};
+
+const assertExactScope = (actual: string[], expected: readonly string[], label: string) => {
+  const sortedActual = [...actual].sort();
+  const sortedExpected = [...expected].sort();
+  if (JSON.stringify(sortedActual) !== JSON.stringify(sortedExpected)) {
+    throw new Error(`${label} does not match the approved batch allowlist.`);
+  }
+};
+
+const assertStatusEvidence = (record: BasicCatalogSite | BasicCatalogShip) => {
+  if (record.openStatus !== "UNKNOWN" && (!record.statusUpdatedAt || !record.statusSourceUrl)) {
+    throw new Error(`${record.slug} has a non-UNKNOWN status without dated source evidence.`);
+  }
+};
+
+const assertHttpsUrl = (value: string, label: string) => {
+  const url = new URL(value);
+  if (url.protocol !== "https:") throw new Error(`${label} must use HTTPS.`);
+};
+
+const assertBasicText = (record: BasicCatalogSite | BasicCatalogShip) => {
+  for (const [field, value] of [
+    ["name", record.name],
+    ["summary", record.summary],
+    ["country", record.country],
+    ["sourceNotes", record.sourceNotes],
+  ]) {
+    if (!value.trim()) throw new Error(`${record.slug} is missing Basic field ${field}.`);
+  }
+  assertHttpsUrl(record.officialWebsite, `${record.slug} officialWebsite`);
+  if (record.statusSourceUrl) assertHttpsUrl(record.statusSourceUrl, `${record.slug} statusSourceUrl`);
+};
+
+const assertCoordinates = (site: BasicCatalogSite) => {
+  const latitude = Number(site.latitude);
+  const longitude = Number(site.longitude);
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+    throw new Error(`${site.slug} has an invalid latitude.`);
+  }
+  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    throw new Error(`${site.slug} has an invalid longitude.`);
+  }
+};
+
+export const validateCatalogInsertionBatch = (batch: CatalogInsertionBatch) => {
+  const scope = approvedCatalogInsertionScopes[batch.key];
+  if (!scope) throw new Error(`Catalog batch is not approved: ${batch.key}`);
+  if (batch.expectedProjectRef !== scope.expectedProjectRef) {
+    throw new Error(`Catalog batch project identity does not match its approved scope.`);
+  }
+
+  assertExactScope(batch.sites.map((site) => site.slug), scope.newSiteSlugs, "New MuseumSite scope");
+  assertExactScope(batch.reusedSiteSlugs, scope.reusedSiteSlugs, "Reused MuseumSite scope");
+  assertExactScope(batch.ships.map((ship) => ship.slug), scope.shipSlugs, "Ship scope");
+  assertUnique(batch.sites.map((site) => site.slug), "MuseumSite slug");
+  assertUnique(batch.sites.map((site) => site.id), "MuseumSite ID");
+  assertUnique(batch.sites.map((site) => site.name.toLocaleLowerCase("en")), "MuseumSite name");
+  assertUnique(batch.ships.map((ship) => ship.slug), "Ship slug");
+  assertUnique(batch.ships.map((ship) => ship.id), "Ship ID");
+  assertUnique(batch.ships.map((ship) => ship.name.toLocaleLowerCase("en")), "Ship name");
+  assertUnique(
+    batch.ships.map((ship) => `${ship.country.toLocaleLowerCase("en")}|${ship.name.toLocaleLowerCase("en")}|${ship.hullNumber?.toLocaleLowerCase("en") ?? ""}`),
+    "Ship identity",
+  );
+  const newSiteSlugs = new Set(batch.sites.map((site) => site.slug));
+  if (batch.reusedSiteSlugs.some((slug) => newSiteSlugs.has(slug))) {
+    throw new Error("A MuseumSite cannot be both inserted and reused in one batch.");
+  }
+  assertUnique([...batch.sites.map((site) => site.id), ...batch.ships.map((ship) => ship.id)], "catalog ID");
+
+  const siteSlugs = new Set([...batch.sites.map((site) => site.slug), ...batch.reusedSiteSlugs]);
+  for (const site of batch.sites) {
+    if (site.id !== getCatalogSiteId(site.slug)) throw new Error(`${site.slug} has a non-deterministic ID.`);
+    if (site.heroImageUrl !== "/placeholder-site.svg") throw new Error(`${site.slug} must use the Basic site placeholder.`);
+    assertCoordinates(site);
+    assertBasicText(site);
+    assertStatusEvidence(site);
+  }
+  for (const ship of batch.ships) {
+    if (ship.id !== getCatalogShipId(ship.slug)) throw new Error(`${ship.slug} has a non-deterministic ID.`);
+    if (!siteSlugs.has(ship.siteSlug)) throw new Error(`${ship.slug} references an unapproved MuseumSite.`);
+    if (ship.heroImageUrl !== "/placeholder-ship.svg") throw new Error(`${ship.slug} must use the Basic ship placeholder.`);
+    assertBasicText(ship);
+    assertStatusEvidence(ship);
+  }
+};
+
+const findCollision = (
+  existing: CatalogRecordSnapshot[],
+  input: BasicCatalogSite | BasicCatalogShip,
+) => existing.find((record) =>
+  record.slug === input.slug
+  || record.id === input.id
+  || record.name.toLocaleLowerCase("en") === input.name.toLocaleLowerCase("en"));
+
+export const planCatalogInsertion = (batch: CatalogInsertionBatch, state: CatalogState): CatalogInsertionPlan => {
+  validateCatalogInsertionBatch(batch);
+  const existingSitesBySlug = new Map(state.sites.map((site) => [site.slug, site]));
+  const reusedSiteSlugs = batch.reusedSiteSlugs.filter((slug) => {
+    if (!existingSitesBySlug.has(slug)) throw new Error(`Approved reused MuseumSite does not exist: ${slug}`);
+    return true;
+  });
+  const skippedSiteSlugs: string[] = [];
+  const skippedShipSlugs: string[] = [];
+  const siteInserts = batch.sites.filter((site) => {
+    const digest = getCanonicalDigest(site);
+    const collision = findCollision(state.sites, site);
+    if (!collision) return true;
+    if (collision.slug === site.slug && collision.id === site.id && collision.canonicalDigest === digest) {
+      skippedSiteSlugs.push(site.slug);
+      return false;
+    }
+    throw new Error(`MuseumSite identity collision: ${site.slug}`);
+  });
+  const shipInserts = batch.ships.filter((ship) => {
+    const digest = getCanonicalDigest(ship);
+    const collision = findCollision(state.ships, ship);
+    if (!collision) return true;
+    if (
+      collision.slug === ship.slug
+      && collision.id === ship.id
+      && collision.siteSlug === ship.siteSlug
+      && collision.canonicalDigest === digest
+    ) {
+      skippedShipSlugs.push(ship.slug);
+      return false;
+    }
+    throw new Error(`Ship identity collision: ${ship.slug}`);
+  });
+
+  return {
+    siteInserts,
+    shipInserts,
+    reusedSiteSlugs,
+    skippedSiteSlugs,
+    skippedShipSlugs,
+    writeCount: siteInserts.length + shipInserts.length,
+  };
+};
+
+export const getSupabaseProjectRef = (databaseUrl: string) => {
+  const hostname = new URL(databaseUrl).hostname;
+  const directMatch = hostname.match(/^db\.([a-z0-9]+)\.supabase\.co$/i);
+  if (directMatch) return directMatch[1];
+  const poolerMatch = new URL(databaseUrl).username.match(/^postgres\.([a-z0-9]+)$/i);
+  return poolerMatch?.[1] ?? null;
+};
+
+export const assertDatabaseProjectIdentity = (databaseUrls: string[], expectedProjectRef: string) => {
+  if (databaseUrls.length === 0) throw new Error("Database project identity was not provided.");
+  const projectRefs = databaseUrls.map(getSupabaseProjectRef);
+  if (projectRefs.some((projectRef) => projectRef !== expectedProjectRef)) {
+    throw new Error("Configured database URL does not match the approved Supabase project.");
+  }
+};
+
+export const assertExactProjectIdentity = (databaseUrl: string, expectedProjectRef: string) => {
+  const actualProjectRef = getSupabaseProjectRef(databaseUrl);
+  if (actualProjectRef !== expectedProjectRef) {
+    throw new Error("Configured database does not match the exact approved Supabase project.");
+  }
+};
+
+export type CatalogInsertionAdapter = {
+  readState: () => Promise<CatalogState>;
+  writePrivateSnapshot: (state: CatalogState) => Promise<string>;
+  transaction: <T>(work: (adapter: Pick<CatalogInsertionAdapter, "readState" | "insertSite" | "insertShip">) => Promise<T>) => Promise<T>;
+  insertSite: (site: BasicCatalogSite) => Promise<void>;
+  insertShip: (ship: BasicCatalogShip) => Promise<void>;
+};
+
+export const executeCatalogInsertion = async (
+  adapter: CatalogInsertionAdapter,
+  batch: CatalogInsertionBatch,
+  options: { databaseUrls?: string[] } = {},
+) => {
+  validateCatalogInsertionBatch(batch);
+  if (batch.expectedProjectRef !== "local-fixture") {
+    assertDatabaseProjectIdentity(options.databaseUrls ?? [], batch.expectedProjectRef);
+  }
+  const before = await adapter.readState();
+  const snapshotPath = await adapter.writePrivateSnapshot(before);
+  if (!snapshotPath.replaceAll("\\", "/").startsWith(".local/catalog-snapshots/")) {
+    throw new Error("Catalog snapshot must stay under .local/catalog-snapshots/.");
+  }
+
+  const result = await adapter.transaction(async (transaction) => {
+    const transactionBefore = await transaction.readState();
+    const plan = planCatalogInsertion(batch, transactionBefore);
+    for (const site of plan.siteInserts) await transaction.insertSite(site);
+    for (const ship of plan.shipInserts) await transaction.insertShip(ship);
+    const after = await transaction.readState();
+    if (after.communityIsolationDigest !== transactionBefore.communityIsolationDigest) {
+      throw new Error("Community isolation check failed.");
+    }
+    if (after.catalogIsolationDigest !== transactionBefore.catalogIsolationDigest) {
+      throw new Error("Out-of-scope catalog isolation check failed.");
+    }
+    const repeatPlan = planCatalogInsertion(batch, after);
+    if (repeatPlan.writeCount !== 0) throw new Error("Catalog insertion is not logically idempotent.");
+    return { plan, repeatPlan };
+  });
+
+  return { snapshotPath, ...result };
+};
