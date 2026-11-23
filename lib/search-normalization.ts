@@ -13,6 +13,12 @@ const SEARCH_TOKEN_ALIASES: Record<string, string> = {
   smaland: "sm\u00e5land",
 };
 
+const APPROVED_QUERY_ALIASES: Record<string, string> = {
+  "hmas vampire": "HMAS Vampire",
+  "hms ocelot": "HMS Ocelot",
+  "js akishio": "JS Akishio",
+};
+
 export const foldSearchText = (value: string) =>
   value
     .trim()
@@ -29,6 +35,7 @@ export const getSearchQueryVariants = (query: string) => {
     .split(" ")
     .map((token) => SEARCH_TOKEN_ALIASES[token] ?? token)
     .join(" ");
+  const approvedAlias = APPROVED_QUERY_ALIASES[folded];
 
-  return [...new Set([trimmed, unicodeAlias])].filter(Boolean);
+  return [...new Set([trimmed, unicodeAlias, approvedAlias])].filter(Boolean) as string[];
 };

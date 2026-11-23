@@ -9,6 +9,7 @@ export type BasicCatalogSite = {
   summary: string;
   city: string;
   country: string;
+  address?: string;
   latitude: string;
   longitude: string;
   officialWebsite: string;
@@ -92,6 +93,29 @@ export const approvedCatalogInsertionScopes: Record<string, ApprovedBatchScope> 
     reusedSiteSlugs: ["phase-2a-existing-fixture-site"],
     shipSlugs: ["phase-2a-reused-site-ship"],
   },
+  "global-catalog-expansion-batch-1": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "historic-dockyard-chatham",
+      "charlestown-navy-yard",
+      "jmsdf-kure-museum",
+      "australian-national-maritime-museum",
+    ],
+    reusedSiteSlugs: ["portsmouth-historic-dockyard"],
+    shipSlugs: [
+      "hms-warrior-1860",
+      "hms-m33",
+      "mary-rose",
+      "hms-cavalier",
+      "hms-ocelot",
+      "hms-gannet-1878",
+      "uss-constitution",
+      "uss-cassin-young",
+      "js-akishio",
+      "hmas-vampire",
+      "hmas-onslow",
+    ],
+  },
 };
 
 const stableValue = (value: unknown): unknown => {
@@ -109,6 +133,22 @@ const stableValue = (value: unknown): unknown => {
 
 export const getCanonicalDigest = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(stableValue(value))).digest("hex");
+
+export const normalizeCatalogCoordinate = (value: string) => {
+  const match = value.trim().match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+  if (!match) throw new Error(`Invalid catalog coordinate representation: ${value}`);
+  const [, sign, integerPart, fractionalPart = ""] = match;
+  const integer = integerPart.replace(/^0+(?=\d)/, "");
+  const fraction = fractionalPart.replace(/0+$/, "");
+  const isZero = integer === "0" && fraction.length === 0;
+  return `${sign === "-" && !isZero ? "-" : ""}${integer}${fraction ? `.${fraction}` : ""}`;
+};
+
+export const getCanonicalSiteDigest = (site: BasicCatalogSite) => getCanonicalDigest({
+  ...site,
+  latitude: normalizeCatalogCoordinate(site.latitude),
+  longitude: normalizeCatalogCoordinate(site.longitude),
+});
 
 export const getCatalogSiteId = (slug: string) => `catalog-site-${slug}`;
 export const getCatalogShipId = (slug: string) => `catalog-ship-${slug}`;
@@ -145,6 +185,9 @@ const assertBasicText = (record: BasicCatalogSite | BasicCatalogShip) => {
     ["sourceNotes", record.sourceNotes],
   ]) {
     if (!value.trim()) throw new Error(`${record.slug} is missing Basic field ${field}.`);
+  }
+  if ("address" in record && record.address !== undefined && !record.address.trim()) {
+    throw new Error(`${record.slug} has a blank optional address.`);
   }
   assertHttpsUrl(record.officialWebsite, `${record.slug} officialWebsite`);
   if (record.statusSourceUrl) assertHttpsUrl(record.statusSourceUrl, `${record.slug} statusSourceUrl`);
@@ -222,7 +265,7 @@ export const planCatalogInsertion = (batch: CatalogInsertionBatch, state: Catalo
   const skippedSiteSlugs: string[] = [];
   const skippedShipSlugs: string[] = [];
   const siteInserts = batch.sites.filter((site) => {
-    const digest = getCanonicalDigest(site);
+    const digest = getCanonicalSiteDigest(site);
     const collision = findCollision(state.sites, site);
     if (!collision) return true;
     if (collision.slug === site.slug && collision.id === site.id && collision.canonicalDigest === digest) {

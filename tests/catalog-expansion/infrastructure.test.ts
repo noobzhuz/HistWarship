@@ -2,19 +2,23 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { OpenStatus, ShipType } from "@prisma/client";
+import { OpenStatus, Prisma, ShipType } from "@prisma/client";
 
 import { foldSearchText, getSearchQueryVariants } from "../../lib/search-normalization";
 import {
   assertDatabaseProjectIdentity,
   executeCatalogInsertion,
   getCanonicalDigest,
+  getCanonicalSiteDigest,
   getCatalogShipId,
   getCatalogSiteId,
+  normalizeCatalogCoordinate,
   planCatalogInsertion,
   type CatalogInsertionAdapter,
   type CatalogState,
 } from "../../prisma/catalog-insertion";
+import { CATALOG_INSERTION_TRANSACTION_OPTIONS } from "../../prisma/prisma-catalog-insertion-adapter";
+import { batch1CatalogInsertion } from "../../prisma/catalog-insertion-batch-1";
 import {
   existingSiteFixtureBatch,
   infrastructureFixtureBatch,
@@ -73,6 +77,55 @@ test("ASCII search variants preserve Unicode display names for approved examples
   assert.deepEqual(getSearchQueryVariants("HSwMS Smaland"), ["HSwMS Smaland", "hswms småland"]);
   assert.deepEqual(getSearchQueryVariants("ORP blyskawica"), ["ORP blyskawica", "orp błyskawica"]);
   assert.deepEqual(getSearchQueryVariants("HDMS saelen"), ["HDMS saelen", "hdms sælen"]);
+  assert.deepEqual(getSearchQueryVariants("hms ocelot"), ["hms ocelot", "HMS Ocelot"]);
+  assert.deepEqual(getSearchQueryVariants("hmas vampire"), ["hmas vampire", "HMAS Vampire"]);
+  assert.deepEqual(getSearchQueryVariants("js akishio"), ["js akishio", "JS Akishio"]);
+});
+
+test("Batch 1 payload is exactly allowlisted and plans 15 inserts with Portsmouth reuse", () => {
+  const state = emptyState();
+  state.sites.push({
+    id: "site-victory",
+    slug: "portsmouth-historic-dockyard",
+    name: "Portsmouth Historic Dockyard",
+    canonicalDigest: "existing-enriched-site-remains-out-of-scope",
+  });
+
+  const plan = planCatalogInsertion(batch1CatalogInsertion, state);
+
+  assert.equal(batch1CatalogInsertion.expectedProjectRef, "ddsyfvmbxowseykvyozf");
+  assert.deepEqual(plan.reusedSiteSlugs, ["portsmouth-historic-dockyard"]);
+  assert.equal(plan.siteInserts.length, 4);
+  assert.equal(plan.shipInserts.length, 11);
+  assert.equal(plan.writeCount, 15);
+  assert.equal(plan.skippedSiteSlugs.length, 0);
+  assert.equal(plan.skippedShipSlugs.length, 0);
+  assert.ok(batch1CatalogInsertion.sites.every((site) => site.address?.trim()));
+  assert.ok(batch1CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
+  assert.ok(batch1CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(
+    [...batch1CatalogInsertion.sites, ...batch1CatalogInsertion.ships]
+      .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
+  );
+  assert.ok(!batch1CatalogInsertion.ships.some((ship) => ship.slug === "us-brig-niagara"));
+  assert.ok(!batch1CatalogInsertion.sites.some((site) => site.slug === "portsmouth-historic-dockyard"));
+});
+
+test("Batch 1 canonical names retain approved searchable aliases and seasonal status context", () => {
+  const ships = new Map(batch1CatalogInsertion.ships.map((ship) => [ship.slug, ship]));
+
+  assert.equal(ships.get("hms-ocelot")?.name, "HM Submarine Ocelot");
+  assert.deepEqual(ships.get("hms-ocelot")?.alternateNames, ["HMS Ocelot"]);
+  assert.equal(ships.get("hmas-vampire")?.name, "HMAS Vampire (II)");
+  assert.deepEqual(ships.get("hmas-vampire")?.alternateNames, ["HMAS Vampire"]);
+  assert.equal(ships.get("js-akishio")?.name, "Akishio (SS-579)");
+  assert.deepEqual(ships.get("js-akishio")?.alternateNames, ["JS Akishio", "Akishio"]);
+
+  for (const slug of ["hms-cavalier", "hms-ocelot", "hms-gannet-1878", "uss-cassin-young"]) {
+    const ship = ships.get(slug);
+    assert.equal(ship?.openStatus, OpenStatus.TEMPORARILY_CLOSED, slug);
+    assert.match(ship?.sourceNotes ?? "", /seasonal/i, slug);
+  }
 });
 
 test("Basic Ship and MuseumSite pages omit unavailable sections and retain placeholder fallbacks", () => {
@@ -150,7 +203,7 @@ test("controlled insertion snapshots, remains isolated, and has a zero-write sec
       id: site.id,
       slug: site.slug,
       name: site.name,
-      canonicalDigest: getCanonicalDigest(site),
+      canonicalDigest: getCanonicalSiteDigest(site),
     });
   };
   const insertShip = async (ship: (typeof infrastructureFixtureBatch.ships)[number]) => {
@@ -181,6 +234,119 @@ test("controlled insertion snapshots, remains isolated, and has a zero-write sec
   assert.equal(result.repeatPlan.writeCount, 0);
   assert.equal(state.catalogIsolationDigest, "protected-catalog");
   assert.equal(state.communityIsolationDigest, "protected-community");
+});
+
+test("controlled catalog insertion allows thirty seconds for transaction execution", () => {
+  assert.deepEqual(CATALOG_INSERTION_TRANSACTION_OPTIONS, { timeout: 30_000 });
+  assert.equal("maxWait" in CATALOG_INSERTION_TRANSACTION_OPTIONS, false);
+});
+
+test("MuseumSite canonical coordinates treat equivalent schema-scale decimals equally", () => {
+  const site = batch1CatalogInsertion.sites[0];
+  const equivalent = {
+    ...site,
+    latitude: "51.3920",
+    longitude: "-0.529500",
+  };
+
+  assert.equal(normalizeCatalogCoordinate("51.3920"), "51.392");
+  assert.equal(normalizeCatalogCoordinate("-0.529500"), "-0.5295");
+  assert.equal(
+    getCanonicalSiteDigest(equivalent),
+    getCanonicalSiteDigest({
+      ...equivalent,
+      latitude: new Prisma.Decimal("51.3920").toDecimalPlaces(6).toString(),
+      longitude: new Prisma.Decimal("-0.529500").toDecimalPlaces(6).toString(),
+    }),
+  );
+});
+
+test("MuseumSite canonical coordinates reject materially different values", () => {
+  const site = batch1CatalogInsertion.sites[0];
+  assert.notEqual(
+    getCanonicalSiteDigest({ ...site, latitude: "51.3920" }),
+    getCanonicalSiteDigest({
+      ...site,
+      latitude: new Prisma.Decimal("51.393").toDecimalPlaces(6).toString(),
+    }),
+  );
+});
+
+test("schema-equivalent optional absence compares equally without weakening other fields", () => {
+  const site = batch1CatalogInsertion.sites[0];
+  const { address: _address, ...withoutAddress } = site;
+  void _address;
+  assert.equal(
+    getCanonicalSiteDigest(withoutAddress),
+    getCanonicalSiteDigest({ ...withoutAddress, address: undefined }),
+  );
+  assert.notEqual(
+    getCanonicalSiteDigest(withoutAddress),
+    getCanonicalSiteDigest({ ...withoutAddress, name: `${withoutAddress.name} changed` }),
+  );
+});
+
+test("existing MuseumSite identity conflicts remain rejected after coordinate normalization", () => {
+  const site = batch1CatalogInsertion.sites[0];
+  const state = emptyState();
+  state.sites.push(
+    {
+      id: "existing-portsmouth",
+      slug: "portsmouth-historic-dockyard",
+      name: "Portsmouth Historic Dockyard",
+      canonicalDigest: "protected",
+    },
+    {
+      id: site.id,
+      slug: site.slug,
+      name: site.name,
+      canonicalDigest: getCanonicalSiteDigest({ ...site, latitude: "51.393" }),
+    },
+  );
+  assert.throws(() => planCatalogInsertion(batch1CatalogInsertion, state), /MuseumSite identity collision/);
+});
+
+test("realistic Prisma Decimal readback produces a zero-write Batch 1 plan", () => {
+  const state = emptyState();
+  state.sites.push({
+    id: "existing-portsmouth",
+    slug: "portsmouth-historic-dockyard",
+    name: "Portsmouth Historic Dockyard",
+    canonicalDigest: "protected",
+  });
+  for (const site of batch1CatalogInsertion.sites) {
+    const readback = {
+      ...site,
+      latitude: new Prisma.Decimal(site.latitude).toDecimalPlaces(6).toString(),
+      longitude: new Prisma.Decimal(site.longitude).toDecimalPlaces(6).toString(),
+    };
+    state.sites.push({
+      id: site.id,
+      slug: site.slug,
+      name: site.name,
+      canonicalDigest: getCanonicalSiteDigest(readback),
+    });
+  }
+  for (const ship of batch1CatalogInsertion.ships) {
+    state.ships.push({
+      id: ship.id,
+      slug: ship.slug,
+      name: ship.name,
+      siteSlug: ship.siteSlug,
+      canonicalDigest: getCanonicalDigest(ship),
+    });
+  }
+
+  const plan = planCatalogInsertion(batch1CatalogInsertion, state);
+  assert.equal(plan.writeCount, 0);
+  assert.equal(plan.skippedSiteSlugs.length, 4);
+  assert.equal(plan.skippedShipSlugs.length, 11);
+  assert.equal(
+    batch1CatalogInsertion.ships.filter((ship) => ship.siteSlug === "portsmouth-historic-dockyard").length,
+    3,
+  );
+  assert.ok(batch1CatalogInsertion.sites.every((site) => site.id === getCatalogSiteId(site.slug)));
+  assert.ok(batch1CatalogInsertion.ships.every((ship) => ship.id === getCatalogShipId(ship.slug)));
 });
 
 test("deterministic IDs, status evidence, coordinate bounds, and placeholders are enforced", () => {
