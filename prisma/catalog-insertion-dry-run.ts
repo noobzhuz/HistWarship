@@ -3,6 +3,7 @@ import { PrismaClient } from "@prisma/client";
 import { batch1CatalogInsertion } from "./catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "./catalog-insertion-batch-2";
 import { batch3CatalogInsertion } from "./catalog-insertion-batch-3";
+import { batch4CatalogInsertion } from "./catalog-insertion-batch-4";
 import { infrastructureFixtureBatch } from "./catalog-insertion-fixture";
 import {
   assertDatabaseProjectIdentity,
@@ -36,6 +37,7 @@ const remoteBatches = new Map([
   [batch1CatalogInsertion.key, batch1CatalogInsertion],
   [batch2CatalogInsertion.key, batch2CatalogInsertion],
   [batch3CatalogInsertion.key, batch3CatalogInsertion],
+  [batch4CatalogInsertion.key, batch4CatalogInsertion],
 ]);
 
 const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
@@ -66,6 +68,11 @@ const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
       || (state.sites.length === 37 && state.ships.length === 52);
     if (batch.key === batch3CatalogInsertion.key && !isBatch3ExpectedState) {
       throw new Error(`Batch 3 preflight expected the 22/35 baseline or 37/52 completed catalog, received ${state.sites.length}/${state.ships.length}.`);
+    }
+    const isBatch4ExpectedState = (state.sites.length === 37 && state.ships.length === 52)
+      || (state.sites.length === 53 && state.ships.length === 71);
+    if (batch.key === batch4CatalogInsertion.key && !isBatch4ExpectedState) {
+      throw new Error(`Batch 4 preflight expected the 37/52 baseline or 53/71 completed catalog, received ${state.sites.length}/${state.ships.length}.`);
     }
     const plan = planCatalogInsertion(batch, state);
     const snapshotPath = await adapter.writePrivateSnapshot(state);

@@ -23,6 +23,8 @@
     "catalog:insert:batch-2": "node --env-file=.env --import tsx prisma/catalog-insertion-batch-2-execute.ts",
     "catalog:insert:batch-3:dry-run": "node --env-file=.env --import tsx prisma/catalog-insertion-dry-run.ts --batch=global-catalog-expansion-batch-3",
     "catalog:insert:batch-3": "node --env-file=.env --import tsx prisma/catalog-insertion-batch-3-execute.ts",
+    "catalog:insert:batch-4:dry-run": "node --env-file=.env --import tsx prisma/catalog-insertion-dry-run.ts --batch=global-catalog-expansion-batch-4",
+    "catalog:insert:batch-4": "node --env-file=.env --import tsx prisma/catalog-insertion-batch-4-execute.ts",
     "db:update:step-8-3-1": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts",
     "db:update:step-8-3-2": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-2",
     "db:update:step-8-3-3": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-3",
