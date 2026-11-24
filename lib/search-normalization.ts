@@ -14,9 +14,17 @@ const SEARCH_TOKEN_ALIASES: Record<string, string> = {
 };
 
 const APPROVED_QUERY_ALIASES: Record<string, string> = {
+  "battleship georgios averof": "Battleship Georgios Averof",
+  "g. averof": "G. Averof",
   "hmas vampire": "HMAS Vampire",
   "hms ocelot": "HMS Ocelot",
+  "ins kurusura": "INS Kurusura",
   "js akishio": "JS Akishio",
+  "maille breze": "Maillé-Brézé",
+  "maille-breze": "Maillé-Brézé",
+  "s-309": "S-309",
+  "the fighting lady": "The Fighting Lady",
+  "the ship that would not die": "The Ship That Would Not Die",
 };
 
 export const foldSearchText = (value: string) =>

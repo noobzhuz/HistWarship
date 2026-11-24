@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 
 import { batch1CatalogInsertion } from "./catalog-insertion-batch-1";
+import { batch2CatalogInsertion } from "./catalog-insertion-batch-2";
 import { infrastructureFixtureBatch } from "./catalog-insertion-fixture";
 import {
   assertDatabaseProjectIdentity,
@@ -30,17 +31,22 @@ const runLocalFixture = () => {
   }, null, 2));
 };
 
-const runBatch1ReadOnlyPreflight = async () => {
+const remoteBatches = new Map([
+  [batch1CatalogInsertion.key, batch1CatalogInsertion],
+  [batch2CatalogInsertion.key, batch2CatalogInsertion],
+]);
+
+const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
   const databaseUrl = process.env.DATABASE_URL;
   const directUrl = process.env.DIRECT_URL;
   if (!databaseUrl || !directUrl) {
-    throw new Error("Batch 1 preflight requires both DATABASE_URL and DIRECT_URL.");
+    throw new Error("Remote catalog preflight requires both DATABASE_URL and DIRECT_URL.");
   }
-  assertDatabaseProjectIdentity([databaseUrl, directUrl], batch1CatalogInsertion.expectedProjectRef);
+  assertDatabaseProjectIdentity([databaseUrl, directUrl], batch.expectedProjectRef);
 
   const prisma = new PrismaClient();
   try {
-    const adapter = createPrismaCatalogInsertionAdapter(prisma, batch1CatalogInsertion);
+    const adapter = createPrismaCatalogInsertionAdapter(prisma, batch);
     const [state, profileCount, postCount, commentCount, tagCount, proposalCount] = await Promise.all([
       adapter.readState(),
       prisma.userProfile.count(),
@@ -49,7 +55,12 @@ const runBatch1ReadOnlyPreflight = async () => {
       prisma.postTag.count(),
       prisma.editProposal.count(),
     ]);
-    const plan = planCatalogInsertion(batch1CatalogInsertion, state);
+    const isBatch2ExpectedState = (state.sites.length === 11 && state.ships.length === 20)
+      || (state.sites.length === 22 && state.ships.length === 35);
+    if (batch.key === batch2CatalogInsertion.key && !isBatch2ExpectedState) {
+      throw new Error(`Batch 2 preflight expected the 11/20 baseline or 22/35 completed catalog, received ${state.sites.length}/${state.ships.length}.`);
+    }
+    const plan = planCatalogInsertion(batch, state);
     const snapshotPath = await adapter.writePrivateSnapshot(state);
     const reusedSites = plan.reusedSiteSlugs.map((slug) => {
       const site = state.sites.find((candidate) => candidate.slug === slug);
@@ -59,8 +70,8 @@ const runBatch1ReadOnlyPreflight = async () => {
 
     console.log(JSON.stringify({
       mode: "remote-read-only-preflight",
-      projectRef: batch1CatalogInsertion.expectedProjectRef,
-      batch: batch1CatalogInsertion.key,
+      projectRef: batch.expectedProjectRef,
+      batch: batch.key,
       existingCatalog: {
         sites: state.sites.length,
         ships: state.ships.length,
@@ -93,8 +104,9 @@ const runBatch1ReadOnlyPreflight = async () => {
 const main = async () => {
   const batchArgument = process.argv.find((argument) => argument.startsWith("--batch="))?.split("=")[1];
 
-  if (batchArgument === batch1CatalogInsertion.key) {
-    await runBatch1ReadOnlyPreflight();
+  const remoteBatch = batchArgument ? remoteBatches.get(batchArgument) : undefined;
+  if (remoteBatch) {
+    await runReadOnlyPreflight(remoteBatch);
   } else if (batchArgument) {
     throw new Error(`Unknown catalog dry-run batch: ${batchArgument}`);
   } else {

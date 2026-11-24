@@ -165,13 +165,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
   const statusSourceUrl = cleanText(ship.statusSourceUrl);
   const officialWebsite = cleanText(ship.officialWebsite);
   const wikipediaUrl = cleanText(ship.wikipediaUrl);
-  const showVisitStatus =
-    ship.openStatus !== "UNKNOWN" ||
-    hasText(ship.statusNote) ||
-    hasText(ship.expectedReopenText) ||
-    Boolean(ship.expectedReopenDate) ||
-    Boolean(statusUpdatedAt) ||
-    Boolean(statusSourceUrl);
+  const showVisitStatus = Boolean(ship.openStatus);
   const sourceLinks = [
     officialWebsite ? { label: "Official website", href: officialWebsite } : null,
     wikipediaUrl ? { label: "Wikipedia", href: wikipediaUrl } : null,

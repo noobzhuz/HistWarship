@@ -220,12 +220,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
   const expectedReopenDate = formatDate(site.expectedReopenDate);
   const expectedReopenText = cleanText(site.expectedReopenText);
   const expectedReopen = expectedReopenText ?? expectedReopenDate;
-  const showVisitStatus =
-    site.openStatus !== "UNKNOWN" ||
-    hasText(site.statusNote) ||
-    Boolean(expectedReopen) ||
-    Boolean(statusUpdatedAt) ||
-    Boolean(statusSourceUrl);
+  const showVisitStatus = Boolean(site.openStatus);
   const sourceLinks = [
     officialWebsite ? { label: "Official website", href: officialWebsite } : null,
     wikipediaUrl ? { label: "Wikipedia", href: wikipediaUrl } : null,
