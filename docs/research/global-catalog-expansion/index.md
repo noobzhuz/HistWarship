@@ -1,12 +1,12 @@
 # Global catalog expansion — Phase 1 inventory and plan
 
 Status: Phase 1 research approved; Phase 2A decisions incorporated
-Research date: 2026-11-22
+Research date: 2026-11-24
 Implementation authorization: Local Basic-tier infrastructure only; no catalog insertion or Supabase write
 
 ## Executive summary
 
-The research inventory contains **75 Ship records across 59 researched MuseumSites**: 9 existing Enriched Ships, 65 eligible or deferred proposed candidates, and the excluded U.S. Brig Niagara research record. Excluding the Erie site that must not be created solely for Niagara leaves 74 publishable-or-research candidates across 58 potentially publishable sites. The **49-Ship/37-site checkpoint** remains an implementation milestone, not an eligibility limit. Worldwide discovery continues beyond this inventory without an arbitrary cap.
+The research inventory contains **81 Ship records across 62 researched MuseumSites**: 9 existing Enriched Ships, 71 eligible or deferred proposed candidates, and the excluded U.S. Brig Niagara research record. Excluding the Erie site that must not be created solely for Niagara leaves 80 publishable-or-research candidates across 61 potentially publishable sites. The **49-Ship/37-site checkpoint** remains an implementation milestone, not an eligibility limit. Worldwide discovery continues beyond this inventory without an arbitrary cap.
 
 This achieves broad map-first discovery without treating record count as the goal. The shortlist adds North American, European, Asian, Oceanian, South American, and African coverage; reuses existing Portsmouth and Maritiman sites; and represents multi-ship destinations with one MuseumSite marker. The 49-Ship checkpoint is sequencing guidance, not an eligibility cap. Additional eligible vessels remain in research and may enter later approved waves.
 
@@ -16,7 +16,7 @@ Basic is approved as a public catalog tier and is now formalized in `docs/CONTEN
 
 ## Deliverables
 
-- `candidate-inventory.json` — 75 record-level candidates with identity, site, source, preliminary coordinate, status, tier, wave, and uncertainty fields, plus authenticity classifications and excluded replica examples.
+- `candidate-inventory.json` — 81 record-level candidates with identity, site, source, preliminary coordinate, status, tier, wave, and uncertainty fields, plus authenticity classifications and excluded replica examples.
 - `launch-shortlist.md` — recommended 49-Ship/37-site launch composition and deferral reasons.
 - `basic-content-tier.md` — Basic versus Enriched requirements and repository compatibility.
 - `phase-2a-first-batch.md` — an 11-Ship research recommendation and its remaining evidence gates.
@@ -27,12 +27,12 @@ Basic is approved as a public catalog tier and is now formalized in `docs/CONTEN
 | Region | Existing Ships | Proposed candidates | Shortlisted new Ships | Notes |
 | --- | ---: | ---: | ---: | --- |
 | North America | 4 | 21 eligible/deferred + 1 excluded | 17 | The continuing backlog adds an original sailing warship, two amphibious ships, and a corvette. Niagara remains documented but is excluded. |
-| Europe | 5 | 24 | 15 | The continuing backlog adds authentic sailing warships, training ships, a minesweeper, and a larger missile boat; ORP Błyskawica remains deferred during modernization. |
+| Europe | 5 | 28 | 15 | Continued discovery adds ORP Sokół, HNLMS Tonijn, HNLMS Schorpioen, and Espadon; ORP Błyskawica remains deferred during modernization. |
 | East, South, and Southeast Asia | 0 | 8 | 4 | Strongest current source coverage for Akishio, Kursura, Te Yang, and ROKS Seoul. |
 | Oceania | 0 | 5 | 2 | The continuing backlog adds HMAS Castlemaine; Diamantina lacks current vessel-access evidence and Ovens is temporarily closed. |
-| South America | 0 | 4 | 1 | Huáscar shortlisted on Chilean Navy evidence; three candidates need dedicated language/source checks. |
-| Africa and Middle East | 0 | 3 | 1 | The continuing backlog adds INS Mivtach at the already identified Haifa site; INS Gal remains deferred for current operations and release-time travel review. |
-| **Total** | **9** | **65 eligible/deferred + 1 excluded** | **40** | **75 research records; 49 Ships at 37 sites after the first two waves.** |
+| South America | 0 | 5 | 1 | Continued discovery adds Navio-Museu Bauru at the already identified Rio site. |
+| Africa and Middle East | 0 | 4 | 1 | Continued discovery adds TCG Uluçalireis; INS Gal and INS Mivtach retain operational or eligibility exceptions. |
+| **Total** | **9** | **71 eligible/deferred + 1 excluded** | **40** | **81 research records; the 49-Ship/37-site checkpoint remains historical sequencing guidance.** |
 
 Priority totals:
 
@@ -40,10 +40,10 @@ Priority totals:
 - Wave A: 26 new Ships / 18 new sites; cumulative 35 Ships / 25 sites.
 - Wave B: 14 new Ships / 12 new sites; cumulative 49 Ships / 37 sites.
 - Deferred: 11 Ships / 11 additional sites.
-- Continuing discovery backlog: 14 eligible Ships / 10 additional sites.
+- Continuing discovery backlog: 20 eligible Ships / 12 additional sites.
 - Excluded research record: U.S. Brig Niagara / Erie Maritime Museum; no catalog records authorized solely for it.
 
-The full research inventory has 59 researched sites because deferred, excluded, and newly discovered candidates remain documented. With Niagara and its sole site excluded, 58 sites remain potentially publishable. This is not a recommendation to implement them in one operation.
+The full research inventory has 62 researched sites because deferred, excluded, and newly discovered candidates remain documented. With Niagara and its sole site excluded, 61 sites remain potentially publishable. This is not a recommendation to implement them in one operation.
 
 ## Collection scope and authenticity clarification
 
@@ -53,8 +53,8 @@ For authenticity, `candidate-inventory.json` applies these classifications:
 
 | Classification | Current candidate count | Meaning |
 | --- | ---: | --- |
-| Original preserved vessel | 61 | The catalog object has verified continuity from the historical vessel. Ordinary repair and conservation do not make it a replica. |
-| Restored/reconstructed original | 13 | Major restoration or reconstruction occurred, but verified original-vessel identity and preservation continuity remain. |
+| Original preserved vessel | 66 | The catalog object has verified continuity from the historical vessel. Ordinary repair and conservation do not make it a replica. |
+| Restored/reconstructed original | 14 | Major restoration or reconstruction occurred, but verified original-vessel identity and preservation continuity remain. |
 | Uncertain authenticity | 0 after product review | Uncertainty remains an allowed research classification, but no current candidate is left in that state. |
 | Modern replica | 0 included; 7 documented exclusions | Newly built reproductions without sufficient original-vessel continuity remain outside scope; this includes U.S. Brig Niagara. |
 

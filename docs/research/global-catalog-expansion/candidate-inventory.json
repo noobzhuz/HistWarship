@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "researchDate": "2026-11-22",
+  "researchDate": "2026-11-24",
   "coordinatePolicy": "All proposed coordinates are preliminary MuseumSite centroids and require official-entrance or site-footprint QA before implementation.",
   "candidates": [
     {
@@ -610,6 +610,54 @@
       "coordinates": { "latitude": -37.8612, "longitude": 144.9055, "sourceUrl": "https://www.openstreetmap.org/search?query=HMAS%20Castlemaine%20Williamstown", "precision": "preliminary-site-centroid" },
       "currentAccess": { "status": "OPEN", "evidenceUrl": "https://hmascastlemaine.org.au/", "reviewedAt": "2026-11-22", "note": "Operator presents the preserved original vessel as a public museum; verify exact opening days before implementation." },
       "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Opening-day freshness", "Coordinate entrance QA pending"]
+    },
+    {
+      "shipName": "Navio-Museu Bauru", "shipSlug": "navio-museu-bauru", "shipCountry": "Brazil", "shipType": "Destroyer escort",
+      "museumSiteKey": "espaco-cultural-da-marinha", "museumSiteName": "Espaço Cultural da Marinha", "city": "Rio de Janeiro", "siteCountry": "Brazil",
+      "officialVisitorUrl": "https://www.marinha.mil.br/dphdm/node/232", "identityLocationSourceUrl": "https://www.marinha.mil.br/dphdm/node/232",
+      "coordinates": { "latitude": -22.900047, "longitude": -43.174648, "sourceUrl": "https://www.openstreetmap.org/way/95341200", "precision": "batch-3-verified-site-footprint" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha", "reviewedAt": "2026-11-24", "note": "Official site calendar supports operation; individual route availability still requires Batch research." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Dedicated Basic summary and ship-status review pending"]
+    },
+    {
+      "shipName": "ORP Sokół", "shipSlug": "orp-sokol", "shipCountry": "Poland", "shipType": "Submarine",
+      "museumSiteKey": "naval-museum-gdynia", "museumSiteName": "Naval Museum in Gdynia", "city": "Gdynia", "siteCountry": "Poland",
+      "officialVisitorUrl": "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/", "identityLocationSourceUrl": "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/",
+      "coordinates": { "latitude": 54.519556, "longitude": 18.551186, "sourceUrl": "https://www.openstreetmap.org/way/166167691", "precision": "batch-3-verified-site-footprint" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/", "reviewedAt": "2026-11-24", "note": "Official visitor rules verify the exhibit; the current opening calendar needs a dedicated refresh." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current ship-specific opening calendar"]
+    },
+    {
+      "shipName": "HNLMS Tonijn", "shipSlug": "hnlms-tonijn", "shipCountry": "Netherlands", "shipType": "Submarine",
+      "museumSiteKey": "dutch-navy-museum", "museumSiteName": "Dutch Navy Museum", "city": "Den Helder", "siteCountry": "Netherlands",
+      "officialVisitorUrl": "https://www.marinemuseum.nl/en/ships/", "identityLocationSourceUrl": "https://www.marinemuseum.nl/en/ships/",
+      "coordinates": { "latitude": 52.963766, "longitude": 4.771684, "sourceUrl": "https://www.openstreetmap.org/way/48946007", "precision": "batch-3-verified-site-footprint" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.marinemuseum.nl/en/ships/", "reviewedAt": "2026-11-24", "note": "Official museum page presents Tonijn as a visitable museum ship; route conditions may vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Dedicated Basic summary pending"]
+    },
+    {
+      "shipName": "HNLMS Schorpioen", "shipSlug": "hnlms-schorpioen", "shipCountry": "Netherlands", "shipType": "Ironclad ram ship",
+      "museumSiteKey": "dutch-navy-museum", "museumSiteName": "Dutch Navy Museum", "city": "Den Helder", "siteCountry": "Netherlands",
+      "officialVisitorUrl": "https://www.marinemuseum.nl/en/ships/", "identityLocationSourceUrl": "https://www.marinemuseum.nl/en/ships/",
+      "coordinates": { "latitude": 52.963766, "longitude": 4.771684, "sourceUrl": "https://www.openstreetmap.org/way/48946007", "precision": "batch-3-verified-site-footprint" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.marinemuseum.nl/en/ships/", "reviewedAt": "2026-11-24", "note": "Official museum page presents Schorpioen as a visitable museum ship; route conditions may vary." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Authenticity/restoration classification review", "Precise Prisma type mapping"]
+    },
+    {
+      "shipName": "Espadon", "shipSlug": "espadon", "shipCountry": "France", "shipType": "Submarine",
+      "museumSiteKey": "espadon-submarine-museum", "museumSiteName": "Espadon Submarine Museum", "city": "Saint-Nazaire", "siteCountry": "France",
+      "officialVisitorUrl": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/", "identityLocationSourceUrl": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+      "coordinates": { "latitude": 47.275362, "longitude": -2.198919, "sourceUrl": "https://www.openstreetmap.org/node/2372996119", "precision": "preliminary-verified-visitor-footprint" },
+      "currentAccess": { "status": "OPEN", "evidenceUrl": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/", "reviewedAt": "2026-11-24", "note": "Official destination page advertises visits; release-time hours require refresh." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Full address and entrance QA", "Dedicated Basic research pending"]
+    },
+    {
+      "shipName": "TCG Uluçalireis", "shipSlug": "tcg-ulucalireis", "shipCountry": "Turkey", "shipType": "Submarine",
+      "museumSiteKey": "canakkale-naval-museum", "museumSiteName": "Çanakkale Naval Museum", "city": "Çanakkale", "siteCountry": "Turkey",
+      "officialVisitorUrl": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78", "identityLocationSourceUrl": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+      "coordinates": { "latitude": 40.1499, "longitude": 26.4017, "sourceUrl": "https://www.openstreetmap.org/search?query=Canakkale%20Naval%20Museum", "precision": "preliminary-city-museum-location" },
+      "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78", "reviewedAt": "2026-11-24", "note": "The Ministry of National Defence confirms the museum exhibit; current public access was not established." },
+      "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current access", "Exact entrance coordinates", "Dedicated Basic research pending"]
     }
   ],
   "authenticityReview": {
@@ -629,6 +677,7 @@
       "gorch-fock-i": "Restored/reconstructed original",
       "hnlms-abraham-crijnssen": "Restored/reconstructed original",
       "hmas-castlemaine": "Restored/reconstructed original",
+      "hnlms-schorpioen": "Restored/reconstructed original",
       "us-brig-niagara": "Modern replica"
     }
   },
