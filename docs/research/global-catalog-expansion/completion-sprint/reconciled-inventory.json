@@ -1,0 +1,1736 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-24",
+  "totalCandidates": 145,
+  "counts": {
+    "eligible-needs-evidence": 6,
+    "excluded": 4,
+    "published": 71,
+    "uncertain-eligibility": 3,
+    "verified-ready": 61
+  },
+  "candidates": [
+    {
+      "slug": "uss-salem",
+      "name": "USS Salem",
+      "country": "United States",
+      "type": "Heavy cruiser",
+      "museumSiteKey": "united-states-naval-shipbuilding-museum",
+      "disposition": "published",
+      "source": "https://www.uss-salem.org/visit/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-massachusetts",
+      "name": "USS Massachusetts (BB-59)",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "battleship-cove",
+      "disposition": "published",
+      "source": "https://www.battleshipcove.org/ships/uss-massachusetts/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-lionfish",
+      "name": "USS Lionfish (SS-298)",
+      "country": "United States",
+      "type": "Submarine",
+      "museumSiteKey": "battleship-cove",
+      "disposition": "published",
+      "source": "https://www.battleshipcove.org/ships/uss-lionfish/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-joseph-p-kennedy-jr",
+      "name": "USS Joseph P. Kennedy Jr. (DD-850)",
+      "country": "United States",
+      "type": "Destroyer",
+      "museumSiteKey": "battleship-cove",
+      "disposition": "published",
+      "source": "https://www.battleshipcove.org/ships/uss-joseph-p-kennedy-jr/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "hms-belfast",
+      "name": "HMS Belfast",
+      "country": "United Kingdom",
+      "type": "Light cruiser",
+      "museumSiteKey": "hms-belfast-site",
+      "disposition": "published",
+      "source": "https://www.iwm.org.uk/visits/hms-belfast",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "hms-victory",
+      "name": "HMS Victory",
+      "country": "United Kingdom",
+      "type": "Ship of the line",
+      "museumSiteKey": "portsmouth-historic-dockyard",
+      "disposition": "published",
+      "source": "https://historicdockyard.co.uk/attractions/hms-victory/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "mikasa",
+      "name": "Mikasa",
+      "country": "Japan",
+      "type": "Pre-dreadnought battleship",
+      "museumSiteKey": "mikasa-park",
+      "disposition": "published",
+      "source": "https://www.kinenkan-mikasa.or.jp/en/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "aurora",
+      "name": "Aurora",
+      "country": "Russia",
+      "type": "Protected cruiser",
+      "museumSiteKey": "aurora-museum-ship",
+      "disposition": "published",
+      "source": "https://navalmuseum.ru/filials/cruiser_aurora",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "hswms-smaland",
+      "name": "HSwMS Småland",
+      "country": "Sweden",
+      "type": "Destroyer",
+      "museumSiteKey": "maritiman",
+      "disposition": "published",
+      "source": "https://www.maritiman.se/en/fleet/destroyer-smaland",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-constitution",
+      "name": "USS Constitution",
+      "country": "United States",
+      "type": "Sailing frigate",
+      "museumSiteKey": "charlestown-navy-yard",
+      "disposition": "published",
+      "source": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-cassin-young",
+      "name": "USS Cassin Young",
+      "country": "United States",
+      "type": "Destroyer",
+      "museumSiteKey": "charlestown-navy-yard",
+      "disposition": "published",
+      "source": "https://www.nps.gov/bost/learn/historyculture/cny.htm",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard access",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-nautilus",
+      "name": "USS Nautilus",
+      "country": "United States",
+      "type": "Submarine",
+      "museumSiteKey": "submarine-force-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.history.navy.mil/browse-by-topic/ships/submarines/uss-nautilus.html",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-midway",
+      "name": "USS Midway",
+      "country": "United States",
+      "type": "Aircraft carrier",
+      "museumSiteKey": "uss-midway-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.midway.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-iowa",
+      "name": "USS Iowa",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "battleship-iowa-museum",
+      "disposition": "verified-ready",
+      "source": "https://pacificbattleship.com/battleshipussiowa",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-missouri",
+      "name": "USS Missouri",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "battleship-missouri-memorial",
+      "disposition": "verified-ready",
+      "source": "https://ussmissouri.org/visit/directions",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-yorktown-cv-10",
+      "name": "USS Yorktown",
+      "country": "United States",
+      "type": "Aircraft carrier",
+      "museumSiteKey": "patriots-point",
+      "disposition": "published",
+      "source": "https://www.patriotspoint.org/explore/uss-yorktown",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-laffey-dd-724",
+      "name": "USS Laffey",
+      "country": "United States",
+      "type": "Destroyer",
+      "museumSiteKey": "patriots-point",
+      "disposition": "published",
+      "source": "https://www.patriotspoint.org/explore/uss-laffey",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Reopening date",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-north-carolina",
+      "name": "USS North Carolina",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "battleship-north-carolina",
+      "disposition": "verified-ready",
+      "source": "https://battleshipnc.com/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-alabama",
+      "name": "USS Alabama",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "uss-alabama-battleship-memorial-park",
+      "disposition": "published",
+      "source": "https://www.ussalabama.com/explore/uss-alabama/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-drum",
+      "name": "USS Drum",
+      "country": "United States",
+      "type": "Submarine",
+      "museumSiteKey": "uss-alabama-battleship-memorial-park",
+      "disposition": "published",
+      "source": "https://www.ussalabama.com/explore/uss-drum/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard access",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-wisconsin",
+      "name": "USS Wisconsin",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "nauticus",
+      "disposition": "verified-ready",
+      "source": "https://nauticus.org/explore/battleship-exhibits/about-the-battleship/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-new-jersey",
+      "name": "USS New Jersey",
+      "country": "United States",
+      "type": "Battleship",
+      "museumSiteKey": "battleship-new-jersey-museum",
+      "disposition": "verified-ready",
+      "source": "https://battleshipnewjersey.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-hornet-cv-12",
+      "name": "USS Hornet",
+      "country": "United States",
+      "type": "Aircraft carrier",
+      "museumSiteKey": "uss-hornet-sea-air-space-museum",
+      "disposition": "verified-ready",
+      "source": "https://uss-hornet.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-lexington-cv-16",
+      "name": "USS Lexington",
+      "country": "United States",
+      "type": "Aircraft carrier",
+      "museumSiteKey": "uss-lexington-museum",
+      "disposition": "verified-ready",
+      "source": "https://usslexington.com/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-intrepid-cv-11",
+      "name": "USS Intrepid",
+      "country": "United States",
+      "type": "Aircraft carrier",
+      "museumSiteKey": "intrepid-museum",
+      "disposition": "published",
+      "source": "https://intrepidmuseum.org/exhibitions/permanent-exhibitions/aircraft-carrier-intrepid",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-growler-ssg-577",
+      "name": "USS Growler",
+      "country": "United States",
+      "type": "Submarine",
+      "museumSiteKey": "intrepid-museum",
+      "disposition": "published",
+      "source": "https://intrepidmuseum.org/exhibitions/temporary-exhibitions/view-from-deep-growler",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-warrior-1860",
+      "name": "HMS Warrior",
+      "country": "United Kingdom",
+      "type": "Armoured frigate",
+      "museumSiteKey": "portsmouth-historic-dockyard",
+      "disposition": "published",
+      "source": "https://historicdockyard.co.uk/attractions/hms-warrior/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Confirm exact current ticket inclusion at implementation"
+      ]
+    },
+    {
+      "slug": "hms-m33",
+      "name": "HMS M.33",
+      "country": "United Kingdom",
+      "type": "Monitor",
+      "museumSiteKey": "portsmouth-historic-dockyard",
+      "disposition": "published",
+      "source": "https://historicdockyard.co.uk/attractions/hms-m-33/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Confirm exact current ticket inclusion at implementation"
+      ]
+    },
+    {
+      "slug": "hms-alliance",
+      "name": "HMS Alliance",
+      "country": "United Kingdom",
+      "type": "Submarine",
+      "museumSiteKey": "royal-navy-submarine-museum",
+      "disposition": "published",
+      "source": "https://www.royalnavymuseums.org.uk/visit-us/submarine-museum/hms-alliance",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-caroline",
+      "name": "HMS Caroline",
+      "country": "United Kingdom",
+      "type": "Light cruiser",
+      "museumSiteKey": "hms-caroline-belfast",
+      "disposition": "published",
+      "source": "https://www.royalnavymuseums.org.uk/visit-us/hms-caroline",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-cavalier",
+      "name": "HMS Cavalier",
+      "country": "United Kingdom",
+      "type": "Destroyer",
+      "museumSiteKey": "historic-dockyard-chatham",
+      "disposition": "published",
+      "source": "https://thedockyard.co.uk/attractions/hms-cavalier/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-ocelot",
+      "name": "HMS Ocelot",
+      "country": "United Kingdom",
+      "type": "Submarine",
+      "museumSiteKey": "historic-dockyard-chatham",
+      "disposition": "published",
+      "source": "https://thedockyard.co.uk/plan-your-visit/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard tour status",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "maille-breze",
+      "name": "Maillé-Brézé",
+      "country": "France",
+      "type": "Destroyer escort",
+      "museumSiteKey": "maille-breze-nantes",
+      "disposition": "published",
+      "source": "https://www.maillebreze.com/en",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Preferred English type label",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "le-redoutable-s611",
+      "name": "Le Redoutable",
+      "country": "France",
+      "type": "Ballistic missile submarine",
+      "museumSiteKey": "cite-de-la-mer",
+      "disposition": "published",
+      "source": "https://www.citedelamer.com/en/espaces/redoutable/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "u-995",
+      "name": "U-995",
+      "country": "Germany",
+      "type": "Submarine",
+      "museumSiteKey": "laboe-naval-memorial",
+      "disposition": "published",
+      "source": "https://deutscher-marinebund.de/marine-ehrenmal-u-995/technisches-museum-u-995/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "wilhelm-bauer-u-2540",
+      "name": "Wilhelm Bauer",
+      "country": "Germany",
+      "type": "Submarine",
+      "museumSiteKey": "wilhelm-bauer-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.bremerhaven.de/en/tourism/museums-adventure-worlds/submarine-wilhelm-bauer.21815.html",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening schedule",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "orp-blyskawica",
+      "name": "ORP Błyskawica",
+      "country": "Poland",
+      "type": "Destroyer",
+      "museumSiteKey": "polish-naval-museum-gdynia",
+      "disposition": "published",
+      "source": "https://muzeummw.pl/en/price-list-and-opening-hours/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Post-modernization access scope",
+        "Reopening confirmation"
+      ]
+    },
+    {
+      "slug": "vasa",
+      "name": "Vasa",
+      "country": "Sweden",
+      "type": "17th-century warship",
+      "museumSiteKey": "vasa-museum",
+      "disposition": "published",
+      "source": "https://vasamuseet.org/visit/guided-tours",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Map ShipType to OTHER with precise typeLabel",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hswms-nordkaparen",
+      "name": "HSwMS Nordkaparen",
+      "country": "Sweden",
+      "type": "Submarine",
+      "museumSiteKey": "maritiman",
+      "disposition": "published",
+      "source": "https://www.maritiman.se/en/fleet/submarine-nordkaparen",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Confirm vessel-specific route on reopening"
+      ]
+    },
+    {
+      "slug": "georgios-averof",
+      "name": "Georgios Averof",
+      "country": "Greece",
+      "type": "Armoured cruiser",
+      "museumSiteKey": "hellenic-maritime-heritage-park",
+      "disposition": "published",
+      "source": "https://averof.hellenicnavy.gr/en/contact/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hdms-peder-skram",
+      "name": "HDMS Peder Skram",
+      "country": "Denmark",
+      "type": "Frigate",
+      "museumSiteKey": "museum-ships-holmen",
+      "disposition": "published",
+      "source": "https://www.visitcopenhagen.com/copenhagen/planning/peder-skram-gdk410506",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening calendar",
+        "Canonical site address",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hdms-saelen",
+      "name": "HDMS Sælen",
+      "country": "Denmark",
+      "type": "Submarine",
+      "museumSiteKey": "museum-ships-holmen",
+      "disposition": "published",
+      "source": "https://nationalmuseetsskibe.dk/en/experiences/the-submarine-saelen",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening calendar",
+        "Page address anomaly",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "js-akishio",
+      "name": "JS Akishio",
+      "country": "Japan",
+      "type": "Submarine",
+      "museumSiteKey": "jmsdf-kure-museum",
+      "disposition": "published",
+      "source": "https://www.mlit.go.jp/kankocho/cruise/detail/041/documents/kanko.pdf",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening status",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "rocs-te-yang",
+      "name": "ROCS Te Yang",
+      "country": "Taiwan",
+      "type": "Destroyer",
+      "museumSiteKey": "te-yang-destroyer-museum",
+      "disposition": "published",
+      "source": "https://historic.tainan.gov.tw/index.php?id=166&index=1&lang=en&option=module&task=pageinfo",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current hours and access",
+        "Preferred country-label policy",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "roks-seoul-ff-952",
+      "name": "ROKS Seoul",
+      "country": "South Korea",
+      "type": "Frigate",
+      "museumSiteKey": "seoul-battleship-park",
+      "disposition": "published",
+      "source": "https://hangang.seoul.go.kr/www/contents/803.do?mid=527",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Vessel-specific accessibility",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "ins-kursura",
+      "name": "INS Kursura",
+      "country": "India",
+      "type": "Submarine",
+      "museumSiteKey": "ins-kursura-submarine-museum",
+      "disposition": "published",
+      "source": "https://visakhapatnam.ap.gov.in/tourist-place/sub-marine-museum/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current hours and accessibility",
+        "Canonical spelling Kursura/Kurusura",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "ins-khukri-p49",
+      "name": "INS Khukri",
+      "country": "India",
+      "type": "Corvette",
+      "museumSiteKey": "ins-khukri-vessel-museum",
+      "disposition": "verified-ready",
+      "source": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Canonical venue name",
+        "Vessel-versus-memorial coordinate",
+        "Accessibility evidence"
+      ]
+    },
+    {
+      "slug": "kri-pasopati",
+      "name": "KRI Pasopati",
+      "country": "Indonesia",
+      "type": "Submarine",
+      "museumSiteKey": "surabaya-submarine-monument",
+      "disposition": "published",
+      "source": "https://www.indonesia.travel/id/en/destination/java/east-java/submarine-monument-surabaya",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current operator and access",
+        "Accessibility guidance",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "htms-maeklong",
+      "name": "HTMS Maeklong",
+      "country": "Thailand",
+      "type": "Escort vessel",
+      "museumSiteKey": "chulachomklao-fort",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://en.wikipedia.org/wiki/HTMS_Maeklong",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Authoritative identity and visitor source required",
+        "Current access",
+        "Coordinates"
+      ]
+    },
+    {
+      "slug": "plan-anshan",
+      "preparedSlug": "plan-anshan-101",
+      "name": "PLAN Anshan",
+      "country": "China",
+      "type": "Destroyer",
+      "museumSiteKey": "qingdao-naval-museum",
+      "disposition": "verified-ready",
+      "source": "https://en.wikipedia.org/wiki/Chinese_destroyer_Anshan_(101)",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Official source required",
+        "Current access",
+        "Canonical English naming",
+        "Coordinates"
+      ]
+    },
+    {
+      "slug": "hmas-vampire",
+      "name": "HMAS Vampire",
+      "country": "Australia",
+      "type": "Destroyer",
+      "museumSiteKey": "australian-national-maritime-museum",
+      "disposition": "published",
+      "source": "https://www.sea.museum/en/whats-on/exhibitions/action-stations",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hmas-onslow",
+      "name": "HMAS Onslow",
+      "country": "Australia",
+      "type": "Submarine",
+      "museumSiteKey": "australian-national-maritime-museum",
+      "disposition": "published",
+      "source": "https://www.sea.museum/en/whats-on/exhibitions/action-stations",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hmas-diamantina",
+      "name": "HMAS Diamantina",
+      "country": "Australia",
+      "type": "Frigate",
+      "museumSiteKey": "queensland-maritime-museum",
+      "disposition": "published",
+      "source": "https://en.wikipedia.org/wiki/HMAS_Diamantina_(K377)",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Primary identity page",
+        "Current vessel access",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hmas-ovens",
+      "name": "HMAS Ovens",
+      "country": "Australia",
+      "type": "Submarine",
+      "museumSiteKey": "wa-maritime-museum",
+      "disposition": "published",
+      "source": "https://museum.wa.gov.au/museums/maritime/index/index.html",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Reopening date",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "riachuelo-s22",
+      "name": "Brazilian submarine Riachuelo (S-22)",
+      "country": "Brazil",
+      "type": "Submarine",
+      "museumSiteKey": "espaco-cultural-da-marinha",
+      "disposition": "published",
+      "source": "https://www.marinha.mil.br/dphdm/node/233",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Portuguese editorial review",
+        "Accessibility",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "ara-presidente-sarmiento",
+      "name": "ARA Presidente Sarmiento",
+      "country": "Argentina",
+      "type": "Training ship",
+      "museumSiteKey": "presidente-sarmiento-museum-ship",
+      "disposition": "published",
+      "source": "https://www.argentina.gob.ar/armada/museos/buque-presidente-sarmiento",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current public access",
+        "Accessibility",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "bap-abtao",
+      "name": "BAP Abtao",
+      "country": "Peru",
+      "type": "Submarine",
+      "museumSiteKey": "submarine-abtao-museum",
+      "disposition": "published",
+      "source": "https://museosubmarinoabtao.com/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Accessibility",
+        "Institutional-source cross-check",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "huascar",
+      "name": "Huáscar",
+      "country": "Chile",
+      "type": "Ironclad monitor",
+      "museumSiteKey": "huascar-historic-relic",
+      "disposition": "published",
+      "source": "https://www.armada.cl/unidades-navales/superficie/reliquia-historica/rh-huascar",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Release-time booking verification",
+        "Coordinate visitor-entry QA pending"
+      ]
+    },
+    {
+      "slug": "sas-assegaai",
+      "name": "SAS Assegaai",
+      "country": "South Africa",
+      "type": "Submarine",
+      "museumSiteKey": "sas-assegaai-submarine-museum",
+      "disposition": "published",
+      "source": "https://navalheritagetrust.co.za/sas-assegaai/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "ins-gal",
+      "name": "INS Gal",
+      "country": "Israel",
+      "type": "Submarine",
+      "museumSiteKey": "clandestine-immigration-naval-museum",
+      "disposition": "published",
+      "source": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current operations and travel conditions",
+        "Official Ministry of Defense source",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "mary-rose",
+      "name": "Mary Rose",
+      "country": "United Kingdom",
+      "type": "Historic sailing warship",
+      "museumSiteKey": "portsmouth-historic-dockyard",
+      "disposition": "published",
+      "source": "https://www.rmg.co.uk/stories/maritime-history/mary-rose",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Define visitor-facing terminology for partial surviving hull"
+      ]
+    },
+    {
+      "slug": "hms-trincomalee",
+      "name": "HMS Trincomalee",
+      "country": "United Kingdom",
+      "type": "Sailing frigate",
+      "museumSiteKey": "royal-navy-museums-hartlepool",
+      "disposition": "verified-ready",
+      "source": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-unicorn-1824",
+      "name": "HMS Unicorn",
+      "country": "United Kingdom",
+      "type": "Sailing frigate",
+      "museumSiteKey": "hms-unicorn-dundee",
+      "disposition": "verified-ready",
+      "source": "https://www.hmsunicorn.org.uk/on-board/history/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-constellation-1854",
+      "name": "USS Constellation",
+      "country": "United States",
+      "type": "Sloop-of-war",
+      "museumSiteKey": "historic-ships-baltimore",
+      "disposition": "verified-ready",
+      "source": "https://historicships.org/explore",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Canonical naming must prevent 1797/1854 identity confusion",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hms-gannet-1878",
+      "name": "HMS Gannet",
+      "country": "United Kingdom",
+      "type": "Sloop-of-war",
+      "museumSiteKey": "historic-dockyard-chatham",
+      "disposition": "published",
+      "source": "https://thedockyard.co.uk/attractions/hms-gannet/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "jarramas",
+      "name": "Jarramas",
+      "country": "Sweden",
+      "type": "Training ship",
+      "museumSiteKey": "swedish-naval-museum-karlskrona",
+      "disposition": "verified-ready",
+      "source": "https://www.marinmuseum.se/en/about-the-naval-museum/about-the-museum",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard schedule",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "gorch-fock-i",
+      "name": "Gorch Fock I",
+      "country": "Germany",
+      "type": "Training ship",
+      "museumSiteKey": "gorch-fock-i-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.visit-mv.com/destinations/a-gorch-fock-1",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening schedule",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "us-brig-niagara",
+      "name": "U.S. Brig Niagara",
+      "country": "United States",
+      "type": "Sailing brig",
+      "museumSiteKey": "erie-maritime-museum",
+      "disposition": "excluded",
+      "source": "https://www.eriemaritimemuseum.org/research-topics/us-brig-niagara",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Present vessel is primarily reconstruction with some original non-structural timber",
+        "Current access",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "uss-lst-325",
+      "name": "USS LST-325",
+      "country": "United States",
+      "type": "Amphibious landing ship",
+      "museumSiteKey": "uss-lst-ship-memorial",
+      "disposition": "verified-ready",
+      "source": "https://lstmemorial.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Coordinate home-berth QA pending"
+      ]
+    },
+    {
+      "slug": "uss-lst-393",
+      "name": "USS LST-393",
+      "country": "United States",
+      "type": "Amphibious landing ship",
+      "museumSiteKey": "uss-lst-393-veterans-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.lst393.org/visit-us/tours.html",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Next public season",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hnlms-abraham-crijnssen",
+      "name": "HNLMS Abraham Crijnssen",
+      "country": "Netherlands",
+      "type": "Minesweeper",
+      "museumSiteKey": "dutch-navy-museum",
+      "disposition": "published",
+      "source": "https://www.marinemuseum.nl/en/ships/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard access",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "hdms-sehested",
+      "name": "HDMS Sehested",
+      "country": "Denmark",
+      "type": "Missile boat",
+      "museumSiteKey": "museum-ships-holmen",
+      "disposition": "published",
+      "source": "https://nationalmuseetsskibe.dk/en/experiences/the-torpedo-boat-sehested",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current opening calendar",
+        "Page address anomaly"
+      ]
+    },
+    {
+      "slug": "ins-mivtach",
+      "name": "INS Mivtach",
+      "country": "Israel",
+      "type": "Missile boat",
+      "museumSiteKey": "clandestine-immigration-naval-museum",
+      "disposition": "uncertain-eligibility",
+      "source": "https://shimur.org/sites/clandestine-immigration-and-naval-museum-in-haifa/?lang=en",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Confirm vessel meets product threshold for larger missile boats",
+        "Current operations and travel conditions"
+      ]
+    },
+    {
+      "slug": "hmcs-sackville",
+      "name": "HMCS Sackville",
+      "country": "Canada",
+      "type": "Corvette",
+      "museumSiteKey": "hmcs-sackville-halifax",
+      "disposition": "verified-ready",
+      "source": "https://www.cnmt.ca/visit-the-ship",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Seasonal marker policy",
+        "Next opening date",
+        "Winter berth is not the visitor location"
+      ]
+    },
+    {
+      "slug": "hmas-castlemaine",
+      "name": "HMAS Castlemaine",
+      "country": "Australia",
+      "type": "Corvette",
+      "museumSiteKey": "hmas-castlemaine-museum",
+      "disposition": "published",
+      "source": "https://hmascastlemaine.org.au/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Opening-day freshness",
+        "Coordinate entrance QA pending"
+      ]
+    },
+    {
+      "slug": "navio-museu-bauru",
+      "name": "Navio-Museu Bauru",
+      "country": "Brazil",
+      "type": "Destroyer escort",
+      "museumSiteKey": "espaco-cultural-da-marinha",
+      "disposition": "verified-ready",
+      "source": "https://www.marinha.mil.br/dphdm/node/232",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Dedicated Basic summary and ship-status review pending"
+      ]
+    },
+    {
+      "slug": "orp-sokol",
+      "name": "ORP Sokół",
+      "country": "Poland",
+      "type": "Submarine",
+      "museumSiteKey": "naval-museum-gdynia",
+      "disposition": "verified-ready",
+      "source": "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current ship-specific opening calendar"
+      ]
+    },
+    {
+      "slug": "hnlms-tonijn",
+      "name": "HNLMS Tonijn",
+      "country": "Netherlands",
+      "type": "Submarine",
+      "museumSiteKey": "dutch-navy-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.nl/en/ships/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Dedicated Basic summary pending"
+      ]
+    },
+    {
+      "slug": "hnlms-schorpioen",
+      "name": "HNLMS Schorpioen",
+      "country": "Netherlands",
+      "type": "Ironclad ram ship",
+      "museumSiteKey": "dutch-navy-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.nl/en/ships/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Authenticity/restoration classification review",
+        "Precise Prisma type mapping"
+      ]
+    },
+    {
+      "slug": "espadon",
+      "name": "Espadon",
+      "country": "France",
+      "type": "Submarine",
+      "museumSiteKey": "espadon-submarine-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Full address and entrance QA",
+        "Dedicated Basic research pending"
+      ]
+    },
+    {
+      "slug": "tcg-ulucalireis",
+      "preparedSlug": "tcg-ulucalireis-s338",
+      "name": "TCG Uluçalireis",
+      "country": "Turkey",
+      "type": "Submarine",
+      "museumSiteKey": "canakkale-naval-museum",
+      "disposition": "verified-ready",
+      "source": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current access",
+        "Exact entrance coordinates",
+        "Dedicated Basic research pending"
+      ]
+    },
+    {
+      "slug": "hmcs-haida",
+      "name": "HMCS Haida",
+      "country": "Canada",
+      "type": "Tribal-class destroyer",
+      "museumSiteKey": "hmcs-haida-national-historic-site",
+      "disposition": "published",
+      "source": "https://parks.canada.ca/lhn-nhs/on/haida",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Refresh opening season before insertion"
+      ]
+    },
+    {
+      "slug": "hmcs-onondaga",
+      "name": "HMCS Onondaga",
+      "country": "Canada",
+      "type": "Oberon-class submarine",
+      "museumSiteKey": "pointe-au-pere-maritime-historic-site",
+      "disposition": "published",
+      "source": "https://www.canada.ca/en/navy/services/history/ships-histories/onondaga.html",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Prefer a direct operator status citation in payload research"
+      ]
+    },
+    {
+      "slug": "uss-olympia-c-6",
+      "name": "USS Olympia",
+      "country": "United States",
+      "type": "Protected cruiser",
+      "museumSiteKey": "independence-seaport-museum",
+      "disposition": "published",
+      "source": "https://www.phillyseaport.org/olympia/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-becuna-ss-319",
+      "name": "USS Becuna",
+      "country": "United States",
+      "type": "Balao-class submarine",
+      "museumSiteKey": "independence-seaport-museum",
+      "disposition": "published",
+      "source": "https://www.phillyseaport.org/submarine-becuna/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-slater-de-766",
+      "name": "USS Slater",
+      "country": "United States",
+      "type": "Cannon-class destroyer escort",
+      "museumSiteKey": "destroyer-escort-historical-museum",
+      "disposition": "verified-ready",
+      "source": "https://ussslater.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "uss-cod-ss-224",
+      "name": "USS Cod",
+      "country": "United States",
+      "type": "Gato-class submarine",
+      "museumSiteKey": "uss-cod-submarine-memorial",
+      "disposition": "verified-ready",
+      "source": "https://usscod.org/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "ara-uruguay",
+      "name": "Corbeta ARA Uruguay",
+      "country": "Argentina",
+      "type": "Corvette and training ship",
+      "museumSiteKey": "ara-uruguay-museum-ship",
+      "disposition": "published",
+      "source": "https://www.argentina.gob.ar/armada/museos/buque-uruguay",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "submarino-obrien",
+      "name": "Submarino O'Brien",
+      "country": "Chile",
+      "type": "Oberon-class submarine",
+      "museumSiteKey": "museo-submarino-obrien",
+      "disposition": "published",
+      "source": "https://ccm-valdivia.cl/webccm/index.php/quienes-somos/museo-submarino-obrien",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "bae-abdon-calderon",
+      "name": "BAE Abdón Calderón",
+      "country": "Ecuador",
+      "type": "Gunboat memorial",
+      "museumSiteKey": "museo-memorial-canonero-calderon",
+      "disposition": "uncertain-eligibility",
+      "source": "https://www.youtube.com/watch?v=F0ixoICFwtE",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Continuity after dismantling and reconstruction",
+        "Current operator",
+        "Current public access"
+      ]
+    },
+    {
+      "slug": "vesikko",
+      "name": "Vesikko",
+      "country": "Finland",
+      "type": "Coastal submarine",
+      "museumSiteKey": "military-museum-suomenlinna",
+      "disposition": "published",
+      "source": "https://www.doria.fi/bitstream/handle/10024/182619/Sotamuseo_Vesikko_EN_2021_netti.pdf?sequence=1&isAllowed=y",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Refresh summer opening dates"
+      ]
+    },
+    {
+      "slug": "eml-lembit",
+      "name": "EML Lembit",
+      "country": "Estonia",
+      "type": "Kalev-class submarine",
+      "museumSiteKey": "seaplane-harbour",
+      "disposition": "published",
+      "source": "https://meremuuseum.ee/lennusadam/en/introduction-to-the-museum/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "m52-suduvis",
+      "name": "M52 Sūduvis",
+      "country": "Lithuania",
+      "type": "Lindau-class minehunter",
+      "museumSiteKey": "m52-suduvis-museum-ship",
+      "disposition": "published",
+      "source": "https://www.muziejus.lt/en/excursions-guide",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Exact official street address"
+      ]
+    },
+    {
+      "slug": "hnoms-narvik-f304",
+      "name": "HNoMS Narvik",
+      "country": "Norway",
+      "type": "Oslo-class frigate",
+      "museumSiteKey": "royal-norwegian-navy-museum",
+      "disposition": "published",
+      "source": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current onboard access"
+      ]
+    },
+    {
+      "slug": "enrico-toti-s506",
+      "name": "Enrico Toti",
+      "country": "Italy",
+      "type": "Toti-class submarine",
+      "museumSiteKey": "museo-scienza-milano",
+      "disposition": "published",
+      "source": "https://www.museoscienza.org/en/collection/objects/submarine-s506-enrico-toti",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "nazario-sauro-s518",
+      "name": "Nazario Sauro",
+      "country": "Italy",
+      "type": "Sauro-class submarine",
+      "museumSiteKey": "galata-museo-del-mare",
+      "disposition": "published",
+      "source": "https://en.galatamuseodelmare.it/museo/nazario-sauro/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "nrp-barracuda-s164",
+      "name": "NRP Barracuda",
+      "country": "Portugal",
+      "type": "Albacora-class submarine",
+      "museumSiteKey": "cacilhas-naval-museum-centre",
+      "disposition": "published",
+      "source": "https://www.marinha.pt/pt/media-center/Noticias/Paginas/foi-ha-58-anos-que-o-submarino-barracuda-foi-aumentado-ao-efetivo-da-marinha.aspx",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "fragata-d-fernando-ii-e-gloria",
+      "name": "Fragata D. Fernando II e Glória",
+      "country": "Portugal",
+      "type": "Sailing frigate",
+      "museumSiteKey": "cacilhas-naval-museum-centre",
+      "disposition": "published",
+      "source": "https://cultura.marinha.pt/pt/espacoeventos/fdfg",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "flore-s645",
+      "name": "Flore",
+      "country": "France",
+      "type": "Daphné-class submarine",
+      "museumSiteKey": "flore-submarine-museum",
+      "disposition": "published",
+      "source": "https://www.la-flore.fr/en/visit/aboard-submarine",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "argonaute-s636",
+      "name": "Argonaute",
+      "country": "France",
+      "type": "Aréthuse-class submarine",
+      "museumSiteKey": "cite-des-sciences",
+      "disposition": "verified-ready",
+      "source": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "p-913-zeta",
+      "name": "P-913 Zeta",
+      "country": "Slovenia",
+      "type": "Una-class midget submarine",
+      "museumSiteKey": "park-of-military-history-pivka",
+      "disposition": "verified-ready",
+      "source": "https://www.parkvojaskezgodovine.si/en/twentieth-anniversary-of-the-last-dive-of-submarine-p-913-zet/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Submarine category is included despite small size"
+      ]
+    },
+    {
+      "slug": "htms-prasae-pf-2",
+      "name": "HTMS Prasae",
+      "country": "Thailand",
+      "type": "Tacoma-class patrol frigate",
+      "museumSiteKey": "htms-prasae-memorial",
+      "disposition": "published",
+      "source": "https://www.thailandtourismdirectory.go.th/en/attraction/1762",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Exact onboard access"
+      ]
+    },
+    {
+      "slug": "ouessant-s623",
+      "name": "Ouessant",
+      "country": "Malaysia",
+      "type": "Agosta-class submarine",
+      "museumSiteKey": "melaka-submarine-museum",
+      "disposition": "verified-ready",
+      "source": "https://visitmelaka.com.my/index.php/nature-adventure/recreation/137-submarine-museum",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Canonical prefix choice"
+      ]
+    },
+    {
+      "slug": "tcg-gayret-d352",
+      "name": "TCG Gayret",
+      "country": "Turkey",
+      "type": "Gearing-class destroyer",
+      "museumSiteKey": "izmit-museum-ships",
+      "disposition": "published",
+      "source": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "tcg-hizirreis-s342",
+      "name": "TCG Hızırreis",
+      "country": "Turkey",
+      "type": "Tang-class submarine",
+      "museumSiteKey": "izmit-museum-ships",
+      "disposition": "published",
+      "source": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "hmas-whyalla-j153",
+      "name": "HMAS Whyalla",
+      "country": "Australia",
+      "type": "Bathurst-class corvette",
+      "museumSiteKey": "whyalla-maritime-museum",
+      "disposition": "published",
+      "source": "https://explore.history.sa.gov.au/organisation/whyalla-maritime-museum/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "pns-hangor-s131",
+      "name": "PNS Hangor",
+      "country": "Pakistan",
+      "type": "Daphné-class submarine",
+      "museumSiteKey": "pakistan-maritime-museum",
+      "disposition": "verified-ready",
+      "source": "https://pmm.com.pk/open-air-exhibition/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "changzheng-1-401",
+      "name": "Changzheng 1",
+      "country": "China",
+      "type": "Type 091 nuclear-powered submarine",
+      "museumSiteKey": "pla-navy-museum-qingdao",
+      "disposition": "verified-ready",
+      "source": "https://www.hjbwg.mil.cn/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Direct official identity page",
+        "Current booking evidence",
+        "Canonical English name"
+      ]
+    },
+    {
+      "slug": "sas-durban-m1499",
+      "name": "SAS Durban",
+      "country": "South Africa",
+      "type": "Ton-class minesweeper",
+      "museumSiteKey": "port-natal-maritime-museum",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://www.sas.co.za/img/SAS%20Newsletter%20August2019.pdf",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Current condition",
+        "Current operator",
+        "Public access"
+      ]
+    },
+    {
+      "slug": "olympias-trireme",
+      "name": "Olympias",
+      "country": "Greece",
+      "type": "Trireme reconstruction",
+      "museumSiteKey": "naval-tradition-park",
+      "disposition": "excluded",
+      "source": "https://averof.hellenicnavy.gr/en/trireme-olympias/construction-of-the-trireme-by-the-hn/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": []
+    },
+    {
+      "slug": "drazki-torpedo-boat",
+      "name": "Drazki",
+      "country": "Bulgaria",
+      "type": "Torpedo boat memorial",
+      "museumSiteKey": "naval-museum-varna",
+      "disposition": "excluded",
+      "source": "https://www.museummaritime-bg.com/",
+      "provenance": "candidate-inventory.json",
+      "unresolved": [
+        "Composite memorial continuity"
+      ]
+    },
+    {
+      "slug": "uss-torsk-ss-423",
+      "name": "USS Torsk (SS-423)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://historicships.org/explore/uss-torsk",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-bowfin-ss-287",
+      "name": "USS Bowfin (SS-287)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://www.bowfin.org/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-cavalla-ss-244",
+      "name": "USS Cavalla (SS-244)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-stewart-de-238",
+      "name": "USS Stewart (DE-238)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-pampanito-ss-383",
+      "name": "USS Pampanito (SS-383)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://maritime.org/uss-pampanito/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-requin-ss-481",
+      "name": "USS Requin (SS-481)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://carnegiesciencecenter.org/exhibits/uss-requin/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-orleck-dd-886",
+      "name": "USS Orleck (DD-886)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://fhnsa.org/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-the-sullivans-dd-537",
+      "name": "USS The Sullivans (DD-537)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://buffalonavalpark.org/about-us/history-mission/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-little-rock-clg-4",
+      "name": "USS Little Rock (CLG-4)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://buffalonavalpark.org/about-us/history-mission/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-croaker-ss-246",
+      "name": "USS Croaker (SS-246)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://buffalonavalpark.org/tours/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-edson-dd-946",
+      "name": "USS Edson (DD-946)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://svnsm.com/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-turner-joy-dd-951",
+      "name": "USS Turner Joy (DD-951)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://ussturnerjoy.org/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-blueback-ss-581",
+      "name": "USS Blueback (SS-581)",
+      "country": "United States",
+      "disposition": "verified-ready",
+      "source": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "hswms-bremon-m55",
+      "name": "HSwMS Bremön (M55)",
+      "country": "Sweden",
+      "disposition": "verified-ready",
+      "source": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "hswms-vastervik-r136",
+      "name": "HSwMS Västervik (R136)",
+      "country": "Sweden",
+      "disposition": "verified-ready",
+      "source": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "d186-molders",
+      "name": "Mölders (D186)",
+      "country": "Germany",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "u-10-s189",
+      "name": "U 10 (S189)",
+      "country": "Germany",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "weilheim-m1077",
+      "name": "Weilheim (M1077)",
+      "country": "Germany",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "s71-gepard",
+      "name": "Gepard (S71)",
+      "country": "Germany",
+      "disposition": "verified-ready",
+      "source": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "knm-utstein-s302",
+      "name": "KNM Utstein (S302)",
+      "country": "Norway",
+      "disposition": "verified-ready",
+      "source": "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "karjala-04",
+      "name": "Karjala (04)",
+      "country": "Finland",
+      "disposition": "verified-ready",
+      "source": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "keihassalmi-05",
+      "name": "Keihässalmi (05)",
+      "country": "Finland",
+      "disposition": "verified-ready",
+      "source": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "hs-velos-d16",
+      "name": "HS Velos (D16)",
+      "country": "Greece",
+      "disposition": "verified-ready",
+      "source": "https://velos.hellenicnavy.gr/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "delfin-s61",
+      "name": "Delfín (S-61)",
+      "country": "Spain",
+      "disposition": "verified-ready",
+      "source": "https://torrevieja.es/es/visitas-interes/museo-flotante",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "d2-narodovolets",
+      "name": "D-2 Narodovolets",
+      "country": "Russia",
+      "disposition": "verified-ready",
+      "source": "https://eng.navalmuseum.ru/filials/narodovolec",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "b413-submarine",
+      "name": "B-413",
+      "country": "Russia",
+      "disposition": "verified-ready",
+      "source": "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "s56-submarine",
+      "name": "S-56",
+      "country": "Russia",
+      "disposition": "verified-ready",
+      "source": "https://museumtof.ru/index.php/filials/s-56",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "k21-submarine",
+      "name": "K-21",
+      "country": "Russia",
+      "disposition": "verified-ready",
+      "source": "https://navalmuseum.ru/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-kidd-dd-661",
+      "name": "USS Kidd (DD-661)",
+      "country": "United States",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://www.usskidd.com/plan-your-visit/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "galeb",
+      "name": "Galeb",
+      "country": "Croatia",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://www.muzej-rijeka.hr/en/portfolio/ship-galeb/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "battleship-texas",
+      "name": "Battleship Texas",
+      "country": "United States",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://battleshiptexas.org/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "uss-batfish-ss-310",
+      "name": "USS Batfish (SS-310)",
+      "country": "United States",
+      "disposition": "eligible-needs-evidence",
+      "source": "https://warmemorialpark.org/",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "nusret",
+      "name": "Nusret",
+      "country": "Turkey",
+      "disposition": "uncertain-eligibility",
+      "source": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D22/Y2/T7/WebOnergeMetni/e6a4b380-b418-43ee-9184-6e0869797db0.pdf",
+      "provenance": "completion-sprint-coverage-pass"
+    },
+    {
+      "slug": "mercator-1932",
+      "name": "Mercator",
+      "country": "Belgium",
+      "disposition": "excluded",
+      "source": "https://zeilschipmercator.be/en/about-mercator",
+      "provenance": "completion-sprint-coverage-pass"
+    }
+  ]
+}

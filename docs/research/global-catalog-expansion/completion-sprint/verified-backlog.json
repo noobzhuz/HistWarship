@@ -1,0 +1,2551 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-24",
+  "targetProjectRef": "ddsyfvmbxowseykvyozf",
+  "totals": {
+    "ships": 61,
+    "museumSites": 46
+  },
+  "batches": [
+    {
+      "schemaVersion": 1,
+      "batch": "global-catalog-completion-batch-5",
+      "researchDate": "2026-11-24",
+      "targetProjectRef": "ddsyfvmbxowseykvyozf",
+      "catalogBaseline": {
+        "museumSites": 53,
+        "ships": 71
+      },
+      "reusedSiteSlugs": [],
+      "museumSites": [
+        {
+          "slug": "submarine-force-museum",
+          "name": "Submarine Force Museum",
+          "summary": "The U.S. Navy's submarine museum in Groton, with the preserved nuclear-powered submarine Nautilus as its waterfront centerpiece.",
+          "city": "Groton",
+          "country": "United States",
+          "address": "1 Crystal Lake Road, Groton, CT 06340, United States",
+          "latitude": "41.388900",
+          "longitude": "-72.087600",
+          "officialWebsite": "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html",
+          "id": "catalog-site-submarine-force-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=41.388900&mlon=-72.087600#map=18/41.388900/-72.087600",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-midway-museum",
+          "name": "USS Midway Museum",
+          "summary": "A San Diego waterfront museum aboard the preserved aircraft carrier Midway.",
+          "city": "San Diego",
+          "country": "United States",
+          "address": "910 N Harbor Drive, San Diego, CA 92101, United States",
+          "latitude": "32.713700",
+          "longitude": "-117.175000",
+          "officialWebsite": "https://www.midway.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.midway.org/visit/know-before-you-go",
+          "id": "catalog-site-uss-midway-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.midway.org/",
+            "https://www.midway.org/visit/know-before-you-go"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=32.713700&mlon=-117.175000#map=18/32.713700/-117.175000",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "battleship-iowa-museum",
+          "name": "Battleship IOWA Museum",
+          "summary": "A Los Angeles Harbor museum centered on the preserved Iowa-class battleship USS Iowa.",
+          "city": "Los Angeles",
+          "country": "United States",
+          "address": "250 S Harbor Boulevard, San Pedro, CA 90731, United States",
+          "latitude": "33.742300",
+          "longitude": "-118.277500",
+          "officialWebsite": "https://pacificbattleship.com/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://pacificbattleship.com/visit/",
+          "id": "catalog-site-battleship-iowa-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://pacificbattleship.com/",
+            "https://pacificbattleship.com/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=33.742300&mlon=-118.277500#map=18/33.742300/-118.277500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "battleship-missouri-memorial",
+          "name": "Battleship Missouri Memorial",
+          "summary": "A Pearl Harbor memorial and museum aboard the preserved battleship Missouri at Ford Island.",
+          "city": "Honolulu",
+          "country": "United States",
+          "address": "63 Cowpens Street, Honolulu, HI 96818, United States",
+          "latitude": "21.362000",
+          "longitude": "-157.953400",
+          "officialWebsite": "https://www.ussmissouri.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.ussmissouri.org/visit",
+          "id": "catalog-site-battleship-missouri-memorial",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.ussmissouri.org/",
+            "https://www.ussmissouri.org/visit"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=21.362000&mlon=-157.953400#map=18/21.362000/-157.953400",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "battleship-north-carolina",
+          "name": "Battleship North Carolina",
+          "summary": "A Cape Fear River memorial and museum aboard the preserved battleship North Carolina.",
+          "city": "Wilmington",
+          "country": "United States",
+          "address": "1 Battleship Road NE, Wilmington, NC 28401, United States",
+          "latitude": "34.236600",
+          "longitude": "-77.954300",
+          "officialWebsite": "https://battleshipnc.com/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://battleshipnc.com/visit/",
+          "id": "catalog-site-battleship-north-carolina",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://battleshipnc.com/",
+            "https://battleshipnc.com/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=34.236600&mlon=-77.954300#map=18/34.236600/-77.954300",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "nauticus",
+          "name": "Nauticus",
+          "summary": "Norfolk's maritime discovery center and home of the preserved battleship Wisconsin.",
+          "city": "Norfolk",
+          "country": "United States",
+          "address": "1 Waterside Drive, Norfolk, VA 23510, United States",
+          "latitude": "36.848900",
+          "longitude": "-76.295000",
+          "officialWebsite": "https://nauticus.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://nauticus.org/visit/",
+          "id": "catalog-site-nauticus",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://nauticus.org/",
+            "https://nauticus.org/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=36.848900&mlon=-76.295000#map=18/36.848900/-76.295000",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "battleship-new-jersey-museum",
+          "name": "Battleship New Jersey Museum and Memorial",
+          "summary": "A Camden waterfront museum aboard the preserved Iowa-class battleship New Jersey.",
+          "city": "Camden",
+          "country": "United States",
+          "address": "100 Clinton Street, Camden, NJ 08103, United States",
+          "latitude": "39.939500",
+          "longitude": "-75.133300",
+          "officialWebsite": "https://battleshipnewjersey.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://battleshipnewjersey.org/visit/visitor-information/",
+          "id": "catalog-site-battleship-new-jersey-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://battleshipnewjersey.org/",
+            "https://battleshipnewjersey.org/visit/visitor-information/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=39.939500&mlon=-75.133300#map=18/39.939500/-75.133300",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-hornet-sea-air-space-museum",
+          "name": "USS Hornet Sea, Air & Space Museum",
+          "summary": "An Alameda museum aboard the preserved Essex-class aircraft carrier Hornet.",
+          "city": "Alameda",
+          "country": "United States",
+          "address": "707 W Hornet Avenue, Alameda, CA 94501, United States",
+          "latitude": "37.772900",
+          "longitude": "-122.302900",
+          "officialWebsite": "https://uss-hornet.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://uss-hornet.org/visit/",
+          "id": "catalog-site-uss-hornet-sea-air-space-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://uss-hornet.org/",
+            "https://uss-hornet.org/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=37.772900&mlon=-122.302900#map=18/37.772900/-122.302900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-lexington-museum",
+          "name": "USS Lexington Museum on the Bay",
+          "summary": "A Corpus Christi museum aboard the preserved Essex-class aircraft carrier Lexington.",
+          "city": "Corpus Christi",
+          "country": "United States",
+          "address": "2914 N Shoreline Boulevard, Corpus Christi, TX 78402, United States",
+          "latitude": "27.814900",
+          "longitude": "-97.389200",
+          "officialWebsite": "https://usslexington.com/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://usslexington.com/visit/",
+          "id": "catalog-site-uss-lexington-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://usslexington.com/",
+            "https://usslexington.com/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=27.814900&mlon=-97.389200#map=18/27.814900/-97.389200",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "destroyer-escort-historical-museum",
+          "name": "Destroyer Escort Historical Museum",
+          "summary": "An Albany museum aboard USS Slater, preserving the working environment of a Second World War destroyer escort.",
+          "city": "Albany",
+          "country": "United States",
+          "address": "141 Broadway, Albany, NY 12202, United States",
+          "latitude": "42.640700",
+          "longitude": "-73.746900",
+          "officialWebsite": "https://ussslater.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://ussslater.org/plan-a-visit",
+          "id": "catalog-site-destroyer-escort-historical-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://ussslater.org/",
+            "https://ussslater.org/plan-a-visit"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=42.640700&mlon=-73.746900#map=18/42.640700/-73.746900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-cod-submarine-memorial",
+          "name": "USS Cod Submarine Memorial",
+          "summary": "A Cleveland lakefront museum preserving the Second World War submarine USS Cod.",
+          "city": "Cleveland",
+          "country": "United States",
+          "address": "1201 N Marginal Road, Cleveland, OH 44114, United States",
+          "latitude": "41.510000",
+          "longitude": "-81.691700",
+          "officialWebsite": "https://usscod.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://usscod.org/hours.html",
+          "id": "catalog-site-uss-cod-submarine-memorial",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://usscod.org/",
+            "https://usscod.org/hours.html"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=41.510000&mlon=-81.691700#map=18/41.510000/-81.691700",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-lst-ship-memorial",
+          "name": "USS LST Ship Memorial",
+          "summary": "An Evansville riverfront museum preserving the operational landing ship USS LST-325.",
+          "city": "Evansville",
+          "country": "United States",
+          "address": "610 NW Riverside Drive, Evansville, IN 47708, United States",
+          "latitude": "37.967300",
+          "longitude": "-87.574500",
+          "officialWebsite": "https://lstmemorial.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://lstmemorial.org/",
+          "id": "catalog-site-uss-lst-ship-memorial",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://lstmemorial.org/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=37.967300&mlon=-87.574500#map=18/37.967300/-87.574500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-lst-393-veterans-museum",
+          "name": "USS LST 393 Veterans Museum",
+          "summary": "A Muskegon waterfront museum aboard the preserved landing ship USS LST-393.",
+          "city": "Muskegon",
+          "country": "United States",
+          "address": "560 Mart Street, Muskegon, MI 49440, United States",
+          "latitude": "43.219300",
+          "longitude": "-86.253900",
+          "officialWebsite": "https://www.lst393.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The regular 2026 public season has ended.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.lst393.org/visit-us/tours.html",
+          "id": "catalog-site-uss-lst-393-veterans-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.lst393.org/",
+            "https://www.lst393.org/visit-us/tours.html"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=43.219300&mlon=-86.253900#map=18/43.219300/-86.253900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        }
+      ],
+      "ships": [
+        {
+          "slug": "uss-nautilus",
+          "name": "USS Nautilus (SSN-571)",
+          "alternateNames": [
+            "USS Nautilus"
+          ],
+          "hullNumber": "SSN-571",
+          "summary": "The preserved first nuclear-powered submarine, displayed beside the U.S. Navy's Submarine Force Museum in Groton.",
+          "type": "SUBMARINE",
+          "typeLabel": "Nuclear-powered submarine",
+          "country": "United States",
+          "siteSlug": "submarine-force-museum",
+          "officialWebsite": "https://www.history.navy.mil/browse-by-topic/ships/submarines/uss-nautilus.html",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html",
+          "id": "catalog-ship-uss-nautilus",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.history.navy.mil/browse-by-topic/ships/submarines/uss-nautilus.html",
+            "https://www.history.navy.mil/visit-our-museums/submarine-force-museum.html"
+          ]
+        },
+        {
+          "slug": "uss-midway",
+          "name": "USS Midway (CV-41)",
+          "alternateNames": [
+            "USS Midway"
+          ],
+          "hullNumber": "CV-41",
+          "summary": "A preserved aircraft carrier whose long service connects the early jet age with Cold War and Gulf War naval aviation.",
+          "type": "AIRCRAFT_CARRIER",
+          "typeLabel": "Midway-class aircraft carrier",
+          "country": "United States",
+          "siteSlug": "uss-midway-museum",
+          "officialWebsite": "https://www.midway.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.midway.org/visit/know-before-you-go",
+          "id": "catalog-ship-uss-midway",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.midway.org/",
+            "https://www.midway.org/visit/know-before-you-go"
+          ]
+        },
+        {
+          "slug": "uss-iowa",
+          "name": "USS Iowa (BB-61)",
+          "alternateNames": [
+            "USS Iowa"
+          ],
+          "hullNumber": "BB-61",
+          "summary": "The lead Iowa-class battleship, preserved in Los Angeles as a museum of twentieth-century naval technology and service.",
+          "type": "BATTLESHIP",
+          "typeLabel": "Iowa-class battleship",
+          "country": "United States",
+          "siteSlug": "battleship-iowa-museum",
+          "officialWebsite": "https://pacificbattleship.com/battleshipussiowa",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://pacificbattleship.com/visit/",
+          "id": "catalog-ship-uss-iowa",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://pacificbattleship.com/battleshipussiowa",
+            "https://pacificbattleship.com/visit/"
+          ]
+        },
+        {
+          "slug": "uss-missouri",
+          "name": "USS Missouri (BB-63)",
+          "alternateNames": [
+            "USS Missouri"
+          ],
+          "hullNumber": "BB-63",
+          "summary": "An Iowa-class battleship preserved at Pearl Harbor, associated with the formal end of the Second World War and later combat service.",
+          "type": "BATTLESHIP",
+          "typeLabel": "Iowa-class battleship",
+          "country": "United States",
+          "siteSlug": "battleship-missouri-memorial",
+          "officialWebsite": "https://www.ussmissouri.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.ussmissouri.org/visit",
+          "id": "catalog-ship-uss-missouri",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.ussmissouri.org/",
+            "https://www.ussmissouri.org/visit"
+          ]
+        },
+        {
+          "slug": "uss-north-carolina",
+          "name": "USS North Carolina (BB-55)",
+          "alternateNames": [
+            "USS North Carolina"
+          ],
+          "hullNumber": "BB-55",
+          "summary": "A preserved fast battleship interpreting U.S. Navy service in the Pacific during the Second World War.",
+          "type": "BATTLESHIP",
+          "typeLabel": "North Carolina-class battleship",
+          "country": "United States",
+          "siteSlug": "battleship-north-carolina",
+          "officialWebsite": "https://battleshipnc.com/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://battleshipnc.com/visit/",
+          "id": "catalog-ship-uss-north-carolina",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://battleshipnc.com/",
+            "https://battleshipnc.com/visit/"
+          ]
+        },
+        {
+          "slug": "uss-wisconsin",
+          "name": "USS Wisconsin (BB-64)",
+          "alternateNames": [
+            "USS Wisconsin"
+          ],
+          "hullNumber": "BB-64",
+          "summary": "An Iowa-class battleship preserved beside Nauticus, linking Second World War construction with Korea and late-Cold-War recommissioning.",
+          "type": "BATTLESHIP",
+          "typeLabel": "Iowa-class battleship",
+          "country": "United States",
+          "siteSlug": "nauticus",
+          "officialWebsite": "https://nauticus.org/explore/battleship-exhibits/about-the-battleship/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://nauticus.org/visit/",
+          "id": "catalog-ship-uss-wisconsin",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://nauticus.org/explore/battleship-exhibits/about-the-battleship/",
+            "https://nauticus.org/visit/"
+          ]
+        },
+        {
+          "slug": "uss-new-jersey",
+          "name": "USS New Jersey (BB-62)",
+          "alternateNames": [
+            "USS New Jersey"
+          ],
+          "hullNumber": "BB-62",
+          "summary": "A preserved Iowa-class battleship with service spanning the Second World War, Korea, Vietnam, and the late Cold War.",
+          "type": "BATTLESHIP",
+          "typeLabel": "Iowa-class battleship",
+          "country": "United States",
+          "siteSlug": "battleship-new-jersey-museum",
+          "officialWebsite": "https://battleshipnewjersey.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://battleshipnewjersey.org/visit/visitor-information/",
+          "id": "catalog-ship-uss-new-jersey",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://battleshipnewjersey.org/",
+            "https://battleshipnewjersey.org/visit/visitor-information/"
+          ]
+        },
+        {
+          "slug": "uss-hornet-cv-12",
+          "name": "USS Hornet (CV-12)",
+          "alternateNames": [
+            "USS Hornet"
+          ],
+          "hullNumber": "CV-12",
+          "summary": "An Essex-class aircraft carrier preserved at Alameda, interpreting Pacific War operations, Cold War service, and Apollo recovery missions.",
+          "type": "AIRCRAFT_CARRIER",
+          "typeLabel": "Essex-class aircraft carrier",
+          "country": "United States",
+          "siteSlug": "uss-hornet-sea-air-space-museum",
+          "officialWebsite": "https://uss-hornet.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://uss-hornet.org/visit/",
+          "id": "catalog-ship-uss-hornet-cv-12",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://uss-hornet.org/",
+            "https://uss-hornet.org/visit/"
+          ]
+        },
+        {
+          "slug": "uss-lexington-cv-16",
+          "name": "USS Lexington (CV-16)",
+          "alternateNames": [
+            "USS Lexington"
+          ],
+          "hullNumber": "CV-16",
+          "summary": "An Essex-class aircraft carrier preserved at Corpus Christi after an unusually long career that included decades as a training carrier.",
+          "type": "AIRCRAFT_CARRIER",
+          "typeLabel": "Essex-class aircraft carrier",
+          "country": "United States",
+          "siteSlug": "uss-lexington-museum",
+          "officialWebsite": "https://usslexington.com/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://usslexington.com/visit/",
+          "id": "catalog-ship-uss-lexington-cv-16",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://usslexington.com/",
+            "https://usslexington.com/visit/"
+          ]
+        },
+        {
+          "slug": "uss-slater-de-766",
+          "name": "USS Slater (DE-766)",
+          "alternateNames": [
+            "USS Slater"
+          ],
+          "hullNumber": "DE-766",
+          "summary": "A restored Cannon-class destroyer escort preserving the compact machinery, weapons, and living spaces of Atlantic convoy service.",
+          "type": "DESTROYER",
+          "typeLabel": "Cannon-class destroyer escort",
+          "country": "United States",
+          "siteSlug": "destroyer-escort-historical-museum",
+          "officialWebsite": "https://ussslater.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://ussslater.org/plan-a-visit",
+          "id": "catalog-ship-uss-slater-de-766",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://ussslater.org/",
+            "https://ussslater.org/plan-a-visit"
+          ]
+        },
+        {
+          "slug": "uss-cod-ss-224",
+          "name": "USS Cod (SS-224)",
+          "alternateNames": [
+            "USS Cod"
+          ],
+          "hullNumber": "SS-224",
+          "summary": "A preserved Gato-class submarine displayed with its original pressure hull access arrangement on Cleveland's lakefront.",
+          "type": "SUBMARINE",
+          "typeLabel": "Gato-class submarine",
+          "country": "United States",
+          "siteSlug": "uss-cod-submarine-memorial",
+          "officialWebsite": "https://usscod.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://usscod.org/hours.html",
+          "id": "catalog-ship-uss-cod-ss-224",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://usscod.org/",
+            "https://usscod.org/hours.html"
+          ]
+        },
+        {
+          "slug": "uss-lst-325",
+          "name": "USS LST-325",
+          "hullNumber": "LST-325",
+          "summary": "An operationally preserved tank landing ship that interprets amphibious logistics and beach landings from the Second World War onward.",
+          "type": "AMPHIBIOUS_SHIP",
+          "typeLabel": "LST-1-class tank landing ship",
+          "country": "United States",
+          "siteSlug": "uss-lst-ship-memorial",
+          "officialWebsite": "https://lstmemorial.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The ship can leave its home berth for scheduled cruises.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://lstmemorial.org/",
+          "id": "catalog-ship-uss-lst-325",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://lstmemorial.org/"
+          ]
+        },
+        {
+          "slug": "uss-lst-393",
+          "name": "USS LST-393",
+          "hullNumber": "LST-393",
+          "summary": "A preserved tank landing ship in Muskegon illustrating the large, practical vessels that carried troops, vehicles, and supplies directly to beaches.",
+          "type": "AMPHIBIOUS_SHIP",
+          "typeLabel": "LST-1-class tank landing ship",
+          "country": "United States",
+          "siteSlug": "uss-lst-393-veterans-museum",
+          "officialWebsite": "https://www.lst393.org/",
+          "sourceNotes": "Official identity, preservation, visitor location, and status evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The regular 2026 public season has ended.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.lst393.org/visit-us/tours.html",
+          "id": "catalog-ship-uss-lst-393",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.lst393.org/",
+            "https://www.lst393.org/visit-us/tours.html"
+          ]
+        }
+      ],
+      "validationExpectations": {
+        "plannedInserts": 26,
+        "museumSiteInserts": 13,
+        "shipInserts": 13,
+        "plannedUpdates": 0,
+        "plannedDeletes": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "batch": "global-catalog-completion-batch-6",
+      "researchDate": "2026-11-24",
+      "targetProjectRef": "ddsyfvmbxowseykvyozf",
+      "catalogBaseline": {
+        "museumSites": 66,
+        "ships": 84
+      },
+      "reusedSiteSlugs": [],
+      "museumSites": [
+        {
+          "slug": "historic-ships-baltimore",
+          "name": "Historic Ships in Baltimore",
+          "summary": "A collection of preserved vessels around Baltimore's Inner Harbor, including the 1854 sloop-of-war Constellation and submarine Torsk.",
+          "city": "Baltimore",
+          "country": "United States",
+          "address": "301 E Pratt Street, Baltimore, MD 21202, United States",
+          "latitude": "39.285300",
+          "longitude": "-76.610700",
+          "officialWebsite": "https://historicships.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://historicships.org/visit/hours-of-operation",
+          "id": "catalog-site-historic-ships-baltimore",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://historicships.org/",
+            "https://historicships.org/visit/hours-of-operation"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=39.285300&mlon=-76.610700#map=18/39.285300/-76.610700",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "pacific-fleet-submarine-museum",
+          "name": "Pacific Fleet Submarine Museum",
+          "summary": "A Pearl Harbor museum interpreting U.S. submarine service beside the preserved Second World War submarine Bowfin.",
+          "city": "Honolulu",
+          "country": "United States",
+          "address": "11 Arizona Memorial Drive, Honolulu, HI 96818, United States",
+          "latitude": "21.368100",
+          "longitude": "-157.938500",
+          "officialWebsite": "https://www.bowfin.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.bowfin.org/",
+          "id": "catalog-site-pacific-fleet-submarine-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.bowfin.org/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=21.368100&mlon=-157.938500#map=18/21.368100/-157.938500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "galveston-naval-museum",
+          "name": "Galveston Naval Museum",
+          "summary": "A Seawolf Park museum preserving the submarine Cavalla and destroyer escort Stewart together on Pelican Island.",
+          "city": "Galveston",
+          "country": "United States",
+          "address": "100 Seawolf Park Boulevard, Galveston, TX 77550, United States",
+          "latitude": "29.335600",
+          "longitude": "-94.779400",
+          "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "id": "catalog-site-galveston-naval-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.galvestontx.gov/1337/Seawolf-Park"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=29.335600&mlon=-94.779400#map=18/29.335600/-94.779400",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-pampanito-museum",
+          "name": "USS Pampanito",
+          "summary": "A Pier 45 museum aboard the preserved Second World War submarine Pampanito on San Francisco's waterfront.",
+          "city": "San Francisco",
+          "country": "United States",
+          "address": "Pier 45, Fisherman's Wharf, San Francisco, CA 94133, United States",
+          "latitude": "37.808200",
+          "longitude": "-122.416600",
+          "officialWebsite": "https://maritime.org/uss-pampanito/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator reported a weather closure on the review date; no reopening date is inferred.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://maritime.org/uss-pampanito/",
+          "id": "catalog-site-uss-pampanito-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://maritime.org/uss-pampanito/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=37.808200&mlon=-122.416600#map=18/37.808200/-122.416600",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "kamin-science-center",
+          "name": "Kamin Science Center",
+          "summary": "A Pittsburgh science museum with the preserved submarine Requin moored on the Ohio River as a separately managed tour experience.",
+          "city": "Pittsburgh",
+          "country": "United States",
+          "address": "1 Allegheny Avenue, Pittsburgh, PA 15212, United States",
+          "latitude": "40.445600",
+          "longitude": "-80.018200",
+          "officialWebsite": "https://carnegiesciencecenter.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://carnegiesciencecenter.org/visit/",
+          "id": "catalog-site-kamin-science-center",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://carnegiesciencecenter.org/",
+            "https://carnegiesciencecenter.org/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=40.445600&mlon=-80.018200#map=18/40.445600/-80.018200",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-orleck-naval-museum",
+          "name": "USS Orleck Naval Museum",
+          "summary": "A Jacksonville riverfront museum aboard the preserved Gearing-class destroyer Orleck.",
+          "city": "Jacksonville",
+          "country": "United States",
+          "address": "610 E Bay Street, Jacksonville, FL 32202, United States",
+          "latitude": "30.323700",
+          "longitude": "-81.658900",
+          "officialWebsite": "https://fhnsa.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://fhnsa.org/",
+          "id": "catalog-site-uss-orleck-naval-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://fhnsa.org/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=30.323700&mlon=-81.658900#map=18/30.323700/-81.658900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "buffalo-naval-and-military-park",
+          "name": "Buffalo and Erie County Naval & Military Park",
+          "summary": "A Lake Erie naval park preserving the destroyer The Sullivans, cruiser Little Rock, and submarine Croaker at one waterfront site.",
+          "city": "Buffalo",
+          "country": "United States",
+          "address": "1 Naval Park Cove, Buffalo, NY 14202, United States",
+          "latitude": "42.877200",
+          "longitude": "-78.880300",
+          "officialWebsite": "https://buffalonavalpark.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Winter access is limited to the operator's special Little Rock tour program.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+          "id": "catalog-site-buffalo-naval-and-military-park",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://buffalonavalpark.org/",
+            "https://buffalonavalpark.org/wintertour/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=42.877200&mlon=-78.880300#map=18/42.877200/-78.880300",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "saginaw-valley-naval-ship-museum",
+          "name": "Saginaw Valley Naval Ship Museum",
+          "summary": "A Bay City museum aboard the preserved Forrest Sherman-class destroyer Edson.",
+          "city": "Bay City",
+          "country": "United States",
+          "address": "1680 Martin Street, Bay City, MI 48706, United States",
+          "latitude": "43.613900",
+          "longitude": "-83.868900",
+          "officialWebsite": "https://svnsm.com/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Regular public touring ended for the 2026 season; off-season visits require a reservation.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://svnsm.com/",
+          "id": "catalog-site-saginaw-valley-naval-ship-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://svnsm.com/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=43.613900&mlon=-83.868900#map=18/43.613900/-83.868900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "uss-turner-joy-museum",
+          "name": "USS Turner Joy Museum Ship",
+          "summary": "A Bremerton boardwalk museum aboard the preserved Forrest Sherman-class destroyer Turner Joy.",
+          "city": "Bremerton",
+          "country": "United States",
+          "address": "300 Washington Beach Avenue, Bremerton, WA 98337, United States",
+          "latitude": "47.561700",
+          "longitude": "-122.623100",
+          "officialWebsite": "https://ussturnerjoy.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://ussturnerjoy.org/hours-directions/",
+          "id": "catalog-site-uss-turner-joy-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://ussturnerjoy.org/",
+            "https://ussturnerjoy.org/hours-directions/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=47.561700&mlon=-122.623100#map=18/47.561700/-122.623100",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "omsi",
+          "name": "Oregon Museum of Science and Industry",
+          "summary": "Portland's science museum, with the preserved submarine Blueback moored on the Willamette River for guided tours.",
+          "city": "Portland",
+          "country": "United States",
+          "address": "1945 SE Water Avenue, Portland, OR 97214, United States",
+          "latitude": "45.508400",
+          "longitude": "-122.665000",
+          "officialWebsite": "https://omsi.edu/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+          "id": "catalog-site-omsi",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://omsi.edu/",
+            "https://omsi.edu/exhibits/uss-blueback-submarine/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=45.508400&mlon=-122.665000#map=18/45.508400/-122.665000",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "hmcs-sackville-halifax",
+          "name": "HMCS Sackville at Sackville Landing",
+          "summary": "The seasonal Halifax waterfront berth used to present Canada's preserved naval memorial corvette HMCS Sackville.",
+          "city": "Halifax",
+          "country": "Canada",
+          "address": "Sackville Landing, 1655 Lower Water Street, Halifax, NS, Canada",
+          "latitude": "44.648500",
+          "longitude": "-63.571100",
+          "officialWebsite": "https://www.cnmt.ca/visit-the-ship",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The ship normally leaves the public waterfront berth during winter.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.cnmt.ca/visit-the-ship",
+          "id": "catalog-site-hmcs-sackville-halifax",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.cnmt.ca/visit-the-ship"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=44.648500&mlon=-63.571100#map=18/44.648500/-63.571100",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        }
+      ],
+      "ships": [
+        {
+          "slug": "uss-constellation-1854",
+          "name": "USS Constellation (1854)",
+          "alternateNames": [
+            "USS Constellation"
+          ],
+          "summary": "The original 1854 sloop-of-war preserved in Baltimore, interpreted separately from the earlier 1797 frigate of the same name.",
+          "type": "SAILING_WARSHIP",
+          "typeLabel": "Sloop-of-war",
+          "country": "United States",
+          "siteSlug": "historic-ships-baltimore",
+          "officialWebsite": "https://historicships.org/explore/uss-constellation",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://historicships.org/visit/hours-of-operation",
+          "id": "catalog-ship-uss-constellation-1854",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://historicships.org/explore/uss-constellation",
+            "https://historicships.org/visit/hours-of-operation"
+          ]
+        },
+        {
+          "slug": "uss-torsk-ss-423",
+          "name": "USS Torsk (SS-423)",
+          "alternateNames": [
+            "USS Torsk"
+          ],
+          "hullNumber": "SS-423",
+          "summary": "A preserved Tench-class submarine whose Baltimore presentation connects late Second World War patrols with postwar submarine development.",
+          "type": "SUBMARINE",
+          "typeLabel": "Tench-class submarine",
+          "country": "United States",
+          "siteSlug": "historic-ships-baltimore",
+          "officialWebsite": "https://historicships.org/explore/uss-torsk",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://historicships.org/explore/uss-torsk",
+          "id": "catalog-ship-uss-torsk-ss-423",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://historicships.org/explore/uss-torsk"
+          ]
+        },
+        {
+          "slug": "uss-bowfin-ss-287",
+          "name": "USS Bowfin (SS-287)",
+          "alternateNames": [
+            "USS Bowfin"
+          ],
+          "hullNumber": "SS-287",
+          "summary": "A preserved Balao-class submarine at Pearl Harbor interpreting U.S. submarine operations in the Pacific during the Second World War.",
+          "type": "SUBMARINE",
+          "typeLabel": "Balao-class submarine",
+          "country": "United States",
+          "siteSlug": "pacific-fleet-submarine-museum",
+          "officialWebsite": "https://www.bowfin.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.bowfin.org/",
+          "id": "catalog-ship-uss-bowfin-ss-287",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.bowfin.org/"
+          ]
+        },
+        {
+          "slug": "uss-cavalla-ss-244",
+          "name": "USS Cavalla (SS-244)",
+          "alternateNames": [
+            "USS Cavalla"
+          ],
+          "hullNumber": "SS-244",
+          "summary": "A preserved Gato-class submarine displayed at Galveston alongside the destroyer escort Stewart.",
+          "type": "SUBMARINE",
+          "typeLabel": "Gato-class submarine",
+          "country": "United States",
+          "siteSlug": "galveston-naval-museum",
+          "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "id": "catalog-ship-uss-cavalla-ss-244",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.galvestontx.gov/1337/Seawolf-Park"
+          ]
+        },
+        {
+          "slug": "uss-stewart-de-238",
+          "name": "USS Stewart (DE-238)",
+          "alternateNames": [
+            "USS Stewart"
+          ],
+          "hullNumber": "DE-238",
+          "summary": "The preserved Edsall-class destroyer escort at Galveston Naval Museum, presented with submarine Cavalla as a contrasting escort and undersea pair.",
+          "type": "DESTROYER",
+          "typeLabel": "Edsall-class destroyer escort",
+          "country": "United States",
+          "siteSlug": "galveston-naval-museum",
+          "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+          "id": "catalog-ship-uss-stewart-de-238",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.galvestontx.gov/1337/Seawolf-Park"
+          ]
+        },
+        {
+          "slug": "uss-pampanito-ss-383",
+          "name": "USS Pampanito (SS-383)",
+          "alternateNames": [
+            "USS Pampanito"
+          ],
+          "hullNumber": "SS-383",
+          "summary": "A preserved Balao-class submarine restored to interpret its late-Second-World-War configuration at San Francisco's Pier 45.",
+          "type": "SUBMARINE",
+          "typeLabel": "Balao-class submarine",
+          "country": "United States",
+          "siteSlug": "uss-pampanito-museum",
+          "officialWebsite": "https://maritime.org/uss-pampanito/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator reported a weather closure on the review date.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://maritime.org/uss-pampanito/",
+          "id": "catalog-ship-uss-pampanito-ss-383",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://maritime.org/uss-pampanito/"
+          ]
+        },
+        {
+          "slug": "uss-requin-ss-481",
+          "name": "USS Requin (SS-481)",
+          "alternateNames": [
+            "USS Requin"
+          ],
+          "hullNumber": "SS-481",
+          "summary": "A preserved Tench-class submarine moored beside Pittsburgh's science center, interpreting postwar radar-picket and research service.",
+          "type": "SUBMARINE",
+          "typeLabel": "Tench-class submarine",
+          "country": "United States",
+          "siteSlug": "kamin-science-center",
+          "officialWebsite": "https://carnegiesciencecenter.org/exhibits/uss-requin/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://carnegiesciencecenter.org/visit/",
+          "id": "catalog-ship-uss-requin-ss-481",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://carnegiesciencecenter.org/exhibits/uss-requin/",
+            "https://carnegiesciencecenter.org/visit/"
+          ]
+        },
+        {
+          "slug": "uss-orleck-dd-886",
+          "name": "USS Orleck (DD-886)",
+          "alternateNames": [
+            "USS Orleck"
+          ],
+          "hullNumber": "DD-886",
+          "summary": "A preserved Gearing-class destroyer in Jacksonville representing U.S. destroyer service from the early Cold War through Vietnam.",
+          "type": "DESTROYER",
+          "typeLabel": "Gearing-class destroyer",
+          "country": "United States",
+          "siteSlug": "uss-orleck-naval-museum",
+          "officialWebsite": "https://fhnsa.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://fhnsa.org/",
+          "id": "catalog-ship-uss-orleck-dd-886",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://fhnsa.org/"
+          ]
+        },
+        {
+          "slug": "uss-the-sullivans-dd-537",
+          "name": "USS The Sullivans (DD-537)",
+          "alternateNames": [
+            "USS The Sullivans"
+          ],
+          "hullNumber": "DD-537",
+          "summary": "A preserved Fletcher-class destroyer at Buffalo Naval Park named for the five Sullivan brothers lost during the Second World War.",
+          "type": "DESTROYER",
+          "typeLabel": "Fletcher-class destroyer",
+          "country": "United States",
+          "siteSlug": "buffalo-naval-and-military-park",
+          "officialWebsite": "https://buffalonavalpark.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The current winter program does not establish regular boarding of this ship.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+          "id": "catalog-ship-uss-the-sullivans-dd-537",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://buffalonavalpark.org/",
+            "https://buffalonavalpark.org/wintertour/"
+          ]
+        },
+        {
+          "slug": "uss-little-rock-clg-4",
+          "name": "USS Little Rock (CLG-4)",
+          "alternateNames": [
+            "USS Little Rock"
+          ],
+          "hullNumber": "CLG-4",
+          "summary": "A preserved Cleveland-class cruiser converted to a guided-missile cruiser, displayed at Buffalo Naval Park.",
+          "type": "CRUISER",
+          "typeLabel": "Cleveland-class guided-missile cruiser",
+          "country": "United States",
+          "siteSlug": "buffalo-naval-and-military-park",
+          "officialWebsite": "https://buffalonavalpark.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator advertises a ship-specific winter guided-tour program.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+          "id": "catalog-ship-uss-little-rock-clg-4",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://buffalonavalpark.org/",
+            "https://buffalonavalpark.org/wintertour/"
+          ]
+        },
+        {
+          "slug": "uss-croaker-ss-246",
+          "name": "USS Croaker (SS-246)",
+          "alternateNames": [
+            "USS Croaker"
+          ],
+          "hullNumber": "SS-246",
+          "summary": "A preserved Gato-class submarine at Buffalo Naval Park showing both Second World War origins and later hunter-killer conversion.",
+          "type": "SUBMARINE",
+          "typeLabel": "Gato-class submarine",
+          "country": "United States",
+          "siteSlug": "buffalo-naval-and-military-park",
+          "officialWebsite": "https://buffalonavalpark.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The current winter program does not establish regular boarding of this ship.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+          "id": "catalog-ship-uss-croaker-ss-246",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://buffalonavalpark.org/",
+            "https://buffalonavalpark.org/wintertour/"
+          ]
+        },
+        {
+          "slug": "uss-edson-dd-946",
+          "name": "USS Edson (DD-946)",
+          "alternateNames": [
+            "USS Edson"
+          ],
+          "hullNumber": "DD-946",
+          "summary": "A preserved Forrest Sherman-class destroyer on the Saginaw River, interpreting Cold War and Vietnam-era destroyer service.",
+          "type": "DESTROYER",
+          "typeLabel": "Forrest Sherman-class destroyer",
+          "country": "United States",
+          "siteSlug": "saginaw-valley-naval-ship-museum",
+          "officialWebsite": "https://svnsm.com/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Regular public touring ended for the 2026 season; reservation-only activity is not treated as normal admission.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://svnsm.com/",
+          "id": "catalog-ship-uss-edson-dd-946",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://svnsm.com/"
+          ]
+        },
+        {
+          "slug": "uss-turner-joy-dd-951",
+          "name": "USS Turner Joy (DD-951)",
+          "alternateNames": [
+            "USS Turner Joy"
+          ],
+          "hullNumber": "DD-951",
+          "summary": "A preserved Forrest Sherman-class destroyer on Bremerton's boardwalk with a visitor route focused on Cold War and Vietnam-era service.",
+          "type": "DESTROYER",
+          "typeLabel": "Forrest Sherman-class destroyer",
+          "country": "United States",
+          "siteSlug": "uss-turner-joy-museum",
+          "officialWebsite": "https://ussturnerjoy.org/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://ussturnerjoy.org/hours-directions/",
+          "id": "catalog-ship-uss-turner-joy-dd-951",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://ussturnerjoy.org/",
+            "https://ussturnerjoy.org/hours-directions/"
+          ]
+        },
+        {
+          "slug": "uss-blueback-ss-581",
+          "name": "USS Blueback (SS-581)",
+          "alternateNames": [
+            "USS Blueback"
+          ],
+          "hullNumber": "SS-581",
+          "summary": "A preserved Barbel-class submarine at OMSI, representing the last generation of U.S. diesel-electric attack submarines.",
+          "type": "SUBMARINE",
+          "typeLabel": "Barbel-class submarine",
+          "country": "United States",
+          "siteSlug": "omsi",
+          "officialWebsite": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+          "id": "catalog-ship-uss-blueback-ss-581",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://omsi.edu/exhibits/uss-blueback-submarine/"
+          ]
+        },
+        {
+          "slug": "hmcs-sackville",
+          "name": "HMCS Sackville (K181)",
+          "alternateNames": [
+            "HMCS Sackville"
+          ],
+          "hullNumber": "K181",
+          "summary": "Canada's preserved Flower-class corvette and naval memorial, presented seasonally on the Halifax waterfront.",
+          "type": "CORVETTE",
+          "typeLabel": "Flower-class corvette",
+          "country": "Canada",
+          "siteSlug": "hmcs-sackville-halifax",
+          "officialWebsite": "https://www.cnmt.ca/visit-the-ship",
+          "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The visitor berth is seasonal and is not the ship's winter location.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.cnmt.ca/visit-the-ship",
+          "id": "catalog-ship-hmcs-sackville",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.cnmt.ca/visit-the-ship"
+          ]
+        }
+      ],
+      "validationExpectations": {
+        "plannedInserts": 26,
+        "museumSiteInserts": 11,
+        "shipInserts": 15,
+        "plannedUpdates": 0,
+        "plannedDeletes": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "batch": "global-catalog-completion-batch-7",
+      "researchDate": "2026-11-24",
+      "targetProjectRef": "ddsyfvmbxowseykvyozf",
+      "catalogBaseline": {
+        "museumSites": 77,
+        "ships": 99
+      },
+      "reusedSiteSlugs": [],
+      "museumSites": [
+        {
+          "slug": "wilhelm-bauer-museum",
+          "name": "Technikmuseum U-Boot Wilhelm Bauer",
+          "summary": "A Bremerhaven museum aboard the preserved Type XXI-derived submarine Wilhelm Bauer in the Old Harbour.",
+          "city": "Bremerhaven",
+          "country": "Germany",
+          "address": "Am Alten Hafen, 27568 Bremerhaven, Germany",
+          "latitude": "53.541400",
+          "longitude": "8.577800",
+          "officialWebsite": "https://uboot-wilhelm-bauer.de/en/start/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. A sufficiently current dated opening calendar was not captured, so status remains UNKNOWN.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-wilhelm-bauer-museum",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://uboot-wilhelm-bauer.de/en/start/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=53.541400&mlon=8.577800#map=18/53.541400/8.577800",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "royal-navy-museums-hartlepool",
+          "name": "National Museum of the Royal Navy Hartlepool",
+          "summary": "A recreated historic dockyard in Hartlepool centered on the restored original sailing frigate HMS Trincomalee.",
+          "city": "Hartlepool",
+          "country": "United Kingdom",
+          "address": "Maritime Avenue, Hartlepool TS24 0XZ, United Kingdom",
+          "latitude": "54.690400",
+          "longitude": "-1.207300",
+          "officialWebsite": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool",
+          "id": "catalog-site-royal-navy-museums-hartlepool",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.royalnavymuseums.org.uk/visit-us/hartlepool"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.690400&mlon=-1.207300#map=18/54.690400/-1.207300",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "hms-unicorn-dundee",
+          "name": "HMS Unicorn",
+          "summary": "A Dundee museum preserving the original 1824 sailing frigate HMS Unicorn beneath its distinctive protective roof.",
+          "city": "Dundee",
+          "country": "United Kingdom",
+          "address": "Victoria Dock, Dundee DD1 3BP, United Kingdom",
+          "latitude": "56.460600",
+          "longitude": "-2.965500",
+          "officialWebsite": "https://www.hmsunicorn.org.uk/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.hmsunicorn.org.uk/visit/",
+          "id": "catalog-site-hms-unicorn-dundee",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.hmsunicorn.org.uk/",
+            "https://www.hmsunicorn.org.uk/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=56.460600&mlon=-2.965500#map=18/56.460600/-2.965500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "swedish-naval-museum-karlskrona",
+          "name": "Swedish Naval Museum",
+          "summary": "Sweden's national naval museum at Karlskrona, with the training ship Jarramas, minesweeper Bremön, and missile boat Västervik at its quay.",
+          "city": "Karlskrona",
+          "country": "Sweden",
+          "address": "Stumholmen, 371 21 Karlskrona, Sweden",
+          "latitude": "56.162900",
+          "longitude": "15.596900",
+          "officialWebsite": "https://www.marinmuseum.se/en",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The shore museum and the seasonal museum-ship route have independent schedules.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinmuseum.se/en/visit",
+          "id": "catalog-site-swedish-naval-museum-karlskrona",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.marinmuseum.se/en",
+            "https://www.marinmuseum.se/en/visit"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=56.162900&mlon=15.596900#map=18/56.162900/15.596900",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "gorch-fock-i-museum",
+          "name": "Gorch Fock I Museum Ship",
+          "summary": "A Stralsund harbour museum aboard the original 1933 sail-training ship Gorch Fock I.",
+          "city": "Stralsund",
+          "country": "Germany",
+          "address": "Hafenstraße 5, 18439 Stralsund, Germany",
+          "latitude": "54.315500",
+          "longitude": "13.097500",
+          "officialWebsite": "https://www.gorchfock1.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Identity and museum use are verified; a sufficiently current dated opening calendar was not captured.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-gorch-fock-i-museum",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.gorchfock1.de/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.315500&mlon=13.097500#map=18/54.315500/13.097500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "german-naval-museum",
+          "name": "German Naval Museum",
+          "summary": "A Wilhelmshaven naval museum whose large outdoor exhibits include destroyer Mölders, submarine U 10, minehunter Weilheim, and missile boat Gepard.",
+          "city": "Wilhelmshaven",
+          "country": "Germany",
+          "address": "Südstrand 125, 26382 Wilhelmshaven, Germany",
+          "latitude": "53.513500",
+          "longitude": "8.140700",
+          "officialWebsite": "https://www.marinemuseum.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.de/termine/",
+          "id": "catalog-site-german-naval-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.de/",
+            "https://www.marinemuseum.de/termine/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=53.513500&mlon=8.140700#map=18/53.513500/8.140700",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "royal-norwegian-navy-museum",
+          "name": "Royal Norwegian Navy Museum",
+          "summary": "Norway's naval-history museum at Karljohansvern in Horten, with the preserved Kobben-class submarine Utstein.",
+          "city": "Horten",
+          "country": "Norway",
+          "address": "Kommandørkaptein Klincks vei 9, 3183 Horten, Norway",
+          "latitude": "59.432000",
+          "longitude": "10.487500",
+          "officialWebsite": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+          "id": "catalog-site-royal-norwegian-navy-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.forsvarshistoriskmuseum.no/marinemuseet/en"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=59.432000&mlon=10.487500#map=18/59.432000/10.487500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        }
+      ],
+      "ships": [
+        {
+          "slug": "wilhelm-bauer-u-2540",
+          "name": "Wilhelm Bauer (U-2540)",
+          "alternateNames": [
+            "Wilhelm Bauer"
+          ],
+          "hullNumber": "U-2540",
+          "summary": "A preserved Type XXI submarine later rebuilt for postwar German trials, displayed in Bremerhaven's Old Harbour.",
+          "type": "SUBMARINE",
+          "typeLabel": "Type XXI submarine",
+          "country": "Germany",
+          "siteSlug": "wilhelm-bauer-museum",
+          "officialWebsite": "https://uboot-wilhelm-bauer.de/en/start/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-wilhelm-bauer-u-2540",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://uboot-wilhelm-bauer.de/en/start/"
+          ]
+        },
+        {
+          "slug": "hms-trincomalee",
+          "name": "HMS Trincomalee",
+          "summary": "An original 1817 Leda-class sailing frigate restored as the centerpiece of Hartlepool's historic dockyard museum.",
+          "type": "SAILING_WARSHIP",
+          "typeLabel": "Leda-class sailing frigate",
+          "country": "United Kingdom",
+          "siteSlug": "royal-navy-museums-hartlepool",
+          "officialWebsite": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+          "id": "catalog-ship-hms-trincomalee",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee"
+          ]
+        },
+        {
+          "slug": "hms-unicorn-1824",
+          "name": "HMS Unicorn",
+          "alternateNames": [
+            "HMS Unicorn 1824"
+          ],
+          "summary": "An original 1824 sailing frigate whose unusually intact construction survives under a nineteenth-century protective roof in Dundee.",
+          "type": "SAILING_WARSHIP",
+          "typeLabel": "Leda-class sailing frigate",
+          "country": "United Kingdom",
+          "siteSlug": "hms-unicorn-dundee",
+          "officialWebsite": "https://www.hmsunicorn.org.uk/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.hmsunicorn.org.uk/visit/",
+          "id": "catalog-ship-hms-unicorn-1824",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.hmsunicorn.org.uk/",
+            "https://www.hmsunicorn.org.uk/visit/"
+          ]
+        },
+        {
+          "slug": "jarramas",
+          "name": "Jarramas",
+          "summary": "An original Swedish full-rigged naval training ship preserved at Karlskrona's Naval Museum.",
+          "type": "TRAINING_SHIP",
+          "typeLabel": "Full-rigged naval training ship",
+          "country": "Sweden",
+          "siteSlug": "swedish-naval-museum-karlskrona",
+          "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships/jarramas",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+          "id": "catalog-ship-jarramas",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinmuseum.se/en/visit/the-museum-ships/jarramas",
+            "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+          ]
+        },
+        {
+          "slug": "hswms-bremon-m55",
+          "name": "HSwMS Bremön (M55)",
+          "alternateNames": [
+            "HMS Bremön",
+            "Bremön"
+          ],
+          "hullNumber": "M55",
+          "summary": "A preserved Swedish minesweeper at Karlskrona that represents coastal mine warfare during and after the Second World War.",
+          "type": "MINESWEEPER",
+          "typeLabel": "Arholma-class minesweeper",
+          "country": "Sweden",
+          "siteSlug": "swedish-naval-museum-karlskrona",
+          "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+          "id": "catalog-ship-hswms-bremon-m55",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinmuseum.se/en/visit/the-museum-ships",
+            "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+          ]
+        },
+        {
+          "slug": "hswms-vastervik-r136",
+          "name": "HSwMS Västervik (R136)",
+          "alternateNames": [
+            "HMS Västervik",
+            "Västervik"
+          ],
+          "hullNumber": "R136",
+          "summary": "A preserved Swedish missile boat whose retained spaces interpret fast coastal combat during the late Cold War.",
+          "type": "MISSILE_BOAT",
+          "typeLabel": "Norrköping-class missile boat",
+          "country": "Sweden",
+          "siteSlug": "swedish-naval-museum-karlskrona",
+          "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+          "id": "catalog-ship-hswms-vastervik-r136",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinmuseum.se/en/visit/the-museum-ships",
+            "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+          ]
+        },
+        {
+          "slug": "gorch-fock-i",
+          "name": "Gorch Fock I",
+          "summary": "The original 1933 German sail-training ship, preserved as a museum ship in Stralsund after service under several names and flags.",
+          "type": "TRAINING_SHIP",
+          "typeLabel": "Sail training ship",
+          "country": "Germany",
+          "siteSlug": "gorch-fock-i-museum",
+          "officialWebsite": "https://www.gorchfock1.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-gorch-fock-i",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.gorchfock1.de/"
+          ]
+        },
+        {
+          "slug": "d186-molders",
+          "name": "Mölders (D186)",
+          "alternateNames": [
+            "D186 Mölders",
+            "Zerstörer Mölders"
+          ],
+          "hullNumber": "D186",
+          "summary": "A preserved Lütjens-class guided-missile destroyer forming the largest complete ship exhibit at the German Naval Museum.",
+          "type": "DESTROYER",
+          "typeLabel": "Lütjens-class guided-missile destroyer",
+          "country": "Germany",
+          "siteSlug": "german-naval-museum",
+          "officialWebsite": "https://www.marinemuseum.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+          "id": "catalog-ship-d186-molders",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.de/",
+            "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+          ]
+        },
+        {
+          "slug": "u-10-s189",
+          "name": "U 10 (S189)",
+          "alternateNames": [
+            "U-10"
+          ],
+          "hullNumber": "S189",
+          "summary": "A preserved Type 205 coastal submarine at the German Naval Museum, interpreting compact Baltic submarine operations.",
+          "type": "SUBMARINE",
+          "typeLabel": "Type 205 coastal submarine",
+          "country": "Germany",
+          "siteSlug": "german-naval-museum",
+          "officialWebsite": "https://www.marinemuseum.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+          "id": "catalog-ship-u-10-s189",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.de/",
+            "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+          ]
+        },
+        {
+          "slug": "weilheim-m1077",
+          "name": "Weilheim (M1077)",
+          "alternateNames": [
+            "M1077 Weilheim"
+          ],
+          "hullNumber": "M1077",
+          "summary": "A preserved Lindau-class minehunter at the German Naval Museum illustrating the specialized work of locating and clearing naval mines.",
+          "type": "MINESWEEPER",
+          "typeLabel": "Lindau-class minehunter",
+          "country": "Germany",
+          "siteSlug": "german-naval-museum",
+          "officialWebsite": "https://www.marinemuseum.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+          "id": "catalog-ship-weilheim-m1077",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.de/",
+            "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+          ]
+        },
+        {
+          "slug": "s71-gepard",
+          "name": "Gepard (S71)",
+          "alternateNames": [
+            "S71 Gepard"
+          ],
+          "hullNumber": "S71",
+          "summary": "A preserved Type 143A missile boat at the German Naval Museum representing fast coastal strike craft of the late Cold War.",
+          "type": "MISSILE_BOAT",
+          "typeLabel": "Type 143A missile boat",
+          "country": "Germany",
+          "siteSlug": "german-naval-museum",
+          "officialWebsite": "https://www.marinemuseum.de/",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+          "id": "catalog-ship-s71-gepard",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.de/",
+            "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+          ]
+        },
+        {
+          "slug": "knm-utstein-s302",
+          "name": "KNM Utstein (S302)",
+          "alternateNames": [
+            "HNoMS Utstein",
+            "KNM Utstein"
+          ],
+          "hullNumber": "S302",
+          "summary": "A preserved Kobben-class submarine at Horten showing Norway's compact Cold War undersea fleet.",
+          "type": "SUBMARINE",
+          "typeLabel": "Kobben-class submarine",
+          "country": "Norway",
+          "siteSlug": "royal-norwegian-navy-museum",
+          "officialWebsite": "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein",
+          "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein",
+          "id": "catalog-ship-knm-utstein-s302",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein"
+          ]
+        }
+      ],
+      "validationExpectations": {
+        "plannedInserts": 19,
+        "museumSiteInserts": 7,
+        "shipInserts": 12,
+        "plannedUpdates": 0,
+        "plannedDeletes": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "batch": "global-catalog-completion-batch-8",
+      "researchDate": "2026-11-24",
+      "targetProjectRef": "ddsyfvmbxowseykvyozf",
+      "catalogBaseline": {
+        "museumSites": 84,
+        "ships": 111
+      },
+      "reusedSiteSlugs": [
+        "dutch-navy-museum",
+        "naval-museum-gdynia"
+      ],
+      "museumSites": [
+        {
+          "slug": "espadon-submarine-museum",
+          "name": "Espadon Submarine Museum",
+          "summary": "A Saint-Nazaire visitor attraction aboard the preserved French submarine Espadon in the former submarine base.",
+          "city": "Saint-Nazaire",
+          "country": "France",
+          "address": "Avenue de la Forme Écluse, 44600 Saint-Nazaire, France",
+          "latitude": "47.275362",
+          "longitude": "-2.198919",
+          "officialWebsite": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+          "id": "catalog-site-espadon-submarine-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=47.275362&mlon=-2.198919#map=18/47.275362/-2.198919",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "cite-des-sciences",
+          "name": "Cité des sciences et de l'industrie",
+          "summary": "A major Paris science museum whose outdoor exhibits include the preserved submarine Argonaute.",
+          "city": "Paris",
+          "country": "France",
+          "address": "30 Avenue Corentin Cariou, 75019 Paris, France",
+          "latitude": "48.894500",
+          "longitude": "2.389500",
+          "officialWebsite": "https://www.cite-sciences.fr/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+          "id": "catalog-site-cite-des-sciences",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.cite-sciences.fr/",
+            "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=48.894500&mlon=2.389500#map=18/48.894500/2.389500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "park-of-military-history-pivka",
+          "name": "Park of Military History Pivka",
+          "summary": "A Slovenian military museum whose collection includes the preserved Una-class submarine P-913 Zeta.",
+          "city": "Pivka",
+          "country": "Slovenia",
+          "address": "Kolodvorska cesta 51, 6257 Pivka, Slovenia",
+          "latitude": "45.666300",
+          "longitude": "14.194800",
+          "officialWebsite": "https://www.parkvojaskezgodovine.si/en/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/",
+          "id": "catalog-site-park-of-military-history-pivka",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.parkvojaskezgodovine.si/en/",
+            "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=45.666300&mlon=14.194800#map=18/45.666300/14.194800",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "forum-marinum",
+          "name": "Forum Marinum",
+          "summary": "Turku's maritime centre, where the naval gunboat Karjala and minelayer Keihässalmi form part of a seasonal museum-ship collection.",
+          "city": "Turku",
+          "country": "Finland",
+          "address": "Linnankatu 72, 20100 Turku, Finland",
+          "latitude": "60.435300",
+          "longitude": "22.234500",
+          "officialWebsite": "https://www.forum-marinum.fi/en/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The shore museum and museum ships have separate calendars.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.forum-marinum.fi/en/visit/",
+          "id": "catalog-site-forum-marinum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.forum-marinum.fi/en/",
+            "https://www.forum-marinum.fi/en/visit/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=60.435300&mlon=22.234500#map=18/60.435300/22.234500",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "velos-floating-naval-museum",
+          "name": "Destroyer Velos Floating Naval Museum",
+          "summary": "A Hellenic Navy museum ship at Thessaloniki's Pier 1 preserving the destroyer Velos.",
+          "city": "Thessaloniki",
+          "country": "Greece",
+          "address": "Pier 1, Port of Thessaloniki, Thessaloniki 546 25, Greece",
+          "latitude": "40.632100",
+          "longitude": "22.934800",
+          "officialWebsite": "https://velos.hellenicnavy.gr/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://velos.hellenicnavy.gr/",
+          "id": "catalog-site-velos-floating-naval-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://velos.hellenicnavy.gr/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=40.632100&mlon=22.934800#map=18/40.632100/22.934800",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "torrevieja-floating-museum",
+          "name": "Torrevieja Floating Museum",
+          "summary": "A municipal floating-museum berth in Torrevieja's fishing port centered on the preserved submarine Delfín.",
+          "city": "Torrevieja",
+          "country": "Spain",
+          "address": "Puerto de Torrevieja, Avenida del Puerto, 03181 Torrevieja, Spain",
+          "latitude": "37.972500",
+          "longitude": "-0.681200",
+          "officialWebsite": "https://torrevieja.es/es/visitas-interes/museo-flotante",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://torrevieja.es/es/visitas-interes/museo-flotante",
+          "id": "catalog-site-torrevieja-floating-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://torrevieja.es/es/visitas-interes/museo-flotante"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=37.972500&mlon=-0.681200#map=18/37.972500/-0.681200",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        }
+      ],
+      "ships": [
+        {
+          "slug": "hnlms-tonijn",
+          "name": "HNLMS Tonijn (S805)",
+          "alternateNames": [
+            "Tonijn"
+          ],
+          "hullNumber": "S805",
+          "summary": "The preserved Potvis-class submarine at the Dutch Navy Museum, presented with a visitor route through its retained operational spaces.",
+          "type": "SUBMARINE",
+          "typeLabel": "Potvis-class submarine",
+          "country": "Netherlands",
+          "siteSlug": "dutch-navy-museum",
+          "officialWebsite": "https://www.marinemuseum.nl/en/ships/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.nl/en/ships/",
+          "id": "catalog-ship-hnlms-tonijn",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.nl/en/ships/"
+          ]
+        },
+        {
+          "slug": "hnlms-schorpioen",
+          "name": "HNLMS Schorpioen",
+          "alternateNames": [
+            "Schorpioen"
+          ],
+          "summary": "An original 1868 ironclad ram ship preserved at the Dutch Navy Museum after later service as an accommodation vessel.",
+          "type": "OTHER",
+          "typeLabel": "Ironclad ram ship",
+          "country": "Netherlands",
+          "siteSlug": "dutch-navy-museum",
+          "officialWebsite": "https://www.marinemuseum.nl/en/ships/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinemuseum.nl/en/ships/",
+          "id": "catalog-ship-hnlms-schorpioen",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinemuseum.nl/en/ships/"
+          ]
+        },
+        {
+          "slug": "espadon",
+          "name": "Espadon (S637)",
+          "alternateNames": [
+            "Espadon"
+          ],
+          "hullNumber": "S637",
+          "summary": "A preserved Narval-class submarine presented inside Saint-Nazaire's former submarine base.",
+          "type": "SUBMARINE",
+          "typeLabel": "Narval-class submarine",
+          "country": "France",
+          "siteSlug": "espadon-submarine-museum",
+          "officialWebsite": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/",
+          "id": "catalog-ship-espadon",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.saint-nazaire-tourisme.com/les-visites/les-sites-de-visite/espadon/"
+          ]
+        },
+        {
+          "slug": "argonaute-s636",
+          "name": "Argonaute (S636)",
+          "alternateNames": [
+            "Argonaute"
+          ],
+          "hullNumber": "S636",
+          "summary": "A preserved Aréthuse-class submarine displayed beside Paris's Cité des sciences with timed interior visits.",
+          "type": "SUBMARINE",
+          "typeLabel": "Aréthuse-class submarine",
+          "country": "France",
+          "siteSlug": "cite-des-sciences",
+          "officialWebsite": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+          "id": "catalog-ship-argonaute-s636",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute"
+          ]
+        },
+        {
+          "slug": "p-913-zeta",
+          "name": "P-913 Zeta",
+          "alternateNames": [
+            "Zeta"
+          ],
+          "hullNumber": "P-913",
+          "summary": "A preserved Una-class submarine at Pivka, interpreted through advance-booked guided interior visits.",
+          "type": "SUBMARINE",
+          "typeLabel": "Una-class submarine",
+          "country": "Slovenia",
+          "siteSlug": "park-of-military-history-pivka",
+          "officialWebsite": "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Interior access requires advance booking and a guide.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/",
+          "id": "catalog-ship-p-913-zeta",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/"
+          ]
+        },
+        {
+          "slug": "orp-sokol",
+          "name": "ORP Sokół (294)",
+          "alternateNames": [
+            "ORP Sokół"
+          ],
+          "hullNumber": "294",
+          "summary": "A preserved Kobben-class submarine incorporated into the Polish Naval Museum's Gdynia complex.",
+          "type": "SUBMARINE",
+          "typeLabel": "Kobben-class submarine",
+          "country": "Poland",
+          "siteSlug": "naval-museum-gdynia",
+          "officialWebsite": "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Official visitor rules verify the exhibit, but a current ship-specific calendar was not established.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-orp-sokol",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://muzeummw.pl/regulamin-zwiedzania-okretu-orp-sokol-typu-kobben/"
+          ]
+        },
+        {
+          "slug": "karjala-04",
+          "name": "Karjala (04)",
+          "alternateNames": [
+            "Gunboat Karjala"
+          ],
+          "hullNumber": "04",
+          "summary": "A preserved Finnish Turunmaa-class gunboat at Forum Marinum representing Cold War coastal patrol and training service.",
+          "type": "CORVETTE",
+          "typeLabel": "Turunmaa-class gunboat",
+          "country": "Finland",
+          "siteSlug": "forum-marinum",
+          "officialWebsite": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The operator states that the ship reopens for the summer 2027 season.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+          "id": "catalog-ship-karjala-04",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.forum-marinum.fi/en/visit/museum-ships/"
+          ]
+        },
+        {
+          "slug": "keihassalmi-05",
+          "name": "Keihässalmi (05)",
+          "alternateNames": [
+            "Minelayer Keihässalmi"
+          ],
+          "hullNumber": "05",
+          "summary": "A preserved Finnish minelayer at Forum Marinum illustrating Cold War mine warfare and shipboard service.",
+          "type": "MINESWEEPER",
+          "typeLabel": "Minelayer",
+          "country": "Finland",
+          "siteSlug": "forum-marinum",
+          "officialWebsite": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The operator states that the ship reopens for the summer 2027 season.",
+          "openStatus": "TEMPORARILY_CLOSED",
+          "statusSourceUrl": "https://www.forum-marinum.fi/en/visit/museum-ships/",
+          "id": "catalog-ship-keihassalmi-05",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.forum-marinum.fi/en/visit/museum-ships/"
+          ]
+        },
+        {
+          "slug": "hs-velos-d16",
+          "name": "HS Velos (D16)",
+          "alternateNames": [
+            "HNS Velos",
+            "Velos"
+          ],
+          "hullNumber": "D16",
+          "summary": "A preserved Fletcher-class destroyer serving as a Hellenic Navy museum of wartime service and the navy's anti-dictatorship movement.",
+          "type": "DESTROYER",
+          "typeLabel": "Fletcher-class destroyer",
+          "country": "Greece",
+          "siteSlug": "velos-floating-naval-museum",
+          "officialWebsite": "https://velos.hellenicnavy.gr/",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://velos.hellenicnavy.gr/",
+          "id": "catalog-ship-hs-velos-d16",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://velos.hellenicnavy.gr/"
+          ]
+        },
+        {
+          "slug": "delfin-s61",
+          "name": "Delfín (S-61)",
+          "alternateNames": [
+            "Submarino Delfín",
+            "S-61 Delfín"
+          ],
+          "hullNumber": "S-61",
+          "summary": "A preserved Daphné-class submarine operated as Torrevieja's municipal floating museum in the fishing port.",
+          "type": "SUBMARINE",
+          "typeLabel": "Daphné-class submarine",
+          "country": "Spain",
+          "siteSlug": "torrevieja-floating-museum",
+          "officialWebsite": "https://torrevieja.es/es/visitas-interes/museo-flotante",
+          "sourceNotes": "Official museum, municipal, navy, or institutional evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The municipal page notes weather-dependent closures.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://torrevieja.es/es/visitas-interes/museo-flotante",
+          "id": "catalog-ship-delfin-s61",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://torrevieja.es/es/visitas-interes/museo-flotante"
+          ]
+        }
+      ],
+      "validationExpectations": {
+        "plannedInserts": 16,
+        "museumSiteInserts": 6,
+        "shipInserts": 10,
+        "plannedUpdates": 0,
+        "plannedDeletes": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "batch": "global-catalog-completion-batch-9",
+      "researchDate": "2026-11-24",
+      "targetProjectRef": "ddsyfvmbxowseykvyozf",
+      "catalogBaseline": {
+        "museumSites": 90,
+        "ships": 121
+      },
+      "reusedSiteSlugs": [
+        "espaco-cultural-da-marinha"
+      ],
+      "museumSites": [
+        {
+          "slug": "ins-khukri-vessel-museum",
+          "name": "INS Khukri Vessel Museum",
+          "summary": "A Diu waterfront museum aboard the preserved Khukri-class corvette INS Khukri, distinct from the separate memorial nearby.",
+          "city": "Diu",
+          "country": "India",
+          "address": "Chakratirth Beach Road, Diu 362520, India",
+          "latitude": "20.719600",
+          "longitude": "70.987400",
+          "officialWebsite": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+          "id": "catalog-site-ins-khukri-vessel-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://diu.gov.in/tourist-place/ins-khukri-vessel/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=20.719600&mlon=70.987400#map=18/20.719600/70.987400",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "pla-navy-museum-qingdao",
+          "name": "PLA Navy Museum",
+          "summary": "China's national naval museum in Qingdao, where the destroyer Anshan and nuclear submarine Changzheng 1 are preserved among major outdoor exhibits.",
+          "city": "Qingdao",
+          "country": "China",
+          "address": "8 Laiyang Road, Shinan District, Qingdao, Shandong, China",
+          "latitude": "36.055800",
+          "longitude": "120.321400",
+          "officialWebsite": "https://www.hjbwg.mil.cn/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. The official museum domain and Ministry of National Defense establish the exhibits; current booking details were not reliably inspectable.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-pla-navy-museum-qingdao",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.hjbwg.mil.cn/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=36.055800&mlon=120.321400#map=18/36.055800/120.321400",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "canakkale-naval-museum",
+          "name": "Çanakkale Naval Museum",
+          "summary": "A Turkish Ministry of National Defence museum on the Dardanelles waterfront whose outdoor collection includes submarine Uluçalireis.",
+          "city": "Çanakkale",
+          "country": "Turkey",
+          "address": "Fevzipaşa Mahallesi, Çimenlik Sokak, 17100 Çanakkale, Turkey",
+          "latitude": "40.149900",
+          "longitude": "26.401700",
+          "officialWebsite": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current vessel-specific public access was not established.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-canakkale-naval-museum",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=40.149900&mlon=26.401700#map=18/40.149900/26.401700",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "melaka-submarine-museum",
+          "name": "Melaka Submarine Museum",
+          "summary": "A public museum at Klebang centered on the preserved Agosta-class submarine Ouessant.",
+          "city": "Klebang",
+          "country": "Malaysia",
+          "address": "Jalan Klebang Besar, 75200 Melaka, Malaysia",
+          "latitude": "2.215000",
+          "longitude": "102.183000",
+          "officialWebsite": "https://www.malaysia.travel/explore/submarine-museum",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.malaysia.travel/explore/submarine-museum",
+          "id": "catalog-site-melaka-submarine-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.malaysia.travel/explore/submarine-museum"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=2.215000&mlon=102.183000#map=18/2.215000/102.183000",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "pakistan-maritime-museum",
+          "name": "Pakistan Maritime Museum",
+          "summary": "Karachi's naval and maritime museum, with submarine Hangor displayed as part of its open-air collection.",
+          "city": "Karachi",
+          "country": "Pakistan",
+          "address": "Habib Ibrahim Rahimtoola Road, Karsaz, Karachi, Pakistan",
+          "latitude": "24.877000",
+          "longitude": "67.089000",
+          "officialWebsite": "https://pmm.com.pk/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+          "id": "catalog-site-pakistan-maritime-museum",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://pmm.com.pk/",
+            "https://pmm.com.pk/visitor-guidelines-2/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=24.877000&mlon=67.089000#map=18/24.877000/67.089000",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "d2-narodovolets-museum",
+          "name": "Submarine D-2 Narodovolets",
+          "summary": "A Central Naval Museum branch in Saint Petersburg built around the preserved early Soviet submarine D-2 Narodovolets.",
+          "city": "Saint Petersburg",
+          "country": "Russia",
+          "address": "Shkiperskiy Protok 10, Saint Petersburg, Russia",
+          "latitude": "59.932800",
+          "longitude": "30.233100",
+          "officialWebsite": "https://eng.navalmuseum.ru/filials/narodovolec",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. The official branch page establishes the museum but did not provide sufficiently current opening evidence in this pass.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-d2-narodovolets-museum",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://eng.navalmuseum.ru/filials/narodovolec"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=59.932800&mlon=30.233100#map=18/59.932800/30.233100",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "museum-of-the-world-ocean-naval-centre",
+          "name": "Museum of the World Ocean Naval Centre",
+          "summary": "A Kaliningrad museum complex on the Historic Fleet Embankment centered on the preserved submarine B-413.",
+          "city": "Kaliningrad",
+          "country": "Russia",
+          "address": "Naberezhnaya Petra Velikogo 9, Kaliningrad, Russia",
+          "latitude": "54.706500",
+          "longitude": "20.493600",
+          "officialWebsite": "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.world-ocean.ru/posetitelyam/vremya-raboty",
+          "id": "catalog-site-museum-of-the-world-ocean-naval-centre",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+            "https://www.world-ocean.ru/posetitelyam/vremya-raboty"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.706500&mlon=20.493600#map=18/54.706500/20.493600",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "s56-memorial-submarine",
+          "name": "S-56 Memorial Submarine",
+          "summary": "A Pacific Fleet museum branch on Vladivostok's Korabelnaya Embankment centered on the preserved Second World War submarine S-56.",
+          "city": "Vladivostok",
+          "country": "Russia",
+          "address": "Korabelnaya Embankment, Vladivostok, Primorsky Krai, Russia",
+          "latitude": "43.113900",
+          "longitude": "131.886800",
+          "officialWebsite": "https://museumtof.ru/index.php/filials/s-56",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. A sufficiently current public schedule was not established.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-s56-memorial-submarine",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://museumtof.ru/index.php/filials/s-56"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=43.113900&mlon=131.886800#map=18/43.113900/131.886800",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        },
+        {
+          "slug": "k21-memorial-submarine",
+          "name": "K-21 Memorial Submarine",
+          "summary": "A Northern Fleet museum branch in Severomorsk preserving the Second World War submarine K-21 ashore.",
+          "city": "Severomorsk",
+          "country": "Russia",
+          "address": "Ploshchad Muzhestva, Severomorsk, Murmansk Oblast, Russia",
+          "latitude": "69.069700",
+          "longitude": "33.415700",
+          "officialWebsite": "https://navalmuseum.ru/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Official naval-museum material verifies the branch and preserved submarine; current public access was not established.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-site-k21-memorial-submarine",
+          "heroImageUrl": "/placeholder-site.svg",
+          "researchSourceUrls": [
+            "https://navalmuseum.ru/"
+          ],
+          "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=69.069700&mlon=33.415700#map=18/69.069700/33.415700",
+          "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+        }
+      ],
+      "ships": [
+        {
+          "slug": "ins-khukri-p49",
+          "name": "INS Khukri (P49)",
+          "alternateNames": [
+            "INS Khukri"
+          ],
+          "hullNumber": "P49",
+          "summary": "A preserved Khukri-class corvette displayed as a museum ship at Diu after Indian Navy service from 1989 to 2021.",
+          "type": "CORVETTE",
+          "typeLabel": "Khukri-class corvette",
+          "country": "India",
+          "siteSlug": "ins-khukri-vessel-museum",
+          "officialWebsite": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+          "id": "catalog-ship-ins-khukri-p49",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://diu.gov.in/tourist-place/ins-khukri-vessel/"
+          ]
+        },
+        {
+          "slug": "plan-anshan-101",
+          "name": "Anshan (101)",
+          "alternateNames": [
+            "PLAN Anshan",
+            "Anshan"
+          ],
+          "hullNumber": "101",
+          "summary": "China's preserved first destroyer, displayed at the PLA Navy Museum as an example of the navy's early postwar surface fleet.",
+          "type": "DESTROYER",
+          "typeLabel": "Anshan-class destroyer",
+          "country": "China",
+          "siteSlug": "pla-navy-museum-qingdao",
+          "officialWebsite": "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current ship-specific boarding evidence was not available, so status remains UNKNOWN.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-plan-anshan-101",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html"
+          ]
+        },
+        {
+          "slug": "changzheng-1-401",
+          "name": "Changzheng 1 (401)",
+          "alternateNames": [
+            "Long March 1",
+            "Changzheng 1"
+          ],
+          "hullNumber": "401",
+          "summary": "China's preserved first nuclear-powered submarine, displayed at the PLA Navy Museum in Qingdao.",
+          "type": "SUBMARINE",
+          "typeLabel": "Type 091 nuclear-powered submarine",
+          "country": "China",
+          "siteSlug": "pla-navy-museum-qingdao",
+          "officialWebsite": "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current ship-specific boarding evidence was not available, so status remains UNKNOWN.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-changzheng-1-401",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html"
+          ]
+        },
+        {
+          "slug": "navio-museu-bauru",
+          "name": "Navio-Museu Bauru (D18)",
+          "alternateNames": [
+            "Bauru"
+          ],
+          "hullNumber": "D18",
+          "summary": "A preserved Cannon-class destroyer escort at Rio de Janeiro's naval cultural centre, interpreting Brazil's Atlantic convoy service.",
+          "type": "DESTROYER",
+          "typeLabel": "Cannon-class destroyer escort",
+          "country": "Brazil",
+          "siteSlug": "espaco-cultural-da-marinha",
+          "officialWebsite": "https://www.marinha.mil.br/dphdm/node/232",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha",
+          "id": "catalog-ship-navio-museu-bauru",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.marinha.mil.br/dphdm/node/232",
+            "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha"
+          ]
+        },
+        {
+          "slug": "tcg-ulucalireis-s338",
+          "name": "TCG Uluçalireis (S338)",
+          "alternateNames": [
+            "Uluçalireis",
+            "USS Thornback"
+          ],
+          "hullNumber": "S338",
+          "summary": "A preserved Balao-class submarine at Çanakkale Naval Museum representing service first with the U.S. Navy and later the Turkish Navy.",
+          "type": "SUBMARINE",
+          "typeLabel": "Balao-class submarine",
+          "country": "Turkey",
+          "siteSlug": "canakkale-naval-museum",
+          "officialWebsite": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current vessel-specific access was not established.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-tcg-ulucalireis-s338",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78"
+          ]
+        },
+        {
+          "slug": "ouessant-s623",
+          "name": "Ouessant (S623)",
+          "alternateNames": [
+            "FS Ouessant",
+            "Ouessant"
+          ],
+          "hullNumber": "S623",
+          "summary": "A preserved Agosta-class submarine in Melaka that reflects French construction and its later training role with Malaysian crews.",
+          "type": "SUBMARINE",
+          "typeLabel": "Agosta-class submarine",
+          "country": "France",
+          "siteSlug": "melaka-submarine-museum",
+          "officialWebsite": "https://www.malaysia.travel/explore/submarine-museum",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.malaysia.travel/explore/submarine-museum",
+          "id": "catalog-ship-ouessant-s623",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.malaysia.travel/explore/submarine-museum"
+          ]
+        },
+        {
+          "slug": "pns-hangor-s131",
+          "name": "PNS Hangor (S131)",
+          "alternateNames": [
+            "PNS Hangor"
+          ],
+          "hullNumber": "S131",
+          "summary": "A preserved Daphné-class submarine at Pakistan Maritime Museum associated with Pakistan Navy service during the 1971 war.",
+          "type": "SUBMARINE",
+          "typeLabel": "Daphné-class submarine",
+          "country": "Pakistan",
+          "siteSlug": "pakistan-maritime-museum",
+          "officialWebsite": "https://pmm.com.pk/open-air-exhibition/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+          "id": "catalog-ship-pns-hangor-s131",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://pmm.com.pk/open-air-exhibition/",
+            "https://pmm.com.pk/visitor-guidelines-2/"
+          ]
+        },
+        {
+          "slug": "d2-narodovolets",
+          "name": "D-2 Narodovolets",
+          "alternateNames": [
+            "D-2"
+          ],
+          "hullNumber": "D-2",
+          "summary": "An original Dekabrist-class submarine preserved as a Central Naval Museum branch in Saint Petersburg.",
+          "type": "SUBMARINE",
+          "typeLabel": "Dekabrist-class submarine",
+          "country": "Russia",
+          "siteSlug": "d2-narodovolets-museum",
+          "officialWebsite": "https://eng.navalmuseum.ru/filials/narodovolec",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-d2-narodovolets",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://eng.navalmuseum.ru/filials/narodovolec"
+          ]
+        },
+        {
+          "slug": "b413-submarine",
+          "name": "B-413",
+          "alternateNames": [
+            "Submarine B-413"
+          ],
+          "hullNumber": "B-413",
+          "summary": "A preserved Project 641 diesel-electric submarine presented afloat at the Museum of the World Ocean's Naval Centre.",
+          "type": "SUBMARINE",
+          "typeLabel": "Project 641 submarine",
+          "country": "Russia",
+          "siteSlug": "museum-of-the-world-ocean-naval-centre",
+          "officialWebsite": "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "OPEN",
+          "statusSourceUrl": "https://www.world-ocean.ru/posetitelyam/vremya-raboty",
+          "id": "catalog-ship-b413-submarine",
+          "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+            "https://www.world-ocean.ru/posetitelyam/vremya-raboty"
+          ]
+        },
+        {
+          "slug": "s56-submarine",
+          "name": "S-56",
+          "alternateNames": [
+            "Submarine S-56"
+          ],
+          "hullNumber": "S-56",
+          "summary": "A preserved S-class submarine and Second World War veteran forming a memorial-museum branch on Vladivostok's waterfront.",
+          "type": "SUBMARINE",
+          "typeLabel": "S-class submarine",
+          "country": "Russia",
+          "siteSlug": "s56-memorial-submarine",
+          "officialWebsite": "https://museumtof.ru/index.php/filials/s-56",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-s56-submarine",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://museumtof.ru/index.php/filials/s-56"
+          ]
+        },
+        {
+          "slug": "k21-submarine",
+          "name": "K-21",
+          "alternateNames": [
+            "Submarine K-21"
+          ],
+          "hullNumber": "K-21",
+          "summary": "A preserved K-class submarine and Second World War veteran displayed ashore as a Northern Fleet museum branch in Severomorsk.",
+          "type": "SUBMARINE",
+          "typeLabel": "K-class submarine",
+          "country": "Russia",
+          "siteSlug": "k21-memorial-submarine",
+          "officialWebsite": "https://navalmuseum.ru/",
+          "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+          "openStatus": "UNKNOWN",
+          "id": "catalog-ship-k21-submarine",
+          "heroImageUrl": "/placeholder-ship.svg",
+          "researchSourceUrls": [
+            "https://navalmuseum.ru/"
+          ]
+        }
+      ],
+      "validationExpectations": {
+        "plannedInserts": 20,
+        "museumSiteInserts": 9,
+        "shipInserts": 11,
+        "plannedUpdates": 0,
+        "plannedDeletes": 0
+      }
+    }
+  ]
+}

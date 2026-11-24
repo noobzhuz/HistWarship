@@ -22,11 +22,16 @@ import { batch1CatalogInsertion } from "../../prisma/catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "../../prisma/catalog-insertion-batch-2";
 import { batch3CatalogInsertion } from "../../prisma/catalog-insertion-batch-3";
 import { batch4CatalogInsertion } from "../../prisma/catalog-insertion-batch-4";
+import { batch5CatalogInsertion } from "../../prisma/catalog-insertion-batch-5";
+import { batch6CatalogInsertion } from "../../prisma/catalog-insertion-batch-6";
+import { batch7CatalogInsertion } from "../../prisma/catalog-insertion-batch-7";
+import { batch8CatalogInsertion } from "../../prisma/catalog-insertion-batch-8";
+import { batch9CatalogInsertion } from "../../prisma/catalog-insertion-batch-9";
 import {
   existingSiteFixtureBatch,
   infrastructureFixtureBatch,
 } from "../../prisma/catalog-insertion-fixture";
-import type { SeedShip } from "../../prisma/seed-data";
+import { ships as enrichedShips, sites as enrichedSites, type SeedShip } from "../../prisma/seed-data";
 import { mapShipType } from "../../prisma/ship-type-mapping";
 
 const emptyState = (): CatalogState => ({
@@ -90,6 +95,183 @@ test("ASCII search variants preserve Unicode display names for approved examples
   assert.deepEqual(getSearchQueryVariants("M52 suduvis"), ["M52 suduvis", "m52 sūduvis"]);
   assert.deepEqual(getSearchQueryVariants("hizirreis"), ["hizirreis", "hızırreis"]);
   assert.deepEqual(getSearchQueryVariants("knm narvik"), ["knm narvik", "KNM Narvik"]);
+  assert.equal(foldSearchText("Västervik"), "vastervik");
+  assert.equal(foldSearchText("Bremön"), "bremon");
+  assert.equal(foldSearchText("Delfín"), "delfin");
+  assert.equal(foldSearchText("Uluçalireis"), "ulucalireis");
+});
+
+const completionBatches = [
+  batch5CatalogInsertion,
+  batch6CatalogInsertion,
+  batch7CatalogInsertion,
+  batch8CatalogInsertion,
+  batch9CatalogInsertion,
+];
+
+test("completion sprint batches are strictly scoped and plan 107 inserts", () => {
+  const expectations = [
+    [13, 13, 26],
+    [11, 15, 26],
+    [7, 12, 19],
+    [6, 10, 16],
+    [9, 11, 20],
+  ];
+  let totalWrites = 0;
+
+  completionBatches.forEach((batch, index) => {
+    const state = emptyState();
+    for (const slug of batch.reusedSiteSlugs) {
+      state.sites.push({ id: `protected-${slug}`, slug, name: slug, canonicalDigest: "protected" });
+    }
+    const plan = planCatalogInsertion(batch, state);
+    const [sites, ships, writes] = expectations[index];
+    assert.equal(plan.siteInserts.length, sites, batch.key);
+    assert.equal(plan.shipInserts.length, ships, batch.key);
+    assert.equal(plan.writeCount, writes, batch.key);
+    assert.equal(plan.skippedSiteSlugs.length, 0, batch.key);
+    assert.equal(plan.skippedShipSlugs.length, 0, batch.key);
+    assert.ok(batch.sites.every((record) => record.id === getCatalogSiteId(record.slug)));
+    assert.ok(batch.ships.every((record) => record.id === getCatalogShipId(record.slug)));
+    assert.ok(batch.sites.every((record) => record.heroImageUrl === "/placeholder-site.svg"));
+    assert.ok(batch.ships.every((record) => record.heroImageUrl === "/placeholder-ship.svg"));
+    assert.ok([...batch.sites, ...batch.ships].every((record) =>
+      record.openStatus === OpenStatus.UNKNOWN || Boolean(record.statusUpdatedAt && record.statusSourceUrl)));
+    assert.ok(!batch.ships.some((record) => ["us-brig-niagara", "olympias-trireme", "drazki-torpedo-boat", "mercator-1932"].includes(record.slug)));
+    totalWrites += plan.writeCount;
+  });
+
+  assert.equal(totalWrites, 107);
+  assert.equal(completionBatches.flatMap((batch) => batch.ships).length, 61);
+  assert.equal(completionBatches.flatMap((batch) => batch.sites).length, 46);
+});
+
+test("completion sprint identities do not collide with the 71-Ship and 53-site published baseline", () => {
+  const publishedBatches = [
+    batch1CatalogInsertion,
+    batch2CatalogInsertion,
+    batch3CatalogInsertion,
+    batch4CatalogInsertion,
+  ];
+  const publishedShips = [enrichedShips, ...publishedBatches.map((batch) => batch.ships)].flat();
+  const publishedSites = [enrichedSites, ...publishedBatches.map((batch) => batch.sites)].flat();
+  const completionShips = completionBatches.flatMap((batch) => batch.ships);
+  const completionSites = completionBatches.flatMap((batch) => batch.sites);
+  const allShips = [...publishedShips, ...completionShips];
+  const allSites = [...publishedSites, ...completionSites];
+
+  assert.equal(publishedShips.length, 71);
+  assert.equal(publishedSites.length, 53);
+  assert.equal(allShips.length, 132);
+  assert.equal(allSites.length, 99);
+  assert.equal(new Set(allShips.map((record) => record.id)).size, allShips.length);
+  assert.equal(new Set(allShips.map((record) => record.slug)).size, allShips.length);
+  assert.equal(new Set(allSites.map((record) => record.id)).size, allSites.length);
+  assert.equal(new Set(allSites.map((record) => record.slug)).size, allSites.length);
+
+  const hullIdentities = allShips
+    .filter((record) => record.hullNumber?.trim())
+    .map((record) => `${record.country.toLocaleLowerCase("en-US")}:${record.hullNumber?.toLocaleLowerCase("en-US")}`);
+  assert.equal(new Set(hullIdentities).size, hullIdentities.length);
+
+  const publishedSiteSlugs = new Set(publishedSites.map((record) => record.slug));
+  assert.deepEqual(
+    [...new Set(completionBatches.flatMap((batch) => batch.reusedSiteSlugs))].sort(),
+    ["dutch-navy-museum", "espaco-cultural-da-marinha", "naval-museum-gdynia"],
+  );
+  assert.ok(completionBatches.flatMap((batch) => batch.reusedSiteSlugs)
+    .every((slug) => publishedSiteSlugs.has(slug)));
+});
+
+test("completion manifests exactly match deterministic payload identities and operation counts", () => {
+  for (const [index, batch] of completionBatches.entries()) {
+    const manifest = JSON.parse(readFileSync(
+      `docs/research/global-catalog-expansion/completion-sprint/batch-${index + 5}-manifest.json`,
+      "utf8",
+    )) as {
+      batch: string;
+      reusedSiteSlugs: string[];
+      museumSites: Array<{ id: string; slug: string; name: string; researchSourceUrls: string[]; coordinateSourceUrl: string; coordinateProvenance: string }>;
+      ships: Array<{ id: string; slug: string; name: string; siteSlug: string; researchSourceUrls: string[] }>;
+      validationExpectations: { plannedInserts: number; plannedUpdates: number; plannedDeletes: number };
+    };
+    assert.equal(manifest.batch, batch.key);
+    assert.deepEqual(manifest.reusedSiteSlugs, batch.reusedSiteSlugs);
+    assert.deepEqual(
+      manifest.museumSites.map(({ id, slug, name }) => [id, slug, name]).sort(),
+      batch.sites.map(({ id, slug, name }) => [id, slug, name]).sort(),
+    );
+    assert.deepEqual(
+      manifest.ships.map(({ id, slug, name, siteSlug }) => [id, slug, name, siteSlug]).sort(),
+      batch.ships.map(({ id, slug, name, siteSlug }) => [id, slug, name, siteSlug]).sort(),
+    );
+    assert.equal(manifest.validationExpectations.plannedInserts, batch.sites.length + batch.ships.length);
+    assert.equal(manifest.validationExpectations.plannedUpdates, 0);
+    assert.equal(manifest.validationExpectations.plannedDeletes, 0);
+    assert.ok(manifest.museumSites.every((record) => record.researchSourceUrls.length > 0));
+    assert.ok(manifest.museumSites.every((record) => record.coordinateSourceUrl.startsWith("https://www.openstreetmap.org/")));
+    assert.ok(manifest.museumSites.every((record) => record.coordinateProvenance.includes("visitor entrance")));
+    assert.ok(manifest.ships.every((record) => record.researchSourceUrls.length > 0));
+  }
+});
+
+test("completion sprint realistic Decimal readback is zero-write and preserves shared sites", () => {
+  const state = emptyState();
+  for (const slug of ["dutch-navy-museum", "naval-museum-gdynia", "espaco-cultural-da-marinha"]) {
+    state.sites.push({ id: `protected-${slug}`, slug, name: slug, canonicalDigest: "protected" });
+  }
+
+  for (const batch of completionBatches) {
+    const firstPlan = planCatalogInsertion(batch, state);
+    assert.equal(firstPlan.writeCount, batch.sites.length + batch.ships.length, batch.key);
+    for (const record of batch.sites) {
+      state.sites.push({
+        id: record.id,
+        slug: record.slug,
+        name: record.name,
+        canonicalDigest: getCanonicalSiteDigest({
+          ...record,
+          latitude: new Prisma.Decimal(record.latitude).toDecimalPlaces(6).toString(),
+          longitude: new Prisma.Decimal(record.longitude).toDecimalPlaces(6).toString(),
+        }),
+      });
+    }
+    for (const record of batch.ships) {
+      state.ships.push({
+        id: record.id,
+        slug: record.slug,
+        name: record.name,
+        siteSlug: record.siteSlug,
+        canonicalDigest: getCanonicalDigest(record),
+      });
+    }
+    const repeatPlan = planCatalogInsertion(batch, state);
+    assert.equal(repeatPlan.writeCount, 0, batch.key);
+  }
+
+  assert.equal(state.sites.length, 49);
+  assert.equal(state.ships.length, 61);
+  assert.equal(batch6CatalogInsertion.ships.filter((record) => record.siteSlug === "buffalo-naval-and-military-park").length, 3);
+  assert.equal(batch7CatalogInsertion.ships.filter((record) => record.siteSlug === "german-naval-museum").length, 4);
+  assert.equal(batch9CatalogInsertion.ships.filter((record) => record.siteSlug === "pla-navy-museum-qingdao").length, 2);
+});
+
+test("reconciled completion inventory has exhaustive dispositions and no duplicate slug", () => {
+  const inventory = JSON.parse(readFileSync(
+    "docs/research/global-catalog-expansion/completion-sprint/reconciled-inventory.json",
+    "utf8",
+  )) as { totalCandidates: number; counts: Record<string, number>; candidates: Array<{ slug: string; disposition: string }> };
+
+  assert.equal(inventory.totalCandidates, 145);
+  assert.deepEqual(inventory.counts, {
+    "eligible-needs-evidence": 6,
+    excluded: 4,
+    published: 71,
+    "uncertain-eligibility": 3,
+    "verified-ready": 61,
+  });
+  assert.equal(new Set(inventory.candidates.map((record) => record.slug)).size, 145);
+  assert.equal(inventory.candidates.filter((record) => record.disposition === "verified-ready").length, 61);
 });
 
 test("Batch 1 payload is exactly allowlisted and plans 15 inserts with Portsmouth reuse", () => {

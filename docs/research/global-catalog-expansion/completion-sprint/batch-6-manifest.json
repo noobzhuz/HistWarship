@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "batch": "global-catalog-completion-batch-6",
+  "researchDate": "2026-11-24",
+  "targetProjectRef": "ddsyfvmbxowseykvyozf",
+  "catalogBaseline": {
+    "museumSites": 66,
+    "ships": 84
+  },
+  "reusedSiteSlugs": [],
+  "museumSites": [
+    {
+      "slug": "historic-ships-baltimore",
+      "name": "Historic Ships in Baltimore",
+      "summary": "A collection of preserved vessels around Baltimore's Inner Harbor, including the 1854 sloop-of-war Constellation and submarine Torsk.",
+      "city": "Baltimore",
+      "country": "United States",
+      "address": "301 E Pratt Street, Baltimore, MD 21202, United States",
+      "latitude": "39.285300",
+      "longitude": "-76.610700",
+      "officialWebsite": "https://historicships.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://historicships.org/visit/hours-of-operation",
+      "id": "catalog-site-historic-ships-baltimore",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://historicships.org/",
+        "https://historicships.org/visit/hours-of-operation"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=39.285300&mlon=-76.610700#map=18/39.285300/-76.610700",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "pacific-fleet-submarine-museum",
+      "name": "Pacific Fleet Submarine Museum",
+      "summary": "A Pearl Harbor museum interpreting U.S. submarine service beside the preserved Second World War submarine Bowfin.",
+      "city": "Honolulu",
+      "country": "United States",
+      "address": "11 Arizona Memorial Drive, Honolulu, HI 96818, United States",
+      "latitude": "21.368100",
+      "longitude": "-157.938500",
+      "officialWebsite": "https://www.bowfin.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.bowfin.org/",
+      "id": "catalog-site-pacific-fleet-submarine-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.bowfin.org/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=21.368100&mlon=-157.938500#map=18/21.368100/-157.938500",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "galveston-naval-museum",
+      "name": "Galveston Naval Museum",
+      "summary": "A Seawolf Park museum preserving the submarine Cavalla and destroyer escort Stewart together on Pelican Island.",
+      "city": "Galveston",
+      "country": "United States",
+      "address": "100 Seawolf Park Boulevard, Galveston, TX 77550, United States",
+      "latitude": "29.335600",
+      "longitude": "-94.779400",
+      "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "id": "catalog-site-galveston-naval-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.galvestontx.gov/1337/Seawolf-Park"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=29.335600&mlon=-94.779400#map=18/29.335600/-94.779400",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "uss-pampanito-museum",
+      "name": "USS Pampanito",
+      "summary": "A Pier 45 museum aboard the preserved Second World War submarine Pampanito on San Francisco's waterfront.",
+      "city": "San Francisco",
+      "country": "United States",
+      "address": "Pier 45, Fisherman's Wharf, San Francisco, CA 94133, United States",
+      "latitude": "37.808200",
+      "longitude": "-122.416600",
+      "officialWebsite": "https://maritime.org/uss-pampanito/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator reported a weather closure on the review date; no reopening date is inferred.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://maritime.org/uss-pampanito/",
+      "id": "catalog-site-uss-pampanito-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://maritime.org/uss-pampanito/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=37.808200&mlon=-122.416600#map=18/37.808200/-122.416600",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "kamin-science-center",
+      "name": "Kamin Science Center",
+      "summary": "A Pittsburgh science museum with the preserved submarine Requin moored on the Ohio River as a separately managed tour experience.",
+      "city": "Pittsburgh",
+      "country": "United States",
+      "address": "1 Allegheny Avenue, Pittsburgh, PA 15212, United States",
+      "latitude": "40.445600",
+      "longitude": "-80.018200",
+      "officialWebsite": "https://carnegiesciencecenter.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://carnegiesciencecenter.org/visit/",
+      "id": "catalog-site-kamin-science-center",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://carnegiesciencecenter.org/",
+        "https://carnegiesciencecenter.org/visit/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=40.445600&mlon=-80.018200#map=18/40.445600/-80.018200",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "uss-orleck-naval-museum",
+      "name": "USS Orleck Naval Museum",
+      "summary": "A Jacksonville riverfront museum aboard the preserved Gearing-class destroyer Orleck.",
+      "city": "Jacksonville",
+      "country": "United States",
+      "address": "610 E Bay Street, Jacksonville, FL 32202, United States",
+      "latitude": "30.323700",
+      "longitude": "-81.658900",
+      "officialWebsite": "https://fhnsa.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://fhnsa.org/",
+      "id": "catalog-site-uss-orleck-naval-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://fhnsa.org/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=30.323700&mlon=-81.658900#map=18/30.323700/-81.658900",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "buffalo-naval-and-military-park",
+      "name": "Buffalo and Erie County Naval & Military Park",
+      "summary": "A Lake Erie naval park preserving the destroyer The Sullivans, cruiser Little Rock, and submarine Croaker at one waterfront site.",
+      "city": "Buffalo",
+      "country": "United States",
+      "address": "1 Naval Park Cove, Buffalo, NY 14202, United States",
+      "latitude": "42.877200",
+      "longitude": "-78.880300",
+      "officialWebsite": "https://buffalonavalpark.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Winter access is limited to the operator's special Little Rock tour program.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+      "id": "catalog-site-buffalo-naval-and-military-park",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://buffalonavalpark.org/",
+        "https://buffalonavalpark.org/wintertour/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=42.877200&mlon=-78.880300#map=18/42.877200/-78.880300",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "saginaw-valley-naval-ship-museum",
+      "name": "Saginaw Valley Naval Ship Museum",
+      "summary": "A Bay City museum aboard the preserved Forrest Sherman-class destroyer Edson.",
+      "city": "Bay City",
+      "country": "United States",
+      "address": "1680 Martin Street, Bay City, MI 48706, United States",
+      "latitude": "43.613900",
+      "longitude": "-83.868900",
+      "officialWebsite": "https://svnsm.com/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Regular public touring ended for the 2026 season; off-season visits require a reservation.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://svnsm.com/",
+      "id": "catalog-site-saginaw-valley-naval-ship-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://svnsm.com/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=43.613900&mlon=-83.868900#map=18/43.613900/-83.868900",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "uss-turner-joy-museum",
+      "name": "USS Turner Joy Museum Ship",
+      "summary": "A Bremerton boardwalk museum aboard the preserved Forrest Sherman-class destroyer Turner Joy.",
+      "city": "Bremerton",
+      "country": "United States",
+      "address": "300 Washington Beach Avenue, Bremerton, WA 98337, United States",
+      "latitude": "47.561700",
+      "longitude": "-122.623100",
+      "officialWebsite": "https://ussturnerjoy.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://ussturnerjoy.org/hours-directions/",
+      "id": "catalog-site-uss-turner-joy-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://ussturnerjoy.org/",
+        "https://ussturnerjoy.org/hours-directions/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=47.561700&mlon=-122.623100#map=18/47.561700/-122.623100",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "omsi",
+      "name": "Oregon Museum of Science and Industry",
+      "summary": "Portland's science museum, with the preserved submarine Blueback moored on the Willamette River for guided tours.",
+      "city": "Portland",
+      "country": "United States",
+      "address": "1945 SE Water Avenue, Portland, OR 97214, United States",
+      "latitude": "45.508400",
+      "longitude": "-122.665000",
+      "officialWebsite": "https://omsi.edu/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+      "id": "catalog-site-omsi",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://omsi.edu/",
+        "https://omsi.edu/exhibits/uss-blueback-submarine/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=45.508400&mlon=-122.665000#map=18/45.508400/-122.665000",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "hmcs-sackville-halifax",
+      "name": "HMCS Sackville at Sackville Landing",
+      "summary": "The seasonal Halifax waterfront berth used to present Canada's preserved naval memorial corvette HMCS Sackville.",
+      "city": "Halifax",
+      "country": "Canada",
+      "address": "Sackville Landing, 1655 Lower Water Street, Halifax, NS, Canada",
+      "latitude": "44.648500",
+      "longitude": "-63.571100",
+      "officialWebsite": "https://www.cnmt.ca/visit-the-ship",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The ship normally leaves the public waterfront berth during winter.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://www.cnmt.ca/visit-the-ship",
+      "id": "catalog-site-hmcs-sackville-halifax",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.cnmt.ca/visit-the-ship"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=44.648500&mlon=-63.571100#map=18/44.648500/-63.571100",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    }
+  ],
+  "ships": [
+    {
+      "slug": "uss-constellation-1854",
+      "name": "USS Constellation (1854)",
+      "alternateNames": [
+        "USS Constellation"
+      ],
+      "summary": "The original 1854 sloop-of-war preserved in Baltimore, interpreted separately from the earlier 1797 frigate of the same name.",
+      "type": "SAILING_WARSHIP",
+      "typeLabel": "Sloop-of-war",
+      "country": "United States",
+      "siteSlug": "historic-ships-baltimore",
+      "officialWebsite": "https://historicships.org/explore/uss-constellation",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://historicships.org/visit/hours-of-operation",
+      "id": "catalog-ship-uss-constellation-1854",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://historicships.org/explore/uss-constellation",
+        "https://historicships.org/visit/hours-of-operation"
+      ]
+    },
+    {
+      "slug": "uss-torsk-ss-423",
+      "name": "USS Torsk (SS-423)",
+      "alternateNames": [
+        "USS Torsk"
+      ],
+      "hullNumber": "SS-423",
+      "summary": "A preserved Tench-class submarine whose Baltimore presentation connects late Second World War patrols with postwar submarine development.",
+      "type": "SUBMARINE",
+      "typeLabel": "Tench-class submarine",
+      "country": "United States",
+      "siteSlug": "historic-ships-baltimore",
+      "officialWebsite": "https://historicships.org/explore/uss-torsk",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://historicships.org/explore/uss-torsk",
+      "id": "catalog-ship-uss-torsk-ss-423",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://historicships.org/explore/uss-torsk"
+      ]
+    },
+    {
+      "slug": "uss-bowfin-ss-287",
+      "name": "USS Bowfin (SS-287)",
+      "alternateNames": [
+        "USS Bowfin"
+      ],
+      "hullNumber": "SS-287",
+      "summary": "A preserved Balao-class submarine at Pearl Harbor interpreting U.S. submarine operations in the Pacific during the Second World War.",
+      "type": "SUBMARINE",
+      "typeLabel": "Balao-class submarine",
+      "country": "United States",
+      "siteSlug": "pacific-fleet-submarine-museum",
+      "officialWebsite": "https://www.bowfin.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.bowfin.org/",
+      "id": "catalog-ship-uss-bowfin-ss-287",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.bowfin.org/"
+      ]
+    },
+    {
+      "slug": "uss-cavalla-ss-244",
+      "name": "USS Cavalla (SS-244)",
+      "alternateNames": [
+        "USS Cavalla"
+      ],
+      "hullNumber": "SS-244",
+      "summary": "A preserved Gato-class submarine displayed at Galveston alongside the destroyer escort Stewart.",
+      "type": "SUBMARINE",
+      "typeLabel": "Gato-class submarine",
+      "country": "United States",
+      "siteSlug": "galveston-naval-museum",
+      "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "id": "catalog-ship-uss-cavalla-ss-244",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.galvestontx.gov/1337/Seawolf-Park"
+      ]
+    },
+    {
+      "slug": "uss-stewart-de-238",
+      "name": "USS Stewart (DE-238)",
+      "alternateNames": [
+        "USS Stewart"
+      ],
+      "hullNumber": "DE-238",
+      "summary": "The preserved Edsall-class destroyer escort at Galveston Naval Museum, presented with submarine Cavalla as a contrasting escort and undersea pair.",
+      "type": "DESTROYER",
+      "typeLabel": "Edsall-class destroyer escort",
+      "country": "United States",
+      "siteSlug": "galveston-naval-museum",
+      "officialWebsite": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.galvestontx.gov/1337/Seawolf-Park",
+      "id": "catalog-ship-uss-stewart-de-238",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.galvestontx.gov/1337/Seawolf-Park"
+      ]
+    },
+    {
+      "slug": "uss-pampanito-ss-383",
+      "name": "USS Pampanito (SS-383)",
+      "alternateNames": [
+        "USS Pampanito"
+      ],
+      "hullNumber": "SS-383",
+      "summary": "A preserved Balao-class submarine restored to interpret its late-Second-World-War configuration at San Francisco's Pier 45.",
+      "type": "SUBMARINE",
+      "typeLabel": "Balao-class submarine",
+      "country": "United States",
+      "siteSlug": "uss-pampanito-museum",
+      "officialWebsite": "https://maritime.org/uss-pampanito/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator reported a weather closure on the review date.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://maritime.org/uss-pampanito/",
+      "id": "catalog-ship-uss-pampanito-ss-383",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://maritime.org/uss-pampanito/"
+      ]
+    },
+    {
+      "slug": "uss-requin-ss-481",
+      "name": "USS Requin (SS-481)",
+      "alternateNames": [
+        "USS Requin"
+      ],
+      "hullNumber": "SS-481",
+      "summary": "A preserved Tench-class submarine moored beside Pittsburgh's science center, interpreting postwar radar-picket and research service.",
+      "type": "SUBMARINE",
+      "typeLabel": "Tench-class submarine",
+      "country": "United States",
+      "siteSlug": "kamin-science-center",
+      "officialWebsite": "https://carnegiesciencecenter.org/exhibits/uss-requin/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://carnegiesciencecenter.org/visit/",
+      "id": "catalog-ship-uss-requin-ss-481",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://carnegiesciencecenter.org/exhibits/uss-requin/",
+        "https://carnegiesciencecenter.org/visit/"
+      ]
+    },
+    {
+      "slug": "uss-orleck-dd-886",
+      "name": "USS Orleck (DD-886)",
+      "alternateNames": [
+        "USS Orleck"
+      ],
+      "hullNumber": "DD-886",
+      "summary": "A preserved Gearing-class destroyer in Jacksonville representing U.S. destroyer service from the early Cold War through Vietnam.",
+      "type": "DESTROYER",
+      "typeLabel": "Gearing-class destroyer",
+      "country": "United States",
+      "siteSlug": "uss-orleck-naval-museum",
+      "officialWebsite": "https://fhnsa.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://fhnsa.org/",
+      "id": "catalog-ship-uss-orleck-dd-886",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://fhnsa.org/"
+      ]
+    },
+    {
+      "slug": "uss-the-sullivans-dd-537",
+      "name": "USS The Sullivans (DD-537)",
+      "alternateNames": [
+        "USS The Sullivans"
+      ],
+      "hullNumber": "DD-537",
+      "summary": "A preserved Fletcher-class destroyer at Buffalo Naval Park named for the five Sullivan brothers lost during the Second World War.",
+      "type": "DESTROYER",
+      "typeLabel": "Fletcher-class destroyer",
+      "country": "United States",
+      "siteSlug": "buffalo-naval-and-military-park",
+      "officialWebsite": "https://buffalonavalpark.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The current winter program does not establish regular boarding of this ship.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+      "id": "catalog-ship-uss-the-sullivans-dd-537",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://buffalonavalpark.org/",
+        "https://buffalonavalpark.org/wintertour/"
+      ]
+    },
+    {
+      "slug": "uss-little-rock-clg-4",
+      "name": "USS Little Rock (CLG-4)",
+      "alternateNames": [
+        "USS Little Rock"
+      ],
+      "hullNumber": "CLG-4",
+      "summary": "A preserved Cleveland-class cruiser converted to a guided-missile cruiser, displayed at Buffalo Naval Park.",
+      "type": "CRUISER",
+      "typeLabel": "Cleveland-class guided-missile cruiser",
+      "country": "United States",
+      "siteSlug": "buffalo-naval-and-military-park",
+      "officialWebsite": "https://buffalonavalpark.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The operator advertises a ship-specific winter guided-tour program.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+      "id": "catalog-ship-uss-little-rock-clg-4",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://buffalonavalpark.org/",
+        "https://buffalonavalpark.org/wintertour/"
+      ]
+    },
+    {
+      "slug": "uss-croaker-ss-246",
+      "name": "USS Croaker (SS-246)",
+      "alternateNames": [
+        "USS Croaker"
+      ],
+      "hullNumber": "SS-246",
+      "summary": "A preserved Gato-class submarine at Buffalo Naval Park showing both Second World War origins and later hunter-killer conversion.",
+      "type": "SUBMARINE",
+      "typeLabel": "Gato-class submarine",
+      "country": "United States",
+      "siteSlug": "buffalo-naval-and-military-park",
+      "officialWebsite": "https://buffalonavalpark.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The current winter program does not establish regular boarding of this ship.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://buffalonavalpark.org/wintertour/",
+      "id": "catalog-ship-uss-croaker-ss-246",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://buffalonavalpark.org/",
+        "https://buffalonavalpark.org/wintertour/"
+      ]
+    },
+    {
+      "slug": "uss-edson-dd-946",
+      "name": "USS Edson (DD-946)",
+      "alternateNames": [
+        "USS Edson"
+      ],
+      "hullNumber": "DD-946",
+      "summary": "A preserved Forrest Sherman-class destroyer on the Saginaw River, interpreting Cold War and Vietnam-era destroyer service.",
+      "type": "DESTROYER",
+      "typeLabel": "Forrest Sherman-class destroyer",
+      "country": "United States",
+      "siteSlug": "saginaw-valley-naval-ship-museum",
+      "officialWebsite": "https://svnsm.com/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. Regular public touring ended for the 2026 season; reservation-only activity is not treated as normal admission.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://svnsm.com/",
+      "id": "catalog-ship-uss-edson-dd-946",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://svnsm.com/"
+      ]
+    },
+    {
+      "slug": "uss-turner-joy-dd-951",
+      "name": "USS Turner Joy (DD-951)",
+      "alternateNames": [
+        "USS Turner Joy"
+      ],
+      "hullNumber": "DD-951",
+      "summary": "A preserved Forrest Sherman-class destroyer on Bremerton's boardwalk with a visitor route focused on Cold War and Vietnam-era service.",
+      "type": "DESTROYER",
+      "typeLabel": "Forrest Sherman-class destroyer",
+      "country": "United States",
+      "siteSlug": "uss-turner-joy-museum",
+      "officialWebsite": "https://ussturnerjoy.org/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://ussturnerjoy.org/hours-directions/",
+      "id": "catalog-ship-uss-turner-joy-dd-951",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://ussturnerjoy.org/",
+        "https://ussturnerjoy.org/hours-directions/"
+      ]
+    },
+    {
+      "slug": "uss-blueback-ss-581",
+      "name": "USS Blueback (SS-581)",
+      "alternateNames": [
+        "USS Blueback"
+      ],
+      "hullNumber": "SS-581",
+      "summary": "A preserved Barbel-class submarine at OMSI, representing the last generation of U.S. diesel-electric attack submarines.",
+      "type": "SUBMARINE",
+      "typeLabel": "Barbel-class submarine",
+      "country": "United States",
+      "siteSlug": "omsi",
+      "officialWebsite": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://omsi.edu/exhibits/uss-blueback-submarine/",
+      "id": "catalog-ship-uss-blueback-ss-581",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://omsi.edu/exhibits/uss-blueback-submarine/"
+      ]
+    },
+    {
+      "slug": "hmcs-sackville",
+      "name": "HMCS Sackville (K181)",
+      "alternateNames": [
+        "HMCS Sackville"
+      ],
+      "hullNumber": "K181",
+      "summary": "Canada's preserved Flower-class corvette and naval memorial, presented seasonally on the Halifax waterfront.",
+      "type": "CORVETTE",
+      "typeLabel": "Flower-class corvette",
+      "country": "Canada",
+      "siteSlug": "hmcs-sackville-halifax",
+      "officialWebsite": "https://www.cnmt.ca/visit-the-ship",
+      "sourceNotes": "Official operator, government, or institutional identity, preservation, location, and visitor evidence reviewed 2026-11-24. Original Warship Explorer Basic summary. The visitor berth is seasonal and is not the ship's winter location.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://www.cnmt.ca/visit-the-ship",
+      "id": "catalog-ship-hmcs-sackville",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.cnmt.ca/visit-the-ship"
+      ]
+    }
+  ],
+  "validationExpectations": {
+    "plannedInserts": 26,
+    "museumSiteInserts": 11,
+    "shipInserts": 15,
+    "plannedUpdates": 0,
+    "plannedDeletes": 0
+  }
+}

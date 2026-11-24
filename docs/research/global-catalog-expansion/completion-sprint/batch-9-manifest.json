@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "batch": "global-catalog-completion-batch-9",
+  "researchDate": "2026-11-24",
+  "targetProjectRef": "ddsyfvmbxowseykvyozf",
+  "catalogBaseline": {
+    "museumSites": 90,
+    "ships": 121
+  },
+  "reusedSiteSlugs": [
+    "espaco-cultural-da-marinha"
+  ],
+  "museumSites": [
+    {
+      "slug": "ins-khukri-vessel-museum",
+      "name": "INS Khukri Vessel Museum",
+      "summary": "A Diu waterfront museum aboard the preserved Khukri-class corvette INS Khukri, distinct from the separate memorial nearby.",
+      "city": "Diu",
+      "country": "India",
+      "address": "Chakratirth Beach Road, Diu 362520, India",
+      "latitude": "20.719600",
+      "longitude": "70.987400",
+      "officialWebsite": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "id": "catalog-site-ins-khukri-vessel-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://diu.gov.in/tourist-place/ins-khukri-vessel/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=20.719600&mlon=70.987400#map=18/20.719600/70.987400",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "pla-navy-museum-qingdao",
+      "name": "PLA Navy Museum",
+      "summary": "China's national naval museum in Qingdao, where the destroyer Anshan and nuclear submarine Changzheng 1 are preserved among major outdoor exhibits.",
+      "city": "Qingdao",
+      "country": "China",
+      "address": "8 Laiyang Road, Shinan District, Qingdao, Shandong, China",
+      "latitude": "36.055800",
+      "longitude": "120.321400",
+      "officialWebsite": "https://www.hjbwg.mil.cn/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. The official museum domain and Ministry of National Defense establish the exhibits; current booking details were not reliably inspectable.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-pla-navy-museum-qingdao",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.hjbwg.mil.cn/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=36.055800&mlon=120.321400#map=18/36.055800/120.321400",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "canakkale-naval-museum",
+      "name": "Çanakkale Naval Museum",
+      "summary": "A Turkish Ministry of National Defence museum on the Dardanelles waterfront whose outdoor collection includes submarine Uluçalireis.",
+      "city": "Çanakkale",
+      "country": "Turkey",
+      "address": "Fevzipaşa Mahallesi, Çimenlik Sokak, 17100 Çanakkale, Turkey",
+      "latitude": "40.149900",
+      "longitude": "26.401700",
+      "officialWebsite": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current vessel-specific public access was not established.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-canakkale-naval-museum",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=40.149900&mlon=26.401700#map=18/40.149900/26.401700",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "melaka-submarine-museum",
+      "name": "Melaka Submarine Museum",
+      "summary": "A public museum at Klebang centered on the preserved Agosta-class submarine Ouessant.",
+      "city": "Klebang",
+      "country": "Malaysia",
+      "address": "Jalan Klebang Besar, 75200 Melaka, Malaysia",
+      "latitude": "2.215000",
+      "longitude": "102.183000",
+      "officialWebsite": "https://www.malaysia.travel/explore/submarine-museum",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.malaysia.travel/explore/submarine-museum",
+      "id": "catalog-site-melaka-submarine-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.malaysia.travel/explore/submarine-museum"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=2.215000&mlon=102.183000#map=18/2.215000/102.183000",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "pakistan-maritime-museum",
+      "name": "Pakistan Maritime Museum",
+      "summary": "Karachi's naval and maritime museum, with submarine Hangor displayed as part of its open-air collection.",
+      "city": "Karachi",
+      "country": "Pakistan",
+      "address": "Habib Ibrahim Rahimtoola Road, Karsaz, Karachi, Pakistan",
+      "latitude": "24.877000",
+      "longitude": "67.089000",
+      "officialWebsite": "https://pmm.com.pk/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+      "id": "catalog-site-pakistan-maritime-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://pmm.com.pk/",
+        "https://pmm.com.pk/visitor-guidelines-2/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=24.877000&mlon=67.089000#map=18/24.877000/67.089000",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "d2-narodovolets-museum",
+      "name": "Submarine D-2 Narodovolets",
+      "summary": "A Central Naval Museum branch in Saint Petersburg built around the preserved early Soviet submarine D-2 Narodovolets.",
+      "city": "Saint Petersburg",
+      "country": "Russia",
+      "address": "Shkiperskiy Protok 10, Saint Petersburg, Russia",
+      "latitude": "59.932800",
+      "longitude": "30.233100",
+      "officialWebsite": "https://eng.navalmuseum.ru/filials/narodovolec",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. The official branch page establishes the museum but did not provide sufficiently current opening evidence in this pass.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-d2-narodovolets-museum",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://eng.navalmuseum.ru/filials/narodovolec"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=59.932800&mlon=30.233100#map=18/59.932800/30.233100",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "museum-of-the-world-ocean-naval-centre",
+      "name": "Museum of the World Ocean Naval Centre",
+      "summary": "A Kaliningrad museum complex on the Historic Fleet Embankment centered on the preserved submarine B-413.",
+      "city": "Kaliningrad",
+      "country": "Russia",
+      "address": "Naberezhnaya Petra Velikogo 9, Kaliningrad, Russia",
+      "latitude": "54.706500",
+      "longitude": "20.493600",
+      "officialWebsite": "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.world-ocean.ru/posetitelyam/vremya-raboty",
+      "id": "catalog-site-museum-of-the-world-ocean-naval-centre",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+        "https://www.world-ocean.ru/posetitelyam/vremya-raboty"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.706500&mlon=20.493600#map=18/54.706500/20.493600",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "s56-memorial-submarine",
+      "name": "S-56 Memorial Submarine",
+      "summary": "A Pacific Fleet museum branch on Vladivostok's Korabelnaya Embankment centered on the preserved Second World War submarine S-56.",
+      "city": "Vladivostok",
+      "country": "Russia",
+      "address": "Korabelnaya Embankment, Vladivostok, Primorsky Krai, Russia",
+      "latitude": "43.113900",
+      "longitude": "131.886800",
+      "officialWebsite": "https://museumtof.ru/index.php/filials/s-56",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. A sufficiently current public schedule was not established.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-s56-memorial-submarine",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://museumtof.ru/index.php/filials/s-56"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=43.113900&mlon=131.886800#map=18/43.113900/131.886800",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "k21-memorial-submarine",
+      "name": "K-21 Memorial Submarine",
+      "summary": "A Northern Fleet museum branch in Severomorsk preserving the Second World War submarine K-21 ashore.",
+      "city": "Severomorsk",
+      "country": "Russia",
+      "address": "Ploshchad Muzhestva, Severomorsk, Murmansk Oblast, Russia",
+      "latitude": "69.069700",
+      "longitude": "33.415700",
+      "officialWebsite": "https://navalmuseum.ru/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Official naval-museum material verifies the branch and preserved submarine; current public access was not established.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-k21-memorial-submarine",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://navalmuseum.ru/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=69.069700&mlon=33.415700#map=18/69.069700/33.415700",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    }
+  ],
+  "ships": [
+    {
+      "slug": "ins-khukri-p49",
+      "name": "INS Khukri (P49)",
+      "alternateNames": [
+        "INS Khukri"
+      ],
+      "hullNumber": "P49",
+      "summary": "A preserved Khukri-class corvette displayed as a museum ship at Diu after Indian Navy service from 1989 to 2021.",
+      "type": "CORVETTE",
+      "typeLabel": "Khukri-class corvette",
+      "country": "India",
+      "siteSlug": "ins-khukri-vessel-museum",
+      "officialWebsite": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://diu.gov.in/tourist-place/ins-khukri-vessel/",
+      "id": "catalog-ship-ins-khukri-p49",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://diu.gov.in/tourist-place/ins-khukri-vessel/"
+      ]
+    },
+    {
+      "slug": "plan-anshan-101",
+      "name": "Anshan (101)",
+      "alternateNames": [
+        "PLAN Anshan",
+        "Anshan"
+      ],
+      "hullNumber": "101",
+      "summary": "China's preserved first destroyer, displayed at the PLA Navy Museum as an example of the navy's early postwar surface fleet.",
+      "type": "DESTROYER",
+      "typeLabel": "Anshan-class destroyer",
+      "country": "China",
+      "siteSlug": "pla-navy-museum-qingdao",
+      "officialWebsite": "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current ship-specific boarding evidence was not available, so status remains UNKNOWN.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-plan-anshan-101",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html"
+      ]
+    },
+    {
+      "slug": "changzheng-1-401",
+      "name": "Changzheng 1 (401)",
+      "alternateNames": [
+        "Long March 1",
+        "Changzheng 1"
+      ],
+      "hullNumber": "401",
+      "summary": "China's preserved first nuclear-powered submarine, displayed at the PLA Navy Museum in Qingdao.",
+      "type": "SUBMARINE",
+      "typeLabel": "Type 091 nuclear-powered submarine",
+      "country": "China",
+      "siteSlug": "pla-navy-museum-qingdao",
+      "officialWebsite": "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current ship-specific boarding evidence was not available, so status remains UNKNOWN.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-changzheng-1-401",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://eng.mod.gov.cn/xb/News_213114/TopStories/4888196.html"
+      ]
+    },
+    {
+      "slug": "navio-museu-bauru",
+      "name": "Navio-Museu Bauru (D18)",
+      "alternateNames": [
+        "Bauru"
+      ],
+      "hullNumber": "D18",
+      "summary": "A preserved Cannon-class destroyer escort at Rio de Janeiro's naval cultural centre, interpreting Brazil's Atlantic convoy service.",
+      "type": "DESTROYER",
+      "typeLabel": "Cannon-class destroyer escort",
+      "country": "Brazil",
+      "siteSlug": "espaco-cultural-da-marinha",
+      "officialWebsite": "https://www.marinha.mil.br/dphdm/node/232",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha",
+      "id": "catalog-ship-navio-museu-bauru",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinha.mil.br/dphdm/node/232",
+        "https://www.marinha.mil.br/dphdm/espaco-cultural-da-marinha"
+      ]
+    },
+    {
+      "slug": "tcg-ulucalireis-s338",
+      "name": "TCG Uluçalireis (S338)",
+      "alternateNames": [
+        "Uluçalireis",
+        "USS Thornback"
+      ],
+      "hullNumber": "S338",
+      "summary": "A preserved Balao-class submarine at Çanakkale Naval Museum representing service first with the U.S. Navy and later the Turkish Navy.",
+      "type": "SUBMARINE",
+      "typeLabel": "Balao-class submarine",
+      "country": "Turkey",
+      "siteSlug": "canakkale-naval-museum",
+      "officialWebsite": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary. Current vessel-specific access was not established.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-tcg-ulucalireis-s338",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78"
+      ]
+    },
+    {
+      "slug": "ouessant-s623",
+      "name": "Ouessant (S623)",
+      "alternateNames": [
+        "FS Ouessant",
+        "Ouessant"
+      ],
+      "hullNumber": "S623",
+      "summary": "A preserved Agosta-class submarine in Melaka that reflects French construction and its later training role with Malaysian crews.",
+      "type": "SUBMARINE",
+      "typeLabel": "Agosta-class submarine",
+      "country": "France",
+      "siteSlug": "melaka-submarine-museum",
+      "officialWebsite": "https://www.malaysia.travel/explore/submarine-museum",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.malaysia.travel/explore/submarine-museum",
+      "id": "catalog-ship-ouessant-s623",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.malaysia.travel/explore/submarine-museum"
+      ]
+    },
+    {
+      "slug": "pns-hangor-s131",
+      "name": "PNS Hangor (S131)",
+      "alternateNames": [
+        "PNS Hangor"
+      ],
+      "hullNumber": "S131",
+      "summary": "A preserved Daphné-class submarine at Pakistan Maritime Museum associated with Pakistan Navy service during the 1971 war.",
+      "type": "SUBMARINE",
+      "typeLabel": "Daphné-class submarine",
+      "country": "Pakistan",
+      "siteSlug": "pakistan-maritime-museum",
+      "officialWebsite": "https://pmm.com.pk/open-air-exhibition/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+      "id": "catalog-ship-pns-hangor-s131",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://pmm.com.pk/open-air-exhibition/",
+        "https://pmm.com.pk/visitor-guidelines-2/"
+      ]
+    },
+    {
+      "slug": "d2-narodovolets",
+      "name": "D-2 Narodovolets",
+      "alternateNames": [
+        "D-2"
+      ],
+      "hullNumber": "D-2",
+      "summary": "An original Dekabrist-class submarine preserved as a Central Naval Museum branch in Saint Petersburg.",
+      "type": "SUBMARINE",
+      "typeLabel": "Dekabrist-class submarine",
+      "country": "Russia",
+      "siteSlug": "d2-narodovolets-museum",
+      "officialWebsite": "https://eng.navalmuseum.ru/filials/narodovolec",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-d2-narodovolets",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://eng.navalmuseum.ru/filials/narodovolec"
+      ]
+    },
+    {
+      "slug": "b413-submarine",
+      "name": "B-413",
+      "alternateNames": [
+        "Submarine B-413"
+      ],
+      "hullNumber": "B-413",
+      "summary": "A preserved Project 641 diesel-electric submarine presented afloat at the Museum of the World Ocean's Naval Centre.",
+      "type": "SUBMARINE",
+      "typeLabel": "Project 641 submarine",
+      "country": "Russia",
+      "siteSlug": "museum-of-the-world-ocean-naval-centre",
+      "officialWebsite": "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.world-ocean.ru/posetitelyam/vremya-raboty",
+      "id": "catalog-ship-b413-submarine",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.world-ocean.ru/voenno-morskoj-tsentr",
+        "https://www.world-ocean.ru/posetitelyam/vremya-raboty"
+      ]
+    },
+    {
+      "slug": "s56-submarine",
+      "name": "S-56",
+      "alternateNames": [
+        "Submarine S-56"
+      ],
+      "hullNumber": "S-56",
+      "summary": "A preserved S-class submarine and Second World War veteran forming a memorial-museum branch on Vladivostok's waterfront.",
+      "type": "SUBMARINE",
+      "typeLabel": "S-class submarine",
+      "country": "Russia",
+      "siteSlug": "s56-memorial-submarine",
+      "officialWebsite": "https://museumtof.ru/index.php/filials/s-56",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-s56-submarine",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://museumtof.ru/index.php/filials/s-56"
+      ]
+    },
+    {
+      "slug": "k21-submarine",
+      "name": "K-21",
+      "alternateNames": [
+        "Submarine K-21"
+      ],
+      "hullNumber": "K-21",
+      "summary": "A preserved K-class submarine and Second World War veteran displayed ashore as a Northern Fleet museum branch in Severomorsk.",
+      "type": "SUBMARINE",
+      "typeLabel": "K-class submarine",
+      "country": "Russia",
+      "siteSlug": "k21-memorial-submarine",
+      "officialWebsite": "https://navalmuseum.ru/",
+      "sourceNotes": "Official government, navy, museum, or institutional identity and preservation evidence reviewed 2026-11-24; coordinates identify the documented visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-k21-submarine",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://navalmuseum.ru/"
+      ]
+    }
+  ],
+  "validationExpectations": {
+    "plannedInserts": 20,
+    "museumSiteInserts": 9,
+    "shipInserts": 11,
+    "plannedUpdates": 0,
+    "plannedDeletes": 0
+  }
+}
