@@ -20,6 +20,7 @@ import {
 import { CATALOG_INSERTION_TRANSACTION_OPTIONS } from "../../prisma/prisma-catalog-insertion-adapter";
 import { batch1CatalogInsertion } from "../../prisma/catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "../../prisma/catalog-insertion-batch-2";
+import { batch3CatalogInsertion } from "../../prisma/catalog-insertion-batch-3";
 import {
   existingSiteFixtureBatch,
   infrastructureFixtureBatch,
@@ -262,6 +263,111 @@ test("realistic Prisma Decimal readback produces a zero-write Batch 2 plan", () 
   assert.equal(plan.writeCount, 0);
   assert.equal(plan.skippedSiteSlugs.length, 11);
   assert.equal(plan.skippedShipSlugs.length, 15);
+});
+
+test("Batch 3 payload is exactly allowlisted and plans 32 inserts", () => {
+  const plan = planCatalogInsertion(batch3CatalogInsertion, emptyState());
+
+  assert.equal(batch3CatalogInsertion.expectedProjectRef, "ddsyfvmbxowseykvyozf");
+  assert.deepEqual(plan.reusedSiteSlugs, []);
+  assert.equal(plan.siteInserts.length, 15);
+  assert.equal(plan.shipInserts.length, 17);
+  assert.equal(plan.writeCount, 32);
+  assert.equal(plan.skippedSiteSlugs.length, 0);
+  assert.equal(plan.skippedShipSlugs.length, 0);
+  assert.ok(batch3CatalogInsertion.sites.every((site) => site.address?.trim()));
+  assert.ok(batch3CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
+  assert.ok(batch3CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(
+    [...batch3CatalogInsertion.sites, ...batch3CatalogInsertion.ships]
+      .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
+  );
+  assert.ok(!batch3CatalogInsertion.ships.some((ship) => ["us-brig-niagara", "ins-mivtach"].includes(ship.slug)));
+});
+
+test("Batch 3 exceptions, shared sites, Unicode identities, and statuses remain explicit", () => {
+  const ships = new Map(batch3CatalogInsertion.ships.map((ship) => [ship.slug, ship]));
+  const sites = new Map(batch3CatalogInsertion.sites.map((site) => [site.slug, site]));
+
+  assert.equal(ships.get("hmas-ovens")?.openStatus, OpenStatus.TEMPORARILY_CLOSED);
+  assert.equal(ships.get("hmas-ovens")?.statusSourceUrl, "https://museum.wa.gov.au/museums/maritime/index.html");
+  assert.match(ships.get("hmas-ovens")?.sourceNotes ?? "", /no reopening date/i);
+  assert.equal(sites.get("wa-maritime-museum")?.openStatus, OpenStatus.OPEN);
+  assert.equal(ships.get("bap-abtao")?.openStatus, OpenStatus.UNKNOWN);
+  assert.equal(ships.get("orp-blyskawica")?.openStatus, OpenStatus.TEMPORARILY_CLOSED);
+  assert.match(ships.get("orp-blyskawica")?.sourceNotes ?? "", /2027-03-31/);
+  assert.match(ships.get("orp-blyskawica")?.sourceNotes ?? "", /upper deck only/);
+  assert.match(ships.get("orp-blyskawica")?.sourceNotes ?? "", /not shore-only exterior viewing/);
+  assert.equal(ships.get("orp-blyskawica")?.name, "ORP Błyskawica");
+  assert.equal(ships.get("hdms-saelen")?.name, "HDMS Sælen");
+  assert.equal(ships.get("huascar")?.name, "Huáscar");
+  assert.equal(ships.get("huascar")?.type, ShipType.OTHER);
+  assert.equal(ships.get("hdms-sehested")?.type, ShipType.MISSILE_BOAT);
+  assert.equal(ships.get("ins-gal")?.openStatus, OpenStatus.UNKNOWN);
+  assert.equal(ships.get("riachuelo-s22")?.siteSlug, "espaco-cultural-da-marinha");
+  assert.equal(batch3CatalogInsertion.ships.filter((ship) => ship.siteSlug === "museum-ships-holmen").length, 3);
+  assert.equal(sites.get("museum-ships-holmen")?.city, "Copenhagen");
+  assert.equal(sites.get("museum-ships-holmen")?.address, "Elefanten 2, 1439 Copenhagen K, Denmark");
+  for (const slug of ["hdms-peder-skram", "hdms-saelen", "hdms-sehested"]) {
+    assert.equal(ships.get(slug)?.siteSlug, "museum-ships-holmen");
+    assert.equal(ships.get(slug)?.openStatus, OpenStatus.UNKNOWN);
+  }
+  assert.ok(batch3CatalogInsertion.sites.every((site) => site.id === getCatalogSiteId(site.slug)));
+  assert.ok(batch3CatalogInsertion.ships.every((ship) => ship.id === getCatalogShipId(ship.slug)));
+});
+
+test("Batch 3 deterministic identities match the research manifest", () => {
+  const manifest = JSON.parse(
+    readFileSync("docs/research/global-catalog-expansion/batch-3/batch-3-manifest.json", "utf8"),
+  ) as {
+    museumSites: Array<{ proposedRecord: { id: string; slug: string; name: string } }>;
+    ships: Array<{ proposedRecord: { id: string; slug: string; name: string; siteSlug: string } }>;
+    validationExpectations: { plannedInserts: number; plannedUpdates: number; plannedDeletes: number };
+  };
+
+  assert.equal(manifest.museumSites.length, 15);
+  assert.equal(manifest.ships.length, 17);
+  assert.equal(manifest.validationExpectations.plannedInserts, 32);
+  assert.equal(manifest.validationExpectations.plannedUpdates, 0);
+  assert.equal(manifest.validationExpectations.plannedDeletes, 0);
+  assert.deepEqual(
+    manifest.museumSites.map(({ proposedRecord }) => [proposedRecord.id, proposedRecord.slug, proposedRecord.name]).sort(),
+    batch3CatalogInsertion.sites.map((site) => [site.id, site.slug, site.name]).sort(),
+  );
+  assert.deepEqual(
+    manifest.ships.map(({ proposedRecord }) => [proposedRecord.id, proposedRecord.slug, proposedRecord.name, proposedRecord.siteSlug]).sort(),
+    batch3CatalogInsertion.ships.map((ship) => [ship.id, ship.slug, ship.name, ship.siteSlug]).sort(),
+  );
+});
+
+test("realistic Prisma Decimal readback produces a zero-write Batch 3 plan", () => {
+  const state = emptyState();
+  for (const site of batch3CatalogInsertion.sites) {
+    state.sites.push({
+      id: site.id,
+      slug: site.slug,
+      name: site.name,
+      canonicalDigest: getCanonicalSiteDigest({
+        ...site,
+        latitude: new Prisma.Decimal(site.latitude).toDecimalPlaces(6).toString(),
+        longitude: new Prisma.Decimal(site.longitude).toDecimalPlaces(6).toString(),
+      }),
+    });
+  }
+  for (const ship of batch3CatalogInsertion.ships) {
+    state.ships.push({
+      id: ship.id,
+      slug: ship.slug,
+      name: ship.name,
+      siteSlug: ship.siteSlug,
+      canonicalDigest: getCanonicalDigest(ship),
+    });
+  }
+
+  const plan = planCatalogInsertion(batch3CatalogInsertion, state);
+  assert.equal(plan.writeCount, 0);
+  assert.equal(plan.skippedSiteSlugs.length, 15);
+  assert.equal(plan.skippedShipSlugs.length, 17);
 });
 
 test("Basic Ship and MuseumSite pages omit unavailable sections and retain placeholder fallbacks", () => {
