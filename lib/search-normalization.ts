@@ -9,8 +9,10 @@ const NON_DECOMPOSING_LATIN_CHARACTERS: Record<string, string> = {
 
 const SEARCH_TOKEN_ALIASES: Record<string, string> = {
   blyskawica: "b\u0142yskawica",
+  hizirreis: "h\u0131z\u0131rreis",
   saelen: "s\u00e6len",
   smaland: "sm\u00e5land",
+  suduvis: "s\u016bduvis",
 };
 
 const APPROVED_QUERY_ALIASES: Record<string, string> = {
@@ -20,6 +22,7 @@ const APPROVED_QUERY_ALIASES: Record<string, string> = {
   "hms ocelot": "HMS Ocelot",
   "ins kurusura": "INS Kurusura",
   "js akishio": "JS Akishio",
+  "knm narvik": "KNM Narvik",
   "maille breze": "Maillé-Brézé",
   "maille-breze": "Maillé-Brézé",
   "s-309": "S-309",

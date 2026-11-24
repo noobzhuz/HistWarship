@@ -1,12 +1,12 @@
 # Global catalog expansion — Phase 1 inventory and plan
 
-Status: Phase 1 research approved; Phase 2A decisions incorporated
+Status: Batch 4 inserted and verified; final acceptance pending
 Research date: 2026-11-24
-Implementation authorization: Local Basic-tier infrastructure only; no catalog insertion or Supabase write
+Implementation authorization: No additional catalog insertion or Supabase write
 
 ## Executive summary
 
-The research inventory contains **81 Ship records across 62 researched MuseumSites**: 9 existing Enriched Ships, 71 eligible or deferred proposed candidates, and the excluded U.S. Brig Niagara research record. Excluding the Erie site that must not be created solely for Niagara leaves 80 publishable-or-research candidates across 61 potentially publishable sites. The **49-Ship/37-site checkpoint** remains an implementation milestone, not an eligibility limit. Worldwide discovery continues beyond this inventory without an arbitrary cap.
+The research inventory contains **111 Ship records across 89 researched MuseumSite keys**: 9 original Enriched records, 96 eligible or deferred proposed candidates, 3 needs-review candidates, and 3 excluded candidate records. The accepted catalog baseline is 52 Ships / 37 MuseumSites after Batches 1–3. The inventory is a research pipeline, not an import queue. The **49-Ship/37-site checkpoint** remains a historical implementation milestone, not an eligibility limit. Worldwide discovery continues without an arbitrary cap.
 
 This achieves broad map-first discovery without treating record count as the goal. The shortlist adds North American, European, Asian, Oceanian, South American, and African coverage; reuses existing Portsmouth and Maritiman sites; and represents multi-ship destinations with one MuseumSite marker. The 49-Ship checkpoint is sequencing guidance, not an eligibility cap. Additional eligible vessels remain in research and may enter later approved waves.
 
@@ -16,7 +16,9 @@ Basic is approved as a public catalog tier and is now formalized in `docs/CONTEN
 
 ## Deliverables
 
-- `candidate-inventory.json` — 81 record-level candidates with identity, site, source, preliminary coordinate, status, tier, wave, and uncertainty fields, plus authenticity classifications and excluded replica examples.
+- `candidate-inventory.json` — 111 record-level candidates with identity, site, source, preliminary coordinate, status, tier, wave, and uncertainty fields, plus authenticity classifications and excluded examples.
+- `coverage-gap-audit/` — post-Batch-3 global gap matrix, 30 newly discovered candidates, and the evidence-led Batch 4 recommendation.
+- `batch-4/` — approved 19-Ship / 16-site manifest and verified controlled insertion record.
 - `launch-shortlist.md` — recommended 49-Ship/37-site launch composition and deferral reasons.
 - `basic-content-tier.md` — Basic versus Enriched requirements and repository compatibility.
 - `phase-2a-first-batch.md` — an 11-Ship research recommendation and its remaining evidence gates.
@@ -24,15 +26,15 @@ Basic is approved as a public catalog tier and is now formalized in `docs/CONTEN
 
 ## Inventory coverage
 
-| Region | Existing Ships | Proposed candidates | Shortlisted new Ships | Notes |
+| Region | Published Ships | Total researched candidates | New audit candidates | Notes |
 | --- | ---: | ---: | ---: | --- |
-| North America | 4 | 21 eligible/deferred + 1 excluded | 17 | The continuing backlog adds an original sailing warship, two amphibious ships, and a corvette. Niagara remains documented but is excluded. |
-| Europe | 5 | 28 | 15 | Continued discovery adds ORP Sokół, HNLMS Tonijn, HNLMS Schorpioen, and Espadon; ORP Błyskawica remains deferred during modernization. |
-| East, South, and Southeast Asia | 0 | 8 | 4 | Strongest current source coverage for Akishio, Kursura, Te Yang, and ROKS Seoul. |
-| Oceania | 0 | 5 | 2 | The continuing backlog adds HMAS Castlemaine; Diamantina lacks current vessel-access evidence and Ovens is temporarily closed. |
-| South America | 0 | 5 | 1 | Continued discovery adds Navio-Museu Bauru at the already identified Rio site. |
-| Africa and Middle East | 0 | 4 | 1 | Continued discovery adds TCG Uluçalireis; INS Gal and INS Mivtach retain operational or eligibility exceptions. |
-| **Total** | **9** | **71 eligible/deferred + 1 excluded** | **40** | **81 research records; the 49-Ship/37-site checkpoint remains historical sequencing guidance.** |
+| North America | 12 published | 32 | 6 | U.S. coverage is strong; the audit adds the first Canadian candidates. Niagara remains excluded. |
+| Europe | 23 published | 48 | 15 | The audit fills Nordic, Baltic, Italian, Portuguese, Slovenian, and Turkish gaps while retaining review gates. |
+| East, South, and Southeast Asia | 6 published | 13 | 4 | Malaysia and Pakistan gain verified candidates; direct Chinese-source verification remains incomplete. |
+| Oceania | 5 published | 6 | 1 | HMAS Whyalla adds South Australian and corvette coverage; New Zealand remains a gap. |
+| South America | 4 published | 8 | 3 | ARA Uruguay and O'Brien are strong; Calderón needs authenticity and operation review. |
+| Africa and Middle East | 2 published | 4 | 1 | Coverage remains weakest; SAS Durban is research-only pending current official evidence. |
+| **Total** | **52 published** | **111** | **30** | **The audit adds 25 eligible, 3 needs-review, and 2 excluded records.** |
 
 Priority totals:
 
@@ -41,9 +43,10 @@ Priority totals:
 - Wave B: 14 new Ships / 12 new sites; cumulative 49 Ships / 37 sites.
 - Deferred: 11 Ships / 11 additional sites.
 - Continuing discovery backlog: 20 eligible Ships / 12 additional sites.
-- Excluded research record: U.S. Brig Niagara / Erie Maritime Museum; no catalog records authorized solely for it.
+- Coverage-gap audit: 25 eligible, 3 needs-review, and 2 excluded records across 27 new site keys.
+- Excluded candidate records: U.S. Brig Niagara, Olympias, and Drazki; no catalog records are authorized solely for them.
 
-The full research inventory has 62 researched sites because deferred, excluded, and newly discovered candidates remain documented. With Niagara and its sole site excluded, 61 sites remain potentially publishable. This is not a recommendation to implement them in one operation.
+The full research inventory has 89 researched site keys because deferred, uncertain, excluded, and newly discovered candidates remain documented. This is not a recommendation to implement them in one operation.
 
 ## Collection scope and authenticity clarification
 
@@ -53,21 +56,21 @@ For authenticity, `candidate-inventory.json` applies these classifications:
 
 | Classification | Current candidate count | Meaning |
 | --- | ---: | --- |
-| Original preserved vessel | 66 | The catalog object has verified continuity from the historical vessel. Ordinary repair and conservation do not make it a replica. |
-| Restored/reconstructed original | 14 | Major restoration or reconstruction occurred, but verified original-vessel identity and preservation continuity remain. |
-| Uncertain authenticity | 0 after product review | Uncertainty remains an allowed research classification, but no current candidate is left in that state. |
-| Modern replica | 0 included; 7 documented exclusions | Newly built reproductions without sufficient original-vessel continuity remain outside scope; this includes U.S. Brig Niagara. |
+| Original preserved vessel | 86 | The catalog object has verified continuity from the historical vessel. Ordinary repair and conservation do not make it a replica. |
+| Restored/reconstructed original | 21 | Major restoration or reconstruction occurred, but verified original-vessel identity and preservation continuity remain. |
+| Uncertain authenticity | 2 | BAE Abdón Calderón and Drazki require caution; Drazki is independently excluded by vessel type. |
+| Modern replica | 2 candidate records; 9 total excluded-scope examples | U.S. Brig Niagara and Olympias are retained as excluded candidate records; other replicas remain historical exclusion examples. |
 
 HMS Victory remains an eligible existing Enriched record as a restored/reconstructed original. USS Constitution, Mikasa, Aurora, HMS Warrior, Vasa, Huáscar, HMS Trincomalee, USS Constellation, HMS Gannet, Gorch Fock I, HNLMS Abraham Crijnssen, and HMAS Castlemaine use the same restored/reconstructed-original category. This classification records continuity; it is not a claim that every component is original.
 
-The seven preserved exclusions are U.S. Brig Niagara, Golden Hinde, Hermione, Götheborg of Sweden, the HMB Endeavour replica, the Duyfken replica, and Surprise/ex-HMS Rose. Each remains documented in the manifest with its source and reason. Replica status is distinct from major restoration of an original vessel.
+The nine preserved exclusions are U.S. Brig Niagara, Golden Hinde, Hermione, Götheborg of Sweden, the HMB Endeavour replica, the Duyfken replica, Surprise/ex-HMS Rose, Olympias, and Drazki. Drazki is excluded by vessel type rather than replica status. Each remains documented with its source and reason.
 
 ### Eligibility changes from the clarification
 
 - **No candidate in the original 60-record inventory became ineligible.** HMS Victory, USS Constitution, Vasa, HMS Warrior, and ARA Presidente Sarmiento remain eligible.
 - **Fourteen additional candidates are clearly eligible for continued research:** Mary Rose, HMS Trincomalee, HMS Unicorn, USS Constellation (1854), HMS Gannet, Jarramas, Gorch Fock I, USS LST-325, USS LST-393, HNLMS Abraham Crijnssen, HDMS Sehested, INS Mivtach, HMCS Sackville, and HMAS Castlemaine.
 - **U.S. Brig Niagara is excluded.** Product review concluded that the present vessel is predominantly a modern reconstruction with insufficient original-vessel continuity. Its evidence remains in the inventory, but no Ship or MuseumSite record may be created solely for it.
-- **The other six modern replicas remain excluded.** None has verified preservation continuity from the historical vessel it depicts.
+- **The other seven modern replicas remain excluded.** None has verified preservation continuity from the historical vessel it depicts. Drazki is separately excluded by vessel type.
 
 ## Source coverage and limitations
 
@@ -84,13 +87,13 @@ Strong primary-source examples include:
 - Vasa Museum, Maritiman, and the Hellenic Navy.
 - Japanese, Taiwanese, Korean, Indian, Indonesian, Australian, Brazilian, Argentine, Peruvian, Chilean, South African, and Israeli public or institutional sources where recorded in the manifest.
 
-Two deferred records—HTMS Maeklong and PLAN Anshan—do not yet have an adequate current official visitor URL in the inventory. The other 73 candidates have an operator, government, navy, preservation, institutional, or official tourism visitor URL recorded, though some still need a stronger identity or operational source. HMAS Diamantina also needs a stronger primary identity/access page. These records are not implementation-ready. Some official pages provide identity but not fresh operational evidence; those candidates use `UNKNOWN` rather than treating a live page as proof of access.
+Two earlier deferred records—HTMS Maeklong and PLAN Anshan—still lack adequate current official visitor evidence. The audit also leaves BAE Abdón Calderón, Changzheng 1, and SAS Durban behind explicit evidence gates. HMAS Diamantina needs a stronger primary identity/access page. These records are not implementation-ready. Some official pages provide identity but not fresh operational evidence; those candidates use `UNKNOWN` rather than treating a live page as proof of access.
 
 Coordinates are intentionally preliminary. OpenStreetMap search URLs provide traceable discovery references, but no coordinate should enter canonical Seed until checked against an official address, visitor entrance, or site footprint. The coordinate is for the MuseumSite marker, never for each Ship.
 
 ## Shared-site and duplicate analysis
 
-Eleven site keys correctly contain multiple candidate Ships:
+Sixteen site keys correctly contain multiple candidate Ships:
 
 | MuseumSite key | Ships |
 | --- | --- |
@@ -104,7 +107,12 @@ Eleven site keys correctly contain multiple candidate Ships:
 | `maritiman` | HSwMS Småland, HSwMS Nordkaparen |
 | `museum-ships-holmen` | HDMS Peder Skram, HDMS Sælen, HDMS Sehested |
 | `australian-national-maritime-museum` | HMAS Vampire, HMAS Onslow |
+| `espaco-cultural-da-marinha` | Brazilian submarine Riachuelo (S-22), Navio-Museu Bauru |
 | `clandestine-immigration-naval-museum` | INS Gal, INS Mivtach |
+| `dutch-navy-museum` | HNLMS Abraham Crijnssen, HNLMS Tonijn, HNLMS Schorpioen |
+| `independence-seaport-museum` | USS Olympia, USS Becuna |
+| `cacilhas-naval-museum-centre` | NRP Barracuda, Fragata D. Fernando II e Glória |
+| `izmit-museum-ships` | TCG Gayret, TCG Hızırreis |
 
 No duplicate Ship slugs occur in the manifest. The existing site keys are reused rather than creating second POIs for Portsmouth, Maritiman, or Battleship Cove. USS Laffey demonstrates why access is not inherited from a shared site: Patriots Point may be open while Laffey is closed for maintenance.
 

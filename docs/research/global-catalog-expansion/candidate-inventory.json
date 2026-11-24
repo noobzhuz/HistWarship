@@ -658,7 +658,1037 @@
       "coordinates": { "latitude": 40.1499, "longitude": 26.4017, "sourceUrl": "https://www.openstreetmap.org/search?query=Canakkale%20Naval%20Museum", "precision": "preliminary-city-museum-location" },
       "currentAccess": { "status": "UNKNOWN", "evidenceUrl": "https://www.msb.gov.tr/SlaytHaber/c01a4b5400014a4da4032068d1f84c78", "reviewedAt": "2026-11-24", "note": "The Ministry of National Defence confirms the museum exhibit; current public access was not established." },
       "catalogState": "proposed", "contentTier": "Basic", "priority": "Discovery backlog", "uncertainties": ["Current access", "Exact entrance coordinates", "Dedicated Basic research pending"]
-    }
+    },
+  {
+    "shipName": "HMCS Haida",
+    "shipSlug": "hmcs-haida",
+    "shipCountry": "Canada",
+    "shipType": "Tribal-class destroyer",
+    "alternateNames": [
+      "Haida"
+    ],
+    "hullNumber": "G63 / DDE 215",
+    "museumSiteKey": "hmcs-haida-national-historic-site",
+    "museumSiteName": "HMCS Haida National Historic Site",
+    "city": "Hamilton, Ontario",
+    "siteCountry": "Canada",
+    "officialVisitorUrl": "https://parks.canada.ca/lhn-nhs/on/haida/visit",
+    "identityLocationSourceUrl": "https://parks.canada.ca/lhn-nhs/on/haida",
+    "coordinates": {
+      "latitude": 43.2753,
+      "longitude": -79.8553,
+      "sourceUrl": "https://parks.canada.ca/lhn-nhs/on/haida/visit",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "TEMPORARILY_CLOSED",
+      "evidenceUrl": "https://parks.canada.ca/lhn-nhs/on/haida/visit",
+      "reviewedAt": "2026-11-24",
+      "note": "Seasonal closure, not permanent closure."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": [
+      "Refresh opening season before insertion"
+    ]
+  },
+  {
+    "shipName": "HMCS Onondaga",
+    "shipSlug": "hmcs-onondaga",
+    "shipCountry": "Canada",
+    "shipType": "Oberon-class submarine",
+    "alternateNames": [
+      "Onondaga"
+    ],
+    "hullNumber": "S73",
+    "museumSiteKey": "pointe-au-pere-maritime-historic-site",
+    "museumSiteName": "Pointe-au-Père Maritime Historic Site",
+    "city": "Rimouski, Quebec",
+    "siteCountry": "Canada",
+    "officialVisitorUrl": "https://www.quebecmaritime.ca/en/company/pointe-au-pere-maritime-historic-site/activities",
+    "identityLocationSourceUrl": "https://www.canada.ca/en/navy/services/history/ships-histories/onondaga.html",
+    "coordinates": {
+      "latitude": 48.5172,
+      "longitude": -68.4682,
+      "sourceUrl": "https://www.quebecmaritime.ca/en/company/pointe-au-pere-maritime-historic-site/activities",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.quebecmaritime.ca/en/company/pointe-au-pere-maritime-historic-site/activities",
+      "reviewedAt": "2026-11-24",
+      "note": "Seasonal onboard visits advertised."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Prefer a direct operator status citation in payload research"
+    ]
+  },
+  {
+    "shipName": "USS Olympia",
+    "shipSlug": "uss-olympia-c-6",
+    "shipCountry": "United States",
+    "shipType": "Protected cruiser",
+    "alternateNames": [
+      "Olympia"
+    ],
+    "hullNumber": "C-6",
+    "museumSiteKey": "independence-seaport-museum",
+    "museumSiteName": "Independence Seaport Museum",
+    "city": "Philadelphia, Pennsylvania",
+    "siteCountry": "United States",
+    "officialVisitorUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+    "identityLocationSourceUrl": "https://www.phillyseaport.org/olympia/",
+    "coordinates": {
+      "latitude": 39.945,
+      "longitude": -75.1409,
+      "sourceUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+      "reviewedAt": "2026-11-24",
+      "note": "Official museum guidance supports self-guided access."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "USS Becuna",
+    "shipSlug": "uss-becuna-ss-319",
+    "shipCountry": "United States",
+    "shipType": "Balao-class submarine",
+    "alternateNames": [
+      "Becuna"
+    ],
+    "hullNumber": "SS-319",
+    "museumSiteKey": "independence-seaport-museum",
+    "museumSiteName": "Independence Seaport Museum",
+    "city": "Philadelphia, Pennsylvania",
+    "siteCountry": "United States",
+    "officialVisitorUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+    "identityLocationSourceUrl": "https://www.phillyseaport.org/submarine-becuna/",
+    "coordinates": {
+      "latitude": 39.945,
+      "longitude": -75.1409,
+      "sourceUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.phillyseaport.org/historic-ships-faqs/",
+      "reviewedAt": "2026-11-24",
+      "note": "Guided submarine-package access is advertised."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "USS Slater",
+    "shipSlug": "uss-slater-de-766",
+    "shipCountry": "United States",
+    "shipType": "Cannon-class destroyer escort",
+    "alternateNames": [
+      "Slater"
+    ],
+    "hullNumber": "DE-766",
+    "museumSiteKey": "destroyer-escort-historical-museum",
+    "museumSiteName": "Destroyer Escort Historical Museum",
+    "city": "Albany, New York",
+    "siteCountry": "United States",
+    "officialVisitorUrl": "https://ussslater.org/plan-a-visit",
+    "identityLocationSourceUrl": "https://ussslater.org/",
+    "coordinates": {
+      "latitude": 42.6407,
+      "longitude": -73.7469,
+      "sourceUrl": "https://ussslater.org/plan-a-visit",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://ussslater.org/plan-a-visit",
+      "reviewedAt": "2026-11-24",
+      "note": "Seasonal guided visits advertised."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": []
+  },
+  {
+    "shipName": "USS Cod",
+    "shipSlug": "uss-cod-ss-224",
+    "shipCountry": "United States",
+    "shipType": "Gato-class submarine",
+    "alternateNames": [
+      "Cod"
+    ],
+    "hullNumber": "SS-224",
+    "museumSiteKey": "uss-cod-submarine-memorial",
+    "museumSiteName": "USS Cod Submarine Memorial",
+    "city": "Cleveland, Ohio",
+    "siteCountry": "United States",
+    "officialVisitorUrl": "https://usscod.org/hours.html",
+    "identityLocationSourceUrl": "https://usscod.org/",
+    "coordinates": {
+      "latitude": 41.51,
+      "longitude": -81.6917,
+      "sourceUrl": "https://usscod.org/hours.html",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://usscod.org/hours.html",
+      "reviewedAt": "2026-11-24",
+      "note": "Seasonal hours published by operator."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Corbeta ARA Uruguay",
+    "shipSlug": "ara-uruguay",
+    "shipCountry": "Argentina",
+    "shipType": "Corvette and training ship",
+    "alternateNames": [
+      "ARA Uruguay"
+    ],
+    "hullNumber": null,
+    "museumSiteKey": "ara-uruguay-museum-ship",
+    "museumSiteName": "Buque Museo Corbeta ARA Uruguay",
+    "city": "Buenos Aires",
+    "siteCountry": "Argentina",
+    "officialVisitorUrl": "https://www.argentina.gob.ar/armada/museos/buque-uruguay",
+    "identityLocationSourceUrl": "https://www.argentina.gob.ar/armada/museos/buque-uruguay",
+    "coordinates": {
+      "latitude": -34.6037,
+      "longitude": -58.3655,
+      "sourceUrl": "https://www.argentina.gob.ar/armada/museos/buque-uruguay",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.argentina.gob.ar/armada/museos/buque-uruguay",
+      "reviewedAt": "2026-11-24",
+      "note": "Navy publishes hours plus weather and maintenance caveats."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Submarino O'Brien",
+    "shipSlug": "submarino-obrien",
+    "shipCountry": "Chile",
+    "shipType": "Oberon-class submarine",
+    "alternateNames": [
+      "O'Brien",
+      "SS-22 O'Brien"
+    ],
+    "hullNumber": "SS-22",
+    "museumSiteKey": "museo-submarino-obrien",
+    "museumSiteName": "Museo Submarino O'Brien",
+    "city": "Valdivia",
+    "siteCountry": "Chile",
+    "officialVisitorUrl": "https://www.registromuseoschile.cl/663/w3-article-119207.html",
+    "identityLocationSourceUrl": "https://ccm-valdivia.cl/webccm/index.php/quienes-somos/museo-submarino-obrien",
+    "coordinates": {
+      "latitude": -39.8143,
+      "longitude": -73.2459,
+      "sourceUrl": "https://www.registromuseoschile.cl/663/w3-article-119207.html",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.registromuseoschile.cl/663/w3-article-119207.html",
+      "reviewedAt": "2026-11-24",
+      "note": "National museum registry publishes timed onboard visits."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "BAE Abdón Calderón",
+    "shipSlug": "bae-abdon-calderon",
+    "shipCountry": "Ecuador",
+    "shipType": "Gunboat memorial",
+    "alternateNames": [
+      "Cañonero Calderón",
+      "BAE Calderón",
+      "Cotopaxi"
+    ],
+    "hullNumber": "BH-01",
+    "museumSiteKey": "museo-memorial-canonero-calderon",
+    "museumSiteName": "Museo Memorial Cañonero Calderón",
+    "city": "Guayaquil",
+    "siteCountry": "Ecuador",
+    "officialVisitorUrl": "https://www.youtube.com/watch?v=F0ixoICFwtE",
+    "identityLocationSourceUrl": "https://www.youtube.com/watch?v=F0ixoICFwtE",
+    "coordinates": {
+      "latitude": -2.213,
+      "longitude": -79.891,
+      "sourceUrl": "https://www.ibermuseos.org/wp-content/uploads/2020/04/directorio-nacional-de-museos-2019-ecu.pdf",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": null,
+      "reviewedAt": "2026-11-24",
+      "note": "No adequate current official visitor page found."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap needs review",
+    "authenticityClassification": "Uncertain authenticity",
+    "uncertainties": [
+      "Continuity after dismantling and reconstruction",
+      "Current operator",
+      "Current public access"
+    ]
+  },
+  {
+    "shipName": "Vesikko",
+    "shipSlug": "vesikko",
+    "shipCountry": "Finland",
+    "shipType": "Coastal submarine",
+    "alternateNames": [
+      "CV 707"
+    ],
+    "hullNumber": "CV 707",
+    "museumSiteKey": "military-museum-suomenlinna",
+    "museumSiteName": "Military Museum at Suomenlinna",
+    "city": "Helsinki",
+    "siteCountry": "Finland",
+    "officialVisitorUrl": "https://suomenlinna.fi/en/services-for-visitors/",
+    "identityLocationSourceUrl": "https://www.doria.fi/bitstream/handle/10024/182619/Sotamuseo_Vesikko_EN_2021_netti.pdf?sequence=1&isAllowed=y",
+    "coordinates": {
+      "latitude": 60.1428,
+      "longitude": 24.9074,
+      "sourceUrl": "https://suomenlinna.fi/en/services-for-visitors/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "TEMPORARILY_CLOSED",
+      "evidenceUrl": "https://suomenlinna.fi/en/services-for-visitors/",
+      "reviewedAt": "2026-11-24",
+      "note": "Official site identifies Vesikko as a summer-only museum."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": [
+      "Refresh summer opening dates"
+    ]
+  },
+  {
+    "shipName": "EML Lembit",
+    "shipSlug": "eml-lembit",
+    "shipCountry": "Estonia",
+    "shipType": "Kalev-class submarine",
+    "alternateNames": [
+      "Lembit"
+    ],
+    "hullNumber": null,
+    "museumSiteKey": "seaplane-harbour",
+    "museumSiteName": "Seaplane Harbour",
+    "city": "Tallinn",
+    "siteCountry": "Estonia",
+    "officialVisitorUrl": "https://meremuuseum.ee/lennusadam/en/",
+    "identityLocationSourceUrl": "https://meremuuseum.ee/lennusadam/en/introduction-to-the-museum/",
+    "coordinates": {
+      "latitude": 59.451,
+      "longitude": 24.738,
+      "sourceUrl": "https://meremuuseum.ee/lennusadam/en/introduction-to-the-museum/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://meremuuseum.ee/lennusadam/en/",
+      "reviewedAt": "2026-11-24",
+      "note": "Core visitor exhibit."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": []
+  },
+  {
+    "shipName": "M52 Sūduvis",
+    "shipSlug": "m52-suduvis",
+    "shipCountry": "Lithuania",
+    "shipType": "Lindau-class minehunter",
+    "alternateNames": [
+      "Sūduvis",
+      "M52 Suduvis"
+    ],
+    "hullNumber": "M52",
+    "museumSiteKey": "m52-suduvis-museum-ship",
+    "museumSiteName": "M52 Sūduvis Museum Ship",
+    "city": "Klaipėda",
+    "siteCountry": "Lithuania",
+    "officialVisitorUrl": "https://www.muziejus.lt/en/frequently-asked-questions",
+    "identityLocationSourceUrl": "https://www.muziejus.lt/en/excursions-guide",
+    "coordinates": {
+      "latitude": 55.7094,
+      "longitude": 21.1334,
+      "sourceUrl": "https://www.muziejus.lt/en/frequently-asked-questions",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.muziejus.lt/en/frequently-asked-questions",
+      "reviewedAt": "2026-11-24",
+      "note": "Lithuanian Sea Museum guidance confirms visits."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Exact official street address"
+    ]
+  },
+  {
+    "shipName": "HNoMS Narvik",
+    "shipSlug": "hnoms-narvik-f304",
+    "shipCountry": "Norway",
+    "shipType": "Oslo-class frigate",
+    "alternateNames": [
+      "KNM Narvik",
+      "Narvik"
+    ],
+    "hullNumber": "F304",
+    "museumSiteKey": "royal-norwegian-navy-museum",
+    "museumSiteName": "Royal Norwegian Navy Museum",
+    "city": "Horten",
+    "siteCountry": "Norway",
+    "officialVisitorUrl": "https://knmnarvik.no/",
+    "identityLocationSourceUrl": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+    "coordinates": {
+      "latitude": 59.4315,
+      "longitude": 10.4864,
+      "sourceUrl": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": "https://knmnarvik.no/",
+      "reviewedAt": "2026-11-24",
+      "note": "Preservation confirmed; current onboard schedule not established."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Current onboard access"
+    ]
+  },
+  {
+    "shipName": "Enrico Toti",
+    "shipSlug": "enrico-toti-s506",
+    "shipCountry": "Italy",
+    "shipType": "Toti-class submarine",
+    "alternateNames": [
+      "S 506 Enrico Toti"
+    ],
+    "hullNumber": "S 506",
+    "museumSiteKey": "museo-scienza-milano",
+    "museumSiteName": "National Museum of Science and Technology Leonardo da Vinci",
+    "city": "Milan",
+    "siteCountry": "Italy",
+    "officialVisitorUrl": "https://www.museoscienza.org/en/visiting",
+    "identityLocationSourceUrl": "https://www.museoscienza.org/en/collection/objects/submarine-s506-enrico-toti",
+    "coordinates": {
+      "latitude": 45.4623,
+      "longitude": 9.1707,
+      "sourceUrl": "https://www.museoscienza.org/en/visiting",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.museoscienza.org/en/visiting",
+      "reviewedAt": "2026-11-24",
+      "note": "Separate onboard access is advertised with restrictions."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Nazario Sauro",
+    "shipSlug": "nazario-sauro-s518",
+    "shipCountry": "Italy",
+    "shipType": "Sauro-class submarine",
+    "alternateNames": [
+      "S 518 Nazario Sauro"
+    ],
+    "hullNumber": "S 518",
+    "museumSiteKey": "galata-museo-del-mare",
+    "museumSiteName": "Galata Museo del Mare",
+    "city": "Genoa",
+    "siteCountry": "Italy",
+    "officialVisitorUrl": "https://en.galatamuseodelmare.it/",
+    "identityLocationSourceUrl": "https://en.galatamuseodelmare.it/museo/nazario-sauro/",
+    "coordinates": {
+      "latitude": 44.4145,
+      "longitude": 8.9245,
+      "sourceUrl": "https://en.galatamuseodelmare.it/museo/nazario-sauro/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://en.galatamuseodelmare.it/",
+      "reviewedAt": "2026-11-24",
+      "note": "Operator presents it as part of the current route."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "NRP Barracuda",
+    "shipSlug": "nrp-barracuda-s164",
+    "shipCountry": "Portugal",
+    "shipType": "Albacora-class submarine",
+    "alternateNames": [
+      "Barracuda"
+    ],
+    "hullNumber": "S164",
+    "museumSiteKey": "cacilhas-naval-museum-centre",
+    "museumSiteName": "Cacilhas Naval Museum Centre",
+    "city": "Almada",
+    "siteCountry": "Portugal",
+    "officialVisitorUrl": "https://cultura.marinha.pt/pt/dfernando/planearvisita/bilhetes",
+    "identityLocationSourceUrl": "https://www.marinha.pt/pt/media-center/Noticias/Paginas/foi-ha-58-anos-que-o-submarino-barracuda-foi-aumentado-ao-efetivo-da-marinha.aspx",
+    "coordinates": {
+      "latitude": 38.6876,
+      "longitude": -9.1461,
+      "sourceUrl": "https://cultura.marinha.pt/pt/espacoeventos/fdfg",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://cultura.marinha.pt/pt/dfernando/planearvisita/bilhetes",
+      "reviewedAt": "2026-11-24",
+      "note": "Joint frigate-and-submarine ticketing is current; route may vary."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Fragata D. Fernando II e Glória",
+    "shipSlug": "fragata-d-fernando-ii-e-gloria",
+    "shipCountry": "Portugal",
+    "shipType": "Sailing frigate",
+    "alternateNames": [
+      "D. Fernando II e Glória"
+    ],
+    "hullNumber": null,
+    "museumSiteKey": "cacilhas-naval-museum-centre",
+    "museumSiteName": "Cacilhas Naval Museum Centre",
+    "city": "Almada",
+    "siteCountry": "Portugal",
+    "officialVisitorUrl": "https://cultura.marinha.pt/pt/dfernando/planearvisita/bilhetes",
+    "identityLocationSourceUrl": "https://cultura.marinha.pt/pt/espacoeventos/fdfg",
+    "coordinates": {
+      "latitude": 38.6876,
+      "longitude": -9.1461,
+      "sourceUrl": "https://cultura.marinha.pt/pt/espacoeventos/fdfg",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://cultura.marinha.pt/pt/dfernando/planearvisita/bilhetes",
+      "reviewedAt": "2026-11-24",
+      "note": "Official museum centre is open; no promise of every space."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Flore",
+    "shipSlug": "flore-s645",
+    "shipCountry": "France",
+    "shipType": "Daphné-class submarine",
+    "alternateNames": [
+      "La Flore",
+      "S645 Flore"
+    ],
+    "hullNumber": "S645",
+    "museumSiteKey": "flore-submarine-museum",
+    "museumSiteName": "Flore Submarine Museum",
+    "city": "Lorient",
+    "siteCountry": "France",
+    "officialVisitorUrl": "https://www.la-flore.fr/en/home",
+    "identityLocationSourceUrl": "https://www.la-flore.fr/en/visit/aboard-submarine",
+    "coordinates": {
+      "latitude": 47.7296,
+      "longitude": -3.3704,
+      "sourceUrl": "https://www.la-flore.fr/en/home",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.la-flore.fr/en/home",
+      "reviewedAt": "2026-11-24",
+      "note": "Operator advertises onboard visits."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Argonaute",
+    "shipSlug": "argonaute-s636",
+    "shipCountry": "France",
+    "shipType": "Aréthuse-class submarine",
+    "alternateNames": [
+      "L'Argonaute"
+    ],
+    "hullNumber": "S636",
+    "museumSiteKey": "cite-des-sciences",
+    "museumSiteName": "Cité des sciences et de l'industrie",
+    "city": "Paris",
+    "siteCountry": "France",
+    "officialVisitorUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+    "identityLocationSourceUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+    "coordinates": {
+      "latitude": 48.8945,
+      "longitude": 2.3895,
+      "sourceUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.cite-sciences.fr/fr/vous-etes/enseignants/catalogue-scolaire/largonaute",
+      "reviewedAt": "2026-11-24",
+      "note": "Official current guidance publishes timed entry."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "P-913 Zeta",
+    "shipSlug": "p-913-zeta",
+    "shipCountry": "Slovenia",
+    "shipType": "Una-class midget submarine",
+    "alternateNames": [
+      "Zeta"
+    ],
+    "hullNumber": "P-913",
+    "museumSiteKey": "park-of-military-history-pivka",
+    "museumSiteName": "Park of Military History Pivka",
+    "city": "Pivka",
+    "siteCountry": "Slovenia",
+    "officialVisitorUrl": "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/",
+    "identityLocationSourceUrl": "https://www.parkvojaskezgodovine.si/en/twentieth-anniversary-of-the-last-dive-of-submarine-p-913-zet/",
+    "coordinates": {
+      "latitude": 45.6663,
+      "longitude": 14.1948,
+      "sourceUrl": "https://www.parkvojaskezgodovine.si/en/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.parkvojaskezgodovine.si/en/visit-the-interior-of-the-submarine-p-913/",
+      "reviewedAt": "2026-11-24",
+      "note": "Interior visits require advance booking and a guide."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Submarine category is included despite small size"
+    ]
+  },
+  {
+    "shipName": "HTMS Prasae",
+    "shipSlug": "htms-prasae-pf-2",
+    "shipCountry": "Thailand",
+    "shipType": "Tacoma-class patrol frigate",
+    "alternateNames": [
+      "Prasae"
+    ],
+    "hullNumber": "PF-2",
+    "museumSiteKey": "htms-prasae-memorial",
+    "museumSiteName": "HTMS Prasae Memorial",
+    "city": "Pak Nam Krasae, Rayong",
+    "siteCountry": "Thailand",
+    "officialVisitorUrl": "https://www.thailandtourismdirectory.go.th/en/attraction/1762",
+    "identityLocationSourceUrl": "https://www.thailandtourismdirectory.go.th/en/attraction/1762",
+    "coordinates": {
+      "latitude": 12.7,
+      "longitude": 101.704,
+      "sourceUrl": "https://www.thailandtourismdirectory.go.th/en/attraction/1762",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.thailandtourismdirectory.go.th/en/attraction/1762",
+      "reviewedAt": "2026-11-24",
+      "note": "Public memorial confirmed; unrestricted interior access not claimed."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Exact onboard access"
+    ]
+  },
+  {
+    "shipName": "Ouessant",
+    "shipSlug": "ouessant-s623",
+    "shipCountry": "Malaysia",
+    "shipType": "Agosta-class submarine",
+    "alternateNames": [
+      "FS Ouessant",
+      "SMD Ouessant"
+    ],
+    "hullNumber": "S623",
+    "museumSiteKey": "melaka-submarine-museum",
+    "museumSiteName": "Melaka Submarine Museum",
+    "city": "Klebang, Melaka",
+    "siteCountry": "Malaysia",
+    "officialVisitorUrl": "https://www.malaysia.travel/explore/submarine-museum",
+    "identityLocationSourceUrl": "https://visitmelaka.com.my/index.php/nature-adventure/recreation/137-submarine-museum",
+    "coordinates": {
+      "latitude": 2.215,
+      "longitude": 102.183,
+      "sourceUrl": "https://visitmelaka.com.my/index.php/nature-adventure/recreation/137-submarine-museum",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://www.malaysia.travel/explore/submarine-museum",
+      "reviewedAt": "2026-11-24",
+      "note": "National and state tourism pages describe a public museum."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Canonical prefix choice"
+    ]
+  },
+  {
+    "shipName": "TCG Gayret",
+    "shipSlug": "tcg-gayret-d352",
+    "shipCountry": "Turkey",
+    "shipType": "Gearing-class destroyer",
+    "alternateNames": [
+      "USS Eversole",
+      "Gayret"
+    ],
+    "hullNumber": "D352",
+    "museumSiteKey": "izmit-museum-ships",
+    "museumSiteName": "İzmit Museum Ships",
+    "city": "İzmit, Kocaeli",
+    "siteCountry": "Turkey",
+    "officialVisitorUrl": "https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22320-izmit-muze-gemiler-mudurlugu/22320/1",
+    "identityLocationSourceUrl": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+    "coordinates": {
+      "latitude": 40.7608,
+      "longitude": 29.9167,
+      "sourceUrl": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22320-izmit-muze-gemiler-mudurlugu/22320/1",
+      "reviewedAt": "2026-11-24",
+      "note": "Official museum guidance publishes operation."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "TCG Hızırreis",
+    "shipSlug": "tcg-hizirreis-s342",
+    "shipCountry": "Turkey",
+    "shipType": "Tang-class submarine",
+    "alternateNames": [
+      "USS Gudgeon",
+      "Hızır Reis"
+    ],
+    "hullNumber": "S342",
+    "museumSiteKey": "izmit-museum-ships",
+    "museumSiteName": "İzmit Museum Ships",
+    "city": "İzmit, Kocaeli",
+    "siteCountry": "Turkey",
+    "officialVisitorUrl": "https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22320-izmit-muze-gemiler-mudurlugu/22320/1",
+    "identityLocationSourceUrl": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+    "coordinates": {
+      "latitude": 40.7608,
+      "longitude": 29.9167,
+      "sourceUrl": "https://www.kocaeli.gov.tr/donanma-sehrinin-muze-gemileri",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22320-izmit-muze-gemiler-mudurlugu/22320/1",
+      "reviewedAt": "2026-11-24",
+      "note": "Official museum guidance publishes operation."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "HMAS Whyalla",
+    "shipSlug": "hmas-whyalla-j153",
+    "shipCountry": "Australia",
+    "shipType": "Bathurst-class corvette",
+    "alternateNames": [
+      "Whyalla"
+    ],
+    "hullNumber": "J153",
+    "museumSiteKey": "whyalla-maritime-museum",
+    "museumSiteName": "Whyalla Maritime Museum",
+    "city": "Whyalla, South Australia",
+    "siteCountry": "Australia",
+    "officialVisitorUrl": "https://southaustralia.com/products/eyre-peninsula/tour/hmas-whyalla-wwii-ship-tour-and-maritime-museum",
+    "identityLocationSourceUrl": "https://explore.history.sa.gov.au/organisation/whyalla-maritime-museum/",
+    "coordinates": {
+      "latitude": -33.018,
+      "longitude": 137.575,
+      "sourceUrl": "https://southaustralia.com/products/eyre-peninsula/attraction/whyalla-maritime-museum",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://southaustralia.com/products/eyre-peninsula/tour/hmas-whyalla-wwii-ship-tour-and-maritime-museum",
+      "reviewedAt": "2026-11-24",
+      "note": "State tourism sources advertise guided ship tours."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Restored/reconstructed original",
+    "uncertainties": []
+  },
+  {
+    "shipName": "PNS Hangor",
+    "shipSlug": "pns-hangor-s131",
+    "shipCountry": "Pakistan",
+    "shipType": "Daphné-class submarine",
+    "alternateNames": [
+      "Hangor"
+    ],
+    "hullNumber": "S131",
+    "museumSiteKey": "pakistan-maritime-museum",
+    "museumSiteName": "Pakistan Maritime Museum",
+    "city": "Karachi",
+    "siteCountry": "Pakistan",
+    "officialVisitorUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+    "identityLocationSourceUrl": "https://pmm.com.pk/open-air-exhibition/",
+    "coordinates": {
+      "latitude": 24.877,
+      "longitude": 67.089,
+      "sourceUrl": "https://pmm.com.pk/open-air-exhibition/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "OPEN",
+      "evidenceUrl": "https://pmm.com.pk/visitor-guidelines-2/",
+      "reviewedAt": "2026-11-24",
+      "note": "Museum guidance expressly prices submarine visits."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap eligible",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Changzheng 1",
+    "shipSlug": "changzheng-1-401",
+    "shipCountry": "China",
+    "shipType": "Type 091 nuclear-powered submarine",
+    "alternateNames": [
+      "Long March 1",
+      "长征一号"
+    ],
+    "hullNumber": "401",
+    "museumSiteKey": "pla-navy-museum-qingdao",
+    "museumSiteName": "PLA Navy Museum",
+    "city": "Qingdao",
+    "siteCountry": "China",
+    "officialVisitorUrl": "https://www.hjbwg.mil.cn/",
+    "identityLocationSourceUrl": "https://www.hjbwg.mil.cn/",
+    "coordinates": {
+      "latitude": 36.0558,
+      "longitude": 120.3214,
+      "sourceUrl": "https://www.hjbwg.mil.cn/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": "https://www.hjbwg.mil.cn/",
+      "reviewedAt": "2026-11-24",
+      "note": "Official domain was not reliably inspectable in this environment."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap needs review",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Direct official identity page",
+      "Current booking evidence",
+      "Canonical English name"
+    ]
+  },
+  {
+    "shipName": "SAS Durban",
+    "shipSlug": "sas-durban-m1499",
+    "shipCountry": "South Africa",
+    "shipType": "Ton-class minesweeper",
+    "alternateNames": [
+      "Durban"
+    ],
+    "hullNumber": "M1499",
+    "museumSiteKey": "port-natal-maritime-museum",
+    "museumSiteName": "Port Natal Maritime Museum",
+    "city": "Durban",
+    "siteCountry": "South Africa",
+    "officialVisitorUrl": "https://www.sas.co.za/img/SAS%20Newsletter%20August2019.pdf",
+    "identityLocationSourceUrl": "https://www.sas.co.za/img/SAS%20Newsletter%20August2019.pdf",
+    "coordinates": {
+      "latitude": -29.858,
+      "longitude": 31.024,
+      "sourceUrl": "https://www.sas.co.za/img/SAS%20Newsletter%20August2019.pdf",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": null,
+      "reviewedAt": "2026-11-24",
+      "note": "Current operator and public access not established."
+    },
+    "catalogState": "proposed",
+    "contentTier": "Basic",
+    "priority": "Coverage gap needs review",
+    "authenticityClassification": "Original preserved vessel",
+    "uncertainties": [
+      "Current condition",
+      "Current operator",
+      "Public access"
+    ]
+  },
+  {
+    "shipName": "Olympias",
+    "shipSlug": "olympias-trireme",
+    "shipCountry": "Greece",
+    "shipType": "Trireme reconstruction",
+    "alternateNames": [
+      "Trireme Olympias"
+    ],
+    "hullNumber": null,
+    "museumSiteKey": "naval-tradition-park",
+    "museumSiteName": "Naval Tradition Park",
+    "city": "Palaio Faliro",
+    "siteCountry": "Greece",
+    "officialVisitorUrl": "https://averof.hellenicnavy.gr/en/trireme-olympias/construction-of-the-trireme-by-the-hn/",
+    "identityLocationSourceUrl": "https://averof.hellenicnavy.gr/en/trireme-olympias/construction-of-the-trireme-by-the-hn/",
+    "coordinates": {
+      "latitude": 37.9342,
+      "longitude": 23.6853,
+      "sourceUrl": "https://averof.hellenicnavy.gr/en/trireme-olympias/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": null,
+      "reviewedAt": "2026-11-24",
+      "note": "Access does not alter exclusion."
+    },
+    "catalogState": "excluded",
+    "contentTier": "Basic",
+    "priority": "Excluded",
+    "authenticityClassification": "Modern replica",
+    "uncertainties": []
+  },
+  {
+    "shipName": "Drazki",
+    "shipSlug": "drazki-torpedo-boat",
+    "shipCountry": "Bulgaria",
+    "shipType": "Torpedo boat memorial",
+    "alternateNames": [
+      "Дръзки"
+    ],
+    "hullNumber": null,
+    "museumSiteKey": "naval-museum-varna",
+    "museumSiteName": "Naval Museum Varna",
+    "city": "Varna",
+    "siteCountry": "Bulgaria",
+    "officialVisitorUrl": "https://www.museummaritime-bg.com/",
+    "identityLocationSourceUrl": "https://www.museummaritime-bg.com/",
+    "coordinates": {
+      "latitude": 43.203,
+      "longitude": 27.922,
+      "sourceUrl": "https://www.museummaritime-bg.com/",
+      "precision": "coverage-audit-preliminary-site-footprint"
+    },
+    "currentAccess": {
+      "status": "UNKNOWN",
+      "evidenceUrl": null,
+      "reviewedAt": "2026-11-24",
+      "note": "Excluded by PRD small-torpedo-boat rule."
+    },
+    "catalogState": "excluded",
+    "contentTier": "Basic",
+    "priority": "Excluded",
+    "authenticityClassification": "Uncertain authenticity",
+    "uncertainties": [
+      "Composite memorial continuity"
+    ]
+  }
   ],
   "authenticityReview": {
     "scope": "Every candidate is classified as an authentic original by default unless listed in an override. Ordinary conservation does not by itself turn an original into a reconstruction.",
@@ -678,6 +1708,16 @@
       "hnlms-abraham-crijnssen": "Restored/reconstructed original",
       "hmas-castlemaine": "Restored/reconstructed original",
       "hnlms-schorpioen": "Restored/reconstructed original",
+      "hmcs-haida": "Restored/reconstructed original",
+      "uss-slater-de-766": "Restored/reconstructed original",
+      "ara-uruguay": "Restored/reconstructed original",
+      "vesikko": "Restored/reconstructed original",
+      "eml-lembit": "Restored/reconstructed original",
+      "fragata-d-fernando-ii-e-gloria": "Restored/reconstructed original",
+      "hmas-whyalla-j153": "Restored/reconstructed original",
+      "bae-abdon-calderon": "Uncertain authenticity",
+      "drazki-torpedo-boat": "Uncertain authenticity",
+      "olympias-trireme": "Modern replica",
       "us-brig-niagara": "Modern replica"
     }
   },
@@ -709,6 +1749,14 @@
     {
       "name": "Surprise (ex-HMS Rose replica)", "location": "San Diego, United States", "classification": "Modern replica",
       "sourceUrl": "https://sdmaritime.org/visit/the-ships/surprise/", "reason": "A twentieth-century replica/reproduction without continuity from the historical HMS Rose."
+    },
+    {
+      "name": "Olympias", "location": "Palaio Faliro, Greece", "classification": "Modern replica",
+      "sourceUrl": "https://averof.hellenicnavy.gr/en/trireme-olympias/construction-of-the-trireme-by-the-hn/", "reason": "The Hellenic Navy identifies the 1980s experimental-archaeology vessel as a modern replica without original-vessel continuity."
+    },
+    {
+      "name": "Drazki", "location": "Varna, Bulgaria", "classification": "PRD vessel-type exclusion",
+      "sourceUrl": "https://www.museummaritime-bg.com/", "reason": "Small torpedo boats are outside PRD scope; the composite memorial also has complex original-vessel continuity."
     }
   ]
 }

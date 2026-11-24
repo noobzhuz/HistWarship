@@ -21,6 +21,7 @@ import { CATALOG_INSERTION_TRANSACTION_OPTIONS } from "../../prisma/prisma-catal
 import { batch1CatalogInsertion } from "../../prisma/catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "../../prisma/catalog-insertion-batch-2";
 import { batch3CatalogInsertion } from "../../prisma/catalog-insertion-batch-3";
+import { batch4CatalogInsertion } from "../../prisma/catalog-insertion-batch-4";
 import {
   existingSiteFixtureBatch,
   infrastructureFixtureBatch,
@@ -86,6 +87,9 @@ test("ASCII search variants preserve Unicode display names for approved examples
   assert.deepEqual(getSearchQueryVariants("maille-breze"), ["maille-breze", "Maillé-Brézé"]);
   assert.deepEqual(getSearchQueryVariants("the fighting lady"), ["the fighting lady", "The Fighting Lady"]);
   assert.deepEqual(getSearchQueryVariants("s-309"), ["s-309", "S-309"]);
+  assert.deepEqual(getSearchQueryVariants("M52 suduvis"), ["M52 suduvis", "m52 sūduvis"]);
+  assert.deepEqual(getSearchQueryVariants("hizirreis"), ["hizirreis", "hızırreis"]);
+  assert.deepEqual(getSearchQueryVariants("knm narvik"), ["knm narvik", "KNM Narvik"]);
 });
 
 test("Batch 1 payload is exactly allowlisted and plans 15 inserts with Portsmouth reuse", () => {
@@ -368,6 +372,107 @@ test("realistic Prisma Decimal readback produces a zero-write Batch 3 plan", () 
   assert.equal(plan.writeCount, 0);
   assert.equal(plan.skippedSiteSlugs.length, 15);
   assert.equal(plan.skippedShipSlugs.length, 17);
+});
+
+test("Batch 4 payload is exactly allowlisted and plans 35 inserts", () => {
+  const plan = planCatalogInsertion(batch4CatalogInsertion, emptyState());
+
+  assert.equal(batch4CatalogInsertion.expectedProjectRef, "ddsyfvmbxowseykvyozf");
+  assert.deepEqual(plan.reusedSiteSlugs, []);
+  assert.equal(plan.siteInserts.length, 16);
+  assert.equal(plan.shipInserts.length, 19);
+  assert.equal(plan.writeCount, 35);
+  assert.equal(plan.skippedSiteSlugs.length, 0);
+  assert.equal(plan.skippedShipSlugs.length, 0);
+  assert.ok(batch4CatalogInsertion.sites.every((site) => site.address?.trim()));
+  assert.ok(batch4CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
+  assert.ok(batch4CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(
+    [...batch4CatalogInsertion.sites, ...batch4CatalogInsertion.ships]
+      .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
+  );
+  assert.ok(!batch4CatalogInsertion.ships.some((ship) => ["us-brig-niagara", "p-913-zeta"].includes(ship.slug)));
+});
+
+test("Batch 4 seasonal, uncertain, memorial, identity, and shared-site decisions remain explicit", () => {
+  const ships = new Map(batch4CatalogInsertion.ships.map((ship) => [ship.slug, ship]));
+  const sites = new Map(batch4CatalogInsertion.sites.map((site) => [site.slug, site]));
+
+  for (const slug of ["hmcs-haida", "hmcs-onondaga", "vesikko"]) {
+    assert.equal(ships.get(slug)?.openStatus, OpenStatus.TEMPORARILY_CLOSED, slug);
+  }
+  assert.equal(ships.get("hnoms-narvik-f304")?.openStatus, OpenStatus.UNKNOWN);
+  assert.equal(ships.get("hnoms-narvik-f304")?.siteSlug, "knm-narvik-museum-ship");
+  assert.equal(sites.get("knm-narvik-museum-ship")?.openStatus, OpenStatus.UNKNOWN);
+  assert.match(sites.get("knm-narvik-museum-ship")?.sourceNotes ?? "", /separately owned and operated/i);
+  assert.equal(ships.get("htms-prasae-pf-2")?.openStatus, OpenStatus.MEMORIAL_ONLY);
+  assert.match(ships.get("htms-prasae-pf-2")?.sourceNotes ?? "", /onboard access is not established/i);
+  assert.equal(ships.get("ara-uruguay")?.siteSlug, "ara-uruguay-museum-ship");
+  assert.match(ships.get("ara-uruguay")?.sourceNotes ?? "", /distinct from ARA Presidente Sarmiento/i);
+  assert.equal(batch4CatalogInsertion.ships.filter((ship) => ship.siteSlug === "independence-seaport-museum").length, 2);
+  assert.equal(batch4CatalogInsertion.ships.filter((ship) => ship.siteSlug === "cacilhas-naval-museum-centre").length, 2);
+  assert.equal(batch4CatalogInsertion.ships.filter((ship) => ship.siteSlug === "izmit-museum-ships").length, 2);
+  assert.equal(ships.get("m52-suduvis")?.name, "M52 Sūduvis");
+  assert.equal(ships.get("tcg-hizirreis-s342")?.name, "TCG Hızırreis (S342)");
+  assert.ok(batch4CatalogInsertion.sites.every((site) => site.id === getCatalogSiteId(site.slug)));
+  assert.ok(batch4CatalogInsertion.ships.every((ship) => ship.id === getCatalogShipId(ship.slug)));
+});
+
+test("Batch 4 deterministic identities match the research manifest", () => {
+  const manifest = JSON.parse(
+    readFileSync("docs/research/global-catalog-expansion/batch-4/batch-4-manifest.json", "utf8"),
+  ) as {
+    museumSites: Array<{ proposedRecord: { id: string; slug: string; name: string } }>;
+    ships: Array<{ proposedRecord: { id: string; slug: string; name: string; siteSlug: string } }>;
+    widerInventoryCheck: { slug: string; disposition: string };
+    validationExpectations: { plannedInserts: number; plannedUpdates: number; plannedDeletes: number };
+  };
+
+  assert.equal(manifest.museumSites.length, 16);
+  assert.equal(manifest.ships.length, 19);
+  assert.equal(manifest.validationExpectations.plannedInserts, 35);
+  assert.equal(manifest.validationExpectations.plannedUpdates, 0);
+  assert.equal(manifest.validationExpectations.plannedDeletes, 0);
+  assert.equal(manifest.widerInventoryCheck.slug, "p-913-zeta");
+  assert.equal(manifest.widerInventoryCheck.disposition, "eligible-research-only-not-batch-4");
+  assert.deepEqual(
+    manifest.museumSites.map(({ proposedRecord }) => [proposedRecord.id, proposedRecord.slug, proposedRecord.name]).sort(),
+    batch4CatalogInsertion.sites.map((site) => [site.id, site.slug, site.name]).sort(),
+  );
+  assert.deepEqual(
+    manifest.ships.map(({ proposedRecord }) => [proposedRecord.id, proposedRecord.slug, proposedRecord.name, proposedRecord.siteSlug]).sort(),
+    batch4CatalogInsertion.ships.map((ship) => [ship.id, ship.slug, ship.name, ship.siteSlug]).sort(),
+  );
+});
+
+test("realistic Prisma Decimal readback produces a zero-write Batch 4 plan", () => {
+  const state = emptyState();
+  for (const site of batch4CatalogInsertion.sites) {
+    state.sites.push({
+      id: site.id,
+      slug: site.slug,
+      name: site.name,
+      canonicalDigest: getCanonicalSiteDigest({
+        ...site,
+        latitude: new Prisma.Decimal(site.latitude).toDecimalPlaces(6).toString(),
+        longitude: new Prisma.Decimal(site.longitude).toDecimalPlaces(6).toString(),
+      }),
+    });
+  }
+  for (const ship of batch4CatalogInsertion.ships) {
+    state.ships.push({
+      id: ship.id,
+      slug: ship.slug,
+      name: ship.name,
+      siteSlug: ship.siteSlug,
+      canonicalDigest: getCanonicalDigest(ship),
+    });
+  }
+
+  const plan = planCatalogInsertion(batch4CatalogInsertion, state);
+  assert.equal(plan.writeCount, 0);
+  assert.equal(plan.skippedSiteSlugs.length, 16);
+  assert.equal(plan.skippedShipSlugs.length, 19);
 });
 
 test("Basic Ship and MuseumSite pages omit unavailable sections and retain placeholder fallbacks", () => {
