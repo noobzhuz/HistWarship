@@ -233,6 +233,79 @@ export const approvedCatalogInsertionScopes: Record<string, ApprovedBatchScope> 
       "hmas-whyalla-j153",
     ],
   },
+  "global-catalog-completion-batch-5": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "submarine-force-museum", "uss-midway-museum", "battleship-iowa-museum",
+      "battleship-missouri-memorial", "battleship-north-carolina", "nauticus",
+      "battleship-new-jersey-museum", "uss-hornet-sea-air-space-museum",
+      "uss-lexington-museum", "destroyer-escort-historical-museum",
+      "uss-cod-submarine-memorial", "uss-lst-ship-memorial", "uss-lst-393-veterans-museum",
+    ],
+    reusedSiteSlugs: [],
+    shipSlugs: [
+      "uss-nautilus", "uss-midway", "uss-iowa", "uss-missouri", "uss-north-carolina",
+      "uss-wisconsin", "uss-new-jersey", "uss-hornet-cv-12", "uss-lexington-cv-16",
+      "uss-slater-de-766", "uss-cod-ss-224", "uss-lst-325", "uss-lst-393",
+    ],
+  },
+  "global-catalog-completion-batch-6": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "historic-ships-baltimore", "pacific-fleet-submarine-museum", "galveston-naval-museum",
+      "uss-pampanito-museum", "kamin-science-center", "uss-orleck-naval-museum",
+      "buffalo-naval-and-military-park", "saginaw-valley-naval-ship-museum",
+      "uss-turner-joy-museum", "omsi", "hmcs-sackville-halifax",
+    ],
+    reusedSiteSlugs: [],
+    shipSlugs: [
+      "uss-constellation-1854", "uss-torsk-ss-423", "uss-bowfin-ss-287",
+      "uss-cavalla-ss-244", "uss-stewart-de-238", "uss-pampanito-ss-383",
+      "uss-requin-ss-481", "uss-orleck-dd-886", "uss-the-sullivans-dd-537",
+      "uss-little-rock-clg-4", "uss-croaker-ss-246", "uss-edson-dd-946",
+      "uss-turner-joy-dd-951", "uss-blueback-ss-581", "hmcs-sackville",
+    ],
+  },
+  "global-catalog-completion-batch-7": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "wilhelm-bauer-museum", "royal-navy-museums-hartlepool", "hms-unicorn-dundee",
+      "swedish-naval-museum-karlskrona", "gorch-fock-i-museum", "german-naval-museum",
+      "royal-norwegian-navy-museum",
+    ],
+    reusedSiteSlugs: [],
+    shipSlugs: [
+      "wilhelm-bauer-u-2540", "hms-trincomalee", "hms-unicorn-1824", "jarramas",
+      "hswms-bremon-m55", "hswms-vastervik-r136", "gorch-fock-i", "d186-molders",
+      "u-10-s189", "weilheim-m1077", "s71-gepard", "knm-utstein-s302",
+    ],
+  },
+  "global-catalog-completion-batch-8": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "espadon-submarine-museum", "cite-des-sciences", "park-of-military-history-pivka",
+      "forum-marinum", "velos-floating-naval-museum", "torrevieja-floating-museum",
+    ],
+    reusedSiteSlugs: ["dutch-navy-museum", "naval-museum-gdynia"],
+    shipSlugs: [
+      "hnlms-tonijn", "hnlms-schorpioen", "espadon", "argonaute-s636", "p-913-zeta",
+      "orp-sokol", "karjala-04", "keihassalmi-05", "hs-velos-d16", "delfin-s61",
+    ],
+  },
+  "global-catalog-completion-batch-9": {
+    expectedProjectRef: "ddsyfvmbxowseykvyozf",
+    newSiteSlugs: [
+      "ins-khukri-vessel-museum", "pla-navy-museum-qingdao", "canakkale-naval-museum",
+      "melaka-submarine-museum", "pakistan-maritime-museum", "d2-narodovolets-museum",
+      "museum-of-the-world-ocean-naval-centre", "s56-memorial-submarine", "k21-memorial-submarine",
+    ],
+    reusedSiteSlugs: ["espaco-cultural-da-marinha"],
+    shipSlugs: [
+      "ins-khukri-p49", "plan-anshan-101", "changzheng-1-401", "navio-museu-bauru",
+      "tcg-ulucalireis-s338", "ouessant-s623", "pns-hangor-s131", "d2-narodovolets",
+      "b413-submarine", "s56-submarine", "k21-submarine",
+    ],
+  },
 };
 
 const stableValue = (value: unknown): unknown => {

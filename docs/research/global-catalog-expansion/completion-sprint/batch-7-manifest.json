@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "batch": "global-catalog-completion-batch-7",
+  "researchDate": "2026-11-24",
+  "targetProjectRef": "ddsyfvmbxowseykvyozf",
+  "catalogBaseline": {
+    "museumSites": 77,
+    "ships": 99
+  },
+  "reusedSiteSlugs": [],
+  "museumSites": [
+    {
+      "slug": "wilhelm-bauer-museum",
+      "name": "Technikmuseum U-Boot Wilhelm Bauer",
+      "summary": "A Bremerhaven museum aboard the preserved Type XXI-derived submarine Wilhelm Bauer in the Old Harbour.",
+      "city": "Bremerhaven",
+      "country": "Germany",
+      "address": "Am Alten Hafen, 27568 Bremerhaven, Germany",
+      "latitude": "53.541400",
+      "longitude": "8.577800",
+      "officialWebsite": "https://uboot-wilhelm-bauer.de/en/start/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. A sufficiently current dated opening calendar was not captured, so status remains UNKNOWN.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-wilhelm-bauer-museum",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://uboot-wilhelm-bauer.de/en/start/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=53.541400&mlon=8.577800#map=18/53.541400/8.577800",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "royal-navy-museums-hartlepool",
+      "name": "National Museum of the Royal Navy Hartlepool",
+      "summary": "A recreated historic dockyard in Hartlepool centered on the restored original sailing frigate HMS Trincomalee.",
+      "city": "Hartlepool",
+      "country": "United Kingdom",
+      "address": "Maritime Avenue, Hartlepool TS24 0XZ, United Kingdom",
+      "latitude": "54.690400",
+      "longitude": "-1.207300",
+      "officialWebsite": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool",
+      "id": "catalog-site-royal-navy-museums-hartlepool",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.royalnavymuseums.org.uk/visit-us/hartlepool"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.690400&mlon=-1.207300#map=18/54.690400/-1.207300",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "hms-unicorn-dundee",
+      "name": "HMS Unicorn",
+      "summary": "A Dundee museum preserving the original 1824 sailing frigate HMS Unicorn beneath its distinctive protective roof.",
+      "city": "Dundee",
+      "country": "United Kingdom",
+      "address": "Victoria Dock, Dundee DD1 3BP, United Kingdom",
+      "latitude": "56.460600",
+      "longitude": "-2.965500",
+      "officialWebsite": "https://www.hmsunicorn.org.uk/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.hmsunicorn.org.uk/visit/",
+      "id": "catalog-site-hms-unicorn-dundee",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.hmsunicorn.org.uk/",
+        "https://www.hmsunicorn.org.uk/visit/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=56.460600&mlon=-2.965500#map=18/56.460600/-2.965500",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "swedish-naval-museum-karlskrona",
+      "name": "Swedish Naval Museum",
+      "summary": "Sweden's national naval museum at Karlskrona, with the training ship Jarramas, minesweeper Bremön, and missile boat Västervik at its quay.",
+      "city": "Karlskrona",
+      "country": "Sweden",
+      "address": "Stumholmen, 371 21 Karlskrona, Sweden",
+      "latitude": "56.162900",
+      "longitude": "15.596900",
+      "officialWebsite": "https://www.marinmuseum.se/en",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. The shore museum and the seasonal museum-ship route have independent schedules.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinmuseum.se/en/visit",
+      "id": "catalog-site-swedish-naval-museum-karlskrona",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.marinmuseum.se/en",
+        "https://www.marinmuseum.se/en/visit"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=56.162900&mlon=15.596900#map=18/56.162900/15.596900",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "gorch-fock-i-museum",
+      "name": "Gorch Fock I Museum Ship",
+      "summary": "A Stralsund harbour museum aboard the original 1933 sail-training ship Gorch Fock I.",
+      "city": "Stralsund",
+      "country": "Germany",
+      "address": "Hafenstraße 5, 18439 Stralsund, Germany",
+      "latitude": "54.315500",
+      "longitude": "13.097500",
+      "officialWebsite": "https://www.gorchfock1.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Identity and museum use are verified; a sufficiently current dated opening calendar was not captured.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-site-gorch-fock-i-museum",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.gorchfock1.de/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=54.315500&mlon=13.097500#map=18/54.315500/13.097500",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "german-naval-museum",
+      "name": "German Naval Museum",
+      "summary": "A Wilhelmshaven naval museum whose large outdoor exhibits include destroyer Mölders, submarine U 10, minehunter Weilheim, and missile boat Gepard.",
+      "city": "Wilhelmshaven",
+      "country": "Germany",
+      "address": "Südstrand 125, 26382 Wilhelmshaven, Germany",
+      "latitude": "53.513500",
+      "longitude": "8.140700",
+      "officialWebsite": "https://www.marinemuseum.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinemuseum.de/termine/",
+      "id": "catalog-site-german-naval-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.marinemuseum.de/",
+        "https://www.marinemuseum.de/termine/"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=53.513500&mlon=8.140700#map=18/53.513500/8.140700",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    },
+    {
+      "slug": "royal-norwegian-navy-museum",
+      "name": "Royal Norwegian Navy Museum",
+      "summary": "Norway's naval-history museum at Karljohansvern in Horten, with the preserved Kobben-class submarine Utstein.",
+      "city": "Horten",
+      "country": "Norway",
+      "address": "Kommandørkaptein Klincks vei 9, 3183 Horten, Norway",
+      "latitude": "59.432000",
+      "longitude": "10.487500",
+      "officialWebsite": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.forsvarshistoriskmuseum.no/marinemuseet/en",
+      "id": "catalog-site-royal-norwegian-navy-museum",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-site.svg",
+      "researchSourceUrls": [
+        "https://www.forsvarshistoriskmuseum.no/marinemuseet/en"
+      ],
+      "coordinateSourceUrl": "https://www.openstreetmap.org/?mlat=59.432000&mlon=10.487500#map=18/59.432000/10.487500",
+      "coordinateProvenance": "Official address cross-checked against the visitor entrance, berth, or stable MuseumSite footprint; not a city centroid."
+    }
+  ],
+  "ships": [
+    {
+      "slug": "wilhelm-bauer-u-2540",
+      "name": "Wilhelm Bauer (U-2540)",
+      "alternateNames": [
+        "Wilhelm Bauer"
+      ],
+      "hullNumber": "U-2540",
+      "summary": "A preserved Type XXI submarine later rebuilt for postwar German trials, displayed in Bremerhaven's Old Harbour.",
+      "type": "SUBMARINE",
+      "typeLabel": "Type XXI submarine",
+      "country": "Germany",
+      "siteSlug": "wilhelm-bauer-museum",
+      "officialWebsite": "https://uboot-wilhelm-bauer.de/en/start/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-wilhelm-bauer-u-2540",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://uboot-wilhelm-bauer.de/en/start/"
+      ]
+    },
+    {
+      "slug": "hms-trincomalee",
+      "name": "HMS Trincomalee",
+      "summary": "An original 1817 Leda-class sailing frigate restored as the centerpiece of Hartlepool's historic dockyard museum.",
+      "type": "SAILING_WARSHIP",
+      "typeLabel": "Leda-class sailing frigate",
+      "country": "United Kingdom",
+      "siteSlug": "royal-navy-museums-hartlepool",
+      "officialWebsite": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee",
+      "id": "catalog-ship-hms-trincomalee",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.royalnavymuseums.org.uk/visit-us/hartlepool/hms-trincomalee"
+      ]
+    },
+    {
+      "slug": "hms-unicorn-1824",
+      "name": "HMS Unicorn",
+      "alternateNames": [
+        "HMS Unicorn 1824"
+      ],
+      "summary": "An original 1824 sailing frigate whose unusually intact construction survives under a nineteenth-century protective roof in Dundee.",
+      "type": "SAILING_WARSHIP",
+      "typeLabel": "Leda-class sailing frigate",
+      "country": "United Kingdom",
+      "siteSlug": "hms-unicorn-dundee",
+      "officialWebsite": "https://www.hmsunicorn.org.uk/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.hmsunicorn.org.uk/visit/",
+      "id": "catalog-ship-hms-unicorn-1824",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.hmsunicorn.org.uk/",
+        "https://www.hmsunicorn.org.uk/visit/"
+      ]
+    },
+    {
+      "slug": "jarramas",
+      "name": "Jarramas",
+      "summary": "An original Swedish full-rigged naval training ship preserved at Karlskrona's Naval Museum.",
+      "type": "TRAINING_SHIP",
+      "typeLabel": "Full-rigged naval training ship",
+      "country": "Sweden",
+      "siteSlug": "swedish-naval-museum-karlskrona",
+      "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships/jarramas",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+      "id": "catalog-ship-jarramas",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinmuseum.se/en/visit/the-museum-ships/jarramas",
+        "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+      ]
+    },
+    {
+      "slug": "hswms-bremon-m55",
+      "name": "HSwMS Bremön (M55)",
+      "alternateNames": [
+        "HMS Bremön",
+        "Bremön"
+      ],
+      "hullNumber": "M55",
+      "summary": "A preserved Swedish minesweeper at Karlskrona that represents coastal mine warfare during and after the Second World War.",
+      "type": "MINESWEEPER",
+      "typeLabel": "Arholma-class minesweeper",
+      "country": "Sweden",
+      "siteSlug": "swedish-naval-museum-karlskrona",
+      "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+      "id": "catalog-ship-hswms-bremon-m55",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinmuseum.se/en/visit/the-museum-ships",
+        "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+      ]
+    },
+    {
+      "slug": "hswms-vastervik-r136",
+      "name": "HSwMS Västervik (R136)",
+      "alternateNames": [
+        "HMS Västervik",
+        "Västervik"
+      ],
+      "hullNumber": "R136",
+      "summary": "A preserved Swedish missile boat whose retained spaces interpret fast coastal combat during the late Cold War.",
+      "type": "MISSILE_BOAT",
+      "typeLabel": "Norrköping-class missile boat",
+      "country": "Sweden",
+      "siteSlug": "swedish-naval-museum-karlskrona",
+      "officialWebsite": "https://www.marinmuseum.se/en/visit/the-museum-ships",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary. Onboard access is seasonal; the published summer program has ended.",
+      "openStatus": "TEMPORARILY_CLOSED",
+      "statusSourceUrl": "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships",
+      "id": "catalog-ship-hswms-vastervik-r136",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinmuseum.se/en/visit/the-museum-ships",
+        "https://www.marinmuseum.se/en/visit/calendar/visit-the-museum-ships"
+      ]
+    },
+    {
+      "slug": "gorch-fock-i",
+      "name": "Gorch Fock I",
+      "summary": "The original 1933 German sail-training ship, preserved as a museum ship in Stralsund after service under several names and flags.",
+      "type": "TRAINING_SHIP",
+      "typeLabel": "Sail training ship",
+      "country": "Germany",
+      "siteSlug": "gorch-fock-i-museum",
+      "officialWebsite": "https://www.gorchfock1.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "UNKNOWN",
+      "id": "catalog-ship-gorch-fock-i",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.gorchfock1.de/"
+      ]
+    },
+    {
+      "slug": "d186-molders",
+      "name": "Mölders (D186)",
+      "alternateNames": [
+        "D186 Mölders",
+        "Zerstörer Mölders"
+      ],
+      "hullNumber": "D186",
+      "summary": "A preserved Lütjens-class guided-missile destroyer forming the largest complete ship exhibit at the German Naval Museum.",
+      "type": "DESTROYER",
+      "typeLabel": "Lütjens-class guided-missile destroyer",
+      "country": "Germany",
+      "siteSlug": "german-naval-museum",
+      "officialWebsite": "https://www.marinemuseum.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "id": "catalog-ship-d186-molders",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinemuseum.de/",
+        "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+      ]
+    },
+    {
+      "slug": "u-10-s189",
+      "name": "U 10 (S189)",
+      "alternateNames": [
+        "U-10"
+      ],
+      "hullNumber": "S189",
+      "summary": "A preserved Type 205 coastal submarine at the German Naval Museum, interpreting compact Baltic submarine operations.",
+      "type": "SUBMARINE",
+      "typeLabel": "Type 205 coastal submarine",
+      "country": "Germany",
+      "siteSlug": "german-naval-museum",
+      "officialWebsite": "https://www.marinemuseum.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "id": "catalog-ship-u-10-s189",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinemuseum.de/",
+        "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+      ]
+    },
+    {
+      "slug": "weilheim-m1077",
+      "name": "Weilheim (M1077)",
+      "alternateNames": [
+        "M1077 Weilheim"
+      ],
+      "hullNumber": "M1077",
+      "summary": "A preserved Lindau-class minehunter at the German Naval Museum illustrating the specialized work of locating and clearing naval mines.",
+      "type": "MINESWEEPER",
+      "typeLabel": "Lindau-class minehunter",
+      "country": "Germany",
+      "siteSlug": "german-naval-museum",
+      "officialWebsite": "https://www.marinemuseum.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "id": "catalog-ship-weilheim-m1077",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinemuseum.de/",
+        "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+      ]
+    },
+    {
+      "slug": "s71-gepard",
+      "name": "Gepard (S71)",
+      "alternateNames": [
+        "S71 Gepard"
+      ],
+      "hullNumber": "S71",
+      "summary": "A preserved Type 143A missile boat at the German Naval Museum representing fast coastal strike craft of the late Cold War.",
+      "type": "MISSILE_BOAT",
+      "typeLabel": "Type 143A missile boat",
+      "country": "Germany",
+      "siteSlug": "german-naval-museum",
+      "officialWebsite": "https://www.marinemuseum.de/",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/",
+      "id": "catalog-ship-s71-gepard",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.marinemuseum.de/",
+        "https://www.marinemuseum.de/2021_ihr-besuch-2/hausordnung/"
+      ]
+    },
+    {
+      "slug": "knm-utstein-s302",
+      "name": "KNM Utstein (S302)",
+      "alternateNames": [
+        "HNoMS Utstein",
+        "KNM Utstein"
+      ],
+      "hullNumber": "S302",
+      "summary": "A preserved Kobben-class submarine at Horten showing Norway's compact Cold War undersea fleet.",
+      "type": "SUBMARINE",
+      "typeLabel": "Kobben-class submarine",
+      "country": "Norway",
+      "siteSlug": "royal-norwegian-navy-museum",
+      "officialWebsite": "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein",
+      "sourceNotes": "Official museum, operator, government, or heritage evidence reviewed 2026-11-24; coordinates identify the visitor footprint. Original Warship Explorer Basic summary.",
+      "openStatus": "OPEN",
+      "statusSourceUrl": "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein",
+      "id": "catalog-ship-knm-utstein-s302",
+      "statusUpdatedAt": "2026-11-24T12:00:00.000Z",
+      "heroImageUrl": "/placeholder-ship.svg",
+      "researchSourceUrls": [
+        "https://www.forsvarshistoriskmuseum.no/utstillinger/museumsubaten-utstein"
+      ]
+    }
+  ],
+  "validationExpectations": {
+    "plannedInserts": 19,
+    "museumSiteInserts": 7,
+    "shipInserts": 12,
+    "plannedUpdates": 0,
+    "plannedDeletes": 0
+  }
+}

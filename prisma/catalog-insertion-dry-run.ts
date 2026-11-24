@@ -4,6 +4,11 @@ import { batch1CatalogInsertion } from "./catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "./catalog-insertion-batch-2";
 import { batch3CatalogInsertion } from "./catalog-insertion-batch-3";
 import { batch4CatalogInsertion } from "./catalog-insertion-batch-4";
+import { batch5CatalogInsertion } from "./catalog-insertion-batch-5";
+import { batch6CatalogInsertion } from "./catalog-insertion-batch-6";
+import { batch7CatalogInsertion } from "./catalog-insertion-batch-7";
+import { batch8CatalogInsertion } from "./catalog-insertion-batch-8";
+import { batch9CatalogInsertion } from "./catalog-insertion-batch-9";
 import { infrastructureFixtureBatch } from "./catalog-insertion-fixture";
 import {
   assertDatabaseProjectIdentity,
@@ -38,6 +43,19 @@ const remoteBatches = new Map([
   [batch2CatalogInsertion.key, batch2CatalogInsertion],
   [batch3CatalogInsertion.key, batch3CatalogInsertion],
   [batch4CatalogInsertion.key, batch4CatalogInsertion],
+  [batch5CatalogInsertion.key, batch5CatalogInsertion],
+  [batch6CatalogInsertion.key, batch6CatalogInsertion],
+  [batch7CatalogInsertion.key, batch7CatalogInsertion],
+  [batch8CatalogInsertion.key, batch8CatalogInsertion],
+  [batch9CatalogInsertion.key, batch9CatalogInsertion],
+]);
+
+const completionExpectedStates = new Map<string, Array<[number, number]>>([
+  [batch5CatalogInsertion.key, [[53, 71], [66, 84]]],
+  [batch6CatalogInsertion.key, [[53, 71], [66, 84], [77, 99]]],
+  [batch7CatalogInsertion.key, [[53, 71], [77, 99], [84, 111]]],
+  [batch8CatalogInsertion.key, [[53, 71], [84, 111], [90, 121]]],
+  [batch9CatalogInsertion.key, [[53, 71], [90, 121], [99, 132]]],
 ]);
 
 const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
@@ -73,6 +91,10 @@ const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
       || (state.sites.length === 53 && state.ships.length === 71);
     if (batch.key === batch4CatalogInsertion.key && !isBatch4ExpectedState) {
       throw new Error(`Batch 4 preflight expected the 37/52 baseline or 53/71 completed catalog, received ${state.sites.length}/${state.ships.length}.`);
+    }
+    const expectedCompletionStates = completionExpectedStates.get(batch.key);
+    if (expectedCompletionStates && !expectedCompletionStates.some(([sites, ships]) => sites === state.sites.length && ships === state.ships.length)) {
+      throw new Error(`${batch.key} preflight received unexpected catalog baseline ${state.sites.length}/${state.ships.length}.`);
     }
     const plan = planCatalogInsertion(batch, state);
     const snapshotPath = await adapter.writePrivateSnapshot(state);
