@@ -154,23 +154,25 @@ test("ShareAlike derivatives retain the source license and other licenses avoid 
   assert.ok([...counts.keys()].some((license) => license.startsWith("CC BY-SA")));
 });
 
-test("photo credits render visible title, creator, source, license, date, and modification details", () => {
+test("photo credits render a collapsed compact disclosure with required attribution", () => {
   const imagePath = "/images/ships/uss-massachusetts/hero.webp";
   const attribution = getImageAttribution(imagePath);
   assert.ok(attribution);
 
   const html = renderToStaticMarkup(<ImageCredit imagePath={imagePath} />);
-  assert.match(html, /Photo:/);
+  assert.match(html, /Photo credit/);
   assert.ok(html.includes(attribution.imageTitle));
   assert.ok(html.includes(attribution.creator));
   assert.ok(html.includes(attribution.sourcePageUrl.replaceAll("&", "&amp;")));
   assert.ok(html.includes(attribution.licenseUrl));
   assert.ok(html.includes(attribution.licenseName));
-  assert.ok(html.includes(attribution.photographedAt));
-  assert.ok(html.includes(attribution.changes));
+  assert.match(html, /Modified:/);
   assert.match(html, /<details/);
   assert.match(html, /<summary/);
-  assert.match(html, /max-w-\[calc\(100%-2rem\)\]/);
+  assert.doesNotMatch(html, /<details[^>]* open/);
+  assert.doesNotMatch(html, /quality 82|1920 × 1080|Image changes and reuse details/);
+  assert.doesNotMatch(html, new RegExp(attribution.changes.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, /max-w-\[calc\(100vw-2rem\)\]/);
   assert.match(html, /break-words/);
 });
 
@@ -196,7 +198,8 @@ test("all image titles are visible and older-license titles retain their approve
     );
     assert.ok(html.includes(attribution.sourcePageUrl.replaceAll("&", "&amp;")));
     assert.ok(html.includes(attribution.licenseUrl));
-    assert.ok(html.includes(attribution.changes));
+    assert.match(html, /Photo credit/);
+    assert.match(html, /Modified:/);
   }
 
   for (const [imagePath, approvedTitle] of Object.entries(olderLicenseTitles)) {
@@ -204,6 +207,16 @@ test("all image titles are visible and older-license titles retain their approve
     assert.ok(attribution);
     assert.equal(attribution.imageTitle, approvedTitle);
     assert.ok(renderToStaticMarkup(<ImageCredit imagePath={imagePath} />).includes(approvedTitle));
+  }
+});
+
+test("Ship and MuseumSite heroes position the collapsed credit at bottom-right", () => {
+  const shipPage = readFileSync("app/ships/[slug]/page.tsx", "utf8");
+  const sitePage = readFileSync("app/sites/[slug]/page.tsx", "utf8");
+
+  for (const pageSource of [shipPage, sitePage]) {
+    assert.match(pageSource, /ImageCredit[^\n]+bottom-4 right-4/);
+    assert.doesNotMatch(pageSource, /ImageCredit[^\n]+top-6/);
   }
 });
 
@@ -226,13 +239,13 @@ test("wide Lionfish and Maritiman compositions retain contain rendering", () => 
   assert.equal(getHeroImageObjectClass("/placeholder-ship.svg"), "object-cover");
 });
 
-test("detail heroes keep photo credits in flow on narrow viewports", () => {
+test("detail heroes reserve mobile title clearance for bottom-right photo credits", () => {
   const shipPage = readFileSync("app/ships/[slug]/page.tsx", "utf8");
   const sitePage = readFileSync("app/sites/[slug]/page.tsx", "utf8");
 
   for (const source of [shipPage, sitePage]) {
-    assert.match(source, /relative z-20 mx-4 mt-4 sm:absolute/);
-    assert.match(source, /sm:right-6 sm:top-6 sm:mx-0 sm:mt-0/);
+    assert.match(source, /absolute bottom-4 right-4 z-20 sm:bottom-6 sm:right-6/);
+    assert.match(source, /pb-20 pt-12/);
   }
   assert.match(shipPage, /min-h-\[360px\].*sm:min-h-\[460px\]/);
   assert.match(sitePage, /min-h-\[330px\].*sm:min-h-\[430px\]/);
