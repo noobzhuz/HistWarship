@@ -56,7 +56,7 @@ const canonicalSiteFromRow = (site: {
   openStatus: site.openStatus,
   ...(site.statusUpdatedAt ? { statusUpdatedAt: site.statusUpdatedAt } : {}),
   ...(site.statusSourceUrl ? { statusSourceUrl: site.statusSourceUrl } : {}),
-  heroImageUrl: requiredText(site.heroImageUrl, "heroImageUrl", site.slug) as "/placeholder-site.svg",
+  heroImageUrl: requiredText(site.heroImageUrl, "heroImageUrl", site.slug),
 });
 
 const canonicalShipFromRow = (ship: {
@@ -92,7 +92,7 @@ const canonicalShipFromRow = (ship: {
   openStatus: ship.openStatus,
   ...(ship.statusUpdatedAt ? { statusUpdatedAt: ship.statusUpdatedAt } : {}),
   ...(ship.statusSourceUrl ? { statusSourceUrl: ship.statusSourceUrl } : {}),
-  heroImageUrl: requiredText(ship.heroImageUrl, "heroImageUrl", ship.slug) as "/placeholder-ship.svg",
+  heroImageUrl: requiredText(ship.heroImageUrl, "heroImageUrl", ship.slug),
   ...(ship.alternateNames.length > 0 ? { alternateNames: ship.alternateNames } : {}),
   ...(ship.hullNumber ? { hullNumber: ship.hullNumber } : {}),
   ...(ship.shipClass ? { shipClass: ship.shipClass } : {}),

@@ -5,10 +5,11 @@ import {
   getCatalogSiteId,
   type CatalogInsertionBatch,
 } from "./catalog-insertion";
+import { applyCatalogHeroImages } from "./catalog-hero-images";
 
 const STATUS_REVIEWED_AT = new Date("2026-11-23T12:00:00.000Z");
 
-export const batch1CatalogInsertion: CatalogInsertionBatch = {
+const batch1CatalogInsertionSource: CatalogInsertionBatch = {
   key: "global-catalog-expansion-batch-1",
   expectedProjectRef: "ddsyfvmbxowseykvyozf",
   reusedSiteSlugs: ["portsmouth-historic-dockyard"],
@@ -288,3 +289,5 @@ export const batch1CatalogInsertion: CatalogInsertionBatch = {
     },
   ],
 };
+
+export const batch1CatalogInsertion = applyCatalogHeroImages(batch1CatalogInsertionSource);
