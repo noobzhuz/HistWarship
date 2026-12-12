@@ -5,10 +5,11 @@ import {
   getCatalogSiteId,
   type CatalogInsertionBatch,
 } from "./catalog-insertion";
+import { applyCatalogHeroImages } from "./catalog-hero-images";
 
 const STATUS_REVIEWED_AT = new Date("2026-11-23T12:00:00.000Z");
 
-export const batch2CatalogInsertion: CatalogInsertionBatch = {
+const batch2CatalogInsertionSource: CatalogInsertionBatch = {
   key: "global-catalog-expansion-batch-2",
   expectedProjectRef: "ddsyfvmbxowseykvyozf",
   reusedSiteSlugs: ["maritiman"],
@@ -488,3 +489,5 @@ export const batch2CatalogInsertion: CatalogInsertionBatch = {
     },
   ],
 };
+
+export const batch2CatalogInsertion = applyCatalogHeroImages(batch2CatalogInsertionSource);

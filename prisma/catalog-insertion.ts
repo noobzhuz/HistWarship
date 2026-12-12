@@ -17,7 +17,7 @@ export type BasicCatalogSite = {
   openStatus: OpenStatus;
   statusUpdatedAt?: Date;
   statusSourceUrl?: string;
-  heroImageUrl: "/placeholder-site.svg";
+  heroImageUrl: string;
 };
 
 export type BasicCatalogShip = {
@@ -34,7 +34,7 @@ export type BasicCatalogShip = {
   openStatus: OpenStatus;
   statusUpdatedAt?: Date;
   statusSourceUrl?: string;
-  heroImageUrl: "/placeholder-ship.svg";
+  heroImageUrl: string;
   alternateNames?: string[];
   hullNumber?: string;
   shipClass?: string;
@@ -423,7 +423,9 @@ export const validateCatalogInsertionBatch = (batch: CatalogInsertionBatch) => {
   const siteSlugs = new Set([...batch.sites.map((site) => site.slug), ...batch.reusedSiteSlugs]);
   for (const site of batch.sites) {
     if (site.id !== getCatalogSiteId(site.slug)) throw new Error(`${site.slug} has a non-deterministic ID.`);
-    if (site.heroImageUrl !== "/placeholder-site.svg") throw new Error(`${site.slug} must use the Basic site placeholder.`);
+    if (site.heroImageUrl !== "/placeholder-site.svg" && site.heroImageUrl !== `/images/sites/${site.slug}/hero.webp`) {
+      throw new Error(`${site.slug} has an invalid Basic site hero path.`);
+    }
     assertCoordinates(site);
     assertBasicText(site);
     assertStatusEvidence(site);
@@ -431,7 +433,9 @@ export const validateCatalogInsertionBatch = (batch: CatalogInsertionBatch) => {
   for (const ship of batch.ships) {
     if (ship.id !== getCatalogShipId(ship.slug)) throw new Error(`${ship.slug} has a non-deterministic ID.`);
     if (!siteSlugs.has(ship.siteSlug)) throw new Error(`${ship.slug} references an unapproved MuseumSite.`);
-    if (ship.heroImageUrl !== "/placeholder-ship.svg") throw new Error(`${ship.slug} must use the Basic ship placeholder.`);
+    if (ship.heroImageUrl !== "/placeholder-ship.svg" && ship.heroImageUrl !== `/images/ships/${ship.slug}/hero.webp`) {
+      throw new Error(`${ship.slug} has an invalid Basic ship hero path.`);
+    }
     assertBasicText(ship);
     assertStatusEvidence(ship);
   }

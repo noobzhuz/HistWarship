@@ -18,6 +18,7 @@ import {
   type CatalogState,
 } from "../../prisma/catalog-insertion";
 import { CATALOG_INSERTION_TRANSACTION_OPTIONS } from "../../prisma/prisma-catalog-insertion-adapter";
+import { getCatalogHeroImagePath } from "../../prisma/catalog-hero-images";
 import { batch1CatalogInsertion } from "../../prisma/catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "../../prisma/catalog-insertion-batch-2";
 import { batch3CatalogInsertion } from "../../prisma/catalog-insertion-batch-3";
@@ -133,8 +134,8 @@ test("completion sprint batches are strictly scoped and plan 107 inserts", () =>
     assert.equal(plan.skippedShipSlugs.length, 0, batch.key);
     assert.ok(batch.sites.every((record) => record.id === getCatalogSiteId(record.slug)));
     assert.ok(batch.ships.every((record) => record.id === getCatalogShipId(record.slug)));
-    assert.ok(batch.sites.every((record) => record.heroImageUrl === "/placeholder-site.svg"));
-    assert.ok(batch.ships.every((record) => record.heroImageUrl === "/placeholder-ship.svg"));
+    assert.ok(batch.sites.every((record) => record.heroImageUrl === getCatalogHeroImagePath("museumSite", record.slug)));
+    assert.ok(batch.ships.every((record) => record.heroImageUrl === getCatalogHeroImagePath("ship", record.slug)));
     assert.ok([...batch.sites, ...batch.ships].every((record) =>
       record.openStatus === OpenStatus.UNKNOWN || Boolean(record.statusUpdatedAt && record.statusSourceUrl)));
     assert.ok(!batch.ships.some((record) => ["us-brig-niagara", "olympias-trireme", "drazki-torpedo-boat", "mercator-1932"].includes(record.slug)));
@@ -293,8 +294,8 @@ test("Batch 1 payload is exactly allowlisted and plans 15 inserts with Portsmout
   assert.equal(plan.skippedSiteSlugs.length, 0);
   assert.equal(plan.skippedShipSlugs.length, 0);
   assert.ok(batch1CatalogInsertion.sites.every((site) => site.address?.trim()));
-  assert.ok(batch1CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
-  assert.ok(batch1CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(batch1CatalogInsertion.sites.every((site) => site.heroImageUrl === getCatalogHeroImagePath("museumSite", site.slug)));
+  assert.ok(batch1CatalogInsertion.ships.every((ship) => ship.heroImageUrl === getCatalogHeroImagePath("ship", ship.slug)));
   assert.ok(
     [...batch1CatalogInsertion.sites, ...batch1CatalogInsertion.ships]
       .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
@@ -339,8 +340,8 @@ test("Batch 2 payload is exactly allowlisted and plans 26 inserts with Maritiman
   assert.equal(plan.skippedSiteSlugs.length, 0);
   assert.equal(plan.skippedShipSlugs.length, 0);
   assert.ok(batch2CatalogInsertion.sites.every((site) => site.address?.trim()));
-  assert.ok(batch2CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
-  assert.ok(batch2CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(batch2CatalogInsertion.sites.every((site) => site.heroImageUrl === getCatalogHeroImagePath("museumSite", site.slug)));
+  assert.ok(batch2CatalogInsertion.ships.every((ship) => ship.heroImageUrl === getCatalogHeroImagePath("ship", ship.slug)));
   assert.ok(
     [...batch2CatalogInsertion.sites, ...batch2CatalogInsertion.ships]
       .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
@@ -400,6 +401,7 @@ test("Batch 2 shared sites and deterministic identities match the research manif
       .find((record) => record.slug === proposedRecord.slug);
     assert.ok(payloadRecord, proposedRecord.slug);
     for (const [key, documentedValue] of Object.entries(proposedRecord)) {
+      if (key === "heroImageUrl") continue;
       const payloadValue = payloadRecord[key as keyof typeof payloadRecord];
       assert.deepEqual(
         payloadValue instanceof Date ? payloadValue.toISOString() : payloadValue,
@@ -462,8 +464,8 @@ test("Batch 3 payload is exactly allowlisted and plans 32 inserts", () => {
   assert.equal(plan.skippedSiteSlugs.length, 0);
   assert.equal(plan.skippedShipSlugs.length, 0);
   assert.ok(batch3CatalogInsertion.sites.every((site) => site.address?.trim()));
-  assert.ok(batch3CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
-  assert.ok(batch3CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(batch3CatalogInsertion.sites.every((site) => site.heroImageUrl === getCatalogHeroImagePath("museumSite", site.slug)));
+  assert.ok(batch3CatalogInsertion.ships.every((ship) => ship.heroImageUrl === getCatalogHeroImagePath("ship", ship.slug)));
   assert.ok(
     [...batch3CatalogInsertion.sites, ...batch3CatalogInsertion.ships]
       .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),
@@ -567,8 +569,8 @@ test("Batch 4 payload is exactly allowlisted and plans 35 inserts", () => {
   assert.equal(plan.skippedSiteSlugs.length, 0);
   assert.equal(plan.skippedShipSlugs.length, 0);
   assert.ok(batch4CatalogInsertion.sites.every((site) => site.address?.trim()));
-  assert.ok(batch4CatalogInsertion.sites.every((site) => site.heroImageUrl === "/placeholder-site.svg"));
-  assert.ok(batch4CatalogInsertion.ships.every((ship) => ship.heroImageUrl === "/placeholder-ship.svg"));
+  assert.ok(batch4CatalogInsertion.sites.every((site) => site.heroImageUrl === getCatalogHeroImagePath("museumSite", site.slug)));
+  assert.ok(batch4CatalogInsertion.ships.every((ship) => ship.heroImageUrl === getCatalogHeroImagePath("ship", ship.slug)));
   assert.ok(
     [...batch4CatalogInsertion.sites, ...batch4CatalogInsertion.ships]
       .every((record) => record.openStatus === OpenStatus.UNKNOWN || (record.statusUpdatedAt && record.statusSourceUrl)),

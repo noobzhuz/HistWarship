@@ -40,6 +40,8 @@
     "db:update:step-8-3-2": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-2",
     "db:update:step-8-3-3": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-3-3",
     "db:update:step-8-4-2-images": "node --env-file=.env --import tsx prisma/update-catalog-step-8-3-1.ts --batch=step-8-4-2-images",
+    "db:update:catalog-hero-images:dry-run": "node --env-file=.env --import tsx prisma/update-catalog-hero-images.ts",
+    "db:update:catalog-hero-images": "node --env-file=.env --import tsx prisma/update-catalog-hero-images.ts --execute",
     "prisma:generate": "prisma generate"
   },
   "dependencies": {
