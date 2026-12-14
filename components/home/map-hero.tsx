@@ -8,6 +8,7 @@ import { useState } from "react";
 import { HeroSearch } from "@/components/home/hero-search";
 import { MapLoader } from "@/components/map/map-loader";
 import { Button } from "@/components/ui/button";
+import { selectRandomDiscoveryShips } from "@/lib/discovery-shuffle";
 import type { DiscoveryShip } from "@/lib/home-data";
 import type { AtlasMapSite } from "@/lib/map-data";
 
@@ -15,11 +16,19 @@ const discoveryPageSize = 3;
 
 export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; discoveryShips: DiscoveryShip[] }) {
   const [selectedSiteSlug, setSelectedSiteSlug] = useState<string>();
-  const [discoveryOffset, setDiscoveryOffset] = useState(0);
-  const visibleDiscoveryShips = Array.from(
-    { length: Math.min(discoveryPageSize, discoveryShips.length) },
-    (_, index) => discoveryShips[(discoveryOffset + index) % discoveryShips.length],
+  const [visibleDiscoveryShips, setVisibleDiscoveryShips] = useState(() =>
+    discoveryShips.slice(0, discoveryPageSize),
   );
+
+  const shuffleDiscoveryShips = () => {
+    setVisibleDiscoveryShips((currentShips) =>
+      selectRandomDiscoveryShips(
+        discoveryShips,
+        discoveryPageSize,
+        new Set(currentShips.map((ship) => ship.id)),
+      ),
+    );
+  };
 
   return (
     <section className="bg-white lg:grid lg:h-[calc(100svh-4rem)] lg:min-h-[680px] lg:grid-cols-[minmax(360px,42%)_1fr]" aria-labelledby="homepage-heading">
@@ -42,7 +51,7 @@ export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; disc
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-800"><Shuffle className="size-4" /> Random Discovery</p>
                 <h2 className="mt-1 text-xl font-black text-slate-950">Ships beyond the familiar names</h2>
               </div>
-              <button type="button" onClick={() => setDiscoveryOffset((current) => discoveryShips.length > 0 ? (current + discoveryPageSize) % discoveryShips.length : 0)} className="shrink-0 rounded-full border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">
+              <button type="button" onClick={shuffleDiscoveryShips} className="shrink-0 rounded-full border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">
                 Shuffle
               </button>
             </div>
