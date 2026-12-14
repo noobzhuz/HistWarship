@@ -1,9 +1,8 @@
 import { ContentStatus, PostType } from "@prisma/client";
 import type { ShipType } from "@prisma/client";
 
+import { selectRandomDiscoveryShips } from "@/lib/discovery-shuffle";
 import { prisma } from "@/lib/prisma";
-
-const dayInMilliseconds = 24 * 60 * 60 * 1000;
 
 export type DiscoveryShip = {
   id: string;
@@ -105,10 +104,9 @@ export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
 
   if (ships.length === 0) return [];
 
-  const dayOffset = Math.floor(Date.now() / dayInMilliseconds) % ships.length;
-  const rotatedShips = ships.map((_, index) => ships[(index + dayOffset) % ships.length]);
+  const randomizedShips = selectRandomDiscoveryShips(ships, ships.length);
 
-  return rotatedShips.map((ship) => ({
+  return randomizedShips.map((ship) => ({
     id: ship.id,
     slug: ship.slug,
     name: ship.name,
