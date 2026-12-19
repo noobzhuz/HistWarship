@@ -24,8 +24,8 @@ export function RelatedCommunitySection({
   posts,
 }: RelatedCommunitySectionProps) {
   const emptyText = entityKind === "ship"
-    ? `No published community posts about ${entityName} yet.`
-    : `No published community posts directly about ${entityName} yet. Conversations about individual ships appear on their ship pages.`;
+    ? `No community posts about ${entityName} yet.`
+    : `No community posts directly about ${entityName} yet. Conversations about individual ships appear on their ship pages.`;
   const viewAllHref = buildFilteredCommunityHref({ kind: entityKind, slug: entitySlug });
   const createDiscussionHref = buildCreateDiscussionHref({ kind: entityKind, slug: entitySlug });
 

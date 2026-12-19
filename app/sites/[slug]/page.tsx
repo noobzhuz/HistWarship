@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import {
   Accessibility,
   CalendarDays,
@@ -19,9 +20,10 @@ import { RelatedCommunitySection } from "@/components/community/related-communit
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getRelatedCommunityPreview } from "@/lib/community-data";
+import { getRelatedCommunityPreviewBySlug } from "@/lib/community-data";
 import { getHeroImageAltText, getHeroImageObjectClass } from "@/lib/image-attributions";
 import { prisma } from "@/lib/prisma";
+import { cleanPublicSourceNotes } from "@/lib/public-content";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -88,7 +90,7 @@ const formatSiteLocation = (site: {
   country: string;
 }) => [site.city, site.region, site.country].filter(Boolean).join(", ");
 
-const getSiteBySlug = (slug: string) =>
+const getSiteBySlug = cache((slug: string) =>
   prisma.museumSite.findUnique({
     where: { slug },
     select: {
@@ -131,7 +133,7 @@ const getSiteBySlug = (slug: string) =>
         },
       },
     },
-  });
+  }));
 
 function ExternalTextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -157,7 +159,13 @@ function SiteShipCard({ ship }: { ship: SiteShipCardData }) {
     <Link href={`/ships/${ship.slug}`} className="group block h-full">
       <Card className="h-full overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
         <div className="relative aspect-[16/9] overflow-hidden bg-slate-800">
-          <Image src={ship.image} alt="" fill className="object-cover transition duration-500 group-hover:scale-105" />
+          <Image
+            src={ship.image}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 430px, (min-width: 1024px) calc((100vw - 428px) / 2), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 40px)"
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
           <Badge className="absolute left-4 top-4">{ship.type}</Badge>
         </div>
         <CardContent>
@@ -184,10 +192,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   try {
-    const site = await prisma.museumSite.findUnique({
-      where: { slug },
-      select: { name: true, summary: true },
-    });
+    const site = await getSiteBySlug(slug);
 
     return {
       title: site?.name ?? "Museum Site",
@@ -200,9 +205,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SiteDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const site = await getSiteBySlug(slug);
+  const [site, communityPosts] = await Promise.all([
+    getSiteBySlug(slug),
+    getRelatedCommunityPreviewBySlug({ kind: "site", slug }),
+  ]);
   if (!site) notFound();
-  const communityPosts = await getRelatedCommunityPreview({ kind: "site", id: site.id });
 
   const siteImage = site.heroImageUrl ?? "/placeholder-site.svg";
   const siteImageAlt = getHeroImageAltText(siteImage, `${site.name} museum site`);
@@ -215,6 +222,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
   const officialWebsite = cleanText(site.officialWebsite);
   const wikipediaUrl = cleanText(site.wikipediaUrl);
   const statusSourceUrl = cleanText(site.statusSourceUrl);
+  const sourceNotes = cleanPublicSourceNotes(site.sourceNotes);
   const visitDuration = formatVisitDuration(site.visitDurationMinutes);
   const statusUpdatedAt = formatDate(site.statusUpdatedAt);
   const expectedReopenDate = formatDate(site.expectedReopenDate);
@@ -225,7 +233,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
     officialWebsite ? { label: "Official website", href: officialWebsite } : null,
     wikipediaUrl ? { label: "Wikipedia", href: wikipediaUrl } : null,
   ].filter((link): link is { label: string; href: string } => link !== null);
-  const showSources = sourceLinks.length > 0 || hasText(site.sourceNotes);
+  const showSources = sourceLinks.length > 0 || Boolean(sourceNotes);
   const siteShips: SiteShipCardData[] = site.ships.map((ship) => ({
     slug: ship.slug,
     name: ship.name,
@@ -313,7 +321,7 @@ export default async function SiteDetailPage({ params }: PageProps) {
                   ))}
                 </div>
               )}
-              {hasText(site.sourceNotes) && <p className="mt-5 whitespace-pre-line leading-8 text-slate-600">{site.sourceNotes}</p>}
+              {sourceNotes && <p className="mt-5 whitespace-pre-line leading-8 text-slate-600">{sourceNotes}</p>}
             </section>
           )}
 

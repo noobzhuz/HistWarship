@@ -8,6 +8,7 @@ import {
   loadCommunityPagePosts,
   loadFilteredCommunityPosts,
   loadRelatedCommunityPreview,
+  loadRelatedCommunityPreviewBySlug,
   MAX_COMMUNITY_CURSOR_LENGTH,
   MAX_COMMUNITY_ENTITY_SLUG_LENGTH,
   parseCommunityCursor,
@@ -18,10 +19,11 @@ import {
   type CommunityEntityTarget,
 } from "../../lib/community-data";
 import { validateDiscussionFormData } from "../../lib/community-post-validation";
+import { publicCommunityPostVisibility } from "../../lib/community-visibility";
 
 const createdAt = new Date("2026-11-01T12:00:00.000Z");
 
-const relatedRow = (index: number, type = PostType.DISCUSSION) => ({
+const relatedRow = (index: number, type: PostType = PostType.DISCUSSION) => ({
   id: `post-${String(index).padStart(2, "0")}`,
   title: `Post ${index}`,
   body: `Body for post ${index}`,
@@ -239,6 +241,7 @@ test("ship preview query enforces exact ownership, public visibility, approved t
   assert.deepEqual(query?.where, {
     status: ContentStatus.PUBLISHED,
     type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
+    ...publicCommunityPostVisibility,
     shipId: "ship-id",
     siteId: null,
   });
@@ -274,6 +277,7 @@ test("site preview query excludes ship, general, unrelated, dual-target, unpubli
   assert.deepEqual(query?.where, {
     status: ContentStatus.PUBLISHED,
     type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
+    ...publicCommunityPostVisibility,
     siteId: "site-id",
     shipId: null,
   });
@@ -282,6 +286,29 @@ test("site preview query excludes ship, general, unrelated, dual-target, unpubli
   assert.equal(where.type.in.includes(PostType.ARTICLE), false);
   assert.equal(where.type.in.includes(PostType.DISCUSSION), true);
   assert.equal(where.type.in.includes(PostType.TRIP_REPORT), true);
+});
+
+test("detail preview can use a canonical slug for parallel entity and Community reads", async () => {
+  let query: Record<string, unknown> | undefined;
+  const client = {
+    post: {
+      findMany: async (args: Record<string, unknown>) => {
+        query = args;
+        return [];
+      },
+    },
+  } as unknown as Pick<PrismaClient, "post">;
+
+  await loadRelatedCommunityPreviewBySlug(client, { kind: "ship", slug: "uss-test" });
+
+  assert.deepEqual(query?.where, {
+    status: ContentStatus.PUBLISHED,
+    type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
+    ...publicCommunityPostVisibility,
+    ship: { is: { slug: "uss-test" } },
+    siteId: null,
+  });
+  assert.equal(query?.take, RELATED_COMMUNITY_PREVIEW_LIMIT);
 });
 
 test("filtered listing returns 20 posts and a cursor from the last visible row", async () => {
@@ -330,6 +357,7 @@ test("cursor boundaries are ANDed with authoritative site visibility and associa
       {
         status: ContentStatus.PUBLISHED,
         type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
+        ...publicCommunityPostVisibility,
         siteId: "site-id",
         shipId: null,
       },
@@ -374,6 +402,7 @@ test("unfiltered community query preserves its existing visibility, types, order
   assert.deepEqual(query?.where, {
     status: ContentStatus.PUBLISHED,
     type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
+    ...publicCommunityPostVisibility,
   });
   assert.deepEqual(query?.orderBy, { createdAt: "desc" });
   assert.equal(query?.take, 24);

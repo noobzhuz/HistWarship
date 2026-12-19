@@ -1,4 +1,8 @@
+import { unstable_cache } from "next/cache";
+
 import { prisma } from "@/lib/prisma";
+
+export const MAP_CATALOG_REVALIDATE_SECONDS = 15 * 60;
 
 export type AtlasMapSite = {
   id: string;
@@ -15,7 +19,7 @@ export type AtlasMapSite = {
   }>;
 };
 
-export async function getMapSites(): Promise<AtlasMapSite[]> {
+export const getMapSites = unstable_cache(async (): Promise<AtlasMapSite[]> => {
   const sites = await prisma.museumSite.findMany({
     select: {
       id: true,
@@ -48,4 +52,4 @@ export async function getMapSites(): Promise<AtlasMapSite[]> {
     coordinates: [Number(site.latitude), Number(site.longitude)],
     ships: site.ships,
   }));
-}
+}, ["public-map-catalog-v1"], { revalidate: MAP_CATALOG_REVALIDATE_SECONDS });

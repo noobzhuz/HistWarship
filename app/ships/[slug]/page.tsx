@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import {
   Anchor,
   ArrowLeft,
@@ -19,9 +19,10 @@ import { RelatedCommunitySection } from "@/components/community/related-communit
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getRelatedCommunityPreview } from "@/lib/community-data";
+import { getRelatedCommunityPreviewBySlug } from "@/lib/community-data";
 import { getHeroImageAltText, getHeroImageObjectClass } from "@/lib/image-attributions";
 import { prisma } from "@/lib/prisma";
+import { cleanPublicSourceNotes } from "@/lib/public-content";
 
 type PageProps = { params: Promise<{ slug: string }> };
 type InfoItem = { label: string; value: string | number };
@@ -119,20 +120,17 @@ function ContentSection({ title, children }: { title: string; children: ReactNod
   );
 }
 
-const getShipBySlug = (slug: string) =>
+const getShipBySlug = cache((slug: string) =>
   prisma.ship.findUnique({
     where: { slug },
     include: { site: true },
-  });
+  }));
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
   try {
-    const ship = await prisma.ship.findUnique({
-      where: { slug },
-      select: { name: true, summary: true },
-    });
+    const ship = await getShipBySlug(slug);
 
     return {
       title: ship?.name ?? "Historic Ship",
@@ -145,9 +143,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ShipDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const ship = await getShipBySlug(slug);
+  const [ship, communityPosts] = await Promise.all([
+    getShipBySlug(slug),
+    getRelatedCommunityPreviewBySlug({ kind: "ship", slug }),
+  ]);
   if (!ship) notFound();
-  const communityPosts = await getRelatedCommunityPreview({ kind: "ship", id: ship.id });
 
   const site = ship.site;
   const shipImage = ship.heroImageUrl ?? "/placeholder-ship.svg";
@@ -163,6 +163,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
   const hullNumber = cleanText(ship.hullNumber);
   const countryName = cleanText(ship.country) ?? cleanText(ship.nation);
   const statusSourceUrl = cleanText(ship.statusSourceUrl);
+  const sourceNotes = cleanPublicSourceNotes(ship.sourceNotes);
   const officialWebsite = cleanText(ship.officialWebsite);
   const wikipediaUrl = cleanText(ship.wikipediaUrl);
   const showVisitStatus = Boolean(ship.openStatus);
@@ -170,7 +171,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
     officialWebsite ? { label: "Official website", href: officialWebsite } : null,
     wikipediaUrl ? { label: "Wikipedia", href: wikipediaUrl } : null,
   ].filter((link): link is { label: string; href: string } => link !== null);
-  const showSources = sourceLinks.length > 0 || hasText(ship.sourceNotes);
+  const showSources = sourceLinks.length > 0 || Boolean(sourceNotes);
   const rawKeyFacts: Array<InfoItem | null> = [
     hullNumber ? { label: "Hull / pennant number", value: hullNumber } : null,
     shipClass ? { label: "Class", value: shipClass } : null,
@@ -298,7 +299,7 @@ export default async function ShipDetailPage({ params }: PageProps) {
                   ))}
                 </div>
               )}
-              {hasText(ship.sourceNotes) && <p className="mt-5 leading-8 text-slate-600">{ship.sourceNotes}</p>}
+              {sourceNotes && <p className="mt-5 leading-8 text-slate-600">{sourceNotes}</p>}
             </section>
           )}
 

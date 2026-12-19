@@ -5,6 +5,13 @@ import L from "leaflet";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
+import { clusterProjectedItems, selectCollisionFreeLabels } from "@/lib/map-layout";
+import {
+  parseMapNavigationUrl,
+  resolveInitialMapNavigationState,
+  updateMapNavigationUrl,
+  type MapNavigationState,
+} from "@/lib/map-navigation";
 import type { AtlasMapSite } from "@/lib/map-data";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +35,20 @@ const sliderMaxZoom = 18;
 const sliderZoomStep = 0.1;
 const mapZoomSnap = 0.01;
 
+const getClusterDistance = (zoom: number) => {
+  if (zoom < 4) return 72;
+  if (zoom < 6) return 58;
+  if (zoom < 8) return 44;
+  return 0;
+};
+
+const createClusterIcon = (count: number) => L.divIcon({
+  className: "atlas-cluster-marker",
+  html: `<span aria-hidden="true">${count}</span>`,
+  iconSize: [42, 42],
+  iconAnchor: [21, 21],
+});
+
 function getSiteBounds(sites: AtlasMapSite[]) {
   if (sites.length === 0) return undefined;
 
@@ -49,23 +70,42 @@ function fitGlobalView(map: L.Map, sites: AtlasMapSite[]) {
   });
 }
 
-function MapController({ sites, selectedSiteSlug }: { sites: AtlasMapSite[]; selectedSiteSlug?: string }) {
+function MapController({
+  sites,
+  selectedSiteSlug,
+  initialView,
+  onInitialViewReady,
+}: {
+  sites: AtlasMapSite[];
+  selectedSiteSlug?: string;
+  initialView?: MapNavigationState;
+  onInitialViewReady: () => void;
+}) {
   const map = useMap();
+  const initializedRef = useRef(false);
 
   useEffect(() => {
+    const isInitialView = !initializedRef.current;
+    initializedRef.current = true;
     const timeout = window.setTimeout(() => {
       map.invalidateSize();
       const selectedSite = sites.find((site) => site.slug === selectedSiteSlug);
+      const restoredView = resolveInitialMapNavigationState(initialView, window.location.href);
 
-      if (selectedSite) {
+      if (isInitialView && restoredView) {
+        map.setView(restoredView.center, restoredView.zoom, { animate: false });
+        onInitialViewReady();
+      } else if (selectedSite) {
+        if (isInitialView) map.once("moveend", onInitialViewReady);
         map.flyTo(selectedSite.coordinates, 7, { duration: 1.1 });
-      } else {
+      } else if (isInitialView) {
+        map.once("moveend", onInitialViewReady);
         fitGlobalView(map, sites);
       }
     }, 0);
 
     return () => window.clearTimeout(timeout);
-  }, [map, selectedSiteSlug, sites]);
+  }, [initialView, map, onInitialViewReady, selectedSiteSlug, sites]);
 
   return null;
 }
@@ -220,6 +260,7 @@ function SiteMarker({ site, showLabel, pinnedSiteSlug, onPin, onUnpin }: SiteMar
       position={site.coordinates}
       icon={poiIcon}
       bubblingMouseEvents={false}
+      zIndexOffset={isPinned ? 1000 : 0}
       eventHandlers={{
         mouseover: () => {
           if (!pinnedSiteSlug && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -260,23 +301,156 @@ function SiteMarker({ site, showLabel, pinnedSiteSlug, onPin, onUnpin }: SiteMar
   );
 }
 
-function MapContents({ sites, compact, selectedSiteSlug }: { sites: AtlasMapSite[]; compact: boolean; selectedSiteSlug?: string }) {
+function ClusterMarker({ sites, position }: { sites: AtlasMapSite[]; position: L.LatLngExpression }) {
+  const map = useMap();
+
+  return (
+    <Marker
+      position={position}
+      icon={createClusterIcon(sites.length)}
+      title={`${sites.length} museum sites. Zoom in to explore.`}
+      alt={`${sites.length} museum sites`}
+      bubblingMouseEvents={false}
+      eventHandlers={{
+        click: () => {
+          map.fitBounds(L.latLngBounds(sites.map((site) => site.coordinates)), {
+            animate: true,
+            padding: [48, 48],
+            maxZoom: Math.min(10, Math.max(map.getZoom() + 2, 6)),
+          });
+        },
+      }}
+    >
+      <Tooltip direction="top" offset={[0, -18]}>
+        {sites.length} museum sites — select to zoom in
+      </Tooltip>
+    </Marker>
+  );
+}
+
+function MapHistorySync({
+  selectedSiteSlug,
+  sites,
+  onRestoreSelection,
+  enabled,
+}: {
+  selectedSiteSlug?: string;
+  sites: AtlasMapSite[];
+  onRestoreSelection: (slug?: string) => void;
+  enabled: boolean;
+}) {
+  const map = useMap();
+  const writeState = useCallback(() => {
+    const center = map.getCenter();
+    const nextUrl = updateMapNavigationUrl(window.location.href, {
+      center: [center.lat, center.lng],
+      zoom: map.getZoom(),
+      selectedSiteSlug,
+    });
+    window.history.replaceState(window.history.state, "", nextUrl);
+  }, [map, selectedSiteSlug]);
+
+  useMapEvents({
+    moveend: () => { if (enabled) writeState(); },
+    zoomend: () => { if (enabled) writeState(); },
+  });
+
+  useEffect(() => {
+    if (enabled) writeState();
+  }, [enabled, writeState]);
+
+  useEffect(() => {
+    const restoreFromHistory = () => {
+      const state = parseMapNavigationUrl(window.location.href);
+
+      if (!state) return;
+      map.setView(state.center, state.zoom, { animate: false });
+      onRestoreSelection(sites.some((site) => site.slug === state.selectedSiteSlug) ? state.selectedSiteSlug : undefined);
+    };
+
+    window.addEventListener("popstate", restoreFromHistory);
+    return () => window.removeEventListener("popstate", restoreFromHistory);
+  }, [map, onRestoreSelection, sites]);
+
+  return null;
+}
+
+function MapContents({
+  sites,
+  compact,
+  selectedSiteSlug,
+  initialView,
+  syncNavigation,
+}: {
+  sites: AtlasMapSite[];
+  compact: boolean;
+  selectedSiteSlug?: string;
+  initialView?: MapNavigationState;
+  syncNavigation: boolean;
+}) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
-  const [pinnedSiteSlug, setPinnedSiteSlug] = useState<string>();
+  const [, setViewRevision] = useState(0);
+  const [pinnedSiteSlug, setPinnedSiteSlug] = useState<string | undefined>(selectedSiteSlug);
+  const [initialViewReady, setInitialViewReady] = useState(false);
 
   useMapEvents({
     zoom: () => setZoom(map.getZoom()),
+    moveend: () => setViewRevision((revision) => revision + 1),
     click: () => setPinnedSiteSlug(undefined),
   });
+
+  useEffect(() => {
+    setPinnedSiteSlug(selectedSiteSlug);
+  }, [selectedSiteSlug]);
 
   const unpinSite = useCallback((siteSlug: string) => {
     setPinnedSiteSlug((current) => current === siteSlug ? undefined : current);
   }, []);
+  const markInitialViewReady = useCallback(() => setInitialViewReady(true), []);
+
+  const markerGroups = (() => {
+    const projectedSites = sites.map((site) => {
+      const point = map.latLngToContainerPoint(site.coordinates);
+      return { item: site, x: point.x, y: point.y };
+    });
+
+    return clusterProjectedItems(projectedSites, getClusterDistance(zoom), pinnedSiteSlug)
+      .map((group) => ({
+        sites: group.items,
+        position: map.containerPointToLatLng([group.x, group.y]),
+      }));
+  })();
+
+  const visibleLabelSlugs = (() => {
+    if (zoom < siteLabelZoom) return new Set<string>();
+    const size = map.getSize();
+    const candidates = markerGroups.flatMap((group) => {
+      if (group.sites.length !== 1) return [];
+      const site = group.sites[0];
+      const point = map.latLngToContainerPoint(site.coordinates);
+      return [{ slug: site.slug, name: site.name, x: point.x, y: point.y }];
+    });
+
+    return selectCollisionFreeLabels(candidates, { width: size.x, height: size.y }, pinnedSiteSlug);
+  })();
 
   return (
     <>
-      <MapController sites={sites} selectedSiteSlug={selectedSiteSlug} />
+      <MapController
+        sites={sites}
+        selectedSiteSlug={selectedSiteSlug}
+        initialView={initialView}
+        onInitialViewReady={markInitialViewReady}
+      />
+      {syncNavigation && (
+        <MapHistorySync
+          selectedSiteSlug={pinnedSiteSlug}
+          sites={sites}
+          onRestoreSelection={setPinnedSiteSlug}
+          enabled={initialViewReady}
+        />
+      )}
       {!compact && <InputAwareWheelZoom />}
       {!compact && <ZoomSliderControl zoom={zoom} />}
       {!compact && <ResetViewControl sites={sites} />}
@@ -284,11 +458,17 @@ function MapContents({ sites, compact, selectedSiteSlug }: { sites: AtlasMapSite
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {sites.map((site) => (
+      {markerGroups.map((group) => group.sites.length > 1 ? (
+        <ClusterMarker
+          key={group.sites.map((site) => site.id).join(":")}
+          sites={group.sites}
+          position={group.position}
+        />
+      ) : (
         <SiteMarker
-          key={site.id}
-          site={site}
-          showLabel={zoom >= siteLabelZoom}
+          key={group.sites[0].id}
+          site={group.sites[0]}
+          showLabel={visibleLabelSlugs.has(group.sites[0].slug)}
           pinnedSiteSlug={pinnedSiteSlug}
           onPin={setPinnedSiteSlug}
           onUnpin={unpinSite}
@@ -317,13 +497,14 @@ type AtlasMapProps = {
   compact?: boolean;
   hero?: boolean;
   selectedSiteSlug?: string;
+  initialView?: MapNavigationState;
 };
 
-export function AtlasMap({ sites, compact = false, hero = false, selectedSiteSlug }: AtlasMapProps) {
+export function AtlasMap({ sites, compact = false, hero = false, selectedSiteSlug, initialView }: AtlasMapProps) {
   return (
     <MapContainer
-      center={[35, 5]}
-      zoom={compact ? 2 : 3}
+      center={initialView?.center ?? [35, 5]}
+      zoom={initialView?.zoom ?? (compact ? 2 : 3)}
       minZoom={1}
       maxBounds={[[-85, -190], [85, 190]]}
       maxBoundsViscosity={0.8}
@@ -333,7 +514,13 @@ export function AtlasMap({ sites, compact = false, hero = false, selectedSiteSlu
       wheelPxPerZoomLevel={240}
       className={cn("z-0 w-full", compact ? "h-[430px] rounded-3xl" : hero ? "atlas-map-hero h-[54svh] min-h-[430px] lg:h-full lg:min-h-[680px]" : "h-[calc(100vh-4rem)]")}
     >
-      <MapContents sites={sites} compact={compact} selectedSiteSlug={selectedSiteSlug} />
+      <MapContents
+        sites={sites}
+        compact={compact}
+        selectedSiteSlug={selectedSiteSlug}
+        initialView={initialView}
+        syncNavigation={!compact && !hero}
+      />
     </MapContainer>
   );
 }

@@ -1,7 +1,13 @@
 import { ContentStatus, PostType } from "@prisma/client";
 import type { PrismaClient, ShipType } from "@prisma/client";
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
+import {
+  PUBLIC_COMMUNITY_CACHE_TAG,
+  PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
+} from "@/lib/community-cache";
+import { publicCommunityPostVisibility } from "@/lib/community-visibility";
 import { prisma } from "@/lib/prisma";
 
 export type CommunityPostCard = {
@@ -252,6 +258,7 @@ export async function loadCommunityPagePosts(
       type: {
         in: [PostType.DISCUSSION, PostType.TRIP_REPORT],
       },
+      ...publicCommunityPostVisibility,
     },
     select: postSelect,
     orderBy: { createdAt: "desc" },
@@ -264,16 +271,35 @@ export async function loadCommunityPagePosts(
   };
 }
 
+const getCachedCommunityPagePosts = unstable_cache(
+  () => loadCommunityPagePosts(prisma),
+  ["public-community-page-v1"],
+  {
+    revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
+    tags: [PUBLIC_COMMUNITY_CACHE_TAG],
+  },
+);
+
 export function getCommunityPagePosts(): Promise<CommunityPageData> {
-  return loadCommunityPagePosts(prisma);
+  return getCachedCommunityPagePosts();
 }
 
 const relatedCommunityWhere = (target: Pick<CommunityEntityTarget, "kind" | "id">) => ({
   status: ContentStatus.PUBLISHED,
   type: { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
+  ...publicCommunityPostVisibility,
   ...(target.kind === "ship"
     ? { shipId: target.id, siteId: null }
     : { siteId: target.id, shipId: null }),
+});
+
+const relatedCommunitySlugWhere = (target: Pick<CommunityEntityTarget, "kind" | "slug">) => ({
+  status: ContentStatus.PUBLISHED,
+  type: { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
+  ...publicCommunityPostVisibility,
+  ...(target.kind === "ship"
+    ? { ship: { is: { slug: target.slug } }, siteId: null }
+    : { site: { is: { slug: target.slug } }, shipId: null }),
 });
 
 const relatedCommunityPostSelect = {
@@ -329,6 +355,29 @@ export function getRelatedCommunityPreview(
   target: Pick<CommunityEntityTarget, "kind" | "id">,
 ) {
   return loadRelatedCommunityPreview(prisma, target);
+}
+
+export async function loadRelatedCommunityPreviewBySlug(
+  client: Pick<PrismaClient, "post">,
+  target: Pick<CommunityEntityTarget, "kind" | "slug">,
+): Promise<RelatedCommunityPost[]> {
+  const posts = await client.post.findMany({
+    where: relatedCommunitySlugWhere(target),
+    select: relatedCommunityPostSelect,
+    orderBy: [
+      { createdAt: "desc" },
+      { id: "desc" },
+    ],
+    take: RELATED_COMMUNITY_PREVIEW_LIMIT,
+  });
+
+  return posts.map(mapRelatedCommunityPost);
+}
+
+export function getRelatedCommunityPreviewBySlug(
+  target: Pick<CommunityEntityTarget, "kind" | "slug">,
+) {
+  return loadRelatedCommunityPreviewBySlug(prisma, target);
 }
 
 export function parseCommunityEntityFilter(searchParams: {
@@ -589,6 +638,7 @@ export const getPublishedCommunityPostById = cache(
       where: {
         id,
         status: ContentStatus.PUBLISHED,
+        ...publicCommunityPostVisibility,
       },
       select: {
         id: true,

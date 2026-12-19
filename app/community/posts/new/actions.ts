@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { requireUser } from "@/lib/auth";
+import { invalidatePublicCommunityCache } from "@/lib/community-cache";
 import {
   readSingleFormString,
   validateDiscussionFormData,
@@ -210,6 +211,7 @@ export async function createDiscussion(
     return errorState("We could not publish this discussion. Please wait a moment and try again.");
   }
 
+  invalidatePublicCommunityCache();
   revalidatePath("/");
   revalidatePath("/community");
   revalidatePath(`/community/posts/${postId}`);
