@@ -131,17 +131,17 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
   const showDeletedMessage = query.deleted === "1";
   const sections: CommunitySection[] = [
     {
-      title: "Published discussions",
+      title: "Recent discussions",
       icon: MessageCircle,
       text: "Questions and conversations stay connected to ships, museum sites, preservation, and visits.",
-      emptyText: "No published discussions yet.",
+      emptyText: "No discussions yet.",
       posts: community.discussions,
     },
     {
-      title: "Published trip reports",
+      title: "Recent trip reports",
       icon: NotebookText,
-      text: "Trip reports will help future visitors learn from practical first-hand experiences.",
-      emptyText: "No published trip reports yet.",
+      text: "Trip reports share practical first-hand experiences with future visitors.",
+      emptyText: "No trip reports yet.",
       posts: community.tripReports,
     },
   ];
@@ -154,7 +154,7 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
           A place for curious visitors and knowledgeable enthusiasts.
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          Read published discussions and trip reports, or sign in to start a plain-text discussion connected to a ship, museum site, or the wider community.
+          Read discussions and trip reports, or sign in to start a conversation connected to a ship, museum site, or the wider community.
         </p>
       </div>
 
@@ -185,8 +185,8 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
           </h2>
           <p className="mt-3 leading-7 text-slate-600">
             {viewer
-              ? "Start discussions, comment on published posts, and edit your eligible discussions and comments."
-              : "Read published discussions and comments, or sign in to join the conversation."}
+              ? "Start discussions, join conversations, and manage your contributions."
+              : "Read discussions and comments, or sign in to join the conversation."}
           </p>
           <Button asChild className="mt-5">
             <Link href={viewer ? "/community/posts/new" : "/auth/login"}>
@@ -198,9 +198,9 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
 
       {!hasPosts && (
         <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
-          <h2 className="text-2xl font-black tracking-tight text-slate-950">No published community posts yet.</h2>
+          <h2 className="text-2xl font-black tracking-tight text-slate-950">No community posts yet.</h2>
           <p className="mt-3 leading-7 text-slate-600">
-            Signed-in members can start the first discussion and comment on published posts. Image uploads and edit proposals remain unavailable.
+            Signed-in members can start the first discussion and join the conversation.
           </p>
         </div>
       )}

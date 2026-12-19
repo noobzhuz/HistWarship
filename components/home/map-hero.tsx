@@ -61,7 +61,13 @@ export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; disc
               {visibleDiscoveryShips.map((ship) => (
                 <article key={ship.id} className="flex gap-3 rounded-2xl border border-slate-200 p-3 transition hover:border-sky-300 hover:shadow-sm sm:gap-4">
                   <Link href={`/ships/${ship.slug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-800 sm:w-24">
-                    <Image src={ship.image} alt="" fill className="object-cover" />
+                    <Image
+                      src={ship.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 96px, 80px"
+                      className="object-cover"
+                    />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">

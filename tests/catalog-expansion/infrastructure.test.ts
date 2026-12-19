@@ -402,7 +402,7 @@ test("Batch 2 shared sites and deterministic identities match the research manif
     assert.ok(payloadRecord, proposedRecord.slug);
     for (const [key, documentedValue] of Object.entries(proposedRecord)) {
       if (key === "heroImageUrl") continue;
-      const payloadValue = payloadRecord[key as keyof typeof payloadRecord];
+      const payloadValue: unknown = payloadRecord[key as keyof typeof payloadRecord];
       assert.deepEqual(
         payloadValue instanceof Date ? payloadValue.toISOString() : payloadValue,
         documentedValue,

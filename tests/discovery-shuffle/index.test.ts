@@ -54,18 +54,20 @@ test("a deterministic 132,000-draw sample has no overrepresented records", () =>
   assert.ok((counts.get("roks-seoul-ff-952") ?? 0) < 1_150);
 });
 
-test("Shuffle receives the full uncached database pool with no pagination constraints", () => {
+test("Shuffle randomizes the full cached candidate pool with no pagination constraints", () => {
   const homeDataSource = readFileSync("lib/home-data.ts", "utf8");
-  const discoveryQuery = homeDataSource.slice(
-    homeDataSource.indexOf("export async function getDiscoveryShips"),
+  const discoveryCatalog = homeDataSource.slice(
+    homeDataSource.indexOf("const getDiscoveryShipCandidates"),
     homeDataSource.indexOf("export async function getCommunityPreviewPosts"),
   );
   const homePageSource = readFileSync("app/page.tsx", "utf8");
   const heroSource = readFileSync("components/home/map-hero.tsx", "utf8");
 
-  assert.match(discoveryQuery, /prisma\.ship\.findMany/);
-  assert.doesNotMatch(discoveryQuery, /\btake\b|\bskip\b|\bwhere\b/);
-  assert.match(discoveryQuery, /selectRandomDiscoveryShips\(ships, ships\.length\)/);
+  assert.match(discoveryCatalog, /unstable_cache/);
+  assert.match(discoveryCatalog, /prisma\.ship\.findMany/);
+  assert.doesNotMatch(discoveryCatalog, /\btake\b|\bskip\b|\bwhere\b/);
+  assert.match(discoveryCatalog, /revalidate: DISCOVERY_CATALOG_REVALIDATE_SECONDS/);
+  assert.match(discoveryCatalog, /selectRandomDiscoveryShips\(candidates, candidates\.length\)/);
   assert.match(homePageSource, /export const dynamic = "force-dynamic"/);
   assert.match(heroSource, /onClick=\{shuffleDiscoveryShips\}/);
   assert.doesNotMatch(heroSource, /discoveryOffset|setDiscoveryOffset/);

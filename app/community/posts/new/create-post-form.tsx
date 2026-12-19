@@ -185,7 +185,7 @@ export function CreatePostFormView({
             {isPending ? "Publishing…" : "Publish discussion"}
           </Button>
           <p className="text-sm text-slate-500">
-            You can comment on published posts and edit your eligible discussions and comments. Image uploads and edit proposals are not available.
+            You can comment on discussions and edit contributions you have made.
           </p>
         </div>
       </fieldset>

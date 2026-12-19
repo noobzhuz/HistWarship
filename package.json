@@ -17,6 +17,7 @@
     "test:discovery": "tsx --tsconfig tests/tsconfig.json --test tests/discovery-shuffle/index.test.ts",
     "test:seed-content": "tsx --tsconfig tests/tsconfig.json --test tests/seed-content/index.test.ts",
     "test:catalog-expansion": "tsx --tsconfig tests/tsconfig.json --test tests/catalog-expansion/index.test.ts",
+    "test:prelaunch-polish": "tsx --tsconfig tests/tsconfig.json --test tests/prelaunch-polish/index.test.ts",
     "catalog:insert:dry-run": "tsx prisma/catalog-insertion-dry-run.ts",
     "catalog:completion:local-dry-run": "tsx prisma/catalog-insertion-completion-dry-run.ts",
     "catalog:insert:batch-1:dry-run": "node --env-file=.env --import tsx prisma/catalog-insertion-dry-run.ts --batch=global-catalog-expansion-batch-1",

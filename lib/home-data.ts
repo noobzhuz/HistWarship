@@ -1,7 +1,13 @@
 import { ContentStatus, PostType } from "@prisma/client";
-import type { ShipType } from "@prisma/client";
+import type { PrismaClient, ShipType } from "@prisma/client";
+import { unstable_cache } from "next/cache";
 
+import {
+  PUBLIC_COMMUNITY_CACHE_TAG,
+  PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
+} from "@/lib/community-cache";
 import { selectRandomDiscoveryShips } from "@/lib/discovery-shuffle";
+import { publicCommunityPostVisibility } from "@/lib/community-visibility";
 import { prisma } from "@/lib/prisma";
 
 export type DiscoveryShip = {
@@ -34,6 +40,8 @@ export type CommunityPreviewData = {
   discussions: CommunityPreviewPost[];
   tripReports: CommunityPreviewPost[];
 };
+
+export const DISCOVERY_CATALOG_REVALIDATE_SECONDS = 15 * 60;
 
 const formatShipType = (type: ShipType) =>
   type
@@ -72,14 +80,14 @@ const mapCommunityPost = (post: {
     id: post.id,
     title: post.title,
     excerpt: excerptText(post.body),
-    authorName: post.author.displayName ?? "Demo contributor",
+    authorName: post.author.displayName?.trim() || "Community contributor",
     targetLabel: target.label,
     targetHref: target.href,
     tags: post.tags,
   };
 };
 
-export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
+const getDiscoveryShipCandidates = unstable_cache(async (): Promise<DiscoveryShip[]> => {
   const ships = await prisma.ship.findMany({
     select: {
       id: true,
@@ -102,11 +110,7 @@ export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
     orderBy: { slug: "asc" },
   });
 
-  if (ships.length === 0) return [];
-
-  const randomizedShips = selectRandomDiscoveryShips(ships, ships.length);
-
-  return randomizedShips.map((ship) => ({
+  return ships.map((ship) => ({
     id: ship.id,
     slug: ship.slug,
     name: ship.name,
@@ -122,9 +126,17 @@ export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
       return teaser ? excerptText(teaser, 140) : null;
     })(),
   }));
+}, ["public-discovery-catalog-v1"], { revalidate: DISCOVERY_CATALOG_REVALIDATE_SECONDS });
+
+export async function getDiscoveryShips(): Promise<DiscoveryShip[]> {
+  const candidates = await getDiscoveryShipCandidates();
+
+  return selectRandomDiscoveryShips(candidates, candidates.length);
 }
 
-export async function getCommunityPreviewPosts(): Promise<CommunityPreviewData> {
+export async function loadCommunityPreviewPosts(
+  client: Pick<PrismaClient, "post">,
+): Promise<CommunityPreviewData> {
   const postSelect = {
     id: true,
     title: true,
@@ -156,19 +168,21 @@ export async function getCommunityPreviewPosts(): Promise<CommunityPreviewData> 
   };
 
   const [discussions, tripReports] = await Promise.all([
-    prisma.post.findMany({
+    client.post.findMany({
       where: {
         type: PostType.DISCUSSION,
         status: ContentStatus.PUBLISHED,
+        ...publicCommunityPostVisibility,
       },
       select: postSelect,
       orderBy: { createdAt: "desc" },
       take: 3,
     }),
-    prisma.post.findMany({
+    client.post.findMany({
       where: {
         type: PostType.TRIP_REPORT,
         status: ContentStatus.PUBLISHED,
+        ...publicCommunityPostVisibility,
       },
       select: postSelect,
       orderBy: { createdAt: "desc" },
@@ -180,4 +194,17 @@ export async function getCommunityPreviewPosts(): Promise<CommunityPreviewData> 
     discussions: discussions.map(mapCommunityPost),
     tripReports: tripReports.map(mapCommunityPost),
   };
+}
+
+const getCachedCommunityPreviewPosts = unstable_cache(
+  () => loadCommunityPreviewPosts(prisma),
+  ["public-community-preview-v1"],
+  {
+    revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
+    tags: [PUBLIC_COMMUNITY_CACHE_TAG],
+  },
+);
+
+export function getCommunityPreviewPosts(): Promise<CommunityPreviewData> {
+  return getCachedCommunityPreviewPosts();
 }

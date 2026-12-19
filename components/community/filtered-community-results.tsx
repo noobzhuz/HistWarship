@@ -17,7 +17,7 @@ type FilteredCommunityResultsProps = {
 export function FilteredCommunityResults({ target, page }: FilteredCommunityResultsProps) {
   const TargetIcon = target.kind === "ship" ? ShipIcon : MapPin;
   const targetLabel = target.kind === "ship" ? "ship" : "museum site";
-  const emptyText = `No published community posts are directly associated with this ${targetLabel} yet.`;
+  const emptyText = `No community posts are directly associated with this ${targetLabel} yet.`;
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 lg:px-8">
@@ -32,7 +32,7 @@ export function FilteredCommunityResults({ target, page }: FilteredCommunityResu
           Community about {target.name}
         </h1>
         <p className="mt-4 leading-7 text-slate-600">
-          Showing published discussions and trip reports directly associated with this {targetLabel}.
+          Showing discussions and trip reports directly associated with this {targetLabel}.
         </p>
         <Link href={target.href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky-800 hover:underline">
           <TargetIcon className="size-4" aria-hidden="true" />

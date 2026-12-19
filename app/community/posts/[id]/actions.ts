@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { requireUser } from "@/lib/auth";
+import { invalidatePublicCommunityCache } from "@/lib/community-cache";
 import {
   validateDiscussionFormData,
   type DiscussionFieldErrors,
@@ -56,6 +57,7 @@ const safeErrorDetails = (error: unknown) => {
 };
 
 const revalidateDiscussionPaths = (postId: string) => {
+  invalidatePublicCommunityCache();
   revalidatePath("/");
   revalidatePath("/community");
   revalidatePath(`/community/posts/${postId}`);

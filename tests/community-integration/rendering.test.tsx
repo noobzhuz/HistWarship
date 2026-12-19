@@ -53,7 +53,7 @@ test("empty museum-site Community preview explains direct ownership and omits Vi
     />,
   );
 
-  assert.match(html, /No published community posts directly about Test Harbor yet/);
+  assert.match(html, /No community posts directly about Test Harbor yet/);
   assert.match(html, /individual ships appear on their ship pages/);
   assert.match(html, /href="\/community\/posts\/new\?site=test-harbor"/);
   assert.doesNotMatch(html, /View all community posts/);
@@ -95,7 +95,7 @@ test("filtered museum-site results use the canonical site link and escape entity
   );
 
   assert.match(html, /href="\/sites\/test-harbor"/);
-  assert.match(html, /No published community posts are directly associated with this museum site yet/);
+  assert.match(html, /No community posts are directly associated with this museum site yet/);
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;alert/);
   assert.doesNotMatch(html, /Older posts/);
