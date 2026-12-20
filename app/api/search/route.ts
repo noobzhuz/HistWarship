@@ -59,6 +59,30 @@ const getSearchCatalog = unstable_cache(
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get("q")?.trim() ?? "";
+  const kind = searchParams.get("kind");
+
+  // The Community pickers browse one catalog at a time, without summaries or IDs.
+  if (kind === "ship" || kind === "site") {
+    const catalog = await getSearchCatalog();
+    const offset = Math.max(0, Number.parseInt(searchParams.get("offset") ?? "", 10) || 0);
+    const limit = 12;
+    const key = kind === "ship" ? "ships" : "sites";
+    const matches = query
+      ? searchCatalog(query.slice(0, 120), {
+          ships: kind === "ship" ? catalog.ships : [],
+          sites: kind === "site" ? catalog.sites : [],
+        }, offset + limit + 1)[key]
+      : [...catalog[key]].sort((a, b) => a.name.localeCompare(b.name));
+
+    return NextResponse.json({
+      items: matches.slice(offset, offset + limit).map((item) => ({
+        slug: item.slug,
+        name: item.name,
+        detail: "site" in item ? item.site.name : formatLocation([item.city, item.country]),
+      })),
+      hasMore: matches.length > offset + limit,
+    });
+  }
 
   if (foldSearchText(query).length < MIN_QUERY_LENGTH) {
     return NextResponse.json({ sites: [], ships: [], groupOrder: ["sites", "ships"] });

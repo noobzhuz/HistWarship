@@ -15,7 +15,7 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 max-[380px]:px-2 lg:px-8">
         <Link href="/" className="flex items-center gap-3 font-bold tracking-tight">
           <span className="grid size-9 place-items-center rounded-full bg-amber-400 text-slate-950">
             <Anchor className="size-5" aria-hidden="true" />
@@ -24,7 +24,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1" aria-label="Main navigation">
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white sm:px-4">
+            <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white max-[380px]:px-1.5 max-[380px]:text-xs sm:px-4">
               {item.label}
             </Link>
           ))}
@@ -40,7 +40,7 @@ export async function SiteHeader() {
                 <span className="hidden sm:inline">My activity</span>
               </Link>
               <form action={logout}>
-                <Button type="submit" variant="ghost" className="text-slate-200 hover:bg-white/10 hover:text-white">
+                <Button type="submit" variant="ghost" className="text-slate-200 hover:bg-white/10 hover:text-white max-[380px]:px-2 max-[380px]:text-xs">
                   Log out
                 </Button>
               </form>

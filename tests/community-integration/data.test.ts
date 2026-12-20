@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ContentStatus, PostType, ShipType, type PrismaClient } from "@prisma/client";
+import { ContentStatus, PostType, type PrismaClient } from "@prisma/client";
 
 import {
   FILTERED_COMMUNITY_PAGE_SIZE,
   buildCreateDiscussionHref,
   loadCommunityPagePosts,
-  loadFilteredCommunityPosts,
+  parseCommunityFilters,
   loadRelatedCommunityPreview,
   loadRelatedCommunityPreviewBySlug,
   MAX_COMMUNITY_CURSOR_LENGTH,
@@ -18,6 +18,7 @@ import {
   resolveDiscussionCreationContext,
   type CommunityEntityTarget,
 } from "../../lib/community-data";
+import { communityHref } from "../../lib/community-feed";
 import { validateDiscussionFormData } from "../../lib/community-post-validation";
 import { publicCommunityPostVisibility } from "../../lib/community-visibility";
 
@@ -37,12 +38,10 @@ const communityRow = (type: PostType) => ({
   ship: {
     slug: "uss-test",
     name: "USS Test",
-    type: ShipType.DESTROYER,
-    typeLabel: null,
-    country: "United States",
+    site: { slug: "test-harbor", name: "Test Harbor" },
   },
   site: null,
-  tags: [],
+  _count: { comments: 2 },
 });
 
 const shipTarget: CommunityEntityTarget = {
@@ -314,7 +313,10 @@ test("detail preview can use a canonical slug for parallel entity and Community 
 test("filtered listing returns 20 posts and a cursor from the last visible row", async () => {
   const rows = Array.from(
     { length: FILTERED_COMMUNITY_PAGE_SIZE + 1 },
-    (_, index) => relatedRow(index, index % 2 ? PostType.TRIP_REPORT : PostType.DISCUSSION),
+    (_, index) => ({
+      ...communityRow(PostType.DISCUSSION),
+      ...relatedRow(index, index % 2 ? PostType.TRIP_REPORT : PostType.DISCUSSION),
+    }),
   );
   let query: Record<string, unknown> | undefined;
   const client = {
@@ -326,7 +328,7 @@ test("filtered listing returns 20 posts and a cursor from the last visible row",
     },
   } as unknown as Pick<PrismaClient, "post">;
 
-  const page = await loadFilteredCommunityPosts(client, shipTarget, null);
+  const page = await loadCommunityPagePosts(client, { ship: shipTarget.slug }, null);
 
   assert.equal(query?.take, FILTERED_COMMUNITY_PAGE_SIZE + 1);
   assert.deepEqual(query?.orderBy, [{ createdAt: "desc" }, { id: "desc" }]);
@@ -350,7 +352,7 @@ test("cursor boundaries are ANDed with authoritative site visibility and associa
     },
   } as unknown as Pick<PrismaClient, "post">;
 
-  await loadFilteredCommunityPosts(client, siteTarget, cursor);
+  await loadCommunityPagePosts(client, { site: siteTarget.slug }, cursor);
 
   assert.deepEqual(query?.where, {
     AND: [
@@ -358,7 +360,7 @@ test("cursor boundaries are ANDed with authoritative site visibility and associa
         status: ContentStatus.PUBLISHED,
         type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
         ...publicCommunityPostVisibility,
-        siteId: "site-id",
+        site: { is: { slug: "test-harbor" } },
         shipId: null,
       },
       {
@@ -404,8 +406,46 @@ test("unfiltered community query preserves its existing visibility, types, order
     type: { in: [PostType.DISCUSSION, PostType.TRIP_REPORT] },
     ...publicCommunityPostVisibility,
   });
-  assert.deepEqual(query?.orderBy, { createdAt: "desc" });
-  assert.equal(query?.take, 24);
-  assert.equal(result.discussions.length, 1);
-  assert.equal(result.tripReports.length, 1);
+  assert.deepEqual(query?.orderBy, [{ createdAt: "desc" }, { id: "desc" }]);
+  assert.equal(query?.take, FILTERED_COMMUNITY_PAGE_SIZE + 1);
+  assert.deepEqual(result.items.map((item) => item.typeLabel), ["Discussion", "Trip report"]);
+  assert.equal(result.items[0].commentCount, 2);
+  assert.equal(result.items[0].site?.name, "Test Harbor");
+  assert.equal(result.items[1].authorName, "Community contributor");
+  assert.deepEqual((query?.select as Record<string, unknown>)._count, {
+    select: { comments: { where: { status: ContentStatus.PUBLISHED } } },
+  });
+});
+
+test("combined filters and oldest pagination use the ship's museum and a stable ascending boundary", async () => {
+  const filters = parseCommunityFilters({ ship: "uss-test", site: "test-harbor", sort: "oldest", type: "trip-report" });
+  assert.ok(filters);
+  assert.equal(communityHref(filters, "next"), "/community?type=trip-report&ship=uss-test&site=test-harbor&sort=oldest&cursor=next");
+  assert.equal(communityHref({ ...filters, ship: undefined }), "/community?type=trip-report&site=test-harbor&sort=oldest");
+  assert.equal(communityHref({}), "/community");
+  let query: Record<string, unknown> | undefined;
+  const client = {
+    post: { findMany: async (args: Record<string, unknown>) => { query = args; return []; } },
+  } as unknown as Pick<PrismaClient, "post">;
+  await loadCommunityPagePosts(client, filters, { createdAt, id: "post-id" });
+  assert.deepEqual(query?.where, {
+    AND: [
+      {
+        status: ContentStatus.PUBLISHED,
+        ...publicCommunityPostVisibility,
+        type: PostType.TRIP_REPORT,
+        ship: { is: { slug: "uss-test", site: { is: { slug: "test-harbor" } } } },
+        siteId: null,
+      },
+      { OR: [{ createdAt: { gt: createdAt } }, { createdAt, id: { gt: "post-id" } }] },
+    ],
+  });
+  assert.deepEqual(query?.orderBy, [{ createdAt: "asc" }, { id: "asc" }]);
+});
+
+test("feed accepts canonical defaults and rejects invalid types, sort orders and entity slugs", () => {
+  assert.equal(communityHref(parseCommunityFilters({ type: "all", sort: "latest" })!), "/community");
+  for (const query of [{ type: "article" }, { sort: ["oldest"] }, { ship: "../bad" }, { site: ["a", "b"] }]) {
+    assert.equal(parseCommunityFilters(query), null);
+  }
 });
