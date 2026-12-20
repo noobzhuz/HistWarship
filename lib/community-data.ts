@@ -1,5 +1,5 @@
 import { ContentStatus, PostType } from "@prisma/client";
-import type { PrismaClient, ShipType } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
@@ -7,6 +7,7 @@ import {
   PUBLIC_COMMUNITY_CACHE_TAG,
   PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
 } from "@/lib/community-cache";
+import type { CommunityFilters } from "@/lib/community-feed";
 import { publicCommunityPostVisibility } from "@/lib/community-visibility";
 import { prisma } from "@/lib/prisma";
 
@@ -14,18 +15,13 @@ export type CommunityPostCard = {
   id: string;
   title: string;
   excerpt: string;
-  type: PostType;
   typeLabel: string;
   authorName: string;
-  targetKind: "Ship" | "Museum site" | "General";
-  targetLabel: string;
-  targetHref: string | null;
-  contextLabel: string | null;
-  createdAtLabel: string;
-  tags: Array<{
-    slug: string;
-    name: string;
-  }>;
+  avatarUrl: string | null;
+  createdAt: string;
+  commentCount: number;
+  ship: { slug: string; name: string } | null;
+  site: { slug: string; name: string } | null;
 };
 
 export const RELATED_COMMUNITY_PREVIEW_LIMIT = 3;
@@ -75,11 +71,6 @@ export type DiscussionCreationContext = {
   warning: string | null;
 };
 
-export type FilteredCommunityPage = {
-  items: RelatedCommunityPost[];
-  nextCursor: string | null;
-};
-
 export type CommunityReadClient = Pick<PrismaClient, "post" | "ship" | "museumSite">;
 
 const PUBLIC_COMMUNITY_POST_TYPES = [PostType.DISCUSSION, PostType.TRIP_REPORT] as const;
@@ -87,8 +78,8 @@ const communityEntitySlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const communityCursorIdPattern = /^[A-Za-z0-9_-]{1,64}$/;
 
 export type CommunityPageData = {
-  discussions: CommunityPostCard[];
-  tripReports: CommunityPostCard[];
+  items: CommunityPostCard[];
+  nextCursor: string | null;
 };
 
 export type CommunityPostTargetOptions = {
@@ -132,12 +123,6 @@ export type EditableCommunityDiscussion = {
   siteId: string | null;
 };
 
-const formatShipType = (type: ShipType) =>
-  type
-    .toLowerCase()
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-
 const excerptText = (text: string, maxLength = 180) => {
   const normalizedText = text.replace(/\s+/g, " ").trim();
 
@@ -158,132 +143,6 @@ const postTypeLabels: Record<PostType, string> = {
   TRIP_REPORT: "Trip report",
 };
 
-const mapCommunityPost = (post: {
-  id: string;
-  title: string;
-  body: string;
-  type: PostType;
-  createdAt: Date;
-  author: { displayName: string | null };
-  ship: {
-    slug: string;
-    name: string;
-    type: ShipType;
-    typeLabel: string | null;
-    country: string | null;
-  } | null;
-  site: { slug: string; name: string; city: string | null; country: string } | null;
-  tags: Array<{ slug: string; name: string }>;
-}): CommunityPostCard => {
-  const target = post.ship
-    ? {
-        kind: "Ship" as const,
-        label: post.ship.name,
-        href: `/ships/${post.ship.slug}`,
-        context: [post.ship.typeLabel ?? formatShipType(post.ship.type), post.ship.country].filter(Boolean).join(" | "),
-      }
-    : post.site
-      ? {
-          kind: "Museum site" as const,
-          label: post.site.name,
-          href: `/sites/${post.site.slug}`,
-          context: [post.site.city, post.site.country].filter(Boolean).join(" | "),
-        }
-      : {
-          kind: "General" as const,
-          label: "General discussion",
-          href: null,
-          context: null,
-        };
-
-  return {
-    id: post.id,
-    title: post.title,
-    excerpt: excerptText(post.body),
-    type: post.type,
-    typeLabel: postTypeLabels[post.type],
-    authorName: post.author.displayName ?? "Community contributor",
-    targetKind: target.kind,
-    targetLabel: target.label,
-    targetHref: target.href,
-    contextLabel: target.context || null,
-    createdAtLabel: dateFormatter.format(post.createdAt),
-    tags: post.tags,
-  };
-};
-
-export async function loadCommunityPagePosts(
-  client: Pick<PrismaClient, "post">,
-): Promise<CommunityPageData> {
-  const postSelect = {
-    id: true,
-    title: true,
-    body: true,
-    type: true,
-    createdAt: true,
-    author: {
-      select: {
-        displayName: true,
-      },
-    },
-    ship: {
-      select: {
-        slug: true,
-        name: true,
-        type: true,
-        typeLabel: true,
-        country: true,
-      },
-    },
-    site: {
-      select: {
-        slug: true,
-        name: true,
-        city: true,
-        country: true,
-      },
-    },
-    tags: {
-      select: {
-        slug: true,
-        name: true,
-      },
-      orderBy: { name: "asc" as const },
-    },
-  };
-
-  const posts = await client.post.findMany({
-    where: {
-      status: ContentStatus.PUBLISHED,
-      type: {
-        in: [PostType.DISCUSSION, PostType.TRIP_REPORT],
-      },
-      ...publicCommunityPostVisibility,
-    },
-    select: postSelect,
-    orderBy: { createdAt: "desc" },
-    take: 24,
-  });
-
-  return {
-    discussions: posts.filter((post) => post.type === PostType.DISCUSSION).map(mapCommunityPost),
-    tripReports: posts.filter((post) => post.type === PostType.TRIP_REPORT).map(mapCommunityPost),
-  };
-}
-
-const getCachedCommunityPagePosts = unstable_cache(
-  () => loadCommunityPagePosts(prisma),
-  ["public-community-page-v1"],
-  {
-    revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
-    tags: [PUBLIC_COMMUNITY_CACHE_TAG],
-  },
-);
-
-export function getCommunityPagePosts(): Promise<CommunityPageData> {
-  return getCachedCommunityPagePosts();
-}
-
 const relatedCommunityWhere = (target: Pick<CommunityEntityTarget, "kind" | "id">) => ({
   status: ContentStatus.PUBLISHED,
   type: { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
@@ -293,14 +152,13 @@ const relatedCommunityWhere = (target: Pick<CommunityEntityTarget, "kind" | "id"
     : { siteId: target.id, shipId: null }),
 });
 
-const relatedCommunitySlugWhere = (target: Pick<CommunityEntityTarget, "kind" | "slug">) => ({
-  status: ContentStatus.PUBLISHED,
-  type: { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
-  ...publicCommunityPostVisibility,
-  ...(target.kind === "ship"
-    ? { ship: { is: { slug: target.slug } }, siteId: null }
-    : { site: { is: { slug: target.slug } }, shipId: null }),
-});
+function communityEntityScope({ ship, site }: CommunityFilters) {
+  // A discussion has one direct target. With both filters, check the ship's home museum.
+  if (ship && site) return { ship: { is: { slug: ship, site: { is: { slug: site } } } }, siteId: null };
+  if (ship) return { ship: { is: { slug: ship } }, siteId: null };
+  if (site) return { site: { is: { slug: site } }, shipId: null };
+  return {};
+}
 
 const relatedCommunityPostSelect = {
   id: true,
@@ -362,7 +220,12 @@ export async function loadRelatedCommunityPreviewBySlug(
   target: Pick<CommunityEntityTarget, "kind" | "slug">,
 ): Promise<RelatedCommunityPost[]> {
   const posts = await client.post.findMany({
-    where: relatedCommunitySlugWhere(target),
+    where: {
+      status: ContentStatus.PUBLISHED,
+      type: { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
+      ...publicCommunityPostVisibility,
+      ...communityEntityScope({ [target.kind]: target.slug }),
+    },
     select: relatedCommunityPostSelect,
     orderBy: [
       { createdAt: "desc" },
@@ -513,46 +376,90 @@ export function parseCommunityCursor(
   }
 }
 
-export async function loadFilteredCommunityPosts(
-  client: Pick<PrismaClient, "post">,
-  target: CommunityEntityTarget,
-  cursor: CommunityCursor | null,
-): Promise<FilteredCommunityPage> {
-  const scopeWhere = relatedCommunityWhere(target);
-  const cursorWhere = cursor
-    ? {
-        OR: [
-          { createdAt: { lt: cursor.createdAt } },
-          { createdAt: cursor.createdAt, id: { lt: cursor.id } },
-        ],
-      }
-    : null;
-  const posts = await client.post.findMany({
-    where: cursorWhere ? { AND: [scopeWhere, cursorWhere] } : scopeWhere,
-    select: relatedCommunityPostSelect,
-    orderBy: [
-      { createdAt: "desc" },
-      { id: "desc" },
-    ],
-    take: FILTERED_COMMUNITY_PAGE_SIZE + 1,
-  });
-  const hasNextPage = posts.length > FILTERED_COMMUNITY_PAGE_SIZE;
-  const visiblePosts = posts.slice(0, FILTERED_COMMUNITY_PAGE_SIZE);
-  const lastVisiblePost = visiblePosts.at(-1);
+export function parseCommunityFilters(query: Record<string, string | string[] | undefined>): CommunityFilters | null {
+  const ship = parseCommunityEntityFilter({ ship: query.ship });
+  const site = parseCommunityEntityFilter({ site: query.site });
+  if (ship.kind === "invalid" || site.kind === "invalid") return null;
+  if (query.type !== undefined && query.type !== "all" && query.type !== "discussion" && query.type !== "trip-report") return null;
+  if (query.sort !== undefined && query.sort !== "latest" && query.sort !== "oldest") return null;
 
   return {
-    items: visiblePosts.map(mapRelatedCommunityPost),
-    nextCursor: hasNextPage && lastVisiblePost
-      ? encodeCommunityCursor(lastVisiblePost)
-      : null,
+    ship: ship.kind === "valid" ? ship.filter.slug : undefined,
+    site: site.kind === "valid" ? site.filter.slug : undefined,
+    type: query.type === "all" ? undefined : query.type,
+    sort: query.sort === "latest" ? undefined : query.sort,
   };
 }
 
-export function getFilteredCommunityPosts(
-  target: CommunityEntityTarget,
-  cursor: CommunityCursor | null,
-) {
-  return loadFilteredCommunityPosts(prisma, target, cursor);
+export async function loadCommunityPagePosts(
+  client: Pick<PrismaClient, "post">,
+  filters: CommunityFilters = {},
+  cursor: CommunityCursor | null = null,
+): Promise<CommunityPageData> {
+  const { type, sort } = filters;
+  const where = {
+    ...communityEntityScope(filters),
+    status: ContentStatus.PUBLISHED,
+    ...publicCommunityPostVisibility,
+    type: type === "discussion" ? PostType.DISCUSSION
+      : type === "trip-report" ? PostType.TRIP_REPORT
+      : { in: [...PUBLIC_COMMUNITY_POST_TYPES] },
+  };
+  const direction = sort === "oldest" ? "asc" : "desc";
+  const comparison = sort === "oldest" ? "gt" : "lt";
+  const entity = { slug: true, name: true };
+  const posts = await client.post.findMany({
+    where: cursor ? {
+      AND: [where, {
+        OR: [
+          { createdAt: { [comparison]: cursor.createdAt } },
+          { createdAt: cursor.createdAt, id: { [comparison]: cursor.id } },
+        ],
+      }],
+    } : where,
+    select: {
+      ...relatedCommunityPostSelect,
+      author: { select: { displayName: true, avatarUrl: true } },
+      ship: { select: { ...entity, site: { select: entity } } },
+      site: { select: entity },
+      _count: { select: { comments: { where: { status: ContentStatus.PUBLISHED } } } },
+    },
+    orderBy: [{ createdAt: direction }, { id: direction }],
+    take: FILTERED_COMMUNITY_PAGE_SIZE + 1,
+  });
+  const visible = posts.slice(0, FILTERED_COMMUNITY_PAGE_SIZE);
+  const last = visible.at(-1);
+  return {
+    items: visible.map((post) => ({
+      id: post.id,
+      title: post.title,
+      excerpt: excerptText(post.body, 300),
+      typeLabel: postTypeLabels[post.type],
+      authorName: post.author.displayName?.trim() || "Community contributor",
+      avatarUrl: post.author.avatarUrl,
+      createdAt: post.createdAt.toISOString(),
+      commentCount: post._count.comments,
+      ship: post.ship && { name: post.ship.name, slug: post.ship.slug },
+      site: post.site ?? post.ship?.site ?? null,
+    })),
+    nextCursor: posts.length > visible.length && last ? encodeCommunityCursor(last) : null,
+  };
+}
+
+const getCachedCommunityPagePosts = unstable_cache(
+  () => loadCommunityPagePosts(prisma),
+  ["public-community-page-v2"],
+  {
+    revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
+    tags: [PUBLIC_COMMUNITY_CACHE_TAG],
+  },
+);
+
+export function getCommunityPagePosts(filters: CommunityFilters, cursor: CommunityCursor | null) {
+  // Keep arbitrary combinations and pagination out of the shared cache.
+  return cursor || filters.ship || filters.site || filters.type || filters.sort
+    ? loadCommunityPagePosts(prisma, filters, cursor)
+    : getCachedCommunityPagePosts();
 }
 
 export function buildFilteredCommunityHref(

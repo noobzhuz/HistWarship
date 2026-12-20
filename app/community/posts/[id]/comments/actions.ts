@@ -3,6 +3,7 @@
 import { Prisma } from "@prisma/client";
 
 import { requireUser } from "@/lib/auth";
+import { invalidatePublicCommunityCache } from "@/lib/community-cache";
 import {
   executeCreateReply,
   executeCreateTopLevelComment,
@@ -46,6 +47,7 @@ export async function createTopLevelComment(
 
   if (!result.success) return result.state;
 
+  invalidatePublicCommunityCache();
   return completedState("created");
 }
 
@@ -61,6 +63,7 @@ export async function createReply(
 
   if (!result.success) return result.state;
 
+  invalidatePublicCommunityCache();
   return completedState("created");
 }
 
@@ -92,5 +95,6 @@ export async function deleteComment(
 
   if (!result.success) return result.state;
 
+  invalidatePublicCommunityCache();
   return completedState("deleted");
 }

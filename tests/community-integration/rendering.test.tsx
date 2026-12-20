@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { PostType } from "@prisma/client";
 
 import { CreatePostFormView } from "../../app/community/posts/new/create-post-form";
-import { FilteredCommunityResults } from "../../components/community/filtered-community-results";
+import { CommunityFeed, ConversationEntry } from "../../components/community/community-feed";
 import { RelatedCommunitySection } from "../../components/community/related-community-section";
 import type { RelatedCommunityPost } from "../../lib/community-data";
 
@@ -61,19 +61,26 @@ test("empty museum-site Community preview explains direct ownership and omits Vi
 
 test("filtered ship results show canonical entity and cursor-preserving navigation", () => {
   const html = renderToStaticMarkup(
-    <FilteredCommunityResults
-      target={{
+    <CommunityFeed
+      paginated={false}
+      filters={{ ship: "uss-test" }}
+      targets={[{
         kind: "ship",
         id: "ship-id",
         slug: "uss-test",
         name: "USS Test",
         href: "/ships/uss-test",
-      }}
-      page={{ items: [post], nextCursor: "next-cursor" }}
+      }]}
+      page={{ items: [{ ...post, createdAt: post.createdAt.toISOString(), avatarUrl: null, commentCount: 1,
+        ship: { slug: "uss-test", name: "USS Test" }, site: { slug: "test-harbor", name: "Test Harbor" } }], nextCursor: "next-cursor" }}
     />,
   );
 
-  assert.match(html, /Community about USS Test/);
+  assert.match(html, /USS Test/);
+  assert.match(html, /1 comment</);
+  assert.doesNotMatch(html, /<script>|<img src=x/);
+  assert.match(html, /href="\/sites\/test-harbor"/);
+  assert.match(html, /href="\/community\/posts\/post-id#comments"/);
   assert.match(html, /href="\/ships\/uss-test"/);
   assert.match(html, /href="\/community"/);
   assert.match(html, /href="\/community\?ship=uss-test&amp;cursor=next-cursor"/);
@@ -82,20 +89,23 @@ test("filtered ship results show canonical entity and cursor-preserving navigati
 
 test("filtered museum-site results use the canonical site link and escape entity names", () => {
   const html = renderToStaticMarkup(
-    <FilteredCommunityResults
-      target={{
+    <CommunityFeed
+      paginated={false}
+      filters={{ site: "test-harbor" }}
+      targets={[{
         kind: "site",
         id: "site-id",
         slug: "test-harbor",
         name: '<script>alert("site")</script>',
         href: "/sites/test-harbor",
-      }}
+      }]}
       page={{ items: [], nextCursor: null }}
     />,
   );
 
   assert.match(html, /href="\/sites\/test-harbor"/);
-  assert.match(html, /No community posts are directly associated with this museum site yet/);
+  assert.match(html, /No matching posts found/);
+  assert.match(html, /Reset all/);
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;alert/);
   assert.doesNotMatch(html, /Older posts/);
@@ -162,4 +172,22 @@ test("invalid contextual target warnings keep the creation form usable and unsel
   assert.match(html, /no longer available/i);
   assert.match(html, /<option value="" selected="">General discussion<\/option>/);
   assert.match(html, /Publish discussion/);
+});
+
+test("empty feed and posting entry respect the viewer without showing account details", () => {
+  const empty = renderToStaticMarkup(
+    <CommunityFeed page={{ items: [], nextCursor: null }} filters={{}} targets={[]} paginated={false} />,
+  );
+  assert.match(empty, /Start the first discussion/);
+  assert.doesNotMatch(empty, /No matching posts|Reset all/);
+  const guest = renderToStaticMarkup(<ConversationEntry viewer={null} target={null} />);
+  assert.match(guest, /href="\/auth\/login"/);
+  assert.doesNotMatch(guest, /posts\/new/);
+  const member = renderToStaticMarkup(
+    <ConversationEntry viewer={{ id: "private-id", displayName: "Test Member", avatarUrl: null, role: "USER" }} target={null} />,
+  );
+  assert.match(member, /href="\/community\/posts\/new"/);
+  assert.match(member, /Start a conversation/);
+  assert.match(member, />TM</);
+  assert.doesNotMatch(member, /private-id|auth\/login/);
 });

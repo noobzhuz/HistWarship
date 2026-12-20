@@ -38,7 +38,8 @@ test("homepage and default Community public reads use tagged 60-second caches", 
 
   assert.match(cacheSource, /PUBLIC_COMMUNITY_REVALIDATE_SECONDS = 60/);
   assert.match(homeDataSource, /public-community-preview-v1[\s\S]*tags: \[PUBLIC_COMMUNITY_CACHE_TAG\]/);
-  assert.match(communityDataSource, /public-community-page-v1[\s\S]*tags: \[PUBLIC_COMMUNITY_CACHE_TAG\]/);
+  assert.match(communityDataSource, /public-community-page-v2[\s\S]*tags: \[PUBLIC_COMMUNITY_CACHE_TAG\]/);
+  assert.match(communityDataSource, /cursor \|\| filters.ship \|\| filters.site \|\| filters.type \|\| filters.sort[\s\S]*: getCachedCommunityPagePosts\(\)/);
   assert.doesNotMatch(communityDataSource, /getCachedFilteredCommunityPosts/);
 });
 
@@ -59,6 +60,16 @@ test("successful post mutations invalidate public Community data", () => {
 
   assert.match(createSource, /invalidatePublicCommunityCache\(\);[\s\S]*redirect/);
   assert.match(manageSource, /revalidateDiscussionPaths[\s\S]*invalidatePublicCommunityCache\(\)/);
+});
+
+test("successful comment creation, reply and deletion invalidate cached counts", () => {
+  const source = readFileSync("app/community/posts/[id]/comments/actions.ts", "utf8");
+  const actions = source.split("export async function ");
+  for (const name of ["createTopLevelComment", "createReply", "deleteComment"]) {
+    const action = actions.find((part) => part.startsWith(name + "("));
+    assert.ok(action);
+    assert.match(action, /if \(!result.success\) return result.state;\s+invalidatePublicCommunityCache\(\);/);
+  }
 });
 
 test("map loader reserves the final global map height before hydration", () => {
