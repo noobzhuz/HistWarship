@@ -1,0 +1,3 @@
+ALTER TABLE public."UserProfile"
+  ADD COLUMN "coverShipId" TEXT REFERENCES public."Ship"("id") ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD COLUMN "coverPositionY" INTEGER NOT NULL DEFAULT 50 CHECK ("coverPositionY" BETWEEN 0 AND 100);

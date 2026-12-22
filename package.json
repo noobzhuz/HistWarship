@@ -2,14 +2,16 @@
   "name": "historic-warships-atlas",
   "version": "0.1.0",
   "private": true,
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  },
   "scripts": {
+    "dev:catalog:init": "tsx scripts/init-development-catalog.ts",
+    "dev:check": "tsx scripts/require-development.ts",
+    "dev:verify": "tsx scripts/verify-development.ts",
+    "predev": "npm run dev:check",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:identity": "tsx --test tests/identity/*.test.ts",
     "test:activity": "tsx --tsconfig tests/tsconfig.json --test tests/account-activity/index.test.ts",
     "test:comments": "tsx --tsconfig tests/tsconfig.json --test tests/community-comments/index.test.ts",
     "test:integration": "tsx --tsconfig tests/tsconfig.json --test tests/community-integration/index.test.ts",

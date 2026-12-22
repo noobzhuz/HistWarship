@@ -1,18 +1,10 @@
-import { ContentStatus, PostType, type PrismaClient } from "@prisma/client";
+import { publicName } from "./identity";
+import { ContentStatus, type PrismaClient } from "@prisma/client";
 
 import { commentDeepLink } from "@/lib/community-comments/links";
-import { prisma } from "@/lib/prisma";
+import { encodeCommunityCursor, type CommunityCursor } from "./community-data";
 
 export const ACTIVITY_PAGE_SIZE = 20;
-export const MAX_ACTIVITY_CURSOR_LENGTH = 512;
-
-export type ActivityTab = "discussions" | "comments" | "responses";
-
-type ActivityCursor = {
-  createdAt: Date;
-  id: string;
-};
-
 type ActivityContext = {
   ship: {
     name: string;
@@ -22,17 +14,6 @@ type ActivityContext = {
     name: string;
     slug: string;
   } | null;
-};
-
-export type MyDiscussionActivity = ActivityContext & {
-  kind: "discussion";
-  id: string;
-  title: string;
-  excerpt: string;
-  createdAt: Date;
-  updatedAt: Date;
-  postHref: string;
-  editHref: string;
 };
 
 export type MyCommentActivity = ActivityContext & {
@@ -67,9 +48,7 @@ export type ActivityPage<T> = {
   nextCursor: string | null;
 };
 
-export type AccountActivityReadClient = Pick<PrismaClient, "post" | "comment">;
-
-const activityIdPattern = /^[A-Za-z0-9_-]{1,64}$/;
+export type AccountActivityReadClient = Pick<PrismaClient, "comment">;
 
 const excerptText = (value: string, maxLength = 180) => {
   const normalized = value.replace(/\s+/g, " ").trim();
@@ -79,42 +58,7 @@ const excerptText = (value: string, maxLength = 180) => {
   return `${normalized.slice(0, maxLength).trimEnd()}...`;
 };
 
-export function parseActivityTab(value: string | string[] | undefined): ActivityTab {
-  const candidate = Array.isArray(value) ? value[0] : value;
-
-  return candidate === "comments" || candidate === "responses" ? candidate : "discussions";
-}
-
-export function encodeActivityCursor(cursor: ActivityCursor) {
-  return Buffer.from(JSON.stringify({
-    createdAt: cursor.createdAt.toISOString(),
-    id: cursor.id,
-  })).toString("base64url");
-}
-
-export function parseActivityCursor(value: string | string[] | undefined): ActivityCursor | null {
-  if (typeof value !== "string" || value.length === 0 || value.length > MAX_ACTIVITY_CURSOR_LENGTH) {
-    return null;
-  }
-
-  try {
-    const decoded = Buffer.from(value, "base64url").toString("utf8");
-    const parsed = JSON.parse(decoded) as { createdAt?: unknown; id?: unknown };
-
-    if (typeof parsed.createdAt !== "string" || typeof parsed.id !== "string") return null;
-    if (!activityIdPattern.test(parsed.id)) return null;
-
-    const createdAt = new Date(parsed.createdAt);
-
-    if (Number.isNaN(createdAt.getTime()) || createdAt.toISOString() !== parsed.createdAt) return null;
-
-    return { createdAt, id: parsed.id };
-  } catch {
-    return null;
-  }
-}
-
-const cursorWhere = (cursor: ActivityCursor) => ({
+const cursorWhere = (cursor: CommunityCursor) => ({
   OR: [
     { createdAt: { lt: cursor.createdAt } },
     {
@@ -135,69 +79,15 @@ const buildActivityPage = <TRow extends { id: string; createdAt: Date }, TItem>(
   return {
     items: visibleRows.map(mapItem),
     nextCursor: hasNextPage && lastVisibleRow
-      ? encodeActivityCursor(lastVisibleRow)
+      ? encodeCommunityCursor(lastVisibleRow)
       : null,
   };
 };
 
-export async function loadMyDiscussions(
-  client: AccountActivityReadClient,
-  viewerId: string,
-  cursor: ActivityCursor | null,
-): Promise<ActivityPage<MyDiscussionActivity>> {
-  const rows = await client.post.findMany({
-    where: {
-      authorId: viewerId,
-      type: PostType.DISCUSSION,
-      status: ContentStatus.PUBLISHED,
-      ...(cursor ? cursorWhere(cursor) : {}),
-    },
-    select: {
-      id: true,
-      title: true,
-      body: true,
-      createdAt: true,
-      updatedAt: true,
-      ship: {
-        select: {
-          name: true,
-          slug: true,
-        },
-      },
-      site: {
-        select: {
-          name: true,
-          slug: true,
-        },
-      },
-    },
-    orderBy: [
-      { createdAt: "desc" },
-      { id: "desc" },
-    ],
-    take: ACTIVITY_PAGE_SIZE + 1,
-  });
-
-  const page = buildActivityPage(rows, (row) => ({
-    kind: "discussion" as const,
-    id: row.id,
-    title: row.title,
-    excerpt: excerptText(row.body),
-    createdAt: row.createdAt,
-    updatedAt: row.updatedAt,
-    ship: row.ship,
-    site: row.site,
-    postHref: `/community/posts/${row.id}`,
-    editHref: `/community/posts/${row.id}/edit`,
-  }));
-
-  return page;
-}
-
 export async function loadMyComments(
   client: AccountActivityReadClient,
   viewerId: string,
-  cursor: ActivityCursor | null,
+  cursor: CommunityCursor | null,
 ): Promise<ActivityPage<MyCommentActivity>> {
   const visibilityWhere = {
     authorId: viewerId,
@@ -283,7 +173,7 @@ export async function loadMyComments(
 export async function loadResponsesToMe(
   client: AccountActivityReadClient,
   viewerId: string,
-  cursor: ActivityCursor | null,
+  cursor: CommunityCursor | null,
 ): Promise<ActivityPage<ResponseToMeActivity>> {
   const visibilityWhere = {
     authorId: { not: viewerId },
@@ -388,7 +278,7 @@ export async function loadResponsesToMe(
       label,
       excerpt: excerptText(row.body),
       createdAt: row.createdAt,
-      authorName: row.author.displayName?.trim() || "Community contributor",
+      authorName: publicName(row.author.displayName),
       post: {
         id: row.post.id,
         title: row.post.title,
@@ -398,16 +288,4 @@ export async function loadResponsesToMe(
       conversationHref: commentDeepLink(row.post.id, row.id),
     };
   });
-}
-
-export function getMyDiscussions(viewerId: string, cursor: ActivityCursor | null) {
-  return loadMyDiscussions(prisma, viewerId, cursor);
-}
-
-export function getMyComments(viewerId: string, cursor: ActivityCursor | null) {
-  return loadMyComments(prisma, viewerId, cursor);
-}
-
-export function getResponsesToMe(viewerId: string, cursor: ActivityCursor | null) {
-  return loadResponsesToMe(prisma, viewerId, cursor);
 }

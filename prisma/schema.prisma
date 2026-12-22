@@ -9,11 +9,19 @@ datasource db {
 }
 
 model UserProfile {
-  id          String   @id @db.Uuid
-  displayName String?
-  avatarUrl   String?
-  bio         String?
-  role        UserRole @default(USER)
+  id                String   @id @db.Uuid
+  username          String? @unique @db.VarChar(24)
+  bioPublic         Boolean @default(true)
+  joinDatePublic    Boolean @default(true)
+  postListPublic    Boolean @default(true)
+  commentListPublic Boolean @default(true)
+  coverShipId       String?
+  coverShip         Ship?   @relation(fields: [coverShipId], references: [id], onDelete: SetNull)
+  coverPositionY    Int     @default(50)
+  displayName       String?
+  avatarUrl         String?
+  bio               String?
+  role              UserRole @default(USER)
 
   posts                 Post[]
   comments              Comment[]
@@ -111,6 +119,7 @@ model Ship {
   site   MuseumSite @relation(fields: [siteId], references: [id], onDelete: Restrict)
 
   posts Post[]
+  coverProfiles UserProfile[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

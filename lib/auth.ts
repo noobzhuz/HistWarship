@@ -1,3 +1,4 @@
+import { publicName, publicAvatar } from "./identity";
 import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
@@ -5,6 +6,7 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 export type Viewer = {
   id: string;
+  username: string | null;
   displayName: string | null;
   avatarUrl: string | null;
   role: "USER" | "MODERATOR" | "ADMIN";
@@ -26,15 +28,22 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
 
   if (!userId) return null;
 
-  return prisma.userProfile.findUnique({
+  const viewer = await prisma.userProfile.findUnique({
     where: { id: userId },
     select: {
       id: true,
+      username: true,
       displayName: true,
       avatarUrl: true,
       role: true,
     },
   });
+  if (!viewer) return null;
+  return {
+    ...viewer,
+    displayName: viewer.displayName ? publicName(viewer.displayName) : null,
+    avatarUrl: publicAvatar(viewer.avatarUrl),
+  };
 });
 
 export async function requireUser() {

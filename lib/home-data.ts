@@ -1,3 +1,4 @@
+import { publicName } from "./identity";
 import { ContentStatus, PostType } from "@prisma/client";
 import type { PrismaClient, ShipType } from "@prisma/client";
 import { unstable_cache } from "next/cache";
@@ -80,7 +81,7 @@ const mapCommunityPost = (post: {
     id: post.id,
     title: post.title,
     excerpt: excerptText(post.body),
-    authorName: post.author.displayName?.trim() || "Community contributor",
+    authorName: publicName(post.author.displayName),
     targetLabel: target.label,
     targetHref: target.href,
     tags: post.tags,
@@ -198,7 +199,7 @@ export async function loadCommunityPreviewPosts(
 
 const getCachedCommunityPreviewPosts = unstable_cache(
   () => loadCommunityPreviewPosts(prisma),
-  ["public-community-preview-v1"],
+  ["public-community-preview-v1", "safe-byline-v1"],
   {
     revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
     tags: [PUBLIC_COMMUNITY_CACHE_TAG],

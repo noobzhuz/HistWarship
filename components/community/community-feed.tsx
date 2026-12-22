@@ -9,7 +9,7 @@ import { communityHref, type CommunityFilters } from "@/lib/community-feed";
 import { cn } from "@/lib/utils";
 
 export function ConversationEntry({ viewer, target }: {
-  viewer: Viewer | null;
+  viewer: Omit<Viewer, "username"> | null;
   target: CommunityEntityTarget | null;
 }) {
   const href = target ? buildCreateDiscussionHref(target) : "/community/posts/new";
@@ -122,6 +122,7 @@ export function CommunityFeed({ page, filters, targets, paginated }: {
                   <Landmark className="size-4 shrink-0" aria-hidden />{post.site.name}
                 </Link>
               )}
+              {post.editHref && <Link href={post.editHref} className="font-semibold text-sky-800 hover:underline">Edit discussion</Link>}
               <Link href={`${href}#comments`} prefetch={false}
                 className="inline-flex items-center gap-1.5 text-slate-600 hover:text-sky-800 hover:underline sm:ml-auto">
                 <MessageCircle className="size-4" aria-hidden />

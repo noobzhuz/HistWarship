@@ -1,3 +1,4 @@
+import "../scripts/require-development";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";

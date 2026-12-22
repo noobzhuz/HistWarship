@@ -26,3 +26,14 @@ Important product rules:
 - Do not implement check-in / visited tracking in V1.
 - Do not implement AI translation in V1.
 - Keep UI friendly to casual visitors, not only military enthusiasts.
+
+## Development Efficiency
+
+- Prefer targeted file reads and searches where practical.
+- Avoid unnecessarily re-reading unchanged files or producing excessively large, irrelevant tool outputs.
+- Reuse established project documentation and implementation patterns.
+- Maintain a concise docs/V2_PROGRESS.md for session handoffs.
+
+Development quality, correctness, security and appropriate verification take precedence over token efficiency.
+
+Use professional judgment to determine the necessary scope of investigation, testing and browser verification.

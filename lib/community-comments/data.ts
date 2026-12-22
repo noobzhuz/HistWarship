@@ -1,3 +1,4 @@
+import { publicName } from "../identity";
 import { ContentStatus, type PrismaClient } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -58,7 +59,7 @@ const mapReply = (reply: {
 }, viewerId: string | null): PublishedCommentReply => ({
   id: reply.id,
   body: reply.body,
-  authorName: reply.author.displayName?.trim() || "Community contributor",
+  authorName: publicName(reply.author.displayName),
   createdAt: reply.createdAt,
   canManage: viewerId !== null && reply.authorId === viewerId,
 });
@@ -142,7 +143,7 @@ export async function loadPublishedCommentThreadsForPost(
         kind: "published" as const,
         id: comment.id,
         body: comment.body,
-        authorName: comment.author.displayName?.trim() || "Community contributor",
+        authorName: publicName(comment.author.displayName),
         createdAt: comment.createdAt,
         canManage: viewerId !== null && comment.authorId === viewerId,
         replies: comment.replies.map((reply) => mapReply(reply, viewerId)),

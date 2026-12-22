@@ -3,6 +3,7 @@ import { Anchor, UserRound } from "lucide-react";
 
 import { logout } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
+import { profileDestination } from "@/lib/identity";
 import { getViewer } from "@/lib/auth";
 
 const navigation = [
@@ -31,13 +32,13 @@ export async function SiteHeader() {
           {viewer ? (
             <div className="ml-1 flex items-center gap-1 sm:ml-2 sm:gap-2">
               <Link
-                href="/account/activity"
-                aria-label="My activity"
-                title="My activity"
+                href={profileDestination(viewer)}
+                aria-label="Profile"
+                title="Profile"
                 className="inline-flex items-center gap-2 rounded-full px-2.5 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white sm:px-3"
               >
                 <UserRound className="size-4" aria-hidden="true" />
-                <span className="hidden sm:inline">My activity</span>
+                <span className="hidden sm:inline">Profile</span>
               </Link>
               <form action={logout}>
                 <Button type="submit" variant="ghost" className="text-slate-200 hover:bg-white/10 hover:text-white max-[380px]:px-2 max-[380px]:text-xs">
