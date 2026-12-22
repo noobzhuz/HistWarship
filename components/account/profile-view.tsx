@@ -1,3 +1,4 @@
+import { AvatarEditor } from "./avatar-editor";
 import Link from "next/link";
 import { Eye, LayoutGrid, MessageSquare, Newspaper, Pencil, Reply, Settings } from "lucide-react";
 import { CommunityFeed } from "@/components/community/community-feed";
@@ -35,7 +36,8 @@ export function ProfileView({ data }: { data: ProfilePageData }) {
     <>
       <ProfileBanner
         name={data.name} username={username} bio={data.bio} joined={data.joined}
-        cover={cover} y={data.y}
+        cover={cover} y={data.y} avatarUrl={data.avatarUrl}
+        editor={owner && data.revision ? <AvatarEditor banner name={data.name} url={data.avatarUrl} revision={data.revision} /> : null}
         credit={cover && <ImageCredit imagePath={cover.image} className="relative z-20 shrink-0 rounded-full bg-slate-950/70 [&>div]:top-full [&>div]:bottom-auto [&>div]:mt-2"/>}
         actions={(
           <>

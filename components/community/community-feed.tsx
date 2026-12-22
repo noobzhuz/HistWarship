@@ -1,7 +1,8 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
 import { ArrowRight, Landmark, MessageCircle, MessagesSquare, Plus, Ship } from "lucide-react";
 
-import { FeedAvatar } from "@/components/community/feed-avatar";
+import { Avatar } from "@/components/avatar";
 import { Button } from "@/components/ui/button";
 import type { Viewer } from "@/lib/auth";
 import { buildCreateDiscussionHref, type CommunityEntityTarget, type CommunityPageData } from "@/lib/community-data";
@@ -17,7 +18,7 @@ export function ConversationEntry({ viewer, target }: {
     <Link href={viewer ? href : "/auth/login"} prefetch={false}
       className="group mb-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-600 transition-colors hover:border-sky-300 sm:mb-3 sm:px-4">
       {viewer ? (
-        <FeedAvatar name={viewer.displayName?.trim() || "Community contributor"} url={viewer.avatarUrl} />
+        <Avatar name={viewer.displayName?.trim() || "Community contributor"} url={viewer.avatarUrl} />
       ) : (
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-100 text-sky-900">
           <MessagesSquare className="size-5" aria-hidden />
@@ -92,9 +93,8 @@ export function CommunityFeed({ page, filters, targets, paginated }: {
         return (
           <article key={post.id} className="border-b border-slate-200 py-5 [overflow-wrap:anywhere] sm:py-6">
             <div className="flex items-center gap-2 sm:gap-3">
-              <FeedAvatar name={post.authorName} url={post.avatarUrl} />
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm">
-                <span className="font-bold text-slate-900">{post.authorName}</span>
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
+                <AuthorIdentity author={post} feed />
                 <time dateTime={post.createdAt} title={new Date(post.createdAt).toUTCString()}
                   className="text-xs text-slate-600 sm:text-sm">
                   <span aria-hidden className="mr-2 text-slate-400">·</span>{relativeTime(post.createdAt, now)}

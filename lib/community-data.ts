@@ -1,4 +1,4 @@
-import { publicName, publicAvatar } from "./identity";
+import { authorSelect, publicAuthor, type AuthorProfile } from "./identity";
 import { ContentStatus, PostType } from "@prisma/client";
 import type { PrismaClient } from "@prisma/client";
 import { unstable_cache } from "next/cache";
@@ -19,6 +19,7 @@ export type CommunityPostCard = {
   excerpt: string;
   typeLabel: string;
   authorName: string;
+  authorUsername: string | null;
   avatarUrl: string | null;
   createdAt: string;
   commentCount: number;
@@ -53,6 +54,8 @@ export type RelatedCommunityPost = {
   type: PostType;
   typeLabel: string;
   authorName: string;
+  authorUsername: string | null;
+  avatarUrl: string | null;
   createdAt: Date;
   createdAtLabel: string;
   postHref: string;
@@ -102,6 +105,8 @@ export type CommunityPostDetail = {
   body: string;
   type: PostType;
   authorName: string;
+  authorUsername: string | null;
+  avatarUrl: string | null;
   createdAt: Date;
   tags: Array<{
     slug: string;
@@ -168,11 +173,7 @@ const relatedCommunityPostSelect = {
   body: true,
   type: true,
   createdAt: true,
-  author: {
-    select: {
-      displayName: true,
-    },
-  },
+  author: { select: authorSelect },
 };
 
 const mapRelatedCommunityPost = (post: {
@@ -181,14 +182,14 @@ const mapRelatedCommunityPost = (post: {
   body: string;
   type: PostType;
   createdAt: Date;
-  author: { displayName: string | null };
+  author: AuthorProfile;
 }): RelatedCommunityPost => ({
   id: post.id,
   title: post.title,
   excerpt: excerptText(post.body),
   type: post.type,
   typeLabel: postTypeLabels[post.type],
-  authorName: publicName(post.author.displayName),
+  ...publicAuthor(post.author),
   createdAt: post.createdAt,
   createdAtLabel: dateFormatter.format(post.createdAt),
   postHref: `/community/posts/${post.id}`,
@@ -424,7 +425,6 @@ export async function loadCommunityPagePosts(
     } : where,
     select: {
       ...relatedCommunityPostSelect,
-      author: { select: { displayName: true, avatarUrl: true } },
       ship: { select: { ...entity, site: { select: entity } } },
       site: { select: entity },
       _count: { select: { comments: { where: { status: ContentStatus.PUBLISHED } } } },
@@ -441,8 +441,7 @@ export async function loadCommunityPagePosts(
       ...(profile?.owner && post.type === PostType.DISCUSSION && { editHref: `/community/posts/${post.id}/edit` }),
       excerpt: excerptText(post.body, 300),
       typeLabel: postTypeLabels[post.type],
-      authorName: publicName(post.author.displayName),
-      avatarUrl: publicAvatar(post.author.avatarUrl),
+      ...publicAuthor(post.author),
       createdAt: post.createdAt.toISOString(),
       commentCount: post._count.comments,
       ship: post.ship && { name: post.ship.name, slug: post.ship.slug },
@@ -454,7 +453,7 @@ export async function loadCommunityPagePosts(
 
 const getCachedCommunityPagePosts = unstable_cache(
   () => loadCommunityPagePosts(prisma),
-  ["public-community-page-v2", "safe-byline-v1"],
+  ["public-community-page-v2", "safe-byline-v3"],
   {
     revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
     tags: [PUBLIC_COMMUNITY_CACHE_TAG],
@@ -560,11 +559,7 @@ export const getPublishedCommunityPostById = cache(
         body: true,
         type: true,
         createdAt: true,
-        author: {
-          select: {
-            displayName: true,
-          },
-        },
+        author: { select: authorSelect },
         tags: {
           select: {
             slug: true,
@@ -595,7 +590,7 @@ export const getPublishedCommunityPostById = cache(
       title: post.title,
       body: post.body,
       type: post.type,
-      authorName: publicName(post.author.displayName),
+      ...publicAuthor(post.author),
       createdAt: post.createdAt,
       tags: post.tags,
       ship: post.ship,

@@ -1,4 +1,4 @@
-import { publicName } from "../identity";
+import { authorSelect, publicAuthor, type AuthorProfile } from "../identity";
 import { ContentStatus, type PrismaClient } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -7,6 +7,8 @@ export type PublishedCommentReply = {
   id: string;
   body: string;
   authorName: string;
+  authorUsername: string | null;
+  avatarUrl: string | null;
   createdAt: Date;
   canManage: boolean;
 };
@@ -17,6 +19,8 @@ export type CommunityCommentThread =
       id: string;
       body: string;
       authorName: string;
+      authorUsername: string | null;
+      avatarUrl: string | null;
       createdAt: Date;
       canManage: boolean;
       replies: PublishedCommentReply[];
@@ -38,11 +42,7 @@ const replySelection = {
     body: true,
     createdAt: true,
     authorId: true,
-    author: {
-      select: {
-        displayName: true,
-      },
-    },
+    author: { select: authorSelect },
   },
   orderBy: [
     { createdAt: "asc" as const },
@@ -55,11 +55,11 @@ const mapReply = (reply: {
   body: string;
   createdAt: Date;
   authorId: string;
-  author: { displayName: string | null };
+  author: AuthorProfile;
 }, viewerId: string | null): PublishedCommentReply => ({
   id: reply.id,
   body: reply.body,
-  authorName: publicName(reply.author.displayName),
+  ...publicAuthor(reply.author),
   createdAt: reply.createdAt,
   canManage: viewerId !== null && reply.authorId === viewerId,
 });
@@ -99,11 +99,7 @@ export async function loadPublishedCommentThreadsForPost(
         body: true,
         createdAt: true,
         authorId: true,
-        author: {
-          select: {
-            displayName: true,
-          },
-        },
+        author: { select: authorSelect },
         replies: repliesForPost,
       },
       orderBy: [
@@ -143,7 +139,7 @@ export async function loadPublishedCommentThreadsForPost(
         kind: "published" as const,
         id: comment.id,
         body: comment.body,
-        authorName: publicName(comment.author.displayName),
+        ...publicAuthor(comment.author),
         createdAt: comment.createdAt,
         canManage: viewerId !== null && comment.authorId === viewerId,
         replies: comment.replies.map((reply) => mapReply(reply, viewerId)),

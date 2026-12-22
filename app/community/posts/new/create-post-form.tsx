@@ -1,4 +1,6 @@
 "use client";
+import { AuthorIdentity } from "@/components/community/author-identity";
+
 
 import {
   startTransition,
@@ -20,6 +22,8 @@ const initialState: CreateDiscussionState = {
 
 type CreatePostFormProps = {
   authorName: string;
+  authorUsername?: string | null;
+  avatarUrl?: string | null;
   targets: CommunityPostTargetOptions;
   initialTarget?: string;
   targetWarning?: string | null;
@@ -27,6 +31,8 @@ type CreatePostFormProps = {
 
 type CreatePostFormViewProps = {
   authorName: string;
+  authorUsername?: string | null;
+  avatarUrl?: string | null;
   targets: CommunityPostTargetOptions;
   state: CreateDiscussionState;
   isPending: boolean;
@@ -42,6 +48,8 @@ type CreatePostFormViewProps = {
 
 export function CreatePostFormView({
   authorName,
+  authorUsername,
+  avatarUrl,
   targets,
   state,
   isPending,
@@ -177,7 +185,7 @@ export function CreatePostFormView({
         </div>
 
         <div className="rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">
-          Posting as <span className="font-bold text-slate-900">{authorName}</span>. Your discussion will be public immediately.
+          Posting as <AuthorIdentity author={{ authorName, avatarUrl: avatarUrl ?? null, authorUsername: authorUsername ?? null }} />. Your discussion will be public immediately.
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -195,6 +203,8 @@ export function CreatePostFormView({
 
 export function CreatePostForm({
   authorName,
+  authorUsername,
+  avatarUrl,
   targets,
   initialTarget = "",
   targetWarning = null,
@@ -216,6 +226,8 @@ export function CreatePostForm({
   return (
     <CreatePostFormView
       authorName={authorName}
+      authorUsername={authorUsername}
+      avatarUrl={avatarUrl}
       targets={targets}
       state={state}
       isPending={isPending}

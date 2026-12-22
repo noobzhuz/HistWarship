@@ -1,3 +1,4 @@
+import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import assert from "node:assert/strict";
 import test from "node:test";
 import React from "react";
@@ -40,6 +41,8 @@ const responses: ActivityPage<ResponseToMeActivity> = {
     label: "Reply in a deleted-comment thread",
     excerpt: '<img src=x onerror=alert("response")>',
     createdAt,
+    authorUsername: null,
+    avatarUrl: null,
     authorName: '<script>alert("author")</script>',
     post: {
       id: "post-id",
@@ -75,7 +78,10 @@ test("owner sees private posts and edit links only for discussions", async () =>
   const { db, calls } = fixture();
   const data = await loadProfilePage(db, "marina", "marina", { tab: "posts" });
   assert(data);
-  const html = renderToStaticMarkup(<ProfileView data={data} />);
+  const html = renderToStaticMarkup(
+    <AppRouterContext.Provider value={{} as AppRouterInstance}><ProfileView data={data} /></AppRouterContext.Provider>,
+  );
+  assert.match(html, /Edit avatar/);
   assert.doesNotMatch(html, /<script>|<img src=x|TRIP_REPORT\/edit/);
   assert.match(html, /&lt;script&gt;title/);
   assert(html.includes('href="/community/posts/DISCUSSION/edit"'));
@@ -109,7 +115,7 @@ test("public lists and owner preview never include private actions or responses"
     assert.equal(await loadProfilePage(db, "marina", viewer, { tab: "responses", preview }), null);
     const data = await loadProfilePage(db, "marina", viewer, { tab: "posts", preview });
     assert(data);
-    assert.doesNotMatch(renderToStaticMarkup(<ProfileView data={data} />), /DISCUSSION\/edit|tab=responses|settings\/profile/);
+    assert.doesNotMatch(renderToStaticMarkup(<ProfileView data={data} />), /Edit avatar|DISCUSSION\/edit|tab=responses|settings\/profile/);
   }
 });
 

@@ -56,6 +56,8 @@ export default async function NewCommunityPostPage({ searchParams }: NewCommunit
           </p>
 
           <CreatePostForm
+            authorUsername={viewer.username}
+            avatarUrl={viewer.avatarUrl}
             authorName={viewer.displayName?.trim() || "Community contributor"}
             targets={targets}
             initialTarget={context.initialTarget}

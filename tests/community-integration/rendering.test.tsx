@@ -3,6 +3,8 @@ import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PostType } from "@prisma/client";
+import { publicAuthor } from "../../lib/identity";
+import { AuthorIdentity } from "../../components/community/author-identity";
 
 import { CreatePostFormView } from "../../app/community/posts/new/create-post-form";
 import { CommunityFeed, ConversationEntry } from "../../components/community/community-feed";
@@ -15,11 +17,26 @@ const post: RelatedCommunityPost = {
   excerpt: '<img src=x onerror=alert("excerpt")>',
   type: PostType.TRIP_REPORT,
   typeLabel: "Trip report",
+  authorUsername: null,
+  avatarUrl: null,
   authorName: '<script>alert("author")</script>',
   createdAt: new Date("2026-11-01T12:00:00.000Z"),
   createdAtLabel: "Nov 1, 2026",
   postHref: "/community/posts/post-id",
 };
+
+test("public author links wrap avatar and name without exposing private fields", () => {
+  const profile = { username: "marina", displayName: "Marina Chen", avatarUrl: "https://example.org/avatar.webp",
+    id: "private-id", bio: "private bio", email: "private@example.org" };
+  const author = publicAuthor(profile);
+  const html = renderToStaticMarkup(<AuthorIdentity author={author} />);
+  assert.match(html, /<a [^>]*href="\/u\/marina"[^>]*>.*<img .*Marina Chen.*<\/a>/);
+  assert.doesNotMatch(JSON.stringify(author), /private/);
+  const unclaimed = publicAuthor({ ...profile, username: null, displayName: profile.email });
+  const fallback = renderToStaticMarkup(<AuthorIdentity author={unclaimed} />);
+  assert.match(fallback, /<img .*Community contributor/);
+  assert.doesNotMatch(fallback, /<a |private/);
+});
 
 test("ship Community preview renders escaped content and correct generic and filtered links", () => {
   const html = renderToStaticMarkup(
@@ -71,13 +88,15 @@ test("filtered ship results show canonical entity and cursor-preserving navigati
         name: "USS Test",
         href: "/ships/uss-test",
       }]}
-      page={{ items: [{ ...post, createdAt: post.createdAt.toISOString(), avatarUrl: null, commentCount: 1,
+      page={{ items: [{ ...post, authorUsername: "captain", createdAt: post.createdAt.toISOString(), avatarUrl: null, commentCount: 1,
         ship: { slug: "uss-test", name: "USS Test" }, site: { slug: "test-harbor", name: "Test Harbor" } }], nextCursor: "next-cursor" }}
     />,
   );
 
   assert.match(html, /USS Test/);
   assert.match(html, /1 comment</);
+  assert(html.includes('href="/u/captain"'));
+  assert.doesNotMatch(html, /<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /);
   assert.doesNotMatch(html, /<script>|<img src=x/);
   assert.match(html, /href="\/sites\/test-harbor"/);
   assert.match(html, /href="\/community\/posts\/post-id#comments"/);

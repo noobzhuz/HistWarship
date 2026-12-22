@@ -1,4 +1,4 @@
-import { publicName } from "./identity";
+import { authorSelect, publicAuthor } from "./identity";
 import { ContentStatus, type PrismaClient } from "@prisma/client";
 
 import { commentDeepLink } from "@/lib/community-comments/links";
@@ -36,6 +36,8 @@ export type ResponseToMeActivity = ActivityContext & {
   excerpt: string;
   createdAt: Date;
   authorName: string;
+  authorUsername: string | null;
+  avatarUrl: string | null;
   post: {
     id: string;
     title: string;
@@ -214,11 +216,7 @@ export async function loadResponsesToMe(
       body: true,
       createdAt: true,
       parentId: true,
-      author: {
-        select: {
-          displayName: true,
-        },
-      },
+      author: { select: authorSelect },
       parent: {
         select: {
           status: true,
@@ -278,7 +276,7 @@ export async function loadResponsesToMe(
       label,
       excerpt: excerptText(row.body),
       createdAt: row.createdAt,
-      authorName: publicName(row.author.displayName),
+      ...publicAuthor(row.author),
       post: {
         id: row.post.id,
         title: row.post.title,

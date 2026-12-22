@@ -1,7 +1,8 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, MapPin, Pencil, Ship as ShipIcon, UserRound } from "lucide-react";
+import { ArrowLeft, CalendarDays, MapPin, Pencil, Ship as ShipIcon } from "lucide-react";
 
 import { DeletePostControl } from "@/app/community/posts/[id]/delete-post-control";
 import { CommentsSection } from "@/app/community/posts/[id]/comments/comments-section";
@@ -102,8 +103,7 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-500">
             <span className="inline-flex items-center gap-2">
-              <UserRound className="size-4" aria-hidden="true" />
-              {post.authorName}
+              <AuthorIdentity author={post} />
             </span>
             <time dateTime={post.createdAt.toISOString()} className="inline-flex items-center gap-2">
               <CalendarDays className="size-4" aria-hidden="true" />
@@ -193,6 +193,8 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
       <CommentsSection
         postId={post.id}
         threads={commentThreads ?? []}
+        viewerUsername={viewer?.username}
+        viewerAvatar={viewer?.avatarUrl}
         viewerName={viewer ? viewer.displayName?.trim() || "Community contributor" : null}
         successMessage={commentSuccessMessage}
       />

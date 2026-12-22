@@ -1,5 +1,6 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, UserRound } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import type { RelatedCommunityPost } from "@/lib/community-data";
@@ -43,8 +44,7 @@ export function RelatedPostList({ posts, emptyText, compact = false }: RelatedPo
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500">
-              <UserRound className="size-4" aria-hidden="true" />
-              {post.authorName}
+              <AuthorIdentity author={post} />
             </span>
             {!compact && (
               <Link

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AvatarEditor } from "@/components/account/avatar-editor";
 import { CoverPreview } from "@/components/account/cover-preview";
 import type { Cover } from "@/lib/profile-cover";
 import type { Privacy } from "@/lib/profile-settings";
@@ -77,8 +78,8 @@ function Credit({ ship }: { ship: Cover }) {
   </p>;
 }
 
-export function ProfileEditor({ username, covers, initial, bioPublic, joined }: {
-  username: string; covers: Cover[]; initial: Draft; bioPublic: boolean; joined: string | null;
+export function ProfileEditor({ username, avatarUrl, revision, covers, initial, bioPublic, joined }: {
+  username: string; avatarUrl: string | null; revision: string; covers: Cover[]; initial: Draft; bioPublic: boolean; joined: string | null;
 }) {
   const [draft, setDraft] = useState(initial);
   const [search, setSearch] = useState("");
@@ -106,7 +107,7 @@ export function ProfileEditor({ username, covers, initial, bioPublic, joined }: 
       </div>
       <input type="hidden" name="cover" value={draft.cover}/>
       <input type="hidden" name="position" value={draft.position}/>
-      <CoverPreview name={publicName(draft.displayName)} username={username}
+      <CoverPreview avatarUrl={avatarUrl} name={publicName(draft.displayName)} username={username}
         bio={bioPublic ? draft.bio.trim() : null} joined={joined} cover={ship ?? null}
         y={draft.position} onPosition={position => change({ position })} />
       {ship && <div className="mt-3">
@@ -142,6 +143,7 @@ export function ProfileEditor({ username, covers, initial, bioPublic, joined }: 
           ))}
         </div>
       </dialog>
+      <AvatarEditor name={publicName(draft.displayName)} url={avatarUrl} revision={revision} />
       <div className="mt-6 max-w-xl space-y-5">
         <label className="block text-sm font-bold">Display name
           <Input name="displayName" required className="mt-2 bg-white font-normal" value={draft.displayName} onChange={event => change({ displayName: event.target.value })}/>

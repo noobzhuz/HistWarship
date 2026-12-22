@@ -50,3 +50,17 @@ export function profileDestination(viewer: { username: string | null } | null) {
   if (!viewer) return "/auth/login";
   return viewer.username ? "/u/" + viewer.username : "/account/complete";
 }
+
+export const authorSelect = { displayName: true, avatarUrl: true, username: true } as const;
+
+export type AuthorProfile = Record<keyof typeof authorSelect, string | null>;
+
+export function publicAuthor(author: AuthorProfile) {
+  return {
+    authorName: publicName(author.displayName),
+    avatarUrl: publicAvatar(author.avatarUrl),
+    authorUsername: author.username ?? null,
+  };
+}
+
+export type PublicAuthor = ReturnType<typeof publicAuthor>;

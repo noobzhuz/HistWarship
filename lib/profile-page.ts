@@ -1,5 +1,6 @@
+import { avatarRevision } from "./avatars/revision";
 import type { PrismaClient } from "@prisma/client";
-import { validateUsername, publicName, validateBio } from "./identity";
+import { validateUsername, publicName, publicAvatar, validateBio } from "./identity";
 import { coverSelect, eligibleCover } from "./profile-cover";
 import { loadCommunityPagePosts, encodeCommunityCursor, parseCommunityCursor } from "./community-data";
 import { publicCommunityPostVisibility, HIDDEN_DEMO_COMMUNITY_AUTHOR_IDS } from "./community-visibility";
@@ -31,7 +32,7 @@ export async function loadProfilePage(db: Database, input: string, viewerName: s
   const profile = await db.userProfile.findFirst({
     where: { username, ...flags },
     select: {
-      id: owner, displayName: true, bio: owner || !!flags?.bioPublic, createdAt: owner || !!flags?.joinDatePublic,
+      id: owner, updatedAt: owner, avatarUrl: true, displayName: true, bio: owner || !!flags?.bioPublic, createdAt: owner || !!flags?.joinDatePublic,
       coverShip: { select: coverSelect }, coverPositionY: true,
     },
   });
@@ -63,7 +64,8 @@ export async function loadProfilePage(db: Database, input: string, viewerName: s
   const visible = comments?.slice(0, limit);
   return {
     username, owner, preview, tab, showPosts, showComments, cursor: !!cursor,
-    name: publicName(profile.displayName),
+    name: publicName(profile.displayName), avatarUrl: publicAvatar(profile.avatarUrl),
+    revision: owner ? avatarRevision(profile) : null,
     bio: owner ? profile.bio : flags?.bioPublic && "value" in bio ? bio.value : null,
     joined: owner || !!flags?.joinDatePublic ? profile.createdAt.toISOString().slice(0, 7) : null,
     cover: eligibleCover(profile.coverShip), y: profile.coverPositionY,

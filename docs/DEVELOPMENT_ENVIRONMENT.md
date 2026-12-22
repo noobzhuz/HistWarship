@@ -69,3 +69,27 @@ Apply repeats validation, inserts only into an empty catalog and verifies the re
 ## Supabase MCP
 
 Check `/mcp` or `codex mcp list` for OAuth. Verify the server URL is scoped to the development reference above, with `read_only=true` and only docs, database and debugging features. Stop if the scope is wrong. A read-only query of `current_setting('transaction_read_only')` should report on. Use MCP for inspection only. Its authentication and read-only restriction are independent of Prisma credentials, which may permit writes.
+
+## V2.1-C avatar development
+
+Only `djxhoinbjqwrksgguvnz` is enabled. Keep the existing five required settings. Avatar publishing also needs a dedicated [Supabase secret key](https://supabase.com/docs/guides/getting-started/api-keys) from that development project as `AVATAR_STORAGE_SECRET_KEY` in the ignored root `.env`. The key bypasses RLS across the project. Never give it a public prefix, send it in chat, copy it to a browser, or reuse it for SSR Auth. The server checks the API origin, site URL and development database target. The SDK checks the bucket before publishing. Missing or invalid configuration blocks publication without clearing existing avatars.
+
+### Approved development setup
+
+1. Run `npm run dev:check` and `node --import tsx scripts/inspect-avatar-storage.ts`. The inspection uses a read-only transaction. Review RLS on Storage tables and any policies before making changes.
+2. Once the dedicated secret is present, run `npm run dev:avatars -- --create`. This creates only a missing public `avatars` bucket and verifies a 524,288-byte maximum and only `image/webp`. It refuses unexpected policies or disabled RLS and does not update existing buckets. No staging bucket, policy changes or migrations are needed. Keep direct listing and client writes, overwrite, move and delete denied. Only public object downloads should work.
+3. Reinspect Storage and restart the local server. Sign in with disposable development accounts. Test both entry points, stale tabs and replacement/removal. Check anonymous and authenticated direct Storage denial separately. Verify public profile and Community updates with a guest session. Allow time for public caches to expire. A previously downloaded public image may outlive removal.
+
+### Upload and recovery
+
+The client checks JPEG, PNG and WebP headers before decoding, limits sources to 5 MiB, 24 MP and 8,192 pixels per side, applies orientation, and draws the square crop. Only a 512 × 512 PNG of at most 1.25 MiB goes to the same-origin Node handler. This stays below the [Vercel Functions body limit](https://vercel.com/docs/functions/limitations). The server validates the supplied crop independently, decodes it with Sharp and publishes only a new metadata-free 512 × 512 WebP. No original or upload receipt is stored. The server cannot attest to properties of a source file it never receives.
+
+The verified viewer and existing profile determine ownership. A revision derived from the owner, current URL and update time protects against stale edits. The conditional database write touches only the avatar and update time. Each file has a random, non-overwritten key under `v1/` with a five-minute cache lifetime. Only public bylines share the 60-second Community cache. A committed change invalidates its tag. The editor refreshes independently of profile drafts.
+
+Old and losing objects are checked for remaining references before removal. Never delete a legacy URL. After a timeout, unconfirmed commit or cleanup error, use `npm run dev:avatars -- --check` to count unreferenced managed objects older than 24 hours. After reviewing the target, `npm run dev:avatars -- --sweep` rechecks references and deletes up to 50 through the Storage API. Repeat the read-only check. This is manual. The current per-owner limit of two simultaneous changes and 30 attempts per 24 hours is in-process. Review durable throttling, scheduled cleanup, monitoring and deployment-specific access controls before any separate release.
+
+### Tests
+
+`npm run test:avatars` is offline by default. For an authorized development test only, set `RUN_DEV_AVATARS=database` for that invocation to use real Prisma and simulated Storage, or `RUN_DEV_AVATARS=storage` to exercise real Storage too. Both create and remove two disposable profiles, inject viewer identities, race two replacements, reject stale and cross-account edits, and verify that public initials return after removal.
+
+Storage mode also decodes both public images, checks anonymous list and modification attempts, checks authenticated-role restrictions in a read-only database transaction and compares the test keys with `storage.objects` after each change and cleanup. It expects no Storage policies and no direct client access to profile edits. The test does not create Auth users or exercise browser sessions. Real signed-in browser tests need separate disposable accounts and cleanup. Never point these tests at production.

@@ -1,5 +1,6 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
-import { MessageCircle, UserRound } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 import { CommentForm } from "@/app/community/posts/[id]/comments/comment-form";
 import { CommentManagementControls } from "@/app/community/posts/[id]/comments/comment-management-controls";
@@ -19,6 +20,8 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 type CommentsSectionProps = {
   postId: string;
   threads: CommunityCommentThread[];
+  viewerUsername?: string | null;
+  viewerAvatar?: string | null;
   viewerName: string | null;
   successMessage: string | null;
 };
@@ -26,6 +29,8 @@ type CommentsSectionProps = {
 export function CommentsSection({
   postId,
   threads,
+  viewerUsername,
+  viewerAvatar,
   viewerName,
   successMessage,
 }: CommentsSectionProps) {
@@ -58,7 +63,7 @@ export function CommentsSection({
       <Card className="mt-6 bg-slate-50">
         <CardContent>
           {viewerName ? (
-            <CommentForm postId={postId} authorName={viewerName} />
+            <CommentForm postId={postId} authorName={viewerName} avatarUrl={viewerAvatar} authorUsername={viewerUsername} />
           ) : (
             <p className="text-sm leading-6 text-slate-600">
               <Link href="/auth/login" className="font-bold text-sky-800 hover:underline">
@@ -87,8 +92,7 @@ export function CommentsSection({
                 <article>
                   <header className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
                     <span className="inline-flex items-center gap-2 font-bold text-slate-800">
-                      <UserRound className="size-4" aria-hidden="true" />
-                      {thread.authorName}
+                      <AuthorIdentity author={thread} />
                     </span>
                     <time dateTime={thread.createdAt.toISOString()}>
                       {dateFormatter.format(thread.createdAt)}
@@ -106,7 +110,7 @@ export function CommentsSection({
                   )}
                   {viewerName && (
                     <div className="mt-3">
-                      <CommentForm postId={postId} parentId={thread.id} authorName={viewerName} />
+                      <CommentForm postId={postId} parentId={thread.id} authorName={viewerName} avatarUrl={viewerAvatar} authorUsername={viewerUsername} />
                     </div>
                   )}
                 </article>
@@ -125,8 +129,7 @@ export function CommentsSection({
                       <article className="rounded-2xl bg-slate-50 p-4 sm:p-5">
                         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
                           <span className="inline-flex items-center gap-2 font-bold text-slate-800">
-                            <UserRound className="size-4" aria-hidden="true" />
-                            {reply.authorName}
+                            <AuthorIdentity author={reply} />
                           </span>
                           <time dateTime={reply.createdAt.toISOString()}>
                             {dateFormatter.format(reply.createdAt)}

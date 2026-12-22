@@ -1,3 +1,5 @@
+import { avatarRevision } from "@/lib/avatars/revision";
+import { publicAvatar } from "@/lib/identity";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -11,7 +13,7 @@ export default async function ProfileSettings() {
   const [profile, ships] = await Promise.all([
     prisma.userProfile.findUniqueOrThrow({
       where: { id: viewer.id },
-      select: { displayName: true, bio: true, bioPublic: true, joinDatePublic: true, createdAt: true, coverShipId: true, coverPositionY: true },
+      select: { id: true, updatedAt: true, avatarUrl: true, displayName: true, bio: true, bioPublic: true, joinDatePublic: true, createdAt: true, coverShipId: true, coverPositionY: true },
     }),
     prisma.ship.findMany({
       where: { heroImageUrl: { startsWith: "/images/ships/" } },
@@ -20,7 +22,8 @@ export default async function ProfileSettings() {
   ]);
   const covers = ships.map(eligibleCover).filter(cover => cover !== null);
   const cover = covers.find(ship => ship.id === profile.coverShipId);
-  return <ProfileEditor username={viewer.username} covers={covers} bioPublic={profile.bioPublic}
+  return <ProfileEditor avatarUrl={publicAvatar(profile.avatarUrl)} revision={avatarRevision(profile)}
+    username={viewer.username} covers={covers} bioPublic={profile.bioPublic}
     joined={profile.joinDatePublic ? profile.createdAt.toISOString().slice(0, 7) : null}
     initial={{ displayName: profile.displayName ?? "", bio: profile.bio ?? "", cover: cover?.id ?? "", position: cover ? profile.coverPositionY : 50 }} />;
 }
