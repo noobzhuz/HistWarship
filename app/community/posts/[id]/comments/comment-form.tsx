@@ -1,4 +1,6 @@
 "use client";
+import { AuthorIdentity } from "@/components/community/author-identity";
+
 
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 
@@ -18,10 +20,12 @@ const initialState: CreateCommentState = {
 type CommentFormProps = {
   postId: string;
   authorName: string;
+  authorUsername?: string | null;
+  avatarUrl?: string | null;
   parentId?: string;
 };
 
-export function CommentForm({ postId, authorName, parentId }: CommentFormProps) {
+export function CommentForm({ postId, authorName, authorUsername, avatarUrl, parentId }: CommentFormProps) {
   const createComment = parentId
     ? createReply.bind(null, postId, parentId)
     : createTopLevelComment.bind(null, postId);
@@ -105,7 +109,7 @@ export function CommentForm({ postId, authorName, parentId }: CommentFormProps) 
             </Button>
           )}
           <p className="text-sm text-slate-500">
-            Commenting as <span className="font-bold text-slate-800">{authorName}</span>
+            Commenting as <AuthorIdentity author={{ authorName, avatarUrl: avatarUrl ?? null, authorUsername: authorUsername ?? null }} />
           </p>
         </div>
       </fieldset>

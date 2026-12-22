@@ -1,3 +1,4 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
 import { Map, MessageCircle, NotebookText } from "lucide-react";
 
@@ -32,7 +33,7 @@ function PreviewPostList({ posts, emptyText }: { posts: CommunityPreviewPost[]; 
           </h4>
           <p className="mt-2 text-sm leading-6 text-slate-600">{post.excerpt}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold text-slate-500">
-            <span>{post.authorName}</span>
+            <span className="inline-flex items-center gap-2"><AuthorIdentity author={post} /></span>
             {post.targetHref ? (
               <Link href={post.targetHref} className="text-sky-800 hover:underline">{post.targetLabel}</Link>
             ) : (

@@ -1,3 +1,4 @@
+import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, Ship, MapPin, Reply } from "lucide-react";
 
@@ -114,7 +115,7 @@ export function ResponsesToMeList({ page }: { page: ActivityPage<ResponseToMeAct
               <Badge className="bg-amber-100 text-amber-900">{item.label}</Badge>
               <span className="text-xs font-semibold text-slate-500">{dateFormatter.format(item.createdAt)}</span>
             </div>
-            <p className="mt-4 text-sm font-semibold text-slate-600">From {item.authorName}</p>
+            <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-slate-600">From <AuthorIdentity author={item} /></p>
             <p className="mt-3 break-words leading-7 text-slate-700 [overflow-wrap:anywhere]">{item.excerpt}</p>
             <p className="mt-4 text-sm text-slate-500">
               On{" "}

@@ -45,8 +45,15 @@ export function loadDevelopmentEnv() {
   for (const file of [".env.local", ".env.development", ".env.development.local", "prisma/.env"]) {
     if (!existsSync(file)) continue;
     const overrides = parseEnv(readFileSync(file, "utf8"));
-    if ([...fields, ...unsupported].some((key) => key in overrides)) refuse(`conflicting ${file}`);
+    if ([...fields, ...unsupported, "AVATAR_STORAGE_SECRET_KEY"].some((key) => key in overrides)) refuse(`conflicting ${file}`);
   }
+  const secret = parsed.AVATAR_STORAGE_SECRET_KEY;
+  if ((secret !== undefined && (!/^sb_secret_[\w-]+$/.test(secret) ||
+      raw.match(/^\s*(?:export\s+)?AVATAR_STORAGE_SECRET_KEY\s*=/gm)?.length !== 1)) ||
+      (process.env.AVATAR_STORAGE_SECRET_KEY !== undefined && process.env.AVATAR_STORAGE_SECRET_KEY !== secret)) {
+    refuse("invalid or conflicting avatar storage secret");
+  }
+  if (secret) process.env.AVATAR_STORAGE_SECRET_KEY = secret;
   for (const key of unsupported) {
     if (key in parsed || key in process.env) refuse(`unexpected ${key}`);
   }

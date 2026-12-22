@@ -1,4 +1,4 @@
-import { publicName } from "./identity";
+import { authorSelect, publicAuthor, type AuthorProfile } from "./identity";
 import { ContentStatus, PostType } from "@prisma/client";
 import type { PrismaClient, ShipType } from "@prisma/client";
 import { unstable_cache } from "next/cache";
@@ -29,6 +29,8 @@ export type CommunityPreviewPost = {
   title: string;
   excerpt: string;
   authorName: string;
+  authorUsername: string | null;
+  avatarUrl: string | null;
   targetLabel: string;
   targetHref: string | null;
   tags: Array<{
@@ -66,7 +68,7 @@ const mapCommunityPost = (post: {
   id: string;
   title: string;
   body: string;
-  author: { displayName: string | null };
+  author: AuthorProfile;
   ship: { slug: string; name: string } | null;
   site: { slug: string; name: string } | null;
   tags: Array<{ slug: string; name: string }>;
@@ -81,7 +83,7 @@ const mapCommunityPost = (post: {
     id: post.id,
     title: post.title,
     excerpt: excerptText(post.body),
-    authorName: publicName(post.author.displayName),
+    ...publicAuthor(post.author),
     targetLabel: target.label,
     targetHref: target.href,
     tags: post.tags,
@@ -142,11 +144,7 @@ export async function loadCommunityPreviewPosts(
     id: true,
     title: true,
     body: true,
-    author: {
-      select: {
-        displayName: true,
-      },
-    },
+    author: { select: authorSelect },
     ship: {
       select: {
         slug: true,
@@ -199,7 +197,7 @@ export async function loadCommunityPreviewPosts(
 
 const getCachedCommunityPreviewPosts = unstable_cache(
   () => loadCommunityPreviewPosts(prisma),
-  ["public-community-preview-v1", "safe-byline-v1"],
+  ["public-community-preview-v1", "safe-byline-v3"],
   {
     revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
     tags: [PUBLIC_COMMUNITY_CACHE_TAG],

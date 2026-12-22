@@ -193,7 +193,7 @@ test("response reads select only published non-self responses in eligible public
   assert.deepEqual(select.parent.select, { status: true });
   assert.equal("body" in select.parent.select, false);
   assert.equal("author" in select.parent.select, false);
-  assert.deepEqual(select.author.select, { displayName: true });
+  assert.deepEqual(select.author.select, { displayName: true, avatarUrl: true, username: true });
 });
 
 test("response query excludes third-level parents and keeps cursor filters authoritative", async () => {
