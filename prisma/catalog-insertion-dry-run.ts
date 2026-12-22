@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { loadDevelopmentEnv } from "../scripts/development-env";
 
 import { batch1CatalogInsertion } from "./catalog-insertion-batch-1";
 import { batch2CatalogInsertion } from "./catalog-insertion-batch-2";
@@ -59,6 +60,7 @@ const completionExpectedStates = new Map<string, Array<[number, number]>>([
 ]);
 
 const runReadOnlyPreflight = async (batch: typeof batch1CatalogInsertion) => {
+  loadDevelopmentEnv();
   const databaseUrl = process.env.DATABASE_URL;
   const directUrl = process.env.DIRECT_URL;
   if (!databaseUrl || !directUrl) {

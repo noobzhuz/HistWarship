@@ -1,3 +1,4 @@
+import "../scripts/require-development";
 import { PrismaClient } from "@prisma/client";
 
 import { batch5CatalogInsertion } from "./catalog-insertion-batch-5";

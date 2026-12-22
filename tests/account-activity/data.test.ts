@@ -1,33 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ContentStatus, PostType } from "@prisma/client";
+import { ContentStatus } from "@prisma/client";
 
 import {
   ACTIVITY_PAGE_SIZE,
-  encodeActivityCursor,
   loadMyComments,
-  loadMyDiscussions,
   loadResponsesToMe,
-  MAX_ACTIVITY_CURSOR_LENGTH,
-  parseActivityCursor,
-  parseActivityTab,
   type AccountActivityReadClient,
 } from "../../lib/account-activity";
+import { encodeCommunityCursor, parseCommunityCursor, MAX_COMMUNITY_CURSOR_LENGTH } from "../../lib/community-data";
+import { profileDestination } from "../../lib/identity";
 import { commentAnchorId, commentDeepLink } from "../../lib/community-comments/links";
 
 const createdAt = new Date("2026-10-30T12:00:00.000Z");
-const updatedAt = new Date("2026-10-31T12:00:00.000Z");
-
-const discussionRow = (index: number) => ({
-  id: `discussion-${String(index).padStart(2, "0")}`,
-  title: `Discussion ${index}`,
-  body: `Discussion body ${index}`,
-  createdAt: new Date(createdAt.getTime() - index * 1_000),
-  updatedAt,
-  ship: index === 0 ? { name: "USS Test", slug: "uss-test" } : null,
-  site: index === 1 ? { name: "Test Harbor", slug: "test-harbor" } : null,
-});
-
 const commentRow = (
   index: number,
   options: { parentStatus?: ContentStatus | null } = {},
@@ -72,96 +57,28 @@ const responseRow = (
   },
 });
 
-test("tab parsing defaults invalid and repeated values safely", () => {
-  assert.equal(parseActivityTab(undefined), "discussions");
-  assert.equal(parseActivityTab("unknown"), "discussions");
-  assert.equal(parseActivityTab(["comments", "discussions"]), "comments");
-  assert.equal(parseActivityTab("responses"), "responses");
+test("header and legacy activity redirect share one destination without a return loop", () => {
+  assert.equal(profileDestination(null), "/auth/login");
+  assert.equal(profileDestination({ username: null }), "/account/complete");
+  assert.equal(profileDestination({ username: "marina" }), "/u/marina");
 });
 
 test("cursor parsing round-trips valid values and rejects malformed input", () => {
-  const encoded = encodeActivityCursor({ createdAt, id: "valid-id_123" });
+  const encoded = encodeCommunityCursor({ createdAt, id: "valid-id_123" });
 
-  assert.deepEqual(parseActivityCursor(encoded), { createdAt, id: "valid-id_123" });
-  assert.equal(parseActivityCursor(undefined), null);
-  assert.equal(parseActivityCursor([encoded]), null);
-  assert.equal(parseActivityCursor("not-json"), null);
-  assert.equal(parseActivityCursor(Buffer.from(JSON.stringify({
+  assert.deepEqual(parseCommunityCursor(encoded), { createdAt, id: "valid-id_123" });
+  assert.equal(parseCommunityCursor(undefined), null);
+  assert.equal(parseCommunityCursor([encoded]), null);
+  assert.equal(parseCommunityCursor("not-json"), null);
+  assert.equal(parseCommunityCursor(Buffer.from(JSON.stringify({
     createdAt: "not-a-date",
     id: "valid-id",
   })).toString("base64url")), null);
-  assert.equal(parseActivityCursor(Buffer.from(JSON.stringify({
+  assert.equal(parseCommunityCursor(Buffer.from(JSON.stringify({
     createdAt: createdAt.toISOString(),
     id: "invalid id!",
   })).toString("base64url")), null);
-  assert.equal(parseActivityCursor("a".repeat(MAX_ACTIVITY_CURSOR_LENGTH + 1)), null);
-});
-
-test("discussion reads enforce the verified author and published Discussion scope", async () => {
-  let query: Record<string, unknown> | undefined;
-  const client = {
-    post: {
-      findMany: async (args: Record<string, unknown>) => {
-        query = args;
-        return [discussionRow(0)];
-      },
-    },
-  } as unknown as AccountActivityReadClient;
-
-  const page = await loadMyDiscussions(client, "verified-user-id", null);
-
-  assert.deepEqual(query?.where, {
-    authorId: "verified-user-id",
-    type: PostType.DISCUSSION,
-    status: ContentStatus.PUBLISHED,
-  });
-  assert.deepEqual(query?.orderBy, [{ createdAt: "desc" }, { id: "desc" }]);
-  assert.equal(query?.take, ACTIVITY_PAGE_SIZE + 1);
-  assert.equal(page.items[0]?.postHref, "/community/posts/discussion-00");
-  assert.equal(page.items[0]?.editHref, "/community/posts/discussion-00/edit");
-  assert.equal(page.items[0]?.ship?.name, "USS Test");
-  assert.equal(page.nextCursor, null);
-});
-
-test("discussion cursor boundaries preserve all viewer and visibility filters", async () => {
-  let query: Record<string, unknown> | undefined;
-  const client = {
-    post: {
-      findMany: async (args: Record<string, unknown>) => {
-        query = args;
-        return [];
-      },
-    },
-  } as unknown as AccountActivityReadClient;
-  const cursor = { createdAt, id: "discussion-cursor" };
-
-  await loadMyDiscussions(client, "verified-user-id", cursor);
-
-  assert.deepEqual(query?.where, {
-    authorId: "verified-user-id",
-    type: PostType.DISCUSSION,
-    status: ContentStatus.PUBLISHED,
-    OR: [
-      { createdAt: { lt: createdAt } },
-      { createdAt, id: { lt: "discussion-cursor" } },
-    ],
-  });
-});
-
-test("discussion pagination returns exactly 20 rows and a cursor from the last visible row", async () => {
-  const rows = Array.from({ length: ACTIVITY_PAGE_SIZE + 1 }, (_, index) => discussionRow(index));
-  const client = {
-    post: { findMany: async () => rows },
-  } as unknown as AccountActivityReadClient;
-
-  const page = await loadMyDiscussions(client, "verified-user-id", null);
-
-  assert.equal(page.items.length, ACTIVITY_PAGE_SIZE);
-  assert.deepEqual(parseActivityCursor(page.nextCursor ?? undefined), {
-    createdAt: rows[ACTIVITY_PAGE_SIZE - 1].createdAt,
-    id: rows[ACTIVITY_PAGE_SIZE - 1].id,
-  });
-  assert.equal(page.items.some((item) => item.id === rows[ACTIVITY_PAGE_SIZE].id), false);
+  assert.equal(parseCommunityCursor("a".repeat(MAX_COMMUNITY_CURSOR_LENGTH + 1)), null);
 });
 
 test("comment reads enforce published posts, comments, and eligible top-level parents", async () => {
@@ -211,7 +128,7 @@ test("comment reads enforce published posts, comments, and eligible top-level pa
   assert.equal("author" in select.parent.select, false);
 });
 
-test("comment link helpers keep dashboard URLs and DOM IDs consistent", () => {
+test("comment link helpers keep profile URLs and DOM IDs consistent", () => {
   assert.equal(commentAnchorId("comment-id"), "comment-comment-id");
   assert.equal(
     commentDeepLink("post-id", "comment-id"),
@@ -351,7 +268,7 @@ test("response pagination returns 20 items and uses the last visible response as
   const page = await loadResponsesToMe(client, "verified-user-id", null);
 
   assert.equal(page.items.length, ACTIVITY_PAGE_SIZE);
-  assert.deepEqual(parseActivityCursor(page.nextCursor ?? undefined), {
+  assert.deepEqual(parseCommunityCursor(page.nextCursor ?? undefined), {
     createdAt: rows[ACTIVITY_PAGE_SIZE - 1].createdAt,
     id: rows[ACTIVITY_PAGE_SIZE - 1].id,
   });
@@ -392,7 +309,7 @@ test("comment pagination is bounded to 20 visible items", async () => {
   const page = await loadMyComments(client, "verified-user-id", null);
 
   assert.equal(page.items.length, ACTIVITY_PAGE_SIZE);
-  assert.deepEqual(parseActivityCursor(page.nextCursor ?? undefined), {
+  assert.deepEqual(parseCommunityCursor(page.nextCursor ?? undefined), {
     createdAt: rows[ACTIVITY_PAGE_SIZE - 1].createdAt,
     id: rows[ACTIVITY_PAGE_SIZE - 1].id,
   });

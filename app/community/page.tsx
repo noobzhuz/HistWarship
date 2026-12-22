@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CommunityFeed, ConversationEntry } from "@/components/community/community-feed";
@@ -41,6 +42,13 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
         <p role="status" className="mb-3 text-sm font-semibold text-emerald-800">
           Your discussion was deleted and is no longer publicly visible.
         </p>
+      )}
+      {viewer && !viewer.username && (
+        <div className="mb-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-slate-800">
+          <Link className="font-bold text-sky-900 underline underline-offset-4" href="/account/complete">
+            Choose your username
+          </Link>{" "}to give your contributions a public identity. You can also do this later.
+        </div>
       )}
       <ConversationEntry viewer={viewer} target={ship ?? site} />
       <FeedControls filters={filters} ship={ship?.name} site={site?.name} />

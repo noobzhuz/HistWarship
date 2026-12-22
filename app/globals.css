@@ -148,3 +148,14 @@ a {
 .atlas-site-label::before {
   display: none;
 }
+
+/* Only the public profile places its banner directly inside main. */
+body:has(> main > [data-profile-banner]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body:has(> main > [data-profile-banner]) > main {
+  flex: 1 0 auto;
+}

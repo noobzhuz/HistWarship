@@ -1,3 +1,4 @@
+import { publicName, publicAvatar } from "./identity";
 import { ContentStatus, PostType } from "@prisma/client";
 import type { PrismaClient } from "@prisma/client";
 import { unstable_cache } from "next/cache";
@@ -12,6 +13,7 @@ import { publicCommunityPostVisibility } from "@/lib/community-visibility";
 import { prisma } from "@/lib/prisma";
 
 export type CommunityPostCard = {
+  editHref?: string;
   id: string;
   title: string;
   excerpt: string;
@@ -186,7 +188,7 @@ const mapRelatedCommunityPost = (post: {
   excerpt: excerptText(post.body),
   type: post.type,
   typeLabel: postTypeLabels[post.type],
-  authorName: post.author.displayName?.trim() || "Community contributor",
+  authorName: publicName(post.author.displayName),
   createdAt: post.createdAt,
   createdAtLabel: dateFormatter.format(post.createdAt),
   postHref: `/community/posts/${post.id}`,
@@ -395,10 +397,13 @@ export async function loadCommunityPagePosts(
   client: Pick<PrismaClient, "post">,
   filters: CommunityFilters = {},
   cursor: CommunityCursor | null = null,
+  profile?: { author: { username: string; postListPublic?: true }; limit: number; owner: boolean },
 ): Promise<CommunityPageData> {
   const { type, sort } = filters;
+  const size = profile?.limit ?? FILTERED_COMMUNITY_PAGE_SIZE;
   const where = {
     ...communityEntityScope(filters),
+    ...(profile && { author: profile.author }),
     status: ContentStatus.PUBLISHED,
     ...publicCommunityPostVisibility,
     type: type === "discussion" ? PostType.DISCUSSION
@@ -425,18 +430,19 @@ export async function loadCommunityPagePosts(
       _count: { select: { comments: { where: { status: ContentStatus.PUBLISHED } } } },
     },
     orderBy: [{ createdAt: direction }, { id: direction }],
-    take: FILTERED_COMMUNITY_PAGE_SIZE + 1,
+    take: size + 1,
   });
-  const visible = posts.slice(0, FILTERED_COMMUNITY_PAGE_SIZE);
+  const visible = posts.slice(0, size);
   const last = visible.at(-1);
   return {
     items: visible.map((post) => ({
       id: post.id,
       title: post.title,
+      ...(profile?.owner && post.type === PostType.DISCUSSION && { editHref: `/community/posts/${post.id}/edit` }),
       excerpt: excerptText(post.body, 300),
       typeLabel: postTypeLabels[post.type],
-      authorName: post.author.displayName?.trim() || "Community contributor",
-      avatarUrl: post.author.avatarUrl,
+      authorName: publicName(post.author.displayName),
+      avatarUrl: publicAvatar(post.author.avatarUrl),
       createdAt: post.createdAt.toISOString(),
       commentCount: post._count.comments,
       ship: post.ship && { name: post.ship.name, slug: post.ship.slug },
@@ -448,7 +454,7 @@ export async function loadCommunityPagePosts(
 
 const getCachedCommunityPagePosts = unstable_cache(
   () => loadCommunityPagePosts(prisma),
-  ["public-community-page-v2"],
+  ["public-community-page-v2", "safe-byline-v1"],
   {
     revalidate: PUBLIC_COMMUNITY_REVALIDATE_SECONDS,
     tags: [PUBLIC_COMMUNITY_CACHE_TAG],
@@ -589,7 +595,7 @@ export const getPublishedCommunityPostById = cache(
       title: post.title,
       body: post.body,
       type: post.type,
-      authorName: post.author.displayName?.trim() || "Community contributor",
+      authorName: publicName(post.author.displayName),
       createdAt: post.createdAt,
       tags: post.tags,
       ship: post.ship,

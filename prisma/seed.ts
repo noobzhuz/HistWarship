@@ -1,3 +1,4 @@
+import "../scripts/require-development";
 import { ContentStatus, PostType, PrismaClient } from "@prisma/client";
 
 import { ships, sites } from "./seed-data";
