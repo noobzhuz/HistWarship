@@ -1,6 +1,6 @@
 # Warship Explorer V2 — Product requirements
 
-[中文](PRD_V2_CN.md) · [V2.1 engineering plan](V2_1_IMPLEMENTATION_PLAN.md)
+[中文](PRD_V2_CN.md) · [V2.1 engineering plan](V2_1_IMPLEMENTATION_PLAN.md) · [V2.2 implementation plan](V2_2_IMPLEMENTATION_PLAN.md)
 
 ## 1. Scope and authority
 
@@ -44,8 +44,8 @@ Show avatar, Display Name, @Username, Bio and optional join date subject to §3.
 
 | Surface | Progressive destinations |
 | --- | --- |
-| Profile | Overview, Favorites, Want to Visit, Visited, My Map, Posts, Comments |
-| Avatar dropdown | My Profile, Favorites, Want to Visit, Visited, My Map, Notifications, Settings, Log out |
+| Profile | Overview, My Collection, My Map, Posts, Comments |
+| Avatar dropdown | My Profile, My Map, Notifications, Settings, Log out |
 | Settings | Edit Profile, Privacy, Account |
 
 V2.1-B.2 retires My Activity. Profile opens the owner profile or username setup. Owners retain Posts, Comments, private Responses and Settings. Keep Log out separate until the avatar dropdown ships. Keep desktop and mobile navigation accessible. Expose only functional destinations with real data. Never invent counts.
@@ -62,37 +62,56 @@ Visibility has two levels, **Public** and **Only me**. Each configurable item ha
 | --- | --- | --- |
 | Public | Username, Display Name, avatar | Public identity |
 | Public | Bio, join date, profile post listing, profile comment listing | Independently configurable |
-| Only me | Favorites, Want to Visit, Visited, specific visit dates, personal notes, personal map, exploration statistics | Independently configurable |
-| Only me | Visit history | Private by default, see §7 for sharing granularity |
-| Always private | Authentication email, secrets, private account data | Never publishable |
+| Only me | Favorites, Want to Visit, Visited, visit dates, visit history | Five independent V2.2 controls, private for existing and new accounts |
+| Only me | Personal map and additional exploration metrics | Additional sharing subject to §5.5 and §7 |
+| Always private | Personal visit notes, authentication email, secrets, private account data | Never publishable |
 
-- Apply the most restrictive applicable rule to details. Sharing Visited can reveal entities while withholding individual visits, dates and notes. Sharing aggregate statistics can reveal totals while records stay private. A public map also requires permission for each contributing collection (§5.5).
+- Sharing Visited permits visited entities. Showing any visit date requires both Visited and visit dates to be public. Notes are always owner-only. Additional sharing permissions can only narrow access to the underlying data (§4.5, §5.5).
 - Hiding either profile listing leaves published contributions visible in Community. Public listings must respect Community visibility.
 - Enforce permissions server-side in database queries, Server Components, APIs and Server Actions. Omit private data from serialized responses, metadata, map payloads and shared caches. Client-side hiding is insufficient. View as public must match anonymous access.
 
 ## 4. V2.2 — Collections and visits
 
-### 4.1 Independent states
+### 4.1 Independent states and museum associations
 
-Ships and MuseumSites are equal, independent targets. Favorite and Want to Visit toggle independently. Visited means at least one visit record exists for that entity. All eight combinations are valid. A favorite can be visited and still be on the return-trip list. Recording visits leaves both toggles intact. Clearing either toggle preserves all visits.
+Every Ship and MuseumSite supports Favorite, Want to Visit and Visited in all eight combinations. A visitor can love a ship and plan a return trip. The first two are explicit intentions. Visited follows from at least one recorded visit. Changing any one state preserves the other two.
 
-### 4.2 Detail pages and history
+- All three states carry from a ship to its museum. Marking a museum never implicitly marks its ships.
+- For each intention, a museum qualifies by direct selection, by one or more associated ships, or both. Preserve the distinction. Removing a ship selection removes only its contribution. The museum stays marked until the last contribution and any direct selection are gone.
+- Clearing a museum intention can also clear that same intention on all contributing ships **only after explicit confirmation** showing the impact. Cancelling leaves everything intact. Never use this cascade for Visited.
 
-- On both detail pages offer Favorite / Favorited, Want to Visit and Mark as Visited / Visited. Guests attempting an action get a compact sign-in flow. Preserve the destination when supported by Auth.
-- Show history and allow adding another visit, editing and deleting one record at a time. Every visit is independent, even on the same day. Dates and personal notes are optional, including for historical visits with unknown dates. Removing the last record clears Visited.
-- Defer visit photographs and linked Community Trip Reports beyond V2.2.
+### 4.2 Visit events and history
 
-### 4.3 Associated visits
+One event covers one museum, zero or more of its ships, an optional calendar date and optional private notes of up to 2,000 Unicode code points. Chronological views place undated visits last. Logging a ship includes its museum automatically. Starting at a museum leaves all ships unchecked. Keep the chosen day unchanged across time zones. Allow repeat visits, including multiple events on one day.
 
-When logging a museum, let the visitor explicitly select any subset of its ships. When logging a ship, offer its museum as an explicit choice. Never mark related entities automatically or propagate Favorite or Want to Visit. Removing one record must never silently delete another.
+- For a known date, find the same user's events at that museum on that day. Offer **Merge** by default and **Record separately** as an alternative. Show multiple matches separately and let the owner choose one. Never combine them all implicitly. Undated visits never merge automatically.
+- Merging includes each ship once. Preserve existing notes, show how new text will be incorporated and require an explicit choice before discarding text.
+- Owners can add visits, edit or delete one event, or remove individual ships. Removing the last ship leaves a museum-only visit. Deleting an event removes its memberships. Preserve every other event. Visited clears for each entity only when its own last visit disappears.
+- When a ship moves, its Favorites and Want to Visit contributions follow the current museum. Existing visits still count for the ship and the original museum. Moving never marks the new museum Visited.
 
-**Proposed** grouping uses an optional shared trip identifier on independent visit records. Grouping conveys context only.
+### 4.3 Detail pages and My Collection
 
-### 4.4 Collection management and statistics
+Below each ship and museum hero, provide three independent actions for Favorite / Favorited, Want to Visit and Mark as Visited / Visited. Give guests a compact sign-in flow and preserve the destination where supported. Defer visit photography and linked Community Trip Reports beyond V2.2.
 
-Give Favorites, Want to Visit and Visited consistent All / Ships / Museums tabs, search, country filtering, ship-type filtering where applicable, relevant date sorting and list/grid views. Visited opens each entity’s full history including repeat visits for the owner.
+Use one **My Collection** profile entry. Within it offer Favorites / Want to Visit / Visited, each with All / Ships / Museums. Support search, country filters, ship-type filters where relevant, list/grid layouts and applicable sorting by recently added, name, country or visit date. Visited supports a **Collection** of distinct entities and a **Timeline** of events. Owners can open full histories, including repeat visits.
 
-Track unique ships visited, unique museums visited, total ship visits, total museum visits and countries explored separately. Repeat visits increase totals without inflating unique counts. Keep results consistent after adds, edits and deletions. Apply statistics visibility independently.
+### 4.4 Overview and counts
+
+Show statistics and recent visits on Overview. Count unique ships visited, unique museums visited and total events separately. Count visits per ship and per museum. Retain total ship visits, total museum visits and countries explored. Recalculate after changes. A single visit with two ships adds one event, one museum visit and one visit to each ship. A repeat increases frequency without duplicating entities.
+
+### 4.5 Visibility across surfaces
+
+Apply §3.4 before selecting, aggregating, ordering or paginating data. Hidden information must never influence statistics, activity or recent lists, timestamps, sorting, cursors, API or serialized responses, or shared caches. Public preview follows the same rules as anonymous access. Owners retain full access outside preview. Apply the following gates to all other viewers.
+
+| Visible information | Required public settings |
+| --- | --- |
+| Favorites or Want to Visit, including their counts | The corresponding intention |
+| Visited entities and unique ship and museum counts | Visited |
+| Latest known visit date per entity | Visited and visit dates |
+| Detailed history, total events and repeat counts | Visited and visit history |
+| Dates in detailed history | Visited, visit history and visit dates |
+
+When dates are private, present history in neutral museum and ship order. Omit recent activity, chronological sorting, substitute timestamps and any indication of whether a date was supplied. Personal notes always remain owner-only.
 
 ## 5. V2.3 — Personalized map
 
@@ -100,7 +119,7 @@ Track unique ships visited, unique museums visited, total ship visits, total mus
 
 Reuse the global Leaflet map with one marker per MuseumSite. Retain coordinates, associations, low-zoom clustering, label collision avoidance, marker selection, deep links, Back/Forward restoration and responsive behavior. Guests keep the public discovery map. My Map opens the existing map in **Marked** mode.
 
-Choose exactly one mode at a time. Evaluate permitted direct site and associated ship states together.
+Choose exactly one mode at a time. Reuse the visible effective museum states from §4.
 
 | Mode | Matching MuseumSites |
 | --- | --- |
@@ -108,13 +127,13 @@ Choose exactly one mode at a time. Evaluate permitted direct site and associated
 | Marked | Any of the three states |
 | Favorites | Site or any ship is a favorite |
 | Want to Visit | Site or any ship is marked Want to Visit |
-| Visited | Site or any ship has a visit record |
+| Visited | A visit event names the site, including a visit logged through a ship |
 
 ### 5.2 Aggregation
 
-Filter by privacy first. For each state independently, use the logical OR of the site and every visible associated ship. This is presentation only. Never create, modify or delete records through aggregation. Clusters count matching sites once each, regardless of ship count.
+Filter by privacy first. For each intention use the direct museum selection or any contributing ship. For Visited use events at that museum. Keep independent ship states for popups. Aggregation never writes records. Clusters count matching sites once each, regardless of ship count.
 
-**Example** — Battleship Cove is Visited. USS Massachusetts is Favorite and Visited. USS Lionfish is Want to Visit. The marker has all three states and matches all five modes. The site itself remains Visited only.
+**Example** — USS Massachusetts is a favorite and was visited at Battleship Cove. USS Lionfish is marked Want to Visit. Battleship Cove has all three effective states and matches all five modes, even without either direct museum selection.
 
 ### 5.3 Approved marker design
 
@@ -135,7 +154,7 @@ Split states 4 and 8 vertically into equal halves with a sharp boundary. No grad
 
 ### 5.4 Popups and surfaces
 
-Popups distinguish direct site states from each ship’s states and link to their existing detail pages. Signed-in users can view and manage their own states here. Never present the aggregate as the site’s own record.
+Popups show effective museum states, distinguish direct and ship-derived intentions, and show each ship’s own states with links to the existing detail pages. Signed-in users can manage their own states here under the same confirmation and history rules as §4.
 
 | Surface | Experience |
 | --- | --- |
@@ -156,4 +175,4 @@ Preserve shared public catalog, map, Shuffle candidate and search caching, publi
 
 ## 7. Open decisions
 
-Confirm completion timing. Decide avatar delivery limits and cleanup expectations. Before V2.2 clarify history sharing, country attribution and sorting of undated visits. Before V2.3 clarify map statistic scope under active filters. See the [plan](V2_1_IMPLEMENTATION_PLAN.md) for proposals.
+V2.1 avatar delivery limits and cleanup remain launch review items. For V2.2 review former-site corrections, country attribution and recently added ordering. See the [V2.2 implementation plan](V2_2_IMPLEMENTATION_PLAN.md). Before V2.3 clarify map statistics under active filters.

@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getViewer } from "@/lib/auth";
+import { detailReturn } from "@/lib/detail-return";
 
 export const metadata: Metadata = { title: "Sign in" };
 
 type LoginPageProps = {
-  searchParams: Promise<{ error?: string | string[] }>;
+  searchParams: Promise<{ error?: string | string[]; next?: string }>;
 };
 
 const errorMessages: Record<string, string> = {
@@ -64,6 +65,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               )}
 
               <form action={requestMagicLink} className="mt-7 space-y-4">
+                <input type="hidden" name="next" value={detailReturn(query.next)} />
                 <div>
                   <label htmlFor="email" className="text-sm font-bold text-slate-800">Email address</label>
                   <Input

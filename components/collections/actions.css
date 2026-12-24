@@ -1,0 +1,50 @@
+.collection-ui {
+  color: #10233b;
+  font-size: 14px;
+  button { cursor: pointer; }
+  button:disabled, fieldset:disabled { cursor: wait; opacity: .7; }
+  :focus-visible { outline: 3px solid #0369a1; outline-offset: 3px; }
+  .mark {
+    display:flex; align-items:center; justify-content:center; gap: .5rem;
+    padding: 0 1rem; min-height: 42px; border-radius: 999px;
+    border: 1px solid #cbd5e1; color:#334155; font-weight: 700;
+    white-space:nowrap; transition: background-color .15s;
+    svg { width:18px; height:18px; color:#64748b; }
+    .arrow { width:14px; }
+    &:hover { background:#f1f5f9; border-color:#94a3b8; }
+    &[aria-pressed=true] { background:var(--tint); border-color:var(--line); color:#10233b; }
+    &[aria-pressed=true] svg:first-child { color:var(--icon); }
+  }
+  .favorite { --icon:#FFBF00; --tint:#fffae6; --line:#f5d97a; }
+  .want { --icon:#00BFFF; --tint:#edfbff; --line:#93e0f9; }
+  .visited { --icon:#10B981; --tint:#ecfdf5; --line:#88dbbe; }
+  .option { display:block; text-align:left; width:100%; padding:10px; border-radius:8px; }
+  .option:hover { background:#f1f5f9; }
+  dialog {
+    margin:auto; width:min(460px,94vw); max-height:90dvh; overflow:auto;
+    overscroll-behavior:contain; padding:clamp(1rem,4vw,1.6rem);
+    border-radius:20px; box-shadow:0 24px 70px #02061745; color:inherit; overflow-wrap:anywhere;
+    &::backdrop { background:#04132999; backdrop-filter:blur(3px); }
+    input[type=date], textarea { width:100%; min-width:0; background:white; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-weight:400; }
+    input { accent-color:#0369a1; }
+    input[type=checkbox],input[type=radio] { width:17px; height:17px; flex-shrink:0; vertical-align:middle; }
+    .hint { color:#52647a; font-size:13px; font-weight:400; }
+    .link { font-weight:700; color:#075985; }
+    button:hover { text-decoration:underline; }
+    footer { display:flex; gap:6px; justify-content:flex-end; padding-top:14px; border-top:1px solid #e2e8f0; }
+    footer button, .secondary { font-weight:700; border-radius:10px; padding:10px 16px; }
+    .secondary { flex:none; background:#eaf5fb; color:#075985; }
+    .primary { background:#102842; color:white; }
+    .danger { background:#b91c1c; color:white; }
+  }
+}
+@media(max-width:520px) {
+  .collection-ui .mark { font-size:clamp(11px,3.35vw,14px); padding:0 1.7vw; gap:1vw; }
+  .collection-ui .mark svg { width:15px; }
+  .collection-ui [role=group] { justify-content:center; }
+  .collection-ui dialog :is(textarea,input[type=date]) { font-size:16px; }
+}
+@media(max-width:360px) {
+  .collection-ui .mark { padding:0 4px; gap:2px; }
+  .collection-ui .mark svg { width:13px; }
+}

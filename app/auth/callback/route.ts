@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { ensureUserProfile } from "@/lib/auth";
+import { detailReturn } from "@/lib/detail-return";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 const safeErrorDetails = (error: unknown) => {
@@ -75,5 +76,5 @@ export async function GET(request: NextRequest) {
     return redirectToLoginError(request, "profile-setup");
   }
 
-  return NextResponse.redirect(new URL("/community?auth=signed-in", request.url));
+  return NextResponse.redirect(new URL(detailReturn(request.nextUrl.searchParams.get("next")) || "/community?auth=signed-in", request.url));
 }

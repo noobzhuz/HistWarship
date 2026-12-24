@@ -12,6 +12,9 @@ function fixture(publicLists = false) {
   const calls: unknown[] = [];
   const list = async (query: unknown) => { calls.push(query); return []; };
   const db = {
+    $transaction: (run: (tx: PrismaClient) => unknown) => run(db),
+    personalCollection: { findUnique: async () => null },
+    siteIntent: { findMany: async () => [] }, $queryRaw: async () => [],
     userProfile: {
       findUnique: async ({ where }: { where: { username: string } }) =>
         where.username === "marina" ? { ...flags, postListPublic: publicLists, commentListPublic: publicLists } : null,

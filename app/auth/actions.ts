@@ -2,12 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { detailReturn } from "@/lib/detail-return";
 
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const getCallbackUrl = () => {
+const getCallbackUrl = (target: string) => {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
   if (!configuredUrl) return null;
@@ -19,6 +20,7 @@ const getCallbackUrl = () => {
 
     siteUrl.pathname = "/auth/callback";
     siteUrl.search = "";
+    if (target) siteUrl.searchParams.set("next", target);
     siteUrl.hash = "";
 
     return siteUrl.toString();
@@ -28,18 +30,20 @@ const getCallbackUrl = () => {
 };
 
 export async function requestMagicLink(formData: FormData) {
+  const target = detailReturn(formData.get("next"));
+  const suffix = target ? "&next=" + encodeURIComponent(target) : "";
   const submittedEmail = formData.get("email");
   const email = typeof submittedEmail === "string" ? submittedEmail.trim() : "";
 
   if (!email || email.length > 254 || !emailPattern.test(email)) {
-    redirect("/auth/login?error=invalid-email");
+    redirect("/auth/login?error=invalid-email" + suffix);
   }
 
-  const callbackUrl = getCallbackUrl();
+  const callbackUrl = getCallbackUrl(target);
 
   if (!callbackUrl || !isSupabaseConfigured()) {
     console.error("Magic-link request failed: auth environment is not configured.");
-    redirect("/auth/login?error=configuration");
+    redirect("/auth/login?error=configuration" + suffix);
   }
 
   const supabase = await createClient();
@@ -56,7 +60,7 @@ export async function requestMagicLink(formData: FormData) {
       code: error.code,
       status: error.status,
     });
-    redirect(error.status === 429 ? "/auth/login?error=rate-limited" : "/auth/login?error=request-failed");
+    redirect((error.status === 429 ? "/auth/login?error=rate-limited" : "/auth/login?error=request-failed") + suffix);
   }
 
   redirect("/auth/check-email");

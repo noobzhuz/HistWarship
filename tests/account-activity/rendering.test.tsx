@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import type { PrismaClient } from "@prisma/client";
 import { MyCommentsList, ResponsesToMeList } from "../../components/account/profile-activity";
+import { ProfileCollections } from "../../components/account/profile-collections";
 import { ProfileView } from "../../components/account/profile-view";
 import { loadProfilePage } from "../../lib/profile-page";
 import type {
@@ -153,4 +154,77 @@ test("empty states provide the approved next actions", () => {
   assert(commentsHtml.includes('href="/community"'));
   assert.match(responsesHtml, /No responses yet/);
   assert(responsesHtml.includes('href="/community"'));
+});
+
+test("overview links preserve preview, count distinct entities and omit private statistics", () => {
+  const html = renderToStaticMarkup(
+    <AppRouterContext.Provider value={{} as AppRouterInstance}>
+      <ProfileCollections base="/u/marina" owner={false} preview data={{
+        visible: ["want", "visited"],
+        overview: { want: { ships: 3, museums: 2 }, visited: { ships: 7, museums: 4 }, recent: [] },
+      }} />
+    </AppRouterContext.Provider>,
+  );
+  const urls = [...html.matchAll(/href="([^"]+)"/g)].map(match =>
+    new URL(match[1].replaceAll("&amp;", "&"), "https://example.org"));
+  assert.deepEqual(urls.map(url => Object.fromEntries(url.searchParams)), [
+    { tab: "collection", preview: "public", category: "want", scope: "all" },
+    { tab: "collection", preview: "public", category: "visited", scope: "ships" },
+    { tab: "collection", preview: "public", category: "visited", scope: "museums" },
+  ]);
+  assert.match(html, />5<\/span>/);
+  assert.doesNotMatch(html, /Favorites|Recent visits|category=favorite/);
+});
+
+test("visited cards qualify mixed dates and keep dates-only sharing independent of hidden history", () => {
+  function render(metadata: { visits?: number; latest?: string; hasUndated?: boolean }) {
+    const html = renderToStaticMarkup(
+      <AppRouterContext.Provider value={{} as AppRouterInstance}>
+        <ProfileCollections base="/u/marina" owner={false} preview={false} data={{
+          visible: ["visited"],
+          grid: {
+            total: 1, history: !!metadata.visits, dates: !!metadata.latest || !!metadata.hasUndated,
+            filters: { category: "visited", scope: "ships", sort: "name", search: "", limit: 24, offset: 0 },
+            items: [{ entity: "ship", id: "x", slug: "x", name: "HMS Belfast", country: "UK",
+              city: "London", image: null, visited: true, ...metadata }],
+          },
+        }} />
+      </AppRouterContext.Provider>,
+    );
+    return html.replace(/<[^>]*>/g, "");
+  }
+  const latest = "2026-08-12";
+  assert.match(render({ visits: 2, latest }), /2 visits \u00b7 Aug 12, 2026/);
+  assert.match(render({ visits: 2, latest, hasUndated: true }), /2 visits \u00b7 Latest known Aug 12, 2026/);
+  assert.match(render({ visits: 1, hasUndated: true }), /1 visit \u00b7 Undated/);
+  assert.match(render({ latest }), /Latest known Aug 12, 2026/);
+  assert.doesNotMatch(render({ visits: 2 }), /Undated|Latest known/);
+});
+
+test("public Timeline groups disclosed days only and preserves public preview when paging", () => {
+  const visit = {
+    site: { name: "HMS Belfast", slug: "belfast", city: "London", country: "UK", image: null },
+    ships: [{ name: "HMS Belfast", slug: "hms-belfast" }],
+  };
+  function render(dates: boolean) {
+    return renderToStaticMarkup(
+      <AppRouterContext.Provider value={{} as AppRouterInstance}>
+        <ProfileCollections base="/u/marina" owner={false} preview data={{
+          visible: ["visited"],
+          timeline: {
+            dates, page: 1, more: true, total: 13, search: "Belfast",
+            events: dates ? [{ ...visit, day: "2024-02-29" }, { ...visit, day: null }] : [visit, visit],
+          },
+        }}/>
+      </AppRouterContext.Provider>,
+    );
+  }
+  const dated = render(true);
+  assert.match(dated, /2024[\s\S]*February[\s\S]*Feb 29, 2024[\s\S]*Date unknown/);
+  const neutral = render(false);
+  assert.match(neutral, /By museum name/);
+  assert.doesNotMatch(neutral, /Date unknown|<time|Private note|Delete|Edit visit/);
+  assert.match(neutral, /view=timeline&amp;preview=public&amp;q=Belfast&amp;page=2/);
+  assert.equal(neutral.match(/href="\/ships\/hms-belfast"/g)?.length, 2);
+  assert.equal(neutral.match(/href="\/sites\/belfast"/g)?.length, 2);
 });

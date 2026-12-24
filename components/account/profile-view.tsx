@@ -1,6 +1,8 @@
 import { AvatarEditor } from "./avatar-editor";
 import Link from "next/link";
-import { Eye, LayoutGrid, MessageSquare, Newspaper, Pencil, Reply, Settings } from "lucide-react";
+import { CollectionPending } from "./collection-controls";
+import { ProfileCollections } from "./profile-collections";
+import { Library, Eye, LayoutGrid, MessageSquare, Newspaper, Pencil, Reply, Settings } from "lucide-react";
 import { CommunityFeed } from "@/components/community/community-feed";
 import { ImageCredit } from "@/components/image-credit";
 import { commentDeepLink } from "@/lib/community-comments/links";
@@ -21,6 +23,7 @@ export function ProfileView({ data }: { data: ProfilePageData }) {
   }
   const sections = [
     { key: "overview", label: "Overview", icon: LayoutGrid },
+    ...(data.personal.visible.length ? [{ key: "collection", label: "My Collection", icon: Library }] : []),
     ...(data.showPosts ? [{ key: "posts", label: "Posts", icon: Newspaper }] : []),
     ...(data.showComments ? [{ key: "comments", label: "Comments", icon: MessageSquare }] : []),
     ...(owner ? [{ key: "responses", label: "Responses", icon: Reply }, { key: "settings", label: "Settings", icon: Settings }] : []),
@@ -54,11 +57,12 @@ export function ProfileView({ data }: { data: ProfilePageData }) {
           {sections.map(({ key, label, icon: Icon }) => (
             <Link key={key} href={key === "settings" ? "/settings/profile" : href(key)} aria-current={tab === key ? "page" : undefined}
               className="flex shrink-0 items-center gap-3 rounded-lg px-2 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 aria-[current]:bg-slate-900 aria-[current]:text-white md:px-4 md:py-3 md:text-sm">
-              <Icon className="hidden md:block" size={17}/>{label}
+              <Icon className="hidden md:block" size={17}/>{label}{key === "collection" && <CollectionPending />}
             </Link>
           ))}
         </nav>
         <div className="min-w-0 space-y-8">
+          <ProfileCollections data={data.personal} base={base} preview={preview} owner={owner} />
           {data.cursor && <Link href={href(tab)} className={link}>← First page</Link>}
           {data.posts && <section>
             {heading("posts", "Posts")}
@@ -83,7 +87,7 @@ export function ProfileView({ data }: { data: ProfilePageData }) {
               </article>
             ))}
           </section>}
-          {!data.showPosts && !data.showComments && <p className="text-sm text-slate-600">No public activity to show.</p>}
+          {!data.showPosts && !data.showComments && !data.personal.visible.length && <p className="text-sm text-slate-600">No public activity to show.</p>}
           {data.next && <Link className={link} href={href(tab, data.next)}>Older {tab} →</Link>}
         </div>
       </div>

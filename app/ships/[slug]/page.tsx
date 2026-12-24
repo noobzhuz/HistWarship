@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRelatedCommunityPreviewBySlug } from "@/lib/community-data";
 import { getHeroImageAltText, getHeroImageObjectClass } from "@/lib/image-attributions";
+import { DetailActions } from "@/components/collections/detail-actions";
 import { prisma } from "@/lib/prisma";
 import { cleanPublicSourceNotes } from "@/lib/public-content";
 
@@ -195,12 +196,13 @@ export default async function ShipDetailPage({ params }: PageProps) {
         <div className="relative mx-auto flex min-h-[360px] max-w-7xl flex-col justify-end px-5 pb-20 pt-12 text-white sm:min-h-[460px] sm:pb-20 lg:px-8">
           {site && <Button asChild variant="ghost" className="mb-auto w-fit bg-black/20 text-white hover:bg-white/15"><Link href={`/sites/${site.slug}`}><ArrowLeft className="size-4" /> Back to museum site</Link></Button>}
           <Badge className="mb-4 w-fit">{shipType}</Badge>
-          <h1 className="text-5xl font-black tracking-tight sm:text-7xl">{ship.name}</h1>
+          <h1 className="text-[clamp(2rem,10vw,3rem)] font-black tracking-tight [overflow-wrap:anywhere] sm:text-7xl">{ship.name}</h1>
           {shipClass && <p className="mt-3 text-xl text-slate-200">{shipClass}</p>}
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[1fr_340px] lg:px-8">
+      <DetailActions site={{ id: site.id, name: site.name }} ship={{ id: ship.id, name: ship.name }} />
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-9 pb-14 lg:grid-cols-[1fr_340px] lg:px-8">
         <div>
           <h2 className="text-3xl font-black text-slate-950">About this ship</h2>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{ship.summary}</p>

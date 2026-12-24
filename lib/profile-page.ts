@@ -5,20 +5,22 @@ import { coverSelect, eligibleCover } from "./profile-cover";
 import { loadCommunityPagePosts, encodeCommunityCursor, parseCommunityCursor } from "./community-data";
 import { publicCommunityPostVisibility, HIDDEN_DEMO_COMMUNITY_AUTHOR_IDS } from "./community-visibility";
 import { loadMyComments, loadResponsesToMe } from "./account-activity";
+import { profileCollection } from "./collections/profile";
+import { visibilitySelect } from "./collections/read";
 
 type Query = Record<string, string | string[] | undefined>;
-type Database = Pick<PrismaClient, "userProfile" | "post" | "comment">;
 
-export async function loadProfilePage(db: Database, input: string, viewerName: string | null, query: Query) {
+export async function loadProfilePage(db: PrismaClient, input: string, viewerName: string | null, query: Query) {
   const parsed = validateUsername(input);
   if ("error" in parsed) return null;
   const username = parsed.value;
+  if (Array.isArray(query.preview)) return null;
   const preview = viewerName === username && query.preview === "public";
   const owner = viewerName === username && !preview;
   const tab = query.tab ?? "overview";
-  if (tab !== "overview" && tab !== "posts" && tab !== "comments" && !(owner && tab === "responses")) return null;
+  if (tab !== "overview" && tab !== "collection" && tab !== "posts" && tab !== "comments" && !(owner && tab === "responses")) return null;
   const cursor = parseCommunityCursor(query.cursor);
-  if (query.cursor !== undefined && (!cursor || tab === "overview")) return null;
+  if (query.cursor !== undefined && (!cursor || tab === "overview" || tab === "collection")) return null;
 
   const flags = owner ? null : await db.userProfile.findUnique({
     where: { username },
@@ -32,13 +34,15 @@ export async function loadProfilePage(db: Database, input: string, viewerName: s
   const profile = await db.userProfile.findFirst({
     where: { username, ...flags },
     select: {
-      id: owner, updatedAt: owner, avatarUrl: true, displayName: true, bio: owner || !!flags?.bioPublic, createdAt: owner || !!flags?.joinDatePublic,
+      collection: !owner && tab !== "overview" && tab !== "collection" && { select: visibilitySelect },
+      id: true, updatedAt: owner, avatarUrl: true, displayName: true, bio: owner || !!flags?.bioPublic, createdAt: owner || !!flags?.joinDatePublic,
       coverShip: { select: coverSelect }, coverPositionY: true,
     },
   });
   if (!profile) return null;
   const limit = tab === "overview" ? 3 : 12;
-  const [posts, comments, ownComments, responses] = await Promise.all([
+  const [personal, posts, comments, ownComments, responses] = await Promise.all([
+    profileCollection(db, profile.id, owner, profile.collection, tab, query),
     showPosts && (tab === "overview" || tab === "posts") ? loadCommunityPagePosts(db, {}, cursor, {
       author: { username, ...(!owner && { postListPublic: true }) }, limit, owner,
     }) : null,
@@ -60,10 +64,11 @@ export async function loadProfilePage(db: Database, input: string, viewerName: s
     owner && tab === "comments" ? loadMyComments(db, profile.id, cursor) : null,
     owner && tab === "responses" ? loadResponsesToMe(db, profile.id, cursor) : null,
   ]);
+  if (!personal) return null;
   const bio = validateBio(profile.bio ?? null);
   const visible = comments?.slice(0, limit);
   return {
-    username, owner, preview, tab, showPosts, showComments, cursor: !!cursor,
+    username, owner, preview, tab, personal, showPosts, showComments, cursor: !!cursor,
     name: publicName(profile.displayName), avatarUrl: publicAvatar(profile.avatarUrl),
     revision: owner ? avatarRevision(profile) : null,
     bio: owner ? profile.bio : flags?.bioPublic && "value" in bio ? bio.value : null,

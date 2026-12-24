@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRelatedCommunityPreviewBySlug } from "@/lib/community-data";
 import { getHeroImageAltText, getHeroImageObjectClass } from "@/lib/image-attributions";
+import { DetailActions } from "@/components/collections/detail-actions";
 import { prisma } from "@/lib/prisma";
 import { cleanPublicSourceNotes } from "@/lib/public-content";
 
@@ -119,6 +120,7 @@ const getSiteBySlug = cache((slug: string) =>
       ships: {
         orderBy: { name: "asc" },
         select: {
+          id: true,
           slug: true,
           name: true,
           heroImageUrl: true,
@@ -260,7 +262,8 @@ export default async function SiteDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[1fr_340px] lg:px-8">
+      <DetailActions site={{ id: site.id, name: site.name }} ships={site.ships.map(({ id, name }) => ({ id, name }))} />
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-9 pb-14 lg:grid-cols-[1fr_340px] lg:px-8">
         <main>
           <h2 className="text-3xl font-black text-slate-950">About this site</h2>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{site.summary}</p>
