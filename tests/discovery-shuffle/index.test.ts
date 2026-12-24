@@ -58,7 +58,7 @@ test("Shuffle randomizes the full cached candidate pool with no pagination const
   const homeDataSource = readFileSync("lib/home-data.ts", "utf8");
   const discoveryCatalog = homeDataSource.slice(
     homeDataSource.indexOf("const getDiscoveryShipCandidates"),
-    homeDataSource.indexOf("export async function getCommunityPreviewPosts"),
+    homeDataSource.indexOf("export async function loadCommunityPreviewPosts"),
   );
   const homePageSource = readFileSync("app/page.tsx", "utf8");
   const heroSource = readFileSync("components/home/map-hero.tsx", "utf8");
