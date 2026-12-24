@@ -1,3 +1,4 @@
+import "@/components/collections/actions.css";
 import { notFound, redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
 import { validateUsername } from "@/lib/identity";

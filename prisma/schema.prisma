@@ -27,6 +27,7 @@ model UserProfile {
   comments              Comment[]
   editProposals         EditProposal[]
   reviewedEditProposals EditProposal[] @relation("ReviewedEditProposals")
+  collection            PersonalCollection?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -67,6 +68,8 @@ model MuseumSite {
 
   ships Ship[]
   posts Post[]
+  intents SiteIntent[]
+  visits Visit[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -120,6 +123,8 @@ model Ship {
 
   posts Post[]
   coverProfiles UserProfile[]
+  intents       ShipIntent[]
+  visitShips    VisitShip[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -130,6 +135,77 @@ model Ship {
   @@index([type])
   @@index([shipClass])
   @@index([siteId])
+}
+
+enum IntentKind {
+  FAVORITE
+  WANT_TO_VISIT
+}
+
+model PersonalCollection {
+  ownerId            String       @id @db.Uuid
+  owner              UserProfile  @relation(fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  revision           String       @default(uuid()) @db.Uuid
+  favoritesPublic    Boolean      @default(false)
+  wantToVisitPublic  Boolean      @default(false)
+  visitedPublic      Boolean      @default(false)
+  visitDatesPublic   Boolean      @default(false)
+  visitHistoryPublic Boolean      @default(false)
+  shipIntents        ShipIntent[]
+  siteIntents        SiteIntent[]
+  visits             Visit[]
+}
+
+model ShipIntent {
+  ownerId    String             @db.Uuid
+  collection PersonalCollection @relation(fields: [ownerId], references: [ownerId], onDelete: Cascade, onUpdate: Restrict)
+  kind       IntentKind
+  shipId     String
+  ship       Ship               @relation(fields: [shipId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  addedAt    DateTime           @default(now())
+
+  @@id([ownerId, kind, shipId])
+  @@index([shipId])
+}
+
+model SiteIntent {
+  ownerId    String             @db.Uuid
+  collection PersonalCollection @relation(fields: [ownerId], references: [ownerId], onDelete: Cascade, onUpdate: Restrict)
+  kind       IntentKind
+  siteId     String
+  site       MuseumSite         @relation(fields: [siteId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  addedAt    DateTime           @default(now())
+
+  @@id([ownerId, kind, siteId])
+  @@index([siteId])
+}
+
+model Visit {
+  id         String             @id @default(cuid())
+  ownerId    String             @db.Uuid
+  collection PersonalCollection @relation(fields: [ownerId], references: [ownerId], onDelete: Cascade, onUpdate: Restrict)
+  siteId     String
+  site       MuseumSite         @relation(fields: [siteId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  visitedOn  DateTime?          @db.Date
+  notes      String?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  ships      VisitShip[]
+
+  @@index([ownerId, siteId, visitedOn, id])
+  @@index([ownerId, visitedOn, id])
+  @@index([siteId])
+}
+
+model VisitShip {
+  visitId String
+  visit   Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  shipId  String
+  ship    Ship     @relation(fields: [shipId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  addedAt DateTime @default(now())
+
+  @@id([visitId, shipId])
+  @@index([shipId, visitId])
 }
 
 model Post {

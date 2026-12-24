@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { collectionChanged, watchCollection } from "../../lib/collections/changes";
+import { version } from "../../lib/collections/rules";
+
+test("only a matching owner snapshot skips the refresh after a completed write", t => {
+  const events = new EventTarget();
+  Object.defineProperty(globalThis, "window", { configurable: true, value: events });
+  t.after(() => Reflect.deleteProperty(globalThis, "window"));
+  const current = version("owner", "new");
+  let calls = 0;
+  const refresh = () => { calls++; };
+  collectionChanged(current);
+  watchCollection(refresh, current)();
+  assert.equal(calls, 0);
+  watchCollection(refresh, version("owner", "old"))();
+  assert.equal(calls, 1, "Back to a stale snapshot still refreshes");
+  collectionChanged(current);
+  watchCollection(refresh, version("another", "new"))();
+  assert.equal(calls, 2);
+  collectionChanged(current);
+  watchCollection(refresh)();
+  assert.equal(calls, 3, "public preview has no snapshot");
+  collectionChanged();
+  const stop = watchCollection(refresh, current);
+  assert.equal(calls, 4, "unversioned changes refresh");
+  collectionChanged(current);
+  assert.equal(calls, 5, "write finished after Back");
+  events.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  assert.equal(calls, 6);
+  stop();
+});

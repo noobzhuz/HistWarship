@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "test:avatars": "tsx --tsconfig tests/tsconfig.json --test tests/avatars/*.test.ts",
     "test:identity": "tsx --test tests/identity/*.test.ts",
+    "test:collections": "tsx --test tests/collections/*.test.ts",
     "test:activity": "tsx --tsconfig tests/tsconfig.json --test tests/account-activity/index.test.ts",
     "test:comments": "tsx --tsconfig tests/tsconfig.json --test tests/community-comments/index.test.ts",
     "test:integration": "tsx --tsconfig tests/tsconfig.json --test tests/community-integration/index.test.ts",

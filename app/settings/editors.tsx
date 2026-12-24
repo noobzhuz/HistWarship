@@ -12,13 +12,14 @@ import type { Cover } from "@/lib/profile-cover";
 import type { Privacy } from "@/lib/profile-settings";
 import { publicName } from "@/lib/identity";
 import { foldSearchText } from "@/lib/search-normalization";
-import { updateSettings } from "./actions";
+import type { Settings } from "@/lib/collections/rules";
+import { updateCollectionPrivacy, updateSettings } from "./actions";
 
 type Draft = { displayName: string; bio: string; cover: string; position: number };
 const textLink = "text-sm font-semibold text-sky-800 hover:underline";
 
-function Editor({ title, username, section, dirty, reset, children }: {
-  title: string; username: string; section: string; dirty: boolean; reset: () => void; children: React.ReactNode;
+function Editor({ title, username, section, dirty, reset, children, save = updateSettings }: {
+  save?: typeof updateSettings; title: string; username: string; section: string; dirty: boolean; reset: () => void; children: React.ReactNode;
 }) {
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<string | null>();
@@ -44,18 +45,18 @@ function Editor({ title, username, section, dirty, reset, children }: {
   }, [dirty]);
 
   return (
-    <form onChange={() => setFeedback(undefined)} onSubmit={async event => {
+    <form aria-label={title} onChange={() => setFeedback(undefined)} onSubmit={async event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       setPending(true);
-      try { setFeedback(await updateSettings(data)); }
+      try { setFeedback(await save(data)); }
       catch { setFeedback("Could not save. Check your connection and try again."); }
       finally { setPending(false); }
     }}>
       <input type="hidden" name="section" value={section}/>
       <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <h2 className="text-2xl font-bold">{title}</h2>
-        <Link className={textLink} href={"/u/" + username}>View profile →</Link>
+        {section !== "collections" && <Link className={textLink} href={"/u/" + username}>View profile →</Link>}
       </div>
       <fieldset disabled={pending} className="min-w-0">
         {children}
@@ -174,16 +175,70 @@ export function PrivacyEditor({ username, initial }: { username: string; initial
       <p className="my-5 rounded-lg bg-sky-50 p-4 text-sm leading-6 text-sky-950">Choose what visitors see on your profile. Posts and comments remain visible in Community even if you hide their listings here.</p>
       <div className="divide-y divide-slate-200">
         {controls.map(([key, title, hint]) => (
-          <div key={key} className="flex flex-wrap items-center justify-between gap-3 py-5">
-            <div><label className="font-bold" htmlFor={key}>{title}</label>
-              <p className="mt-1 text-sm text-slate-600">{hint}</p></div>
-            <select name={key} id={key} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-              value={draft[key] ? "public" : "private"} onChange={event => setDraft({ ...draft, [key]: event.target.value === "public" })}>
-              <option value="public">Public</option><option value="private">Only me</option>
-            </select>
-          </div>
+          <PrivacyRow key={key} id={key} title={title} hint={hint} value={draft[key]}
+            change={value => setDraft({ ...draft, [key]: value })}/>
         ))}
       </div>
     </Editor>
   );
+}
+
+function PrivacyRow({ id, title, hint, value, change, disabled }: {
+  id: string; title: string; hint: string; value: boolean; change: (value: boolean) => void; disabled?: boolean;
+}) {
+  return <div className="flex items-center justify-between gap-3 py-5">
+    <div className="min-w-0"><label className="font-bold" htmlFor={id}>{title}</label>
+      <p className="mt-1 text-sm text-slate-600">{hint}</p></div>
+    <select name={id} id={id} disabled={disabled} aria-describedby={disabled ? "visited-private" : undefined}
+      className="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+      value={value ? "public" : "private"} onChange={event => change(event.target.value === "public")}>
+      <option value="public">Public</option><option value="private">Only me</option>
+    </select>
+  </div>;
+}
+
+const collectionControls = [
+  ["favoritesPublic", "Favorites", "Show your favorite ships and museums."],
+  ["wantToVisitPublic", "Want to visit", "Show ships and museums you want to visit."],
+  ["visitedPublic", "Visited", "Show visited ships and museums. Each counts once, even after repeat visits."],
+  ["visitDatesPublic", "Visit dates", "Show known visit dates, including the latest date on each card."],
+  ["visitHistoryPublic", "Visit history", "Share individual visits, repeat counts and totals. Without dates, visits are listed by museum name."],
+] as const;
+
+export function CollectionPrivacyEditor({ username, initial, revision }: {
+  username: string; initial: Settings; revision: string;
+}) {
+  const [pending, setPending] = useState<{ values: Settings; revision: string }>();
+  const draft = pending?.values ?? initial;
+  function change(key: keyof Settings, value: boolean) {
+    const values = { ...draft, [key]: value };
+    if (!values.visitedPublic) {
+      values.visitDatesPublic = initial.visitDatesPublic;
+      values.visitHistoryPublic = initial.visitHistoryPublic;
+    }
+    setPending(collectionControls.some(([k]) => values[k] !== initial[k])
+      ? { values, revision: pending?.revision ?? revision } : undefined);
+  }
+  return <Editor title="Collections & Visits" username={username} section="collections"
+    dirty={!!pending} reset={() => setPending(undefined)} save={async () => {
+      if (!pending) return null;
+      const error = await updateCollectionPrivacy(pending.revision, pending.values);
+      if (!error) setPending(undefined);
+      return error;
+    }}>
+    <p className="my-5 rounded-lg bg-sky-50 p-4 text-sm leading-6 text-sky-950">
+      Choose what visitors can see on your profile. Your personal visit notes are always private.
+    </p>
+    <div className="divide-y divide-slate-200">
+      {collectionControls.map(([key, title, hint]) => <div key={key}>
+        {key === "visitDatesPublic" && !draft.visitedPublic &&
+          <p id="visited-private" className="mt-4 rounded-lg bg-slate-100 p-3 text-sm text-slate-700">
+            Dates and history stay private until you make Visited public. Your saved choices are kept.
+          </p>}
+        <PrivacyRow id={key} title={title} hint={hint} value={draft[key]}
+          disabled={!draft.visitedPublic && (key === "visitDatesPublic" || key === "visitHistoryPublic")}
+          change={value => change(key, value)}/>
+      </div>)}
+    </div>
+  </Editor>;
 }
