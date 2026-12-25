@@ -1,4 +1,5 @@
 import { getViewer } from "@/lib/auth";
+import { popupState } from "@/lib/collections/popup";
 import { prisma } from "@/lib/prisma";
 import { changeCollection, getVisitHistory } from "@/lib/collections";
 import { CollectionError, check, id, version } from "@/lib/collections/rules";
@@ -65,6 +66,9 @@ export async function POST(request: Request) {
         return reply({ ...result, labels });
       }
       if (result.status !== "saved") return reply(result);
+    }
+    if (body.popup === true) {
+      return reply({ status: "state", popup: await popupState(prisma, viewer.id, siteId) });
     }
     return reply({ status: "state", state: await detail(viewer.id, siteId, shipId) });
   } catch (error) {

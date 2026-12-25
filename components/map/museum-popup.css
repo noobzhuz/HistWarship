@@ -1,0 +1,65 @@
+.museum-popup {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  --tip: 50%;
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--tip);
+    right: 0;
+    width: 16px;
+    height: 16px;
+    background: white;
+    transform: translate(50%, -50%) rotate(45deg);
+  }
+  &.museum-right::before {
+    right: 100%;
+  }
+  button { cursor: pointer; }
+  a { color: #075985; }
+  :focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+  .museum-scroll {
+    position: relative;
+    max-height: inherit;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 16px 12px;
+  }
+  &.museum-sheet {
+    inset: auto 8px 22px;
+    max-height: min(51dvh, 62%, calc(100% - 94px));
+    &::before { display: none; }
+    .museum-scroll { padding-inline: clamp(10px, 3.7vw, 16px); }
+  }
+}
+.collection-ui.popup-actions {
+  & > [role=group] {
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+    .mark { padding: 0 7px; gap: 4px; min-height: 40px; font-size: 12px; }
+    svg { width: 15px; }
+  }
+  .ship-actions {
+    display: flex;
+    flex-shrink: 0;
+    .mark {
+      width: 40px; padding: 0; border: 0; border-radius: 12px;
+      svg { width: 18px; height: 18px; }
+    }
+  }
+  .mark:disabled { cursor: wait; opacity: .55; }
+  .mark[aria-pressed=true] svg { filter: drop-shadow(0 1px 0 #0f172a30); }
+}
+/* Leave room for the public state and museum link on short profile maps. */
+.atlas-profile .museum-popup:not(.museum-sheet) {
+  .museum-scroll { padding-block: 12px 8px; }
+  .museum-scroll > p { margin-bottom: 6px; }
+  .popup-actions > h3 { margin-top: 6px; }
+  .museum-scroll > a { margin-top: 2px; }
+}
+@media (pointer: coarse) {
+  .collection-ui.popup-actions .ship-actions .mark { width: 44px; min-height: 44px; }
+}
+.leaflet-container:has(.museum-sheet) :is(.atlas-reset, .atlas-legend),
+div:has(> .atlas-map-hero .museum-popup) + .atlas-home-hint { display: none; }

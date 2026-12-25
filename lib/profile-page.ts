@@ -18,9 +18,9 @@ export async function loadProfilePage(db: PrismaClient, input: string, viewerNam
   const preview = viewerName === username && query.preview === "public";
   const owner = viewerName === username && !preview;
   const tab = query.tab ?? "overview";
-  if (tab !== "overview" && tab !== "collection" && tab !== "posts" && tab !== "comments" && !(owner && tab === "responses")) return null;
+  if (tab !== "overview" && tab !== "collection" && tab !== "map" && tab !== "posts" && tab !== "comments" && !(owner && tab === "responses")) return null;
   const cursor = parseCommunityCursor(query.cursor);
-  if (query.cursor !== undefined && (!cursor || tab === "overview" || tab === "collection")) return null;
+  if (query.cursor !== undefined && (!cursor || tab === "overview" || tab === "collection" || tab === "map")) return null;
 
   const flags = owner ? null : await db.userProfile.findUnique({
     where: { username },
@@ -34,7 +34,7 @@ export async function loadProfilePage(db: PrismaClient, input: string, viewerNam
   const profile = await db.userProfile.findFirst({
     where: { username, ...flags },
     select: {
-      collection: !owner && tab !== "overview" && tab !== "collection" && { select: visibilitySelect },
+      collection: !owner && tab !== "overview" && tab !== "collection" && tab !== "map" && { select: visibilitySelect },
       id: true, updatedAt: owner, avatarUrl: true, displayName: true, bio: owner || !!flags?.bioPublic, createdAt: owner || !!flags?.joinDatePublic,
       coverShip: { select: coverSelect }, coverPositionY: true,
     },

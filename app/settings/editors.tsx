@@ -198,6 +198,7 @@ function PrivacyRow({ id, title, hint, value, change, disabled }: {
 }
 
 const collectionControls = [
+  ["mapPublic", "Personal map", "Show a map on your profile. Only public Favorites, Want to visit and Visited markers appear."],
   ["favoritesPublic", "Favorites", "Show your favorite ships and museums."],
   ["wantToVisitPublic", "Want to visit", "Show ships and museums you want to visit."],
   ["visitedPublic", "Visited", "Show visited ships and museums. Each counts once, even after repeat visits."],

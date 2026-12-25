@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { catalogItems, type collection, history, listing, visibilitySelect } from "./read";
 import { version, permissions, privateSettings, type Access, type Settings } from "./rules";
-import { type Category, categories, resolve, sources, statistics } from "./states";
+import { type Category, categories, type MapMarks, museumMarks, resolve, sources, statistics } from "./states";
 
 type Query = Record<string, string | string[] | undefined>;
 const limit = 24;
@@ -86,9 +86,9 @@ async function timeline(ctx: Context, filters: NonNullable<ReturnType<typeof col
 
 export async function profileCollection(db: PrismaClient, ownerId: string, owner: boolean,
   settings: Settings | null, tab: string, query: Query): Promise<Personal | null> {
-  if (tab !== "overview" && tab !== "collection") {
+  if (tab !== "overview" && tab !== "collection" && (tab !== "map" || owner)) {
     const access = permissions(settings ?? privateSettings, owner);
-    return { visible: categories.filter(key => access[key]) };
+    return { visible: categories.filter(key => access[key]), mapVisible: owner || !!settings?.mapPublic };
   }
   // Profile loading already resolved the immutable username and verified viewer.
   // Read visitor permissions in the same snapshot as all dependent rows.
@@ -98,7 +98,12 @@ export async function profileCollection(db: PrismaClient, ownerId: string, owner
     });
     const access = permissions(flags ?? privateSettings, owner);
     const visible = categories.filter(key => access[key]);
-    if (!visible.length) return tab === "collection" ? null : { visible };
+    const navigation = { visible, mapVisible: owner || !!flags?.mapPublic };
+    if (tab === "map") {
+      if (!navigation.mapVisible) return null;
+      return { ...navigation, publicMarks: await museumMarks(tx, ownerId, access) };
+    }
+    if (!visible.length) return tab === "collection" ? null : navigation;
     const ctx = { tx, ownerId, access };
     if (tab === "collection") {
       const filters = collectionFilters(query, ctx.access);
@@ -106,24 +111,26 @@ export async function profileCollection(db: PrismaClient, ownerId: string, owner
       if (query.view === "timeline") {
         if (filters.category !== "visited" || !access.history || query.sort !== undefined || filters.scope !== "all") return null;
         const page = await timeline(ctx, filters);
-        return { visible, timeline: page, ...(owner && { snapshot: page.events[0]?.editor?.version }) };
+        return { ...navigation, timeline: page, ...(owner && { snapshot: page.events[0]?.editor?.version }) };
       }
       if (query.view !== undefined && query.view !== "collection") return null;
       const data = await sources(tx, ownerId, access);
       const records = await catalogItems(tx, resolve(data), filters);
       const { items, total } = listing(records, access, filters);
-      return { visible, ...(owner && { snapshot: version(ownerId, data.revision) }),
+      return { ...navigation, ...(owner && { snapshot: version(ownerId, data.revision) }),
         grid: { items, total, filters, history: access.history, dates: ctx.access.dates } };
     }
     const data = await sources(tx, ownerId, access, true);
     const stats = statistics(resolve(data), access);
     const recent = stats.visited?.museums ? await recentVisits(ctx) : [];
-    return { visible, ...(owner && { snapshot: version(ownerId, data.revision) }),
+    return { ...navigation, ...(owner && { snapshot: version(ownerId, data.revision) }),
       overview: { favorite: stats.favorite, want: stats.want, visited: stats.visited, recent } };
   }, { isolationLevel: "RepeatableRead", timeout: 10000 });
 }
 
 export type Personal = {
+  mapVisible: boolean;
+  publicMarks?: MapMarks;
   visible: Category[];
   snapshot?: string;
   timeline?: Awaited<ReturnType<typeof timeline>>;

@@ -150,6 +150,7 @@ model PersonalCollection {
   wantToVisitPublic  Boolean      @default(false)
   visitedPublic      Boolean      @default(false)
   visitDatesPublic   Boolean      @default(false)
+  mapPublic          Boolean      @default(false)
   visitHistoryPublic Boolean      @default(false)
   shipIntents        ShipIntent[]
   siteIntents        SiteIntent[]

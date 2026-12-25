@@ -131,7 +131,7 @@ test("all 32 settings, owner, guest, cross-account and public preview, including
   for (let mask = 0; mask < 32; mask++) {
     const flags = {
       favoritesPublic: !!(mask & 1), wantToVisitPublic: !!(mask & 2), visitedPublic: !!(mask & 4),
-      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16),
+      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16), mapPublic: false,
     };
     const { db, sql } = database(flags);
     const guest = async () => null;
@@ -239,7 +239,7 @@ test("profile visibility, distinct statistics and recent event disclosure across
   for (let mask = 0; mask < 32; mask++) {
     const settings = {
       favoritesPublic: !!(mask & 1), wantToVisitPublic: !!(mask & 2), visitedPublic: !!(mask & 4),
-      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16),
+      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16), mapPublic: false,
     };
     const { db, sql } = database(settings);
     const profile = await profileCollection(db, "owner-secret", false, null, "overview", {});
@@ -267,7 +267,7 @@ test("Timeline applies all 32 visibility combinations to events, search, orderin
   for (let mask = 0; mask < 32; mask++) {
     const flags = {
       favoritesPublic: !!(mask & 1), wantToVisitPublic: !!(mask & 2), visitedPublic: !!(mask & 4),
-      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16),
+      visitDatesPublic: !!(mask & 8), visitHistoryPublic: !!(mask & 16), mapPublic: false,
     };
     const { db, sql } = database(flags);
     const load = (owner: boolean, extra = {}) => profileCollection(db, "owner-secret", owner, null, "collection", { ...query, ...extra });

@@ -117,9 +117,9 @@ When dates are private, present history in neutral museum and ship order. Omit r
 
 ### 5.1 Map and filters
 
-Reuse the global Leaflet map with one marker per MuseumSite. Retain coordinates, associations, low-zoom clustering, label collision avoidance, marker selection, deep links, Back/Forward restoration and responsive behavior. Guests keep the public discovery map. My Map opens the existing map in **Marked** mode.
+V2.3-A covers markers and data integration on Explore Map and the homepage. Both show all museums and personalize the signed-in viewer’s markers. Guests keep the public discovery map. Share the Leaflet implementation and preserve coordinates, associations, selection, deep links, Back/Forward restoration and responsive behavior.
 
-Choose exactly one mode at a time. Reuse the visible effective museum states from §4.
+On Explore Map, members select one mode at a time using the visible effective museum states from §4. Each mode counts distinct museums. The homepage has no additional filters. My Map uses the four personal filters and defaults to Marked.
 
 | Mode | Matching MuseumSites |
 | --- | --- |
@@ -131,7 +131,9 @@ Choose exactly one mode at a time. Reuse the visible effective museum states fro
 
 ### 5.2 Aggregation
 
-Filter by privacy first. For each intention use the direct museum selection or any contributing ship. For Visited use events at that museum. Keep independent ship states for popups. Aggregation never writes records. Clusters count matching sites once each, regardless of ship count.
+Apply privacy before aggregation. Combine direct and current ship intentions independently for each museum. Visits remain at the museum recorded in each event after a ship moves. Aggregation never writes records.
+
+Represent each matching MuseumSite exactly once. Personal markers never cluster, including at global zoom. Count only ordinary museums in the existing click-to-zoom clusters. Draw personal icons above ordinary markers and clusters, with selection on top. Resolve label collisions in selection, personal, then ordinary order. Labels may hide. Never hide or displace personal icons to resolve overlap.
 
 **Example** — USS Massachusetts is a favorite and was visited at Battleship Cove. USS Lionfish is marked Want to Visit. Battleship Cove has all three effective states and matches all five modes, even without either direct museum selection.
 
@@ -150,22 +152,31 @@ Shape encodes Favorite. Color encodes visit intent and history. Gold is `#FFBF00
 | 7 | 1 | 0 | 1 | Green star `#10B981` |
 | 8 | 1 | 1 | 1 | Star, left `#00BFFF`, right `#10B981` |
 
-Split states 4 and 8 vertically into equal halves with a sharp boundary. No gradients, stacked badges or overlapping personal icons. Keep dimensions, anchors, outlines and visual weight consistent and visible over land and water. **Preferred** format is lightweight SVG. Provide accessible labels, informative tooltips, a compact legend and non-color ways to identify each state.
+Use original SVG five-point stars and flags with poles. Split states 4 and 8 vertically into equal halves with a sharp boundary. Avoid gradients and stacked badges. Keep anchors accurate, visual weight consistent and touch targets accessible. Name the museum and all active states in each accessible label. Explore Map includes a compact legend. Guests see only public symbols.
 
 ### 5.4 Popups and surfaces
 
-Popups show effective museum states, distinguish direct and ship-derived intentions, and show each ship’s own states with links to the existing detail pages. Signed-in users can manage their own states here under the same confirmation and history rules as §4.
+V2.3-C uses the same selected museum on Explore Map and the homepage. Show an anchored desktop popup or a scrollable mobile bottom sheet with the museum name, location, collection controls, visit count and ship list. Each ship links to its detail page and has independent star, flag and checkmark controls. Guests can read details and sign in to return to the selected site.
+
+Reuse §4 for direct and ship-derived intentions, confirmed removal, visit merging, history and editing. Fetch the museum and ship states together in an owner-only snapshot. Load visit history on demand. After saving, update the marker and unique site counts without refitting. Keep eligible selections open. If the filter excludes the museum, clear the selection and URL site parameter while keeping the viewport.
 
 | Surface | Experience |
 | --- | --- |
-| Homepage | Discovery first, personal markers and popup actions for members. Omit the full personal toolbar and large statistics panel. |
-| Explore Map | All five modes, personal state management and a compact, collapsible statistics panel in personal mode that keeps the map usable. |
+| Homepage | All museums, personalized for members, without filters or a large statistics panel. |
+| Explore Map | All museums by default. Members have five filters. A collapsible statistics panel is planned for personal mode. |
+| My Map | Place directly below My Collection. Keep the banner and sidebar around a responsive map about 500 px tall on desktop. Use My Map for the owner and Map for visitors. |
 
 **Example** panel metrics include unique ships, unique museums and countries explored.
 
 ### 5.5 Public sharing
 
-`/u/{username}/map` is optional, private by default and read-only for other visitors. Check map access, then exclude disallowed underlying records **before** aggregation. Only permitted data may affect shape, color, filter membership, cluster counts, map statistics, tooltips, popups or serialized data. Respect statistics visibility as well. Private records cannot be inferred from changes to public markers or counts.
+Under Collections & Visits, **Personal map** defaults to **Only me**. Public enables the Map tab and direct links for visitors. Both sizes use the same server permission check. View as public follows guest permissions throughout. Hiding the map leaves the owner's collection and Explore Map intact.
+
+Exclude private Favorites, Want to visit and Visited records **before** combining states, counting museums, filtering, fitting bounds or preparing popup and serialized data. A public favorite with a private visit stays a yellow star. A public visit with a private favorite stays a green flag. Omit sites with no visible states. Map markers disclose no dates, visit history or notes. Other views keep their date and history rules. Notes always remain private.
+
+Initially fit visible markers unless restoring a viewport. Reset fits the current filter. Keep Marked, Favorites, Want to visit and Visited local. Preserve the filter, viewport, selected museum and preview mode through View full map and Back to profile. Identify the map owner. Reuse the legend, unclustered markers, desktop popups and mobile sheets. Owners edit their own museum and ship states. Visitors see the owner's public states separately from their own controls. Visitor edits never affect the displayed profile's markers, counts or bounds. Guests can sign in and return.
+
+**V2.3-D status · 2026-12-25** — Implemented locally. TypeScript, optimized build and 80 offline checks passed, including all 64 sharing combinations. ESLint reported three existing warnings. The development migration is applied. All 64 stored privacy combinations and both live collection tests passed. Chrome verified the four viewer modes and saving and revoking sharing with disposable development accounts. See [progress](V2_PROGRESS.md).
 
 ## 6. Engineering constraints
 
@@ -175,4 +186,4 @@ Preserve shared public catalog, map, Shuffle candidate and search caching, publi
 
 ## 7. Open decisions
 
-V2.1 avatar delivery limits and cleanup remain launch review items. For V2.2 review former-site corrections, country attribution and recently added ordering. See the [V2.2 implementation plan](V2_2_IMPLEMENTATION_PLAN.md). Before V2.3 clarify map statistics under active filters.
+V2.1 avatar delivery limits and cleanup remain launch review items. For V2.2 review former-site corrections, country attribution and recently added ordering. See the [V2.2 implementation plan](V2_2_IMPLEMENTATION_PLAN.md). Before adding a statistics panel, clarify which metrics follow the active map filter.

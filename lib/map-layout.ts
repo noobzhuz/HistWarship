@@ -2,6 +2,7 @@ export type ProjectedMapItem<T> = {
   item: T;
   x: number;
   y: number;
+  personal?: boolean;
 };
 
 export type ProjectedMapGroup<T> = {
@@ -17,7 +18,14 @@ export function clusterProjectedItems<T extends { slug: string }>(
 ) {
   const groups: Array<ProjectedMapGroup<T> & { sumX: number; sumY: number }> = [];
 
-  for (const projected of [...items].sort((left, right) => left.item.slug.localeCompare(right.item.slug))) {
+  // Personal sites are neither cluster candidates nor possible cluster centers.
+  const personal: ProjectedMapGroup<T>[] = [];
+  const ordinary: ProjectedMapItem<T>[] = [];
+  for (const point of items) {
+    if (point.personal) personal.push({ items: [point.item], x: point.x, y: point.y });
+    else ordinary.push(point);
+  }
+  for (const projected of ordinary.sort((left, right) => left.item.slug.localeCompare(right.item.slug))) {
     if (projected.item.slug === prioritySlug || threshold <= 0) {
       groups.push({ items: [projected.item], x: projected.x, y: projected.y, sumX: projected.x, sumY: projected.y });
       continue;
@@ -40,7 +48,7 @@ export function clusterProjectedItems<T extends { slug: string }>(
     nearby.y = nearby.sumY / nearby.items.length;
   }
 
-  return groups.map(({ items: groupItems, x, y }) => ({ items: groupItems, x, y }));
+  return groups.map(({ items: groupItems, x, y }) => ({ items: groupItems, x, y })).concat(personal);
 }
 
 type LabelCandidate = {
@@ -48,6 +56,7 @@ type LabelCandidate = {
   name: string;
   x: number;
   y: number;
+  personal?: { anchorX: number; labelOffset: number };
 };
 
 type LabelBox = { left: number; right: number; top: number; bottom: number };
@@ -61,25 +70,31 @@ export function selectCollisionFreeLabels(
   prioritySlug?: string,
 ) {
   const accepted: LabelBox[] = [];
+  const icons = candidates.flatMap(({ x, y, personal }) => personal ? [{
+    left: x - personal.anchorX, right: x + personal.labelOffset, top: y - 40, bottom: y + 4,
+  }] : []);
   const visible = new Set<string>();
   const ordered = [...candidates].sort((left, right) => {
     if (left.slug === prioritySlug) return -1;
     if (right.slug === prioritySlug) return 1;
+    if (!!left.personal !== !!right.personal) return left.personal ? -1 : 1;
     return left.x - right.x || left.y - right.y || left.name.localeCompare(right.name);
   });
 
   for (const candidate of ordered) {
-    const width = Math.min(190, Math.max(56, candidate.name.length * 7 + 16));
+    const width = Math.min(190, Math.max(56, candidate.name.length * 8 + 22));
+    const left = candidate.x + (candidate.personal?.labelOffset ?? 16) + 6;
     const box = {
-      left: candidate.x + 16,
-      right: candidate.x + 16 + width,
-      top: candidate.y - 40,
-      bottom: candidate.y - 16,
+      left,
+      right: left + width,
+      top: candidate.y - 35,
+      bottom: candidate.y - 9,
     };
-    const insideViewport = box.right >= 0 && box.left <= viewport.width
-      && box.bottom >= 0 && box.top <= viewport.height;
+    const insideViewport = box.left >= 0 && box.right <= viewport.width
+      && box.top >= 0 && box.bottom <= viewport.height;
 
     if (!insideViewport) continue;
+    if (icons.some(icon => boxesOverlap(box, icon))) continue;
     if (candidate.slug !== prioritySlug && accepted.some((other) => boxesOverlap(box, other))) continue;
 
     accepted.push(box);

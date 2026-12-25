@@ -1,14 +1,20 @@
 "use client";
 
-import Link from "next/link";
+import { MuseumPopup } from "./museum-popup";
+import type { ProfileMap } from "./map-loader";
 import L from "leaflet";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
 import { clusterProjectedItems, selectCollisionFreeLabels } from "@/lib/map-layout";
+import { MapFilters, MapLegend } from "./map-controls";
+import { groupSites, readFilter, type MapFilter } from "@/lib/map-filters";
+import { markerStyle } from "@/lib/map-markers";
+import type { MapMarks } from "@/lib/collections/states";
 import {
   parseMapNavigationUrl,
   resolveInitialMapNavigationState,
+  resolveMapSelection,
   updateMapNavigationUrl,
   type MapNavigationState,
 } from "@/lib/map-navigation";
@@ -22,6 +28,23 @@ const poiIcon = L.divIcon({
   iconAnchor: [16, 44],
   popupAnchor: [0, -40],
 });
+
+function personalIcons(marks: MapMarks) {
+  const icons = new Map<string, { icon: L.DivIcon; label: string; anchorX: number; labelOffset: number }>();
+  const styles = new Map<string, L.DivIcon>();
+  for (const [id, state] of Object.entries(marks)) {
+    const style = markerStyle(state);
+    if (!style) continue;
+    const { label, svg, anchorX, labelOffset } = style;
+    const icon = styles.get(label) ?? L.divIcon({
+      className: "atlas-personal-marker", html: svg,
+      iconSize: [44, 44], iconAnchor: [anchorX, 40], popupAnchor: [0, -40],
+    });
+    styles.set(label, icon);
+    icons.set(id, { icon, label, anchorX, labelOffset });
+  }
+  return icons;
+}
 
 const discreteSequenceGapMs = 120;
 const discretePixelThreshold = 40;
@@ -71,6 +94,7 @@ function fitGlobalView(map: L.Map, sites: AtlasMapSite[]) {
 }
 
 function MapController({
+  profile,
   sites,
   selectedSiteSlug,
   initialView,
@@ -80,14 +104,15 @@ function MapController({
   selectedSiteSlug?: string;
   initialView?: MapNavigationState;
   onInitialViewReady: () => void;
+  profile: boolean;
 }) {
   const map = useMap();
   const initializedRef = useRef(false);
 
   useEffect(() => {
-    const isInitialView = !initializedRef.current;
-    initializedRef.current = true;
     const timeout = window.setTimeout(() => {
+      const isInitialView = !initializedRef.current;
+      initializedRef.current = true;
       map.invalidateSize();
       const selectedSite = sites.find((site) => site.slug === selectedSiteSlug);
       const restoredView = resolveInitialMapNavigationState(initialView, window.location.href);
@@ -95,6 +120,9 @@ function MapController({
       if (isInitialView && restoredView) {
         map.setView(restoredView.center, restoredView.zoom, { animate: false });
         onInitialViewReady();
+      } else if (profile) {
+        // Profile maps fit once after the permitted markers are ready.
+        if (isInitialView) onInitialViewReady();
       } else if (selectedSite) {
         if (isInitialView) map.once("moveend", onInitialViewReady);
         map.flyTo(selectedSite.coordinates, 7, { duration: 1.1 });
@@ -105,7 +133,7 @@ function MapController({
     }, 0);
 
     return () => window.clearTimeout(timeout);
-  }, [initialView, map, onInitialViewReady, selectedSiteSlug, sites]);
+  }, [initialView, map, onInitialViewReady, profile, selectedSiteSlug, sites]);
 
   return null;
 }
@@ -146,7 +174,7 @@ function InputAwareWheelZoom() {
     };
 
     const handleWheel = (event: WheelEvent) => {
-      if (event.target instanceof Element && event.target.closest(".atlas-zoom-slider-control")) return;
+      if (event.target instanceof Element && event.target.closest(".atlas-zoom-slider-control, [data-map-control]")) return;
 
       const now = performance.now();
       if (!event.deltaY) return;
@@ -230,73 +258,48 @@ function ZoomSliderControl({ zoom }: { zoom: number }) {
 
 type SiteMarkerProps = {
   site: AtlasMapSite;
+  personal?: { icon: L.DivIcon; label: string; labelOffset: number };
   showLabel: boolean;
   pinnedSiteSlug?: string;
   onPin: (siteSlug: string) => void;
-  onUnpin: (siteSlug: string) => void;
 };
 
-function SiteMarker({ site, showLabel, pinnedSiteSlug, onPin, onUnpin }: SiteMarkerProps) {
+function SiteMarker({ site, personal, showLabel, pinnedSiteSlug, onPin }: SiteMarkerProps) {
   const markerRef = useRef<L.Marker>(null);
-  const clickPinnedRef = useRef(false);
   const isPinned = pinnedSiteSlug === site.slug;
+  const label = personal ? `${site.name}, ${personal.label}` : site.name;
 
+  // Leaflet's DivIcon reuses its element on setIcon and ignores the alt option.
   useEffect(() => {
-    const marker = markerRef.current;
-    if (!marker) return;
-
-    if (isPinned) {
-      clickPinnedRef.current = true;
-      marker.openPopup();
-    } else if (clickPinnedRef.current) {
-      clickPinnedRef.current = false;
-      marker.closePopup();
-    }
-  }, [isPinned]);
+    markerRef.current?.getElement()?.setAttribute("aria-label", label);
+  }, [label]);
 
   return (
     <Marker
       ref={markerRef}
       position={site.coordinates}
-      icon={poiIcon}
+      icon={personal?.icon ?? poiIcon}
       bubblingMouseEvents={false}
-      zIndexOffset={isPinned ? 1000 : 0}
+      zIndexOffset={isPinned ? 200000 : personal ? 100000 : 0}
       eventHandlers={{
-        mouseover: () => {
-          if (!pinnedSiteSlug && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            markerRef.current?.openPopup();
+        click: () => onPin(site.slug),
+        keydown: event => {
+          if (event.originalEvent.key === "Enter" || event.originalEvent.key === " ") {
+            event.originalEvent.preventDefault();
+            onPin(site.slug);
           }
-        },
-        mouseout: () => {
-          if (!pinnedSiteSlug && !clickPinnedRef.current) markerRef.current?.closePopup();
-        },
-        click: () => {
-          clickPinnedRef.current = true;
-          onPin(site.slug);
-          markerRef.current?.openPopup();
-        },
-        popupclose: () => {
-          clickPinnedRef.current = false;
-          onUnpin(site.slug);
         },
       }}
     >
       {showLabel && (
-        <Tooltip permanent interactive={false} direction="right" offset={[16, -22]} opacity={1} className="atlas-site-label">
+        <Tooltip key={personal?.labelOffset ?? 16} permanent interactive={false} direction="right"
+          offset={[personal?.labelOffset ?? 16, -22]} opacity={1} className="atlas-site-label">
           {site.name}
         </Tooltip>
       )}
-      <Popup minWidth={240}>
-        <div className="space-y-2 font-sans">
-          <p className="text-base font-bold text-slate-950">{site.name}</p>
-          <p className="text-sm text-slate-600">{formatSiteLocation(site)}</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Ships here</p>
-          <ul className="space-y-1">
-            {site.ships.map((ship) => <li key={ship.id}><Link className="font-semibold text-sky-800 hover:underline" href={`/ships/${ship.slug}`}>{ship.name}</Link></li>)}
-          </ul>
-          <Link className="inline-block pt-1 font-bold text-sky-800 hover:underline" href={`/sites/${site.slug}`}>View museum site</Link>
-        </div>
-      </Popup>
+      {!showLabel && !pinnedSiteSlug && <Tooltip direction="top" offset={[0, -38]}>
+        <strong>{site.name}</strong><br />{formatSiteLocation(site)}
+      </Tooltip>}
     </Marker>
   );
 }
@@ -328,7 +331,21 @@ function ClusterMarker({ sites, position }: { sites: AtlasMapSite[]; position: L
   );
 }
 
+function fitResults(map: L.Map, sites: AtlasMapSite[], filter: MapFilter) {
+  if (filter === "all") return fitGlobalView(map, sites);
+  const bounds = getSiteBounds(sites);
+  if (!bounds) return;
+  map.fitBounds(bounds, {
+    paddingTopLeft: [map.getSize().x < 600 ? 48 : 130, 112],
+    paddingBottomRight: [48, 92],
+    maxZoom: sites.length === 1 ? 10 : 14,
+    animate: false,
+  });
+}
+
 function MapHistorySync({
+  filter,
+  onRestoreFilter,
   selectedSiteSlug,
   sites,
   onRestoreSelection,
@@ -336,19 +353,24 @@ function MapHistorySync({
 }: {
   selectedSiteSlug?: string;
   sites: AtlasMapSite[];
+  filter: MapFilter;
+  onRestoreFilter: (filter: MapFilter) => void;
   onRestoreSelection: (slug?: string) => void;
   enabled: boolean;
 }) {
   const map = useMap();
+  const restoring = useRef(false);
   const writeState = useCallback(() => {
+    if (restoring.current) return;
     const center = map.getCenter();
     const nextUrl = updateMapNavigationUrl(window.location.href, {
+      filter,
       center: [center.lat, center.lng],
       zoom: map.getZoom(),
       selectedSiteSlug,
     });
     window.history.replaceState(window.history.state, "", nextUrl);
-  }, [map, selectedSiteSlug]);
+  }, [filter, map, selectedSiteSlug]);
 
   useMapEvents({
     moveend: () => { if (enabled) writeState(); },
@@ -364,35 +386,65 @@ function MapHistorySync({
       const state = parseMapNavigationUrl(window.location.href);
 
       if (!state) return;
-      map.setView(state.center, state.zoom, { animate: false });
-      onRestoreSelection(sites.some((site) => site.slug === state.selectedSiteSlug) ? state.selectedSiteSlug : undefined);
+      // setView emits synchronous move/zoom events with the previous pin.
+      restoring.current = true;
+      try {
+        map.setView(state.center, state.zoom, { animate: false });
+        onRestoreFilter(readFilter(window.location.href));
+        onRestoreSelection(resolveMapSelection(sites, undefined, window.location.href));
+      } finally {
+        restoring.current = false;
+      }
     };
 
     window.addEventListener("popstate", restoreFromHistory);
     return () => window.removeEventListener("popstate", restoreFromHistory);
-  }, [map, onRestoreSelection, sites]);
+  }, [map, onRestoreFilter, onRestoreSelection, sites]);
 
   return null;
 }
 
+type MarkStatus = "guest" | "loading" | "ready" | "error";
+
 function MapContents({
+  profile,
+  account,
+  status,
   sites,
+  marks,
   compact,
   selectedSiteSlug,
   initialView,
   syncNavigation,
 }: {
   sites: AtlasMapSite[];
+  marks: MapMarks;
+  account: string;
+  status: MarkStatus;
   compact: boolean;
   selectedSiteSlug?: string;
   initialView?: MapNavigationState;
   syncNavigation: boolean;
+  profile?: ProfileMap;
 }) {
   const map = useMap();
+  const icons = useMemo(() => personalIcons(marks), [marks]);
   const [zoom, setZoom] = useState(map.getZoom());
   const [, setViewRevision] = useState(0);
-  const [pinnedSiteSlug, setPinnedSiteSlug] = useState<string | undefined>(selectedSiteSlug);
+  const readSelection = useCallback(() => syncNavigation
+    ? resolveMapSelection(sites, selectedSiteSlug, window.location.href)
+    : selectedSiteSlug, [sites, selectedSiteSlug, syncNavigation]);
+  const [pinnedSiteSlug, setPinnedSiteSlug] = useState(readSelection);
   const [initialViewReady, setInitialViewReady] = useState(false);
+  const personal = syncNavigation && status !== "guest";
+  const [requested, setRequested] = useState<MapFilter>(() => personal ? readFilter(window.location.href) : "all");
+  const filter = profile ? (requested === "all" ? "marked" : requested)
+    : personal && status !== "error" ? requested : "all";
+  const groups = useMemo(() => groupSites(sites, personal ? marks : {}), [sites, marks, personal]);
+  const results = groups[filter];
+  const waiting = filter !== "all" && (status === "loading" || (!!profile && status === "error"));
+  const [needsFit, setNeedsFit] = useState(() =>
+    filter !== "all" && !resolveInitialMapNavigationState(initialView, window.location.href));
 
   useMapEvents({
     zoom: () => setZoom(map.getZoom()),
@@ -401,18 +453,47 @@ function MapContents({
   });
 
   useEffect(() => {
-    setPinnedSiteSlug(selectedSiteSlug);
-  }, [selectedSiteSlug]);
+    if (!needsFit || !initialViewReady || waiting) return;
+    const target = results.find(site => site.slug === selectedSiteSlug);
+    if (profile && target) map.setView(target.coordinates, 7, { animate: false });
+    else if (!target) fitResults(map, results, filter);
+    setNeedsFit(false);
+  }, [needsFit, initialViewReady, waiting, map, results, filter, selectedSiteSlug, profile]);
 
-  const unpinSite = useCallback((siteSlug: string) => {
-    setPinnedSiteSlug((current) => current === siteSlug ? undefined : current);
-  }, []);
+  useEffect(() => {
+    if (!waiting && pinnedSiteSlug && !results.some(site => site.slug === pinnedSiteSlug)) {
+      setPinnedSiteSlug(undefined);
+    }
+  }, [results, waiting, pinnedSiteSlug]);
+
+  function choose(next: MapFilter) {
+    if (next === filter) return;
+    // Save the prior view as a history entry. The normal map sync replaces
+    // only the new entry as Leaflet settles, without a route request.
+    window.history.pushState(window.history.state, "", window.location.href);
+    setNeedsFit(false);
+    setRequested(next);
+    if (!groups[next].some(site => site.slug === pinnedSiteSlug)) setPinnedSiteSlug(undefined);
+    fitResults(map, groups[next], next);
+  }
+
+  const restoreFilter = useCallback((next: MapFilter) => {
+    setNeedsFit(false);
+    setRequested(personal ? next : "all");
+  }, [personal]);
+
+  useEffect(() => {
+    setPinnedSiteSlug(readSelection());
+  }, [readSelection]);
+
+  const unpinSite = useCallback(() => setPinnedSiteSlug(undefined), []);
+  const selected = results.find(site => site.slug === pinnedSiteSlug);
   const markInitialViewReady = useCallback(() => setInitialViewReady(true), []);
 
   const markerGroups = (() => {
-    const projectedSites = sites.map((site) => {
+    const projectedSites = results.map((site) => {
       const point = map.latLngToContainerPoint(site.coordinates);
-      return { item: site, x: point.x, y: point.y };
+      return { item: site, x: point.x, y: point.y, personal: icons.has(site.id) };
     });
 
     return clusterProjectedItems(projectedSites, getClusterDistance(zoom), pinnedSiteSlug)
@@ -429,7 +510,7 @@ function MapContents({
       if (group.sites.length !== 1) return [];
       const site = group.sites[0];
       const point = map.latLngToContainerPoint(site.coordinates);
-      return [{ slug: site.slug, name: site.name, x: point.x, y: point.y }];
+      return [{ slug: site.slug, name: site.name, x: point.x, y: point.y, personal: icons.get(site.id) }];
     });
 
     return selectCollisionFreeLabels(candidates, { width: size.x, height: size.y }, pinnedSiteSlug);
@@ -438,6 +519,7 @@ function MapContents({
   return (
     <>
       <MapController
+        profile={!!profile}
         sites={sites}
         selectedSiteSlug={selectedSiteSlug}
         initialView={initialView}
@@ -445,15 +527,20 @@ function MapContents({
       />
       {syncNavigation && (
         <MapHistorySync
+          filter={filter}
+          onRestoreFilter={restoreFilter}
           selectedSiteSlug={pinnedSiteSlug}
           sites={sites}
           onRestoreSelection={setPinnedSiteSlug}
-          enabled={initialViewReady}
+          enabled={initialViewReady && !needsFit && !waiting}
         />
       )}
       {!compact && <InputAwareWheelZoom />}
-      {!compact && <ZoomSliderControl zoom={zoom} />}
-      {!compact && <ResetViewControl sites={sites} />}
+      {!compact && (!profile || profile.full) && <ZoomSliderControl zoom={zoom} />}
+      {personal && <MapFilters profile={profile} filter={filter} groups={groups} status={status} choose={choose} />}
+      {syncNavigation && <MapLegend profile={!!profile} personal={personal} pin={String(poiIcon.options.html)}
+        cluster={String(createClusterIcon(3).options.html)} />}
+      {!compact && <ResetViewControl sites={results} filter={filter} />}
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -468,24 +555,26 @@ function MapContents({
         <SiteMarker
           key={group.sites[0].id}
           site={group.sites[0]}
+          personal={icons.get(group.sites[0].id)}
           showLabel={visibleLabelSlugs.has(group.sites[0].slug)}
           pinnedSiteSlug={pinnedSiteSlug}
           onPin={setPinnedSiteSlug}
-          onUnpin={unpinSite}
         />
       ))}
+      {selected && <MuseumPopup key={selected.id} site={selected} account={account} profile={profile}
+        status={profile && !account ? "guest" : status} close={unpinSite} />}
     </>
   );
 }
 
-function ResetViewControl({ sites }: { sites: AtlasMapSite[] }) {
+function ResetViewControl({ sites, filter }: { sites: AtlasMapSite[]; filter: MapFilter }) {
   const map = useMap();
 
   return (
     <button
       type="button"
-      onClick={() => fitGlobalView(map, sites)}
-      className="absolute bottom-8 right-3 z-[800] rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-lg hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+      onClick={() => fitResults(map, sites, filter)}
+      className="atlas-reset absolute bottom-8 right-3 z-[800] rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-lg hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
     >
       Reset view
     </button>
@@ -493,31 +582,47 @@ function ResetViewControl({ sites }: { sites: AtlasMapSite[] }) {
 }
 
 type AtlasMapProps = {
+  profile?: ProfileMap;
   sites: AtlasMapSite[];
+  marks: MapMarks;
+  account: string;
+  status: MarkStatus;
   compact?: boolean;
   hero?: boolean;
   selectedSiteSlug?: string;
   initialView?: MapNavigationState;
 };
 
-export function AtlasMap({ sites, compact = false, hero = false, selectedSiteSlug, initialView }: AtlasMapProps) {
+export function AtlasMap({ account, profile, sites, marks, status, compact = false, hero = false, selectedSiteSlug, initialView }: AtlasMapProps) {
+  const [returnSite] = useState(() => {
+    if (!hero) return;
+    const slug = new URL(window.location.href).searchParams.get("site");
+    return sites.find(site => site.slug === slug)?.slug;
+  });
+  useEffect(() => {
+    if (returnSite && window.matchMedia("(max-width: 1023px)").matches) document.querySelector(".atlas-map-hero")?.scrollIntoView({ block: "center" });
+  }, [returnSite]);
   return (
     <MapContainer
       center={initialView?.center ?? [35, 5]}
       zoom={initialView?.zoom ?? (compact ? 2 : 3)}
-      minZoom={1}
+      minZoom={profile ? 0 : 1}
       maxBounds={[[-85, -190], [85, 190]]}
       maxBoundsViscosity={0.8}
       scrollWheelZoom={!compact}
       zoomSnap={mapZoomSnap}
       zoomDelta={0.25}
       wheelPxPerZoomLevel={240}
-      className={cn("z-0 w-full", compact ? "h-[430px] rounded-3xl" : hero ? "atlas-map-hero h-[54svh] min-h-[430px] lg:h-full lg:min-h-[680px]" : "h-[calc(100vh-4rem)]")}
+      className={cn("z-0 w-full", profile ? "atlas-profile h-full" : compact ? "h-[430px] rounded-3xl" : hero ? "atlas-map-hero h-[54svh] min-h-[430px] lg:h-full lg:min-h-[680px]" : "h-[calc(100vh-4rem)]")}
     >
       <MapContents
+        profile={profile}
+        account={account}
+        status={status}
         sites={sites}
+        marks={marks}
         compact={compact}
-        selectedSiteSlug={selectedSiteSlug}
+        selectedSiteSlug={selectedSiteSlug ?? returnSite}
         initialView={initialView}
         syncNavigation={!compact && !hero}
       />

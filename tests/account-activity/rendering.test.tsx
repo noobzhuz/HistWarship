@@ -160,7 +160,7 @@ test("overview links preserve preview, count distinct entities and omit private 
   const html = renderToStaticMarkup(
     <AppRouterContext.Provider value={{} as AppRouterInstance}>
       <ProfileCollections base="/u/marina" owner={false} preview data={{
-        visible: ["want", "visited"],
+        mapVisible: false, visible: ["want", "visited"],
         overview: { want: { ships: 3, museums: 2 }, visited: { ships: 7, museums: 4 }, recent: [] },
       }} />
     </AppRouterContext.Provider>,
@@ -181,7 +181,7 @@ test("visited cards qualify mixed dates and keep dates-only sharing independent 
     const html = renderToStaticMarkup(
       <AppRouterContext.Provider value={{} as AppRouterInstance}>
         <ProfileCollections base="/u/marina" owner={false} preview={false} data={{
-          visible: ["visited"],
+          mapVisible: false, visible: ["visited"],
           grid: {
             total: 1, history: !!metadata.visits, dates: !!metadata.latest || !!metadata.hasUndated,
             filters: { category: "visited", scope: "ships", sort: "name", search: "", limit: 24, offset: 0 },
@@ -210,7 +210,7 @@ test("public Timeline groups disclosed days only and preserves public preview wh
     return renderToStaticMarkup(
       <AppRouterContext.Provider value={{} as AppRouterInstance}>
         <ProfileCollections base="/u/marina" owner={false} preview data={{
-          visible: ["visited"],
+          mapVisible: false, visible: ["visited"],
           timeline: {
             dates, page: 1, more: true, total: 13, search: "Belfast",
             events: dates ? [{ ...visit, day: "2024-02-29" }, { ...visit, day: null }] : [visit, visit],
