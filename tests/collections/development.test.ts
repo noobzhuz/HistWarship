@@ -6,6 +6,8 @@ import { loadDevelopmentEnv } from "../../scripts/development-env";
 import { collection, history, overlay, read } from "../../lib/collections/read";
 import { permissions, privateSettings, version } from "../../lib/collections/rules";
 import { changeVisit } from "../../lib/collections/visits";
+import { popupState } from "../../lib/collections/popup";
+import { museumMarks } from "../../lib/collections/states";
 import { submit, type Command } from "../../lib/collections/write";
 
 const skip = process.env.RUN_DEV_COLLECTIONS !== "1";
@@ -57,6 +59,24 @@ test("development: relocation, historical edits, constraints and owner isolation
       assert(states.sites[a].visited && !states.sites[a].favorite && !states.sites[a].want);
       assert(!states.sites[b].visited && states.sites[b].favorite && states.sites[b].want);
       assert(states.ships[x].visited);
+      const marks = await museumMarks(tx, ownerId, ctx.access);
+      assert.deepEqual(JSON.parse(JSON.stringify(marks)), { [a]: { visited: true }, [b]: { favorite: true, want: true } });
+      assert.deepEqual(Object.keys(await museumMarks(tx, other, ctx.access)), [a]);
+      for (let mask = 0; mask < 8; mask++) {
+        const favorite = !!(mask & 1), want = !!(mask & 2), visited = !!(mask & 4);
+        assert.deepEqual(await museumMarks(tx, ownerId, { favorite, want, visited }), {
+          ...(visited && { [a]: { visited } }),
+          ...((favorite || want) && { [b]: { ...(favorite && { favorite }), ...(want && { want }) } }),
+        });
+      }
+      const currentPopup = await popupState(tx, ownerId, b);
+      assert.deepEqual(currentPopup.museum, { favorite: true, want: true, visits: 0 });
+      assert.deepEqual(currentPopup.ships[x], { favorite: true, want: true, visits: 1 });
+      const originalPopup = await popupState(tx, ownerId, a);
+      assert.equal(originalPopup.museum.visits, 1);
+      assert.equal(originalPopup.ships[y].visits, 1);
+      assert.equal(originalPopup.ships[x], undefined);
+      assert.deepEqual((await popupState(tx, other, b)).ships, {});
       const past = await history(ctx, { shipId: x });
       assert.equal(past.events[0].siteId, a);
       assert.equal(past.events[0].visitedOn, "2000-02-29");

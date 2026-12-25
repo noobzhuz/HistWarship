@@ -103,6 +103,39 @@ export function resolve(data: Sources) {
   return { ships, sites };
 }
 
+export type MuseumMarks = Partial<Record<Category, true>>;
+export type MapMarks = Record<string, MuseumMarks>;
+
+// UNION folds repeated visits and identical intentions
+// into at most three rows per museum in one snapshot. Provenance is unnecessary
+// here, so send both intention sources through the same museum resolver.
+export async function museumMarks(tx: Prisma.TransactionClient, ownerId: string,
+  access: Pick<Access, Category>): Promise<MapMarks> {
+  const queries: Prisma.Sql[] = [];
+  if (access.favorite || access.want) {
+    const kind = access.favorite && access.want ? Prisma.empty :
+      Prisma.sql`AND kind = ${access.favorite ? "FAVORITE" : "WANT_TO_VISIT"}::public."IntentKind"`;
+    queries.push(
+      Prisma.sql`SELECT "siteId", kind FROM public."SiteIntent" WHERE "ownerId" = ${ownerId}::uuid ${kind}`,
+      Prisma.sql`SELECT s."siteId", i.kind FROM public."ShipIntent" i
+        JOIN public."Ship" s ON s.id = i."shipId" WHERE i."ownerId" = ${ownerId}::uuid ${kind}`,
+    );
+  }
+  if (access.visited) queries.push(Prisma.sql`SELECT DISTINCT "siteId", NULL::public."IntentKind" AS kind
+    FROM public."Visit" WHERE "ownerId" = ${ownerId}::uuid`);
+  if (!queries.length) return {};
+  const rows = await tx.$queryRaw<{ siteId: string; kind: IntentKind | null }[]>(Prisma.join(queries, " UNION "));
+  const sites: Mark[] = [];
+  const siteVisits: VisitTotal[] = [];
+  for (const { siteId, kind } of rows) {
+    if (kind === null) siteVisits.push({ id: siteId });
+    else sites.push({ siteId, kind });
+  }
+  const states = resolve({ sites, siteVisits, ships: [], shipVisits: [] });
+  return Object.fromEntries([...states.sites].map(([id, { favorite, want, visited }]) =>
+    [id, { ...(favorite && { favorite }), ...(want && { want }), ...(visited && { visited }) }]));
+}
+
 export function visibleState(state: State | undefined, access: Access, museum: boolean) {
   return {
     ...(access.favorite && { favorite: !!state?.favorite }),

@@ -14,7 +14,9 @@ import type { AtlasMapSite } from "@/lib/map-data";
 
 const discoveryPageSize = 3;
 
-export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; discoveryShips: DiscoveryShip[] }) {
+export function MapHero({ sites, discoveryShips, account }: {
+  sites: AtlasMapSite[]; discoveryShips: DiscoveryShip[]; account: string;
+}) {
   const [selectedSiteSlug, setSelectedSiteSlug] = useState<string>();
   const [visibleDiscoveryShips, setVisibleDiscoveryShips] = useState(() =>
     discoveryShips.slice(0, discoveryPageSize),
@@ -91,8 +93,8 @@ export function MapHero({ sites, discoveryShips }: { sites: AtlasMapSite[]; disc
       </div>
 
       <div className="order-2 relative bg-slate-200 lg:min-h-0">
-        <MapLoader sites={sites} hero selectedSiteSlug={selectedSiteSlug} />
-        <p className="pointer-events-none absolute bottom-7 left-1/2 z-[700] -translate-x-1/2 rounded-full bg-white/90 px-4 py-2 text-center text-xs font-semibold text-slate-700 shadow backdrop-blur sm:text-sm">Scroll over the map to zoom. Select a marker to see the ships there.</p>
+        <MapLoader sites={sites} account={account} hero selectedSiteSlug={selectedSiteSlug} />
+        <p className="atlas-home-hint pointer-events-none absolute bottom-7 left-1/2 z-[700] -translate-x-1/2 rounded-full bg-white/90 px-4 py-2 text-center text-xs font-semibold text-slate-700 shadow backdrop-blur sm:text-sm">Scroll over the map to zoom. Select a marker to see the ships there.</p>
       </div>
     </section>
   );

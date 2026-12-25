@@ -3,7 +3,7 @@ import type { IntentKind } from "@prisma/client";
 
 export const privateSettings = {
   favoritesPublic: false, wantToVisitPublic: false, visitedPublic: false,
-  visitDatesPublic: false, visitHistoryPublic: false,
+  visitDatesPublic: false, visitHistoryPublic: false, mapPublic: false,
 };
 export type Settings = typeof privateSettings;
 export type Viewer = () => Promise<{ id: string } | null>;

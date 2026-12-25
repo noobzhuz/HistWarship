@@ -12,7 +12,7 @@ export type Viewer = {
   role: "USER" | "MODERATOR" | "ADMIN";
 };
 
-async function getVerifiedUserId() {
+export async function getVerifiedUserId() {
   if (!isSupabaseConfigured()) return null;
 
   const supabase = await createClient();

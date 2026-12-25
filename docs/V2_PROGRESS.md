@@ -1,6 +1,60 @@
-# V2 handoff · 2026-12-23
+# V2 handoff · 2026-12-25
 
-Branch **v2**. **V2.2 is complete and accepted**, including the targeted F1 and F2 improvements. **V2.3 Personalized Map** is the next phase. Broader optimization and F3 implementation remain deferred pending authorized same-region Preview measurements. Read [project instructions](../AGENTS.md), the [environment guide](DEVELOPMENT_ENVIRONMENT.md) and the [English](PRD_V2_EN.md) or [Chinese](PRD_V2_CN.md) PRD.
+**V2.3 complete and accepted** on `v2`. The local checkpoint builds on `b9465bd` and covers V2.3-A through V2.3-E. It includes personalized markers, filters, legend, interactive popups, embedded and full-screen profile maps, privacy controls and permission revalidation on Back. The approved migration is applied on development only. Broader optimization and F3 remain deferred pending authorized same-region Preview measurements. Read [project instructions](../AGENTS.md), the [environment guide](DEVELOPMENT_ENVIRONMENT.md) and the [English](PRD_V2_EN.md) or [Chinese](PRD_V2_CN.md) PRD.
+
+## V2.3-E · Integrated acceptance and performance
+
+- Accepted locally on `v2`. Fixed one privacy defect in [map loading](../components/map/use-map-marks.ts). Back could restore cached public markers after sharing was revoked. The client now withholds a reused snapshot until the server rechecks access. In Chrome, open a shared map, follow a museum link, then go Back. With permission the popup returns. Revoke sharing while on the detail page and repeat. The page should return 404 with no marker flash. Both cases passed, including DOM observation during restoration.
+- Desktop and 390 px Chrome covered home, Explore, embedded/full My Map, museum and ship details, Overview, all collection grids and Timeline. Counts and combinations matched through favorites, wish lists, repeat visits, merge, edit, deletion, confirmed cascades, dismissal during a delayed write, refresh, Back/Forward and full-map return. Visitor changes stayed with the viewer. Logout, account switching, guest and preview checks reuse the V2.3-D privacy matrix and denial evidence.
+- All seven personalized styles and ordinary clustering passed. The dense fixture showed 99 distinct markers and zero clusters globally and at European zoom. Filters showed 99 / 99 / 57 / 56 / 56 and made zero additional app fetches. One owner overlay per normal map entry. The popup used one state request for three ships and normal saves updated markers locally. One set query per overlay or popup projection, independent of marker and ship counts. The shared catalog stays public. Account endpoints use private, no-store responses.
+- Optimized build, TypeScript, focused lint and 250 tests passed, including both development collection tests. Two opt-in identity and avatar integrations skipped. Full ESLint retained three existing warnings. All five migration files matched development history. No stray generated files, debugging code or credentials identified in the candidate diff. Development Auth, profiles and collection fixtures removed and checked.
+- Local optimized Next.js 15.5.19 build with `next start`, development Supabase us-west-2. Sequential HTTP requests with keep-alive. Each row excludes one warm-up and gives five-sample medians in milliseconds. Times cover headers and the full decoded response. They exclude tile downloads, rendering and client interaction. Owner pages load the overlay separately. A guest viewed the shared 21-museum profile. Timings preceded the client-only history fix and exclude revalidation on Back. Samples are in ignored `.local/v23e-warm.json`.
+
+| Request | Headers | Complete | Prior warm headers |
+| --- | ---: | ---: | --- |
+| Home, guest | 31 | 50 | 30 (V2.2-F) |
+| Home, signed in | 428 | 444 | 413 (V2.2-F) |
+| Explore, guest | 22 | 28 | 19 (V2.2-F), 35–43 (V2.3-A) |
+| Explore, signed in | 417 | 424 | 404 (V2.2-F), 430–504 (V2.3-A) |
+| Owner overlay, 21 museums | 560 | 561 | 586–720 (V2.3-A) |
+| Owner embedded map | 819 | 834 | — |
+| Owner full map | 809 | 824 | — |
+| Public embedded map | 1585 | 1593 | — |
+| Popup, one ship | 960 | 961 | — |
+| Popup, three ships | 963 | 964 | — |
+| Museum Want to visit toggle | 1988 | 1988 | — |
+| Ship favorite toggle | 2068 | 2068 | — |
+| Add museum visit | 2057 | 2057 | — |
+
+- Mutation POSTs included the returned popup state. Each changed the revision and expected state. The V2.2-F detail-state and removal traces (~935 and 1983 ms) are context only. Pooler `SELECT 1` measured 383 ms vs ~395 in F and 512 in A. Different runs and fixtures limit comparisons. Several sequential database exchanges remain visible over this cross-region connection. Recheck public and private maps, popup reads, writes and return navigation in an authorized same-region Preview before optimizing. No connection changes.
+
+- Non-blocking observations include 89 of 99 hit areas overlapping another at global zoom 2.62. Zoom in for separation. One intermittent React hydration warning (#418) appeared around logout and navigation. Two focused reruns including guest reload and a second account did not reproduce it. No private data appeared after logout. Recheck with browser console monitoring in Preview and on real mobile devices, including persisted-page restoration.
+- The checkpoint includes the reviewed migration, regression tests and both PRDs. Screenshots, measurements and temporary test tools remain outside Git. V2.4 has not started.
+
+## V2.3-D · My Map and map privacy
+
+- [Profile](../app/u/[username]/page.tsx) uses `?tab=map` and `&full=1`. Both sizes share the Leaflet map, Marked default, four local filters, legend, URL history and popups. The owner keeps the verified overlay. [Public access](../lib/collections/profile.ts) and [permitted states](../lib/collections/states.ts) share a repeatable-read snapshot. Only matching catalog sites reach visitors. Preview follows guest rules. Popup writes always use the viewer.
+- Development preflight verified the project and exact single-column SQL. There were zero existing collections. One disposable collection created before migration retained all fields and received `mapPublic = false`. Confirmed `boolean NOT NULL DEFAULT false`, regenerated Prisma and removed the simulation. The real profile query passed all 64 stored visibility combinations including mixed ship and museum states and repeat visits.
+- Chrome verified real settings saves in both directions, guest and signed-in direct-link denial after revocation, removal of the visitor tab and continued owner access. Combined V2.3-D checks used disposable development accounts. Covered owner, visitor, guest, preview, direct denial, HTML and RSC privacy, account-bound API reads, independent viewer edits, local filter requests, empty and single results, desktop and mobile layouts, reset, history, full view, return, homepage, Explore and collection navigation. Screenshots in ignored `.local/v23d-shots/`. [Visibility tests](../tests/collections/profile-map.test.ts) cover all 64 settings combinations. Confirmed visit-note replacement and a six-site intercontinental fit at 360 px. TypeScript, focused ESLint and 82 tests passed, including both live collection regressions. One unrelated opt-in identity test skipped. Used the earlier optimized build with the real database. Disposable accounts, profiles and collection rows removed and verified. See §5 of both PRDs.
+
+## V2.3-C · Interactive map popups
+
+- [Selected museum](../components/map/museum-popup.tsx) follows the marker on desktop and uses a scrollable sheet on narrow maps. Explore Map and home share [ActionBar](../components/collections/action-bar.tsx), visit dialogs, cascade review, revision checks and validated guest returns. Home has no filters.
+- The [private collection endpoint](../app/api/account/collection/route.ts) returns a [single snapshot](../lib/collections/popup.ts) for the museum and current ships, including counts and the owner's version. History loads only on request. A normal save returns the new snapshot and patches one marker. Late saves after dismissal and corrections at former sites revalidate the overlay. Ineligible selections close and lose the URL site without refitting.
+- Local build, TypeScript, focused lint, 76 offline tests and both live development collection tests passed. Chrome desktop and 360/390 px touch emulation covered guest return, isolation, stale and failed requests, single and multi-ship controls, merges, edits, deletion, cascade, filter exclusion, clustering and navigation. One popup request for either one or three ships. Screenshots are ignored in `.local/v23c-shots/`. Disposable fixtures removed.
+
+## V2.3-B · Explore Map filters and legend
+
+- Signed-in [controls](../components/map/map-controls.tsx) use [client-side groups](../lib/map-filters.ts) over the loaded museum catalog and owner marks. All omits the filter parameter. Other values are `marked`, `favorites`, `want` and `visited`. Filter changes add history entries. Restored viewports win over fitting, single sites cap at zoom 10 and empty groups preserve the viewport. Guests see only the public legend entries. No homepage controls.
+- Chrome desktop and 390 × 844 emulation verified counts 99 / 7 / 4 / 4 / 4, combined icons, empty and single results, reset, Back/Forward, deep links, exclusion, logout, keyboard, touch, legend and home. No extra personal reads while switching filters. Development fixtures removed and verified. Screenshots in ignored `.local/v23b-shots/`. TypeScript, focused ESLint and 68 offline tests passed, two live tests skipped.
+- Boundary labels may hide when space is tight.
+
+## V2.3-A · Personalized markers
+
+- Explore Map and home share [Leaflet](../components/map/atlas-map.tsx) and the unchanged public catalog. A [private, no-store read](../app/api/account/collection/map/route.ts) verifies the current session and account hint. One owner-scoped UNION feeds the [V2.2 resolver](../lib/collections/states.ts) with current intentions and recorded visit sites. Guests skip it. No personal cache, catalog copy, schema, Storage or Shuffle changes.
+- Seven [SVG styles](../lib/map-markers.ts) remain independent of ordinary clustering at all zooms. Selected icons take priority, then personal icons. At desktop global zoom 2.78, 87 of 99 personal hit areas intersected another in the stress fixture. Nearby icons can obscure one another. Zoom in for separation. No displacement or extra clustering.
+- Local build, TypeScript, 65 offline tests and both opt-in development collection tests passed. ESLint excluding ignored `.local/` artifacts had three existing warnings. Chrome desktop and 390 × 844 touch emulation verified guest and owner maps, selection, popup links, Back/Forward, collection cascade, logout and isolation. Fixed stale selection on Back after a marker click and retested with a delayed response. Stress showed 99 personal markers and zero clusters globally and in Europe and North America. Disposable users and rows removed.
+- Screenshots and measurements in ignored `.local/v23-map-shots/`. Two local runs gave warm median map header times of 35–43 ms guest and 430–504 ms owner vs V2.2-F's 19 and 404 ms. The 21-site read took 586–720 ms separately, then 10–19 ms to DOM update. Warm pooler SELECT 1 was 512 ms. These runs are not controlled comparisons.
 
 ## V2.2-F · Regional latency and focused changes
 
@@ -8,7 +62,7 @@ Branch **v2**. **V2.2 is complete and accepted**, including the targeted F1 and 
 - Estimate only. Subtract about 30 serial exchanges × (75 − 5) ms from the original instrumented Overview / Favorites traces and 24 from Timeline. This gives 420 / 520 / 479 ms versus measured 2520 / 2620 / 2159 ms. At 20 ms RTT the estimates become 870 / 970 / 839 ms. Counts are inferred from command durations. Retain non-network costs and count overlapping activity only once.
 - **F1** compares the completed detail write with an opaque owner snapshot from the existing read. Chrome Account → My profile after removal dropped from two substantial RSC requests to one. Visible time was essentially unchanged (~2.75 s). Stale Back, late writes, preview and bfcache still invalidate. **F2** limits catalog reads to the grid category and scope, shares one museum lookup across cards and current ship locations, and skips unused grid statistics. The median for a full 231-favorite snapshot (five warm samples per version) went from 1652 to 1432 ms and 11 to 10 SQL statements including transaction commands. Network timing also varied.
 - TypeScript, focused ESLint, production build, collection and activity suites passed (38 tests, two opt-in skips). Chrome verified completed and late returns, preview and the fresh profile. Both development fixtures were removed and cleanup verified.
-- **Deferred** pending an authorized region-near Preview. Recheck app-to-pooler RTT, warm owner/visitor routes, return navigation, private detail state and writes, concurrency and payloads before considering broader F2 consolidation or F3. No pooling, auth, transaction, shared cache or deployment changes. Personalized maps and visit photos remain out of scope.
+- **Deferred** pending an authorized region-near Preview. Recheck app-to-pooler RTT, warm owner/visitor routes, return navigation, private detail state and writes, concurrency and payloads before considering broader F2 consolidation or F3. No pooling, auth, transaction, shared cache or deployment changes. Visit photos remain out of scope.
 
 ## V2.2-E · Timeline and collection privacy
 
@@ -43,6 +97,7 @@ Branch **v2**. **V2.2 is complete and accepted**, including the targeted F1 and 
   2. `20261221000100_user_identity` added unique immutable usernames and four privacy flags.
   3. `20261221000200_profile_cover` added the optional ship reference and a single vertical position from 0 to 100.
   4. [20261223000100_personal_collections](../prisma/migrations/20261223000100_personal_collections/migration.sql) added five tables, including RLS and client privilege restrictions.
+  5. [20261225000100_personal_map_visibility](../prisma/migrations/20261225000100_personal_map_visibility/migration.sql) added only `PersonalCollection.mapPublic` with sharing off by default.
 - Earlier development RLS and client privilege revocations were applied separately. Recheck them on reconstruction and for new tables. Use only the guarded catalog initializer when explicitly needed. Avoid demo seeds, resets and db push.
 - Next dev, database scripts and Prisma CLI validate targets. Raw tools can bypass these checks. Verify MCP scope and read-only mode before inspection. Standard Next builds and Prisma generate skip local validation. Production migrations require a separately reviewed deployment path before releasing readers of the new columns.
 
@@ -66,7 +121,9 @@ Live Storage and signed-in Chrome tests passed for public retrieval, replacement
 
 ## V2 Pre-Launch Review
 
-- [ ] Verify authenticated performance in an authorized Preview running in the same region as its database. Compare warm profile, collection and Timeline requests with the V2.2-F baseline.
+- [ ] Monitor the browser console for intermittent React hydration warning #418 during logout, account switching and Back/Forward navigation. Verify that restored pages respect current permissions.
+- [ ] Test on physical mobile devices. Check touch controls, dense marker selection, popup sheets, full-screen return and restoration after backgrounding.
+- [ ] Verify authenticated performance in an authorized Preview running in the same region as its database. Compare warm profile, collection and Timeline requests with the V2.2-F baseline. Repeat V2.3-E map, overlay, popup and permission revalidation measurements.
 - [ ] Measure collection mutations, detail-state loading and return navigation there before deciding on F3 or broader optimization.
 - [ ] Review production migration order and rollback readiness before releasing dependent code. Verify constraints, triggers, RLS, grants, client-role restrictions and owner isolation.
 - [ ] Review production avatar Storage configuration, including bucket access, file limits, allowed formats, client write restrictions and server-only credentials.

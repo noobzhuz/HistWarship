@@ -28,7 +28,7 @@ function page(q: Page) {
 type Context = { ownerId: string; access: Access; tx: Prisma.TransactionClient };
 export const visibilitySelect = {
   favoritesPublic: true, wantToVisitPublic: true, visitedPublic: true,
-  visitDatesPublic: true, visitHistoryPublic: true,
+  visitDatesPublic: true, visitHistoryPublic: true, mapPublic: true,
 } as const;
 
 export async function read<T>(db: PrismaClient, viewer: Viewer, subject: Subject,
@@ -65,7 +65,7 @@ export async function read<T>(db: PrismaClient, viewer: Viewer, subject: Subject
       settings: {
         favoritesPublic: flags.favoritesPublic, wantToVisitPublic: flags.wantToVisitPublic,
         visitedPublic: flags.visitedPublic, visitDatesPublic: flags.visitDatesPublic,
-        visitHistoryPublic: flags.visitHistoryPublic,
+        visitHistoryPublic: flags.visitHistoryPublic, mapPublic: flags.mapPublic,
       },
     };
   }, { isolationLevel: "RepeatableRead", timeout: 10000 });
