@@ -10,8 +10,8 @@ import { collectionChanged } from "@/lib/collections/changes";
 const names = { all: "All", marked: "Marked", favorites: "Favorites", want: "Want to visit", visited: "Visited" };
 const symbols = {
   all: <MapPin size={16} />, marked: <MapPinned size={16} />,
-  favorites: <Star size={17} fill="#FFBF00" />, want: <Flag size={17} fill="#00BFFF" />,
-  visited: <Flag size={17} fill="#10B981" />,
+  favorites: <Star size={17} fill="#FFBF00" />, want: <Flag size={17} fill="#66D4FF" />,
+  visited: <Flag size={17} fill="#047857" />,
 };
 const examples = [
   markerStyle({ favorite: true }), markerStyle({ want: true }), markerStyle({ visited: true }),

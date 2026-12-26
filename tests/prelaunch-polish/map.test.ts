@@ -57,9 +57,9 @@ test("eight museum styles have accessible states, exact fills and a common staff
     assert.match(style.svg, /cy="40"/);
     assert.match(style.svg, /stroke="#0F172A"/);
     assert.equal(style.svg.includes("#FFBF00"), i === 4);
-    assert.equal(style.svg.includes("#00BFFF"), !!(i & 2));
-    assert.equal(style.svg.includes("#10B981"), !!(i & 1));
-    if ((i & 3) === 3) assert.match(style.svg, /(?:L22 29|H23)Z" fill="#00BFFF"/);
+    assert.equal(style.svg.includes("#66D4FF"), !!(i & 2));
+    assert.equal(style.svg.includes("#047857"), !!(i & 1));
+    if ((i & 3) === 3) assert.match(style.svg, /(?:L22 29|H23)Z" fill="#66D4FF"/);
   }
 });
 
