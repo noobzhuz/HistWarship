@@ -16,8 +16,8 @@
     &[aria-pressed=true] svg:first-child { color:var(--icon); }
   }
   .favorite { --icon:#FFBF00; --tint:#fffae6; --line:#f5d97a; }
-  .want { --icon:#00BFFF; --tint:#edfbff; --line:#93e0f9; }
-  .visited { --icon:#10B981; --tint:#ecfdf5; --line:#88dbbe; }
+  .want { --icon:#66D4FF; --tint:#edfbff; --line:#93e0f9; }
+  .visited { --icon:#047857; --tint:#ecfdf5; --line:#88dbbe; }
   .option { display:block; text-align:left; width:100%; padding:10px; border-radius:8px; }
   .option:hover { background:#f1f5f9; }
   dialog {

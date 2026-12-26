@@ -1,8 +1,8 @@
 import type { MuseumMarks } from "./collections/states";
 
 const yellow = "#FFBF00";
-const blue = "#00BFFF";
-const green = "#10B981";
+const blue = "#66D4FF";
+const green = "#047857";
 const navy = "#0F172A";
 
 // Both shapes end at the foot of the staff. The two half paths meet

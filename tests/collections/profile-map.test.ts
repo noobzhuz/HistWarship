@@ -71,7 +71,7 @@ test("profile maps gate direct URLs and aggregate only public categories for gue
       } : undefined);
       assert.doesNotMatch(JSON.stringify(page), /notes|visitedOn|subject|mapPublic|addedAt|snapshot/);
       if ((mask & 7) === 1) assert.match(markerStyle(marks.A)!.svg, /#FFBF00/);
-      if ((mask & 7) === 4) assert.match(markerStyle(marks.A)!.svg, /#10B981/);
+      if ((mask & 7) === 4) assert.match(markerStyle(marks.A)!.svg, /#047857/);
     }
   }
 });

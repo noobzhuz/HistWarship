@@ -10,8 +10,8 @@ import { CardPhoto, CollectionForm, CollectionPending, RefreshProfile, SortSelec
 
 const categories = {
   favorite: { label: "Favorites", icon: Star, color: "text-[#FFBF00] fill-current" },
-  want: { label: "Want to visit", icon: Flag, color: "text-[#00BFFF] fill-current" },
-  visited: { label: "Visited", icon: Check, color: "text-[#10B981] stroke-[3]" },
+  want: { label: "Want to visit", icon: Flag, color: "text-[#66D4FF] fill-current" },
+  visited: { label: "Visited", icon: Check, color: "text-[#047857] stroke-[3]" },
 };
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 const link = "text-sm font-bold text-sky-800 hover:underline";
