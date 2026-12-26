@@ -5,6 +5,14 @@ export const bucket = "avatars";
 export const developmentOrigin = "https://djxhoinbjqwrksgguvnz.supabase.co";
 export const publicPrefix = developmentOrigin + "/storage/v1/object/public/" + bucket + "/";
 
+export function approvedAvatarSite() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL;
+  return process.env.VERCEL_ENV !== "production" && (
+    site === "http://localhost:3000" ||
+    site === "https://warship-explorer-git-v2-warship-explorer.vercel.app"
+  );
+}
+
 export function managedKey(url: string | null) {
   if (!url?.startsWith(publicPrefix)) return null;
   const key = url.slice(publicPrefix.length);
@@ -17,7 +25,7 @@ export function developmentStorage() {
   const key = process.env.AVATAR_STORAGE_SECRET_KEY;
   if (typeof window !== "undefined" || !key?.startsWith("sb_secret_") ||
       process.env.NEXT_PUBLIC_SUPABASE_URL !== developmentOrigin ||
-      process.env.NEXT_PUBLIC_SITE_URL !== "http://localhost:3000" ||
+      !approvedAvatarSite() ||
       !process.env.DATABASE_URL?.startsWith("postgresql://postgres.djxhoinbjqwrksgguvnz:")) {
     throw new Error("Development avatar storage unavailable");
   }

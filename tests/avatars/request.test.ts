@@ -60,6 +60,20 @@ function fixture(url: string | null = null) {
   return { row, objects, state, deps, request, save, remove };
 }
 
+test("avatar requests must match the configured approved origin", async t => {
+  const preview = "https://warship-explorer-git-v2-warship-explorer.vercel.app";
+  const f = fixture();
+  t.after(() => { process.env.NEXT_PUBLIC_SITE_URL = site; });
+  const send = (origin: string) => avatarRequest(f.request(null, undefined, origin), f.deps);
+  assert.equal((await send(preview)).status, 403);
+  process.env.NEXT_PUBLIC_SITE_URL = preview;
+  assert.equal((await send(site)).status, 403);
+  assert.equal((await send(preview + ".example.org")).status, 403);
+  assert.equal((await send(preview)).status, 200);
+  process.env.NEXT_PUBLIC_SITE_URL = "https://other.vercel.app";
+  assert.equal((await send(process.env.NEXT_PUBLIC_SITE_URL)).status, 403);
+});
+
 test("owner upload, replacement, replay rejection, removal and public invalidation", async () => {
   const f = fixture();
   const replay = f.request(null);

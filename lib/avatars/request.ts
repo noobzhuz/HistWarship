@@ -3,7 +3,7 @@ import { normalizeSquare } from "../images/normalize";
 import { maxAvatarBytes, maxCropBytes, side } from "./crop";
 import { avatarRevision } from "./revision";
 import { changeAvatar } from "./change";
-import type { Publisher } from "./storage";
+import { approvedAvatarSite, type Publisher } from "./storage";
 
 type Dependencies = {
   db: Pick<PrismaClient, "userProfile">;
@@ -54,7 +54,7 @@ const conflict = () => fail(409, "Your profile changed. Reopen the editor and tr
 
 export async function avatarRequest(request: Request, { db, viewer, storage, invalidate }: Dependencies) {
   const origin = request.headers.get("origin");
-  if (!origin || origin !== process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).search) {
+  if (!approvedAvatarSite() || !origin || origin !== process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).search) {
     return fail(403, "Use the avatar editor on your profile.");
   }
   const remove = request.method === "DELETE";
