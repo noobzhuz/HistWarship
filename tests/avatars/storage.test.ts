@@ -50,4 +50,26 @@ test("publisher pins the project, validates the bucket and never upserts or foll
   assert.equal(upload.headers.get("x-upsert"), "false");
   assert.deepEqual(upload.body, bytes);
   assert.deepEqual(JSON.parse(String(requests[3].body)), { prefixes: [key] });
+
+  const preview = "https://warship-explorer-git-v2-warship-explorer.vercel.app";
+  process.env.VERCEL_ENV = "preview";
+  process.env.NEXT_PUBLIC_SITE_URL = preview;
+  const previewStorage = await publisher();
+  await previewStorage.upload(key, bytes);
+  assert.equal(requests[5].url, upload.url);
+  for (const site of [preview + "/", preview + ".example.org", "https://other.vercel.app",
+    "http://localhost:3001", preview.replace("https:", "http:"), ""]) {
+    process.env.NEXT_PUBLIC_SITE_URL = site;
+    await assert.rejects(publisher());
+  }
+  process.env.NEXT_PUBLIC_SITE_URL = preview;
+  process.env.VERCEL_ENV = "production";
+  await assert.rejects(publisher());
+  process.env.VERCEL_ENV = "preview";
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://other.supabase.co";
+  await assert.rejects(publisher());
+  process.env.NEXT_PUBLIC_SUPABASE_URL = developmentOrigin;
+  process.env.DATABASE_URL = "postgresql://postgres.other:fixture@invalid";
+  await assert.rejects(publisher());
+  assert.equal(requests.length, 6);
 });
