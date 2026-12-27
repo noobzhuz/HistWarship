@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import { avatarRevision, type AvatarState } from "./revision";
-import { managedKey, publicPrefix, type Publisher } from "./storage";
+import { managedKey, type Publisher } from "./storage";
 
 type Profiles = Pick<PrismaClient, "userProfile">;
 export async function retire(db: Profiles, storage: Publisher, url: string | null) {
-  const key = managedKey(url);
+  const key = managedKey(url, storage.publicPrefix);
   if (!key) return;
   // Each write creates a fresh key. An unreferenced old key can never become active again.
   if (await db.userProfile.findFirst({ where: { avatarUrl: url }, select: { id: true } })) return;
@@ -16,14 +16,14 @@ async function cleanup(db: Profiles, storage: Publisher, url: string | null) {
   try {
     await retire(db, storage, url);
   } catch {
-    console.warn("Avatar cleanup deferred to the development orphan sweep.");
+    console.warn("Avatar cleanup deferred to manual orphan review.");
   }
 }
 
 export async function changeAvatar(db: Profiles, storage: Publisher, previous: AvatarState,
   bytes: Buffer | null, invalidate: () => void) {
   const key = "v1/" + randomUUID() + ".webp";
-  const avatarUrl = bytes ? publicPrefix + key : null;
+  const avatarUrl = bytes ? storage.publicPrefix + key : null;
   // A rejected upload may be a collision or a lost response. Only the age-gated
   // sweep can safely reclaim an object whose creation was never acknowledged.
   if (bytes) await storage.upload(key, bytes);

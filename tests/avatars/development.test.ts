@@ -10,7 +10,9 @@ import { Avatar } from "../../components/avatar";
 import { getPublicProfile } from "../../lib/profile-data";
 import { avatarRequest } from "../../lib/avatars/request";
 import { avatarRevision } from "../../lib/avatars/revision";
-import { bucket, developmentOrigin, managedKey, publisher, type Publisher } from "../../lib/avatars/storage";
+import { bucket, developmentOrigin, developmentPrefix, managedKey as parseKey, publisher, type Publisher } from "../../lib/avatars/storage";
+
+const managedKey = (url: string | null) => parseKey(url, developmentPrefix);
 
 async function publicImage(url: string) {
   assert(managedKey(url));
@@ -86,6 +88,7 @@ test("development only: disposable profiles, conditional writes and retirement",
   try {
     const live = mode === "storage" ? await publisher() : undefined;
     storage = {
+      publicPrefix: developmentPrefix,
       async upload(key, data) {
         assert(!objects.has(key));
         attempted.add(key);

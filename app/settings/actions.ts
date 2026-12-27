@@ -3,14 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { submit } from "@/lib/collections/write";
 import { CollectionError, settings, type Settings } from "@/lib/collections/rules";
-import { getViewer, requireUser } from "@/lib/auth";
+import { getViewer } from "@/lib/auth";
 import { invalidatePublicCommunityCache } from "@/lib/community-cache";
 import { saveSettings } from "@/lib/profile-settings";
 import { prisma } from "@/lib/prisma";
 
 export async function updateSettings(form: FormData) {
   try {
-    const error = await saveSettings(prisma, requireUser, form);
+    const error = await saveSettings(prisma, getViewer, form);
     if (error) return error;
     if (form.get("section") === "profile") invalidatePublicCommunityCache();
     revalidatePath("/", "layout");

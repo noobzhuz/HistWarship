@@ -1,3 +1,4 @@
+import { formOwner, staleForm, type Authenticate } from "./profile-form";
 import type { PrismaClient } from "@prisma/client";
 import { validateBio, validateDisplayName } from "./identity";
 import { coverSelect, eligibleCover } from "./profile-cover";
@@ -9,11 +10,12 @@ export type Privacy = Record<keyof typeof privacySelect, boolean>;
 
 export async function saveSettings(
   db: Pick<PrismaClient, "userProfile" | "ship">,
-  authenticate: () => Promise<{ id: string }>,
+  authenticate: Authenticate,
   form: FormData,
 ) {
-  const { id } = await authenticate();
-  const where = { id, AND: { username: { not: null } } };
+  const owner = await formOwner(db, authenticate, form);
+  if (!owner?.username) return staleForm;
+  const where = { id: owner.id, updatedAt: owner.updatedAt, username: owner.username };
   const field = (key: string) => {
     const value = form.get(key);
     return typeof value === "string" ? value : null;
@@ -25,12 +27,11 @@ export async function saveSettings(
       if (value !== "public" && value !== "private") return "Choose a visibility for every field.";
       data[key] = value === "public";
     }
-    if (data.bioPublic) {
-      const profile = await db.userProfile.findFirstOrThrow({ where, select: { bio: true } });
-      if ("error" in validateBio(profile.bio)) return "Review your bio in Edit profile before publishing it.";
+    if (data.bioPublic && "error" in validateBio(owner.bio)) {
+      return "Review your bio in Edit profile before publishing it.";
     }
-    await db.userProfile.update({ where, data, select: { username: true } });
-    return null;
+    const result = await db.userProfile.updateMany({ where, data });
+    return result.count ? null : staleForm;
   }
   if (field("section") !== "profile") return "Invalid settings section.";
   const name = validateDisplayName(field("displayName") ?? "");
@@ -46,9 +47,9 @@ export async function saveSettings(
   if (cover && !eligibleCover(await db.ship.findUnique({ where: { id: cover }, select: coverSelect }))) {
     return "That photograph is unavailable. Choose another ship.";
   }
-  await db.userProfile.update({
-    where, select: { username: true },
+  const result = await db.userProfile.updateMany({
+    where,
     data: { displayName: name.value, bio: bio.value, coverShipId: cover || null, coverPositionY: cover ? Number(position) : 50 },
   });
-  return null;
+  return result.count ? null : staleForm;
 }

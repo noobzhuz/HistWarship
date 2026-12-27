@@ -1,6 +1,11 @@
-# V2 handoff · 2026-12-25
+# V2 handoff · 2026-12-27
 
-**V2.3 complete and accepted** on `v2`. The local checkpoint builds on `b9465bd` and covers V2.3-A through V2.3-E. It includes personalized markers, filters, legend, interactive popups, embedded and full-screen profile maps, privacy controls and permission revalidation on Back. The approved migration is applied on development only. Broader optimization and F3 remain deferred pending authorized same-region Preview measurements. Read [project instructions](../AGENTS.md), the [environment guide](DEVELOPMENT_ENVIRONMENT.md) and the [English](PRD_V2_EN.md) or [Chinese](PRD_V2_CN.md) PRD.
+**Feature freeze accepted.** Production hardening on `v2` follows `e4cc4d6`. Preview collection latency improvement accepted. All remaining P1 work and further optimization are deferred to V2.5. See [release runbook](V2_RELEASE.md), [environment guide](DEVELOPMENT_ENVIRONMENT.md) and [V2 PRD](PRD_V2_EN.md).
+
+- Implemented explicit production/development avatar targeting, project-bound object retirement, guarded production Prisma status/deploy with SQL checksums, account-bound identity/profile/privacy forms and conditional writes. No migration SQL changed.
+- Pinned Next.js 15.5.31. Builds generate Prisma Client first. SSR cookie responses, callback redirects and logout POSTs receive private cache protections. Canonical OSM tiles remain default, with optional ArcGIS on Explore.
+- TypeScript and optimized build passed. ESLint has three existing warnings. All 12 offline suites passed (261 tests, four opt-in skips), including mocked production targets and session refresh. Two additional development integrations passed with disposable profiles and simulated Storage. Optimized local callback, private map API and settings denial responses returned private/no-store. No production access, migration, Storage changes or deployment.
+- **Remaining manual gates** include focused Preview verification (stale tabs, login/logout and cache headers, avatar lifecycle, privacy revocation and maps), production preflight and recoverable backup, environment and Auth checks, avatar bucket/permissions and monitoring, migrations, merge, deployment and smoke tests. Follow the runbook in order. Watch for intermittent hydration warning #418 on logout and Back. Test mainland China access after release.
 
 ## V2.3-E · Integrated acceptance and performance
 
@@ -118,15 +123,3 @@ Chrome checks used local profile and session fixtures with the real logout actio
 The [development avatar Storage integration](DEVELOPMENT_ENVIRONMENT.md#v21-c-avatar-development) was successfully verified. **Production Storage configuration remains pending.** The public development `avatars` bucket accepts only WebP up to 524,288 bytes. RLS is enabled with no Storage policies. Keep the dedicated secret server-side in the ignored root `.env`.
 
 Live Storage and signed-in Chrome tests passed for public retrieval, replacement, stale and cross-owner denial, direct client restrictions, deletion and initials fallback. The real database race produced one winner. All temporary accounts and profiles were removed. Final inspection counted zero avatar objects. Keep live integration tests opt-in.
-
-## V2 Pre-Launch Review
-
-- [ ] Monitor the browser console for intermittent React hydration warning #418 during logout, account switching and Back/Forward navigation. Verify that restored pages respect current permissions.
-- [ ] Test on physical mobile devices. Check touch controls, dense marker selection, popup sheets, full-screen return and restoration after backgrounding.
-- [ ] Verify authenticated performance in an authorized Preview running in the same region as its database. Compare warm profile, collection and Timeline requests with the V2.2-F baseline. Repeat V2.3-E map, overlay, popup and permission revalidation measurements.
-- [ ] Measure collection mutations, detail-state loading and return navigation there before deciding on F3 or broader optimization.
-- [ ] Review production migration order and rollback readiness before releasing dependent code. Verify constraints, triggers, RLS, grants, client-role restrictions and owner isolation.
-- [ ] Review production avatar Storage configuration, including bucket access, file limits, allowed formats, client write restrictions and server-only credentials.
-- [ ] Avatar upload rate limits currently apply per server process. Evaluate shared rate limiting before production launch.
-- [ ] Deferred cleanup of orphaned avatars requires a manual sweep. Evaluate automated cleanup and retries.
-- [ ] Cached public avatars may remain accessible after deletion until the cache expires. Review cache duration and deletion behavior.

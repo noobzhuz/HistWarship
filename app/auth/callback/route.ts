@@ -1,3 +1,4 @@
+import { protectResponse } from "@/lib/supabase/cache";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { ensureUserProfile } from "@/lib/auth";
@@ -15,12 +16,17 @@ const safeErrorDetails = (error: unknown) => {
   };
 };
 
-const redirectToLoginError = (request: NextRequest, error: string) =>
-  NextResponse.redirect(new URL(`/auth/login?error=${encodeURIComponent(error)}`, request.url));
-
 export async function GET(request: NextRequest) {
+  const cacheHeaders = {};
+  function redirect(path: string) {
+    const response = NextResponse.redirect(new URL(path, request.url));
+    protectResponse(response.headers, cacheHeaders);
+    return response;
+  }
+  const redirectToLoginError = (error: string) => redirect("/auth/login?error=" + encodeURIComponent(error));
+
   if (!isSupabaseConfigured()) {
-    return redirectToLoginError(request, "configuration");
+    return redirectToLoginError("configuration");
   }
 
   const code = request.nextUrl.searchParams.get("code");
@@ -31,10 +37,10 @@ export async function GET(request: NextRequest) {
   const hasTokenHashParameters = Boolean(tokenHash || type);
 
   if (hasPkceParameters && hasTokenHashParameters) {
-    return redirectToLoginError(request, "invalid-link");
+    return redirectToLoginError("invalid-link");
   }
 
-  const supabase = await createClient();
+  const supabase = await createClient(cacheHeaders);
 
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(
@@ -43,7 +49,7 @@ export async function GET(request: NextRequest) {
     );
 
     if (error) {
-      return redirectToLoginError(request, "invalid-link");
+      return redirectToLoginError("invalid-link");
     }
   } else if (tokenHash && type === "email") {
     const { error } = await supabase.auth.verifyOtp({
@@ -52,10 +58,10 @@ export async function GET(request: NextRequest) {
     });
 
     if (error) {
-      return redirectToLoginError(request, "invalid-link");
+      return redirectToLoginError("invalid-link");
     }
   } else {
-    return redirectToLoginError(request, "invalid-link");
+    return redirectToLoginError("invalid-link");
   }
 
   const {
@@ -65,7 +71,7 @@ export async function GET(request: NextRequest) {
 
   if (userError || !user) {
     await supabase.auth.signOut();
-    return redirectToLoginError(request, "invalid-link");
+    return redirectToLoginError("invalid-link");
   }
 
   try {
@@ -73,8 +79,8 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Auth profile provisioning failed.", safeErrorDetails(error));
     await supabase.auth.signOut();
-    return redirectToLoginError(request, "profile-setup");
+    return redirectToLoginError("profile-setup");
   }
 
-  return NextResponse.redirect(new URL(detailReturn(request.nextUrl.searchParams.get("next")) || "/community?auth=signed-in", request.url));
+  return redirect(detailReturn(request.nextUrl.searchParams.get("next")) || "/community?auth=signed-in");
 }

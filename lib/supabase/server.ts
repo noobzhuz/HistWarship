@@ -7,7 +7,7 @@ export const isSupabaseConfigured = () =>
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   );
 
-export async function createClient() {
+export async function createClient(responseHeaders?: Record<string, string>) {
   if (!isSupabaseConfigured()) {
     throw new Error("Supabase Auth environment variables are not configured.");
   }
@@ -22,7 +22,10 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
+          // Route handlers can forward the SDK headers on their final response.
+          // Middleware already protects Server Actions and session refreshes.
+          if (responseHeaders) Object.assign(responseHeaders, headers);
           try {
             cookiesToSet.forEach(({ name, value, options }) => {
               cookieStore.set(name, value, options);

@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { PrismaClient } from "@prisma/client";
 import { loadDevelopmentEnv } from "../../scripts/development-env";
+import { profileFormRevision } from "../../lib/profile-form";
 import { getPublicProfile, saveIdentity } from "../../lib/profile-data";
 
 test("development only: ownership, race, legacy privacy and database restrictions", {
@@ -13,8 +14,9 @@ test("development only: ownership, race, legacy privacy and database restriction
   const ids = [randomUUID(), randomUUID()];
   const handle = "member_" + randomUUID().slice(0, 8);
   const as = (id: string) => async () => ({ id });
-  const form = (username?: string) => {
+  const form = async (id: string, username?: string) => {
     const data = new FormData();
+    data.set("profileRevision", profileFormRevision(await db.userProfile.findUniqueOrThrow({ where: { id } })));
     data.set("displayName", "青海");
     if (username) data.set("username", username);
     else data.set("mode", "edit");
@@ -31,16 +33,16 @@ test("development only: ownership, race, legacy privacy and database restriction
     for (const username of ["abc!", "admin", "UpperCase", "xx"]) {
       await assert.rejects(db.userProfile.update({ where: { id: ids[0] }, data: { username } }), /UserProfile_username_format/);
     }
-    await assert.rejects(saveIdentity(db, async () => { throw Error("guest"); }, form(handle)), /guest/);
-    const results = await Promise.all(ids.map((id, i) =>
-      saveIdentity(db, as(id), form(i ? handle.toUpperCase() : handle))));
+    await assert.rejects(saveIdentity(db, async () => { throw Error("guest"); }, await form(ids[0], handle)), /guest/);
+    const results = await Promise.all(ids.map(async (id, i) =>
+      saveIdentity(db, as(id), await form(id, i ? handle.toUpperCase() : handle))));
     assert.equal(results.filter(result => result.saved).length, 1);
     assert.equal(results.filter(result => result.error?.includes("taken")).length, 1);
     const owner = ids[results.findIndex(r => r.saved)];
     const other = ids.find(id => id !== owner)!;
-    assert((await saveIdentity(db, as(owner), form(handle + "_2"))).error);
+    assert((await saveIdentity(db, as(owner), await form(owner, handle + "_2"))).error);
     await assert.rejects(db.userProfile.update({ where: { id: owner }, data: { username: null } }), /already claimed/);
-    const forged = form();
+    const forged = await form(owner);
     forged.set("id", owner);
     forged.set("displayName", "Other");
     assert((await saveIdentity(db, as(other), forged)).error);
@@ -53,15 +55,16 @@ test("development only: ownership, race, legacy privacy and database restriction
     assert.deepEqual(await getPublicProfile(db, handle), {
       username: handle, displayName: "Community contributor", avatarUrl: null,
     });
+    const draft = await form(owner);
     await db.$transaction(async tx => {
       const post = await tx.post.create({ data: { authorId: owner, title: "Fixture", body: "Fixture", status: "DRAFT" } });
       const comment = await tx.comment.create({ data: { authorId: owner, postId: post.id, body: "Fixture", status: "HIDDEN" } });
-      assert((await saveIdentity(tx, as(owner), form())).saved);
+      assert((await saveIdentity(tx, as(owner), draft)).saved);
       assert.equal((await tx.post.findUniqueOrThrow({ where: { id: post.id } })).authorId, owner);
       assert.equal((await tx.comment.findUniqueOrThrow({ where: { id: comment.id } })).authorId, owner);
       throw new Error("rollback fixture");
     }, { timeout: 20000 }).catch(error => { if (error.message !== "rollback fixture") throw error; });
-    assert((await saveIdentity(db, as(owner), form())).saved);
+    assert((await saveIdentity(db, as(owner), draft)).saved);
     const saved = await db.userProfile.findUniqueOrThrow({ where });
     assert.equal(saved.username, handle);
     assert.equal(saved.bio, "legacy text");

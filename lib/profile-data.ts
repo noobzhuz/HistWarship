@@ -1,13 +1,15 @@
+import { formOwner, staleForm, type Authenticate } from "./profile-form";
 import type { PrismaClient } from "@prisma/client";
 import { publicAvatar, publicName, validateBio, validateDisplayName, validateUsername } from "./identity";
 
 type Profiles = Pick<PrismaClient, "userProfile">;
-type Authenticate = () => Promise<{ id: string }>;
 
 export async function saveIdentity(db: Profiles, authenticate: Authenticate, form: FormData): Promise<
   { saved: true; error?: never } | { error: string; saved?: never }
 > {
-  const { id } = await authenticate();
+  const owner = await formOwner(db, authenticate, form);
+  if (!owner) return { error: staleForm };
+  const { id, updatedAt } = owner;
   const display = form.get("displayName");
   const name = validateDisplayName(typeof display === "string" ? display : "");
   if ("error" in name) return name;
@@ -20,13 +22,13 @@ export async function saveIdentity(db: Profiles, authenticate: Authenticate, for
 
   try {
     const result = await db.userProfile.updateMany({
-      where: { id, username: edit ? { not: null } : null },
+      where: { id, updatedAt, username: edit ? { not: null } : null },
       data: {
         displayName: name.value,
         ...(!edit && "value" in username ? { username: username.value } : {}),
       },
     });
-    if (!result.count) return { error: "Your account has changed. Refresh this page and try again." };
+    if (!result.count) return { error: staleForm };
     return { saved: true };
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "P2002") {

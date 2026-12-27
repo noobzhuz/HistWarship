@@ -5,10 +5,12 @@ import type { PrismaClient } from "@prisma/client";
 import sharp from "sharp";
 import { avatarRevision, type AvatarState } from "../../lib/avatars/revision";
 import { avatarRequest } from "../../lib/avatars/request";
-import { managedKey, publicPrefix } from "../../lib/avatars/storage";
+import { managedKey as parseKey, developmentPrefix as publicPrefix } from "../../lib/avatars/storage";
 import { maxCropBytes } from "../../lib/avatars/crop";
 
 const site = "http://localhost:3000";
+const managedKey = (url: string | null) => parseKey(url, publicPrefix);
+delete process.env.VERCEL_ENV;
 process.env.NEXT_PUBLIC_SITE_URL = site;
 const photo = sharp({ create: { width: 512, height: 512, channels: 3, background: "#27539b" } }).png().toBuffer();
 
@@ -36,6 +38,7 @@ function fixture(url: string | null = null) {
   const deps = {
     db, viewer: async () => ({ id: row.id }), invalidate: () => { state.invalidated++; },
     storage: async () => ({
+      publicPrefix,
       upload: async (key: string, bytes: Buffer) => {
         assert(!objects.has(key) && !key.includes(row.id));
         assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
@@ -63,10 +66,11 @@ function fixture(url: string | null = null) {
 test("avatar requests must match the configured approved origin", async t => {
   const preview = "https://warship-explorer-git-v2-warship-explorer.vercel.app";
   const f = fixture();
-  t.after(() => { process.env.NEXT_PUBLIC_SITE_URL = site; });
+  t.after(() => { process.env.NEXT_PUBLIC_SITE_URL = site; delete process.env.VERCEL_ENV; });
   const send = (origin: string) => avatarRequest(f.request(null, undefined, origin), f.deps);
   assert.equal((await send(preview)).status, 403);
   process.env.NEXT_PUBLIC_SITE_URL = preview;
+  process.env.VERCEL_ENV = "preview";
   assert.equal((await send(site)).status, 403);
   assert.equal((await send(preview + ".example.org")).status, 403);
   assert.equal((await send(preview)).status, 200);

@@ -12,7 +12,9 @@ test("publisher pins the project, validates the bucket and never upserts or foll
     NODE_ENV: "test",
     NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
     NEXT_PUBLIC_SUPABASE_URL: developmentOrigin,
-    DATABASE_URL: "postgresql://postgres.djxhoinbjqwrksgguvnz:fixture@invalid",
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
+    DATABASE_URL: "postgresql://postgres.djxhoinbjqwrksgguvnz:fixture@aws-0-us-west-2.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=require",
+    DIRECT_URL: "postgresql://postgres.djxhoinbjqwrksgguvnz:fixture@aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require",
   };
   let valid = false;
   global.fetch = async (input, init) => {

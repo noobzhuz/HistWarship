@@ -2,7 +2,7 @@ import "./require-development";
 import { PrismaClient } from "@prisma/client";
 import { retire } from "../lib/avatars/change";
 import { maxAvatarBytes } from "../lib/avatars/crop";
-import { bucket, developmentStorage, managedKey, publicPrefix, publisher } from "../lib/avatars/storage";
+import { bucket, developmentStorage, managedKey, developmentPrefix as publicPrefix, publisher } from "../lib/avatars/storage";
 
 const db = new PrismaClient({ log: [] });
 
@@ -46,7 +46,7 @@ async function run() {
         SELECT FROM public."UserProfile" p WHERE p."avatarUrl" = ${publicPrefix} || o.name
       )
     ORDER BY o.created_at LIMIT 50`;
-  const urls = candidates.map(item => publicPrefix + item.name).filter(managedKey);
+  const urls = candidates.map(item => publicPrefix + item.name).filter(url => managedKey(url, publicPrefix));
   console.log("Unreferenced managed files older than 24 hours (up to 50)", urls.length);
   if (mode === "--sweep" && urls.length) {
     const storage = await publisher();

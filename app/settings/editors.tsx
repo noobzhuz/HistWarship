@@ -79,8 +79,8 @@ function Credit({ ship }: { ship: Cover }) {
   </p>;
 }
 
-export function ProfileEditor({ username, avatarUrl, revision, covers, initial, bioPublic, joined }: {
-  username: string; avatarUrl: string | null; revision: string; covers: Cover[]; initial: Draft; bioPublic: boolean; joined: string | null;
+export function ProfileEditor({ formRevision, username, avatarUrl, revision, covers, initial, bioPublic, joined }: {
+  formRevision: string; username: string; avatarUrl: string | null; revision: string; covers: Cover[]; initial: Draft; bioPublic: boolean; joined: string | null;
 }) {
   const [draft, setDraft] = useState(initial);
   const [search, setSearch] = useState("");
@@ -106,6 +106,7 @@ export function ProfileEditor({ username, avatarUrl, revision, covers, initial, 
           </button>
         </div>
       </div>
+      <input type="hidden" name="profileRevision" value={formRevision} />
       <input type="hidden" name="cover" value={draft.cover}/>
       <input type="hidden" name="position" value={draft.position}/>
       <CoverPreview avatarUrl={avatarUrl} name={publicName(draft.displayName)} username={username}
@@ -167,11 +168,12 @@ const controls = [
   ["commentListPublic", "Comments", "List your published comments and replies on your profile."],
 ] as const;
 
-export function PrivacyEditor({ username, initial }: { username: string; initial: Privacy }) {
+export function PrivacyEditor({ formRevision, username, initial }: { formRevision: string; username: string; initial: Privacy }) {
   const [draft, setDraft] = useState(initial);
   return (
     <Editor title="Privacy" username={username} section="privacy" reset={() => setDraft(initial)}
       dirty={controls.some(([key]) => draft[key] !== initial[key])}>
+      <input type="hidden" name="profileRevision" value={formRevision} />
       <p className="my-5 rounded-lg bg-sky-50 p-4 text-sm leading-6 text-sky-950">Choose what visitors see on your profile. Posts and comments remain visible in Community even if you hide their listings here.</p>
       <div className="divide-y divide-slate-200">
         {controls.map(([key, title, hint]) => (

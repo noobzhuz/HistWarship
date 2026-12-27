@@ -2,11 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import type { PrismaClient } from "@prisma/client";
 import { loadProfilePage } from "../../lib/profile-page";
+import { profileFormRevision } from "../../lib/profile-form";
 import { saveSettings } from "../../lib/profile-settings";
 import { eligibleCover } from "../../lib/profile-cover";
 
 const ship = { id: "salem", name: "USS Salem", slug: "uss-salem", heroImageUrl: "/images/ships/uss-salem/hero.webp" };
 const flags = { bioPublic: false, joinDatePublic: false, postListPublic: false, commentListPublic: false };
+
+const owner = { ...flags, id: "owner", username: "marina", displayName: "Marina", bio: "private bio",
+  coverShipId: null, coverPositionY: 50, updatedAt: new Date(1000) };
+const whereOwner = { id: owner.id, updatedAt: owner.updatedAt, username: owner.username };
 
 function fixture(publicLists = false) {
   const calls: unknown[] = [];
@@ -16,13 +21,13 @@ function fixture(publicLists = false) {
     personalCollection: { findUnique: async () => null },
     siteIntent: { findMany: async () => [] }, $queryRaw: async () => [],
     userProfile: {
-      findUnique: async ({ where }: { where: { username: string } }) =>
-        where.username === "marina" ? { ...flags, postListPublic: publicLists, commentListPublic: publicLists } : null,
+      findUnique: async ({ where }: { where: { username: string; id?: string } }) =>
+        where.id === owner.id ? owner : where.username === "marina" ? { ...flags, postListPublic: publicLists, commentListPublic: publicLists } : null,
       findFirst: async () => ({
         id: "secret-id", role: "ADMIN", email: "owner@example.invalid", displayName: "Marina",
         bio: "private bio", createdAt: new Date("2025-06-24T04:00:00Z"), coverShip: ship, coverPositionY: 74,
       }),
-      update: async (args: unknown) => { calls.push(args); },
+      updateMany: async (args: unknown) => { calls.push(args); return { count: 1 }; },
     },
     post: { findMany: list }, comment: { findMany: list },
     ship: { findUnique: async ({ where }: { where: { id: string } }) => where.id === ship.id ? ship : null },
@@ -65,7 +70,7 @@ test("public listings use bounded queries with author, visibility and demo exclu
 function edit(position = "0", cover = ship.id) {
   const form = new FormData();
   for (const [key, value] of Object.entries({
-    section: "profile", displayName: "航海", bio: "Hello", position, cover,
+    profileRevision: profileFormRevision(owner), section: "profile", displayName: "航海", bio: "Hello", position, cover,
     username: "forged", role: "ADMIN", id: "other",
   })) form.set(key, value);
   return form;
@@ -85,8 +90,7 @@ test("only the verified owner can save allowed fields, including crop and remova
   for (const [pos, id] of [["0", "salem"], ["100", "salem"], ["20", ""]]) {
     assert.equal(await saveSettings(db, auth, edit(pos, id)), null);
     assert.deepEqual(calls.at(-1), {
-      where: { id: "owner", AND: { username: { not: null } } },
-      select: { username: true },
+      where: whereOwner,
       data: { bio: "Hello", displayName: "航海", coverShipId: id || null, coverPositionY: id ? Number(pos) : 50 },
     });
   }
@@ -101,8 +105,7 @@ test("privacy updates are explicit and independent from publication", async () =
   for (const key of Object.keys(flags)) form.set(key, key === "postListPublic" ? "public" : "private");
   assert.equal(await saveSettings(db, auth, form), null);
   assert.deepEqual(calls, [{
-    where: { id: "owner", AND: { username: { not: null } } },
-    select: { username: true },
+    where: whereOwner,
     data: { ...flags, postListPublic: true },
   }]);
 });

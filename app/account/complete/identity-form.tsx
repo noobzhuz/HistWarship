@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { submitIdentity } from "./actions";
 
-export function IdentityForm({ username, displayName }: { username: string | null; displayName: string }) {
+export function IdentityForm({ formRevision, username, displayName }: { formRevision: string; username: string | null; displayName: string }) {
   const [message, action, pending] = useActionState(submitIdentity, "");
   const [handle, setHandle] = useState("");
   const [name, setName] = useState(displayName);
 
   return (
     <form action={action} className="mt-6 space-y-5">
+      <input type="hidden" name="profileRevision" value={formRevision} />
       {username ? (
         <>
           <input type="hidden" name="mode" value="edit" />
