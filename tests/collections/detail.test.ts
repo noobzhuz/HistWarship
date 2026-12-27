@@ -13,6 +13,11 @@ test("detail destinations are limited to a single local ship or museum slug", ()
 });
 
 test("map sign-in preserves only a local museum, validated viewport and supported filter", () => {
+  assert.equal(detailReturn("/map?basemap=arcgis&site=cove&token=ignored"), "/map?basemap=arcgis&site=cove");
+  assert.equal(detailReturn("/map?basemap=osm&site=cove"), "/map?basemap=osm&site=cove");
+  assert.equal(detailReturn("/map?basemap=other&site=cove"), "/map?site=cove");
+  assert.equal(detailReturn("/?basemap=arcgis&site=cove"), "/?site=cove");
+  assert.equal(detailReturn("/u/harbor?tab=map&basemap=arcgis&site=cove"), "/u/harbor?tab=map&site=cove");
   assert.equal(detailReturn("/?site=cove"), "/?site=cove");
   assert.equal(detailReturn("/map?site=cove&lat=41&lng=-71&zoom=8&filter=visited&next=//other"),
     "/map?lat=41.00000&lng=-71.00000&zoom=8.00&filter=visited&site=cove");

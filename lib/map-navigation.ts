@@ -1,5 +1,11 @@
 import type { MapFilter } from "./map-filters";
 
+export function readBasemap(params: Pick<URLSearchParams, "getAll">) {
+  const values = params.getAll("basemap");
+  const value = values[0];
+  return values.length === 1 && (value === "arcgis" || value === "osm") ? value : undefined;
+}
+
 export type MapNavigationState = {
   filter?: MapFilter;
   center: [number, number];

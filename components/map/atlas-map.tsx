@@ -3,6 +3,7 @@
 import { MuseumPopup } from "./museum-popup";
 import type { ProfileMap } from "./map-loader";
 import L from "leaflet";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
@@ -13,6 +14,7 @@ import { markerStyle } from "@/lib/map-markers";
 import type { MapMarks } from "@/lib/collections/states";
 import {
   parseMapNavigationUrl,
+  readBasemap,
   resolveInitialMapNavigationState,
   resolveMapSelection,
   updateMapNavigationUrl,
@@ -406,6 +408,29 @@ function MapHistorySync({
 
 type MarkStatus = "guest" | "loading" | "ready" | "error";
 
+function OpenStreetMapTiles() {
+  return <TileLayer
+    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  />;
+}
+
+function ExploreTiles() {
+  const basemap = readBasemap(useSearchParams());
+  if (basemap !== "arcgis") return <OpenStreetMapTiles />;
+  const key = process.env.NEXT_PUBLIC_ARCGIS_API_KEY;
+  if (!key) return <div role="alert" className="absolute top-24 left-1/2 z-[800] -translate-x-1/2 rounded bg-white p-2">
+    ArcGIS API key is missing.
+  </div>;
+
+  // A 512 px Streets tile at level 0 covers the world at Leaflet zoom 1.
+  const service = "https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1/arcgis/streets/static";
+  return <TileLayer tileSize={512} zoomOffset={-1} minZoom={1} maxZoom={18}
+    url={service + "/tile/{z}/{y}/{x}?token=" + encodeURIComponent(key)}
+    attribution='<a href="https://www.esri.com/">Powered by Esri</a> | Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS User Community'
+  />;
+}
+
 function MapContents({
   profile,
   account,
@@ -541,10 +566,7 @@ function MapContents({
       {syncNavigation && <MapLegend profile={!!profile} personal={personal} pin={String(poiIcon.options.html)}
         cluster={String(createClusterIcon(3).options.html)} />}
       {!compact && <ResetViewControl sites={results} filter={filter} />}
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+      {syncNavigation && !profile ? <ExploreTiles /> : <OpenStreetMapTiles />}
       {markerGroups.map((group) => group.sites.length > 1 ? (
         <ClusterMarker
           key={group.sites.map((site) => site.id).join(":")}

@@ -7,10 +7,24 @@ import { markerStyle } from "../../lib/map-markers";
 import {
   parseMapNavigationState,
   parseMapNavigationUrl,
+  readBasemap,
   resolveInitialMapNavigationState,
   resolveMapSelection,
   updateMapNavigationUrl,
 } from "../../lib/map-navigation";
+
+test("Explore retains explicit basemaps across marker, viewport and filter changes", () => {
+  for (const value of ["osm", "arcgis"]) {
+    const url = new URL("/map?basemap=" + value, "https://example.test");
+    const path = updateMapNavigationUrl(url.href, {
+      center: [42, -71], zoom: 8.25, filter: "visited", selectedSiteSlug: "cove",
+    });
+    assert.equal(readBasemap(new URL(path, url).searchParams), value);
+  }
+  for (const query of ["", "basemap=other", "basemap=arcgis&basemap=osm"]) {
+    assert.equal(readBasemap(new URLSearchParams(query)), undefined);
+  }
+});
 
 test("nearby map sites cluster while the selected site remains independently reachable", () => {
   const sites = [

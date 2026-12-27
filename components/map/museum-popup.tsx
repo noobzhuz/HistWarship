@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { useMap } from "react-leaflet";
 import { ActionBar } from "@/components/collections/action-bar";
 import type { AtlasMapSite } from "@/lib/map-data";
-import { updateMapNavigationUrl } from "@/lib/map-navigation";
+import { readBasemap, updateMapNavigationUrl } from "@/lib/map-navigation";
 import { markerStyle } from "@/lib/map-markers";
 import { readFilter } from "@/lib/map-filters";
 import type { ProfileMap } from "./map-loader";
@@ -81,7 +81,10 @@ export function MuseumPopup({ site, account, status, close, profile }: Props) {
 
   function signIn() {
     const { lat, lng } = map.getCenter();
-    const next = updateMapNavigationUrl(profile ? location.href : location.origin + location.pathname, {
+    const destination = new URL(profile ? location.href : location.origin + location.pathname);
+    const basemap = readBasemap(new URLSearchParams(location.search));
+    if (destination.pathname === "/map" && basemap) destination.searchParams.set("basemap", basemap);
+    const next = updateMapNavigationUrl(destination.href, {
       filter: profile ? readFilter(location.href) : undefined,
       center: [lat, lng], zoom: map.getZoom(), selectedSiteSlug: site.slug,
     });

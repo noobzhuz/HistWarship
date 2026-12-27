@@ -1,4 +1,4 @@
-import { parseMapNavigationUrl, updateMapNavigationUrl } from "./map-navigation";
+import { parseMapNavigationUrl, readBasemap, updateMapNavigationUrl } from "./map-navigation";
 import { readFilter } from "./map-filters";
 
 export function detailReturn(value: unknown) {
@@ -11,6 +11,8 @@ export function detailReturn(value: unknown) {
     if (!site || !/^[a-zA-Z0-9_-]{1,180}$/.test(site)) return "";
     const view = parseMapNavigationUrl(url.href);
     const destination = new URL(url.pathname, url.origin);
+    const basemap = readBasemap(url.searchParams);
+    if (url.pathname === "/map" && basemap) destination.searchParams.set("basemap", basemap);
     if (profile) {
       destination.searchParams.set("tab", "map");
       if (url.searchParams.get("full") === "1") destination.searchParams.set("full", "1");
