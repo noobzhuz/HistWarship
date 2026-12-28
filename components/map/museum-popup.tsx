@@ -32,9 +32,13 @@ export function MuseumPopup({ site, account, status, close, profile }: Props) {
     function position() {
       const { x, y } = map.latLngToContainerPoint(site.coordinates);
       const { x: width, y: height } = map.getSize();
+      const credits = map.attributionControl?.getContainer()?.offsetHeight ?? 16;
+      const bottom = credits + 68;
       const sheet = width < 700 || height < 390;
       node.classList.toggle("museum-sheet", sheet);
       if (sheet) {
+        node.classList.remove("museum-near-controls");
+        map.getContainer().style.removeProperty("--atlas-panel-space");
         node.style.cssText = "";
         return;
       }
@@ -42,11 +46,16 @@ export function MuseumPopup({ site, account, status, close, profile }: Props) {
       const cardWidth = Math.min(382, width / 2 - 50);
       const left = right ? x + 40 : x - cardWidth - 40;
       node.style.width = cardWidth + "px";
-      node.style.maxHeight = Math.min(460, height - 160) + "px";
+      node.style.maxHeight = Math.min(460, height - 76 - bottom) + "px";
       const h = node.offsetHeight;
-      const top = Math.max(76, Math.min(y - 20 - h / 2, height - h - 84));
+      const top = Math.max(76, Math.min(y - 20 - h / 2, height - h - bottom));
       const leftInset = top < 215 && left < 125 && right ? 128 : 12;
-      node.style.left = Math.max(leftInset, Math.min(width - cardWidth - 12, left)) + "px";
+      const cardLeft = Math.max(leftInset, Math.min(width - cardWidth - 12, left));
+      node.style.left = cardLeft + "px";
+      const rightSpace = width - cardLeft - cardWidth;
+      const panelLeft = rightSpace < 280 && cardLeft > rightSpace;
+      node.classList.toggle("museum-near-controls", panelLeft);
+      map.getContainer().style.setProperty("--atlas-panel-space", (panelLeft ? cardLeft : rightSpace) - 24 + "px");
       node.style.top = top + "px";
       node.style.setProperty("--tip", Math.max(20, Math.min(h - 20, y - 20 - top)) + "px");
       node.classList.toggle("museum-right", right);
@@ -60,12 +69,15 @@ export function MuseumPopup({ site, account, status, close, profile }: Props) {
     }
     const observer = new ResizeObserver(position);
     observer.observe(node);
+    const credits = map.attributionControl?.getContainer();
+    if (credits) observer.observe(credits);
     map.on("move resize", position);
     return () => {
       if (origin instanceof HTMLElement && origin.matches(".leaflet-marker-icon") && node.contains(document.activeElement)) {
         origin.focus({ preventScroll: true });
       }
       observer.disconnect();
+      map.getContainer().style.removeProperty("--atlas-panel-space");
       map.off("move resize", position);
       L.DomEvent.off(node);
     };

@@ -4,6 +4,7 @@ import test from "node:test";
 import { clusterProjectedItems, selectCollisionFreeLabels } from "../../lib/map-layout";
 import { groupSites, readFilter } from "../../lib/map-filters";
 import { markerStyle } from "../../lib/map-markers";
+import { startBasemap, tileHealth } from "../../lib/basemap";
 import {
   parseMapNavigationState,
   parseMapNavigationUrl,
@@ -12,6 +13,37 @@ import {
   resolveMapSelection,
   updateMapNavigationUrl,
 } from "../../lib/map-navigation";
+
+test("Auto prefers OSM, remembers a working fallback and offers one alternate", () => {
+  assert.deepEqual(startBasemap(null, false, true), { mode: "auto", provider: "osm", alternate: "arcgis" });
+  assert.deepEqual(startBasemap("unknown", true, true), { mode: "auto", provider: "arcgis", alternate: "osm" });
+  assert.deepEqual(startBasemap("arcgis", true, false), { mode: "auto", provider: "osm" });
+  assert.deepEqual(startBasemap("osm", false, false, "arcgis"), { mode: "auto", provider: "osm" });
+});
+
+test("explicit choices pin a single layer even with a remembered fallback", () => {
+  for (const provider of ["osm", "arcgis"] as const) {
+    const pinned = { mode: provider, provider };
+    assert.deepEqual(startBasemap(provider, true, true), pinned);
+    assert.deepEqual(startBasemap(provider === "osm" ? "arcgis" : "osm", true, true, provider), pinned);
+  }
+});
+
+test("a visible majority of at least three errors can fail early, partial loads remain usable", () => {
+  assert.equal(tileHealth(2, 0, 2, 250), "waiting");
+  assert.equal(tileHealth(12, 0, 3, 250), "waiting");
+  assert.equal(tileHealth(5, 1, 3, 250), "failed");
+  assert.equal(tileHealth(6, 3, 3, 6000), "ready");
+  assert.equal(tileHealth(4, 3, 1, 6000), "ready");
+});
+
+test("only an outstanding view without any successes times out after five seconds", () => {
+  assert.equal(tileHealth(8, 0, 0, 4999), "waiting");
+  assert.equal(tileHealth(8, 0, 0, 5000), "failed");
+  assert.equal(tileHealth(1, 0, 1, 5000), "failed");
+  assert.equal(tileHealth(8, 1, 0, 5000), "ready");
+  assert.equal(tileHealth(0, 0, 0, 5000), "waiting");
+});
 
 test("Explore retains explicit basemaps across marker, viewport and filter changes", () => {
   for (const value of ["osm", "arcgis"]) {

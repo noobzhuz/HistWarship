@@ -19,7 +19,7 @@ const examples = [
   markerStyle({ want: true, visited: true }), markerStyle({ favorite: true, want: true, visited: true }),
 ];
 
-function Floating({ className, children }: { className: string; children: ReactNode }) {
+export function Floating({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -31,8 +31,8 @@ function Floating({ className, children }: { className: string; children: ReactN
     onKeyDown={event => event.stopPropagation()}>{children}</div>;
 }
 
-function Disclosure({ label, children, above = false }: {
-  label: ReactNode; children: ReactNode; above?: boolean;
+export function Disclosure({ label, children, above = false, compact = false }: {
+  label: ReactNode; children: ReactNode; above?: boolean; compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -46,20 +46,30 @@ function Disclosure({ label, children, above = false }: {
     const outside = (event: Event) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      }
+    };
+    document.addEventListener("keydown", escape, true);
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("focusin", outside);
     return () => {
+      document.removeEventListener("keydown", escape, true);
       document.removeEventListener("pointerdown", outside, true);
       document.removeEventListener("focusin", outside);
     };
   }, [open]);
-  return <div ref={root} className="relative" onKeyDown={e => { if (open && e.key === "Escape") close(); }}>
+  return <div ref={root} className={above ? undefined : "relative"}>
     <button type="button" ref={button} aria-expanded={open} onClick={() => setOpen(!open)}
-      className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 max-[360px]:gap-1 max-[360px]:px-2 shadow-lg hover:bg-slate-50">
-      {label}{open ? <X size={16} /> : !above && <ChevronDown size={16} />}
+      className={cn("flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 max-[360px]:gap-1 max-[360px]:px-2 shadow-lg hover:bg-slate-50",
+        compact && "max-md:size-11 max-md:px-0 aria-expanded:bg-slate-100")}>
+      {label}{open && !compact ? <X size={16} /> : !above && <ChevronDown size={16} />}
     </button>
     {open && <div className={cn("absolute max-h-[calc(100dvh-14rem)] overflow-auto rounded-2xl bg-white p-1.5 shadow-xl",
-      above ? "bottom-full -right-28 mb-2 w-64" : "top-full right-0 mt-2 w-48 max-w-[calc(100vw-8.5rem)]")}
+      above ? "atlas-panel bottom-full right-0 mb-2 w-64" : "top-full right-0 mt-2 w-48 max-w-[calc(100vw-8.5rem)]")}
       onClick={e => { if ((e.target as Element).closest("button")) close(); }}>{children}</div>}
   </div>;
 }
@@ -108,7 +118,7 @@ export function MapFilters({ filter, groups, status, choose, profile }: {
 }
 
 export function MapLegend({ profile, personal, pin, cluster }: { profile: boolean; personal: boolean; pin: string; cluster: string }) {
-  return <Floating className="atlas-legend right-32 bottom-8">
+  return <div className="atlas-legend">
     <Disclosure above label={<><Layers size={16} />Legend</>}>
       <ul aria-label="Map legend" className="space-y-1 p-2 text-xs">
         {!profile && <>
@@ -121,5 +131,5 @@ export function MapLegend({ profile, personal, pin, cluster }: { profile: boolea
         </li>)}
       </ul>
     </Disclosure>
-  </Floating>;
+  </div>;
 }

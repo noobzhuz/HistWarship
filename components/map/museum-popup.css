@@ -26,8 +26,8 @@
     padding: 16px 16px 12px;
   }
   &.museum-sheet {
-    inset: auto 8px 22px;
-    max-height: min(51dvh, 62%, calc(100% - 94px));
+    inset: auto 8px calc(var(--atlas-credits, 16px) + 6px);
+    max-height: min(51dvh, 62%, calc(100% - var(--atlas-credits, 16px) - 78px));
     &::before { display: none; }
     .museum-scroll { padding-inline: clamp(10px, 3.7vw, 16px); }
   }
@@ -61,5 +61,10 @@
 @media (pointer: coarse) {
   .collection-ui.popup-actions .ship-actions .mark { width: 44px; min-height: 44px; }
 }
-.leaflet-container:has(.museum-sheet) :is(.atlas-reset, .atlas-legend),
-div:has(> .atlas-map-hero .museum-popup) + .atlas-home-hint { display: none; }
+.leaflet-container:has(.museum-sheet) .atlas-toolbar { display: none; }
+/* Keep a selected museum visible when it occupies the lower right corner. */
+.leaflet-container:has(.museum-near-controls) .atlas-toolbar .atlas-panel {
+  left: 0;
+  right: auto;
+  max-height: calc(100cqh - var(--atlas-credits, 16px) - 284px);
+}

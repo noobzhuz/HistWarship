@@ -1,4 +1,12 @@
-# V2 handoff · 2026-12-27
+# V2 handoff · 2026-12-28
+
+## V2.0.1 · Basemap switching
+
+- The homepage, Explore and profile maps share a Leaflet tile switcher. Auto starts with OSM and tries one alternate after at least three errors affecting a majority of visible tiles or five seconds without a visible success. Retry starts a new attempt. ArcGIS Streets uses the existing optional public key.
+- A successful automatic switch to ArcGIS lasts for the tab session. Manual choices persist locally. A single `?basemap=osm` or `?basemap=arcgis` overrides storage until a deliberate selection exits the override. Selecting Auto clears both preferences.
+- Local Chrome on `localhost:3000` covered real tiles, simulated failures, timeout, partial loads, retry, keyboard controls and responsive maps with cached catalog and fixture profiles. The temporary port 3179 failed to load ArcGIS. Prelaunch and collection suites passed 56 tests. Two opt-in database tests stayed disabled. Screenshots are in ignored `.local/basemap-qa/shots/`. No database, infrastructure or release changes.
+
+## V2 release checkpoint · 2026-12-27
 
 **Feature freeze accepted.** Production hardening on `v2` follows `e4cc4d6`. Preview collection latency improvement accepted. All remaining P1 work and further optimization are deferred to V2.5. See [release runbook](V2_RELEASE.md), [environment guide](DEVELOPMENT_ENVIRONMENT.md) and [V2 PRD](PRD_V2_EN.md).
 
