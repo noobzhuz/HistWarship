@@ -1,3 +1,4 @@
+import { visibleReplyParent } from "./community-visibility";
 import { authorSelect, publicAuthor } from "./identity";
 import { ContentStatus, type PrismaClient } from "@prisma/client";
 
@@ -32,7 +33,7 @@ export type MyCommentActivity = ActivityContext & {
 export type ResponseToMeActivity = ActivityContext & {
   kind: "reply-to-comment" | "comment-on-post" | "reply-to-deleted-comment";
   id: string;
-  label: "Reply to your comment" | "Comment on your post" | "Reply in a deleted-comment thread";
+  label: "Reply to your comment" | "Comment on your post" | "Reply in a deleted-comment thread" | "Reply in a moderated thread";
   excerpt: string;
   createdAt: Date;
   authorName: string;
@@ -102,10 +103,7 @@ export async function loadMyComments(
       {
         parent: {
           is: {
-            parentId: null,
-            status: {
-              in: [ContentStatus.PUBLISHED, ContentStatus.DELETED],
-            },
+            ...visibleReplyParent,
           },
         },
       },
@@ -195,10 +193,7 @@ export async function loadResponsesToMe(
         parent: {
           is: {
             authorId: viewerId,
-            parentId: null,
-            status: {
-              in: [ContentStatus.PUBLISHED, ContentStatus.DELETED],
-            },
+            ...visibleReplyParent,
           },
         },
       },
@@ -264,7 +259,8 @@ export async function loadResponsesToMe(
       : parentDeleted
         ? "reply-to-deleted-comment" as const
         : "reply-to-comment" as const;
-    const label = kind === "comment-on-post"
+    const label = row.parent?.status === "HIDDEN" ? "Reply in a moderated thread" as const
+      : kind === "comment-on-post"
       ? "Comment on your post" as const
       : kind === "reply-to-deleted-comment"
         ? "Reply in a deleted-comment thread" as const

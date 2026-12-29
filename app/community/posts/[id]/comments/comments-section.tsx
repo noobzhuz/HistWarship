@@ -1,3 +1,4 @@
+import { ModerationControl } from "@/components/community/moderation-control";
 import { AuthorIdentity } from "@/components/community/author-identity";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
@@ -18,6 +19,7 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 type CommentsSectionProps = {
+  admin?: boolean;
   postId: string;
   threads: CommunityCommentThread[];
   viewerUsername?: string | null;
@@ -27,6 +29,7 @@ type CommentsSectionProps = {
 };
 
 export function CommentsSection({
+  admin = false,
   postId,
   threads,
   viewerUsername,
@@ -101,6 +104,10 @@ export function CommentsSection({
                   <div className="mt-4 whitespace-pre-wrap break-words leading-7 text-slate-700 [overflow-wrap:anywhere]">
                     {thread.body}
                   </div>
+                  {admin && thread.updatedAt && (
+                    <ModerationControl postId={postId} commentId={thread.id} action="REMOVE"
+                      label="comment" revision={thread.updatedAt.getTime()} />
+                  )}
                   {thread.canManage && (
                     <CommentManagementControls
                       postId={postId}
@@ -115,7 +122,7 @@ export function CommentsSection({
                   )}
                 </article>
               ) : (
-                <p className="text-sm italic text-slate-500">Comment deleted</p>
+                <p className="text-sm italic text-slate-500">{thread.kind === "removed" ? "Comment removed by an administrator" : "Comment deleted"}</p>
               )}
 
               {thread.replies.length > 0 && (
@@ -138,6 +145,10 @@ export function CommentsSection({
                         <div className="mt-3 whitespace-pre-wrap break-words leading-7 text-slate-700 [overflow-wrap:anywhere]">
                           {reply.body}
                         </div>
+                        {admin && reply.updatedAt && (
+                          <ModerationControl postId={postId} commentId={reply.id} action="REMOVE"
+                            label="reply" revision={reply.updatedAt.getTime()} />
+                        )}
                         {reply.canManage && (
                           <CommentManagementControls
                             postId={postId}

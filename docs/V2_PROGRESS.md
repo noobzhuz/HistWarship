@@ -1,5 +1,11 @@
 # V2 handoff · 2026-12-28
 
+## V2.0.2 - Minimal Community Moderation
+
+- Development applied 20261228000100_community_moderation and passed live moderation, rollback, cache and revocation checks. Final UI fixes verified on local Chrome fixtures with compiled CSS. White destructive text measured 6.42:1 normal and 8.36:1 hover. Six captures in ignored .local/mod202/V2.0.2-final-ui.zip. Optimized build, Prisma, TypeScript and 281 offline tests passed, four opt-in skips, ESLint zero errors and three existing warnings.
+- [V2.0.2 release commands and production findings](V2_0_2_RELEASE.md). Read-only supabase-prod preflight passed five checksum matches, 14 RLS tables and 21 FK orphan checks. Zero hidden items or admins. Reconcile the demo profile and one never-signed-in Auth account lacking a profile. Later OAuth refresh failed on a redundant final check. Refresh preflight at release time. No production writes, backup, role assignments, deployment or GitHub activity. Only moderation may be pending. Private backup, independent verification and offline rehearsal still required before migration.
+- Both disposable Auth accounts removed. No admins left. Audit IDs 6-11 remain unchanged with two anonymous USER profile shells and three scrubbed DELETED content rows required by FKs. Account for those development-only profiles in Auth reconciliation. All original data fingerprints across 13 application tables matched after cleanup.
+
 ## V2.0.1 · Basemap switching
 
 - The homepage, Explore and profile maps share a Leaflet tile switcher. Auto starts with OSM and tries one alternate after at least three errors affecting a majority of visible tiles or five seconds without a visible success. Retry starts a new attempt. ArcGIS Streets uses the existing optional public key.

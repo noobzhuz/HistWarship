@@ -1,5 +1,7 @@
 # Manual V2 database backup on Windows
 
+For V2.0.2 follow the [release instructions](V2_0_2_RELEASE.md) for commands, backup selection and expected results. The December 27 counts, paths and V1-only SQL are historical. Never use the old archive for this release.
+
 ## Before approval
 
 Install the latest patched PostgreSQL 17 x64 Windows clients from the [PostgreSQL Windows page](https://www.postgresql.org/download/windows/). Select Command Line Tools in the EDB installer or extract the complete binary ZIP, keeping its libraries. Keep 16 installed. No Docker or production-connected local server is needed. Prefer 17 for restore compatibility. Use a matching or newer isolated server if using newer tools.
@@ -7,7 +9,7 @@ Install the latest patched PostgreSQL 17 x64 Windows clients from the [PostgreSQ
 From the checkout in Windows PowerShell 5.1, this **offline** command only checks client versions. Override -Bin for a different installation.
 
 ~~~powershell
-powershell.exe -NoProfile -File .\scripts\production-backup.ps1 -Bin 'C:\Program Files\PostgreSQL\17\bin'
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\production-backup.ps1 -Bin 'C:\Program Files\PostgreSQL\17\bin'
 ~~~
 
 ## Only after authorization
@@ -15,11 +17,11 @@ powershell.exe -NoProfile -File .\scripts\production-backup.ps1 -Bin 'C:\Program
 1. Confirm project ddsyfvmbxowseykvyozf in Supabase Connect. Copy just the Session pooler hostname for port 5432. The regional hostname is shared. The script fixes the project-specific login and database. Never paste a URI or password into a command. Have the production database password available in a password manager. Do not reset it as part of backup.
 2. Use an interactive private terminal without logging or transcription, an encrypted disk and sufficient free space. Confirm LocalApplicationData is local, private, outside Git and not synced. Treat the whole directory as sensitive Auth data. A custom archive is compressed, not encrypted.
 3. Schedule quiet traffic before any permission or migration changes. Avoid concurrent DDL. Record UTC start/end and fresh aggregate baseline counts privately including Auth identities. Pause writes if exact reconciliation is required. The dump takes a consistent snapshot and brief shared locks. It requests TLS with sslmode=require, which does not guarantee hostname verification. Use only the provider-confirmed host on a trusted network.
-4. Run once from the checkout. Type the password only at the native hidden prompt.
+4. Run once from the checkout. Type the password only at the two native hidden prompts for the read-only baseline check and dump.
 
 ~~~powershell
 $pooler = Read-Host 'Production session pooler hostname only'
-powershell.exe -NoProfile -File .\scripts\production-backup.ps1 -SessionHost $pooler
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\production-backup.ps1 -SessionHost $pooler
 if ($LASTEXITCODE -ne 0) { throw 'Backup failed' }
 ~~~
 
@@ -27,11 +29,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Backup failed' }
 
 ~~~powershell
 $copy = Read-Host 'Absolute path to copied backup directory'
-powershell.exe -NoProfile -File .\scripts\production-backup.ps1 -VerifyDirectory $copy
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\production-backup.ps1 -VerifyDirectory $copy
 if ($LASTEXITCODE -ne 0) { throw 'Archive check failed' }
 ~~~
 
-Verification compares SHA-256, requires V1 and both critical Auth table definitions and data sections, checks representative ACL, FK and function entries, then extracts the entire archive to the Windows null device offline. Compare the digest with the independent record too. An empty table can still have a data section.
+Verification compares SHA-256, requires all 14 pre-moderation public tables and both critical Auth tables with definitions and data sections, checks all three application triggers and rejects an already migrated backup, checks representative ACL, FK and function entries, then extracts the entire archive to the Windows null device offline. Compare the digest with the independent record too. An empty table can still have a data section.
 
 ## Rehearse the December 27 V1 backup in a disposable cluster
 
@@ -47,7 +49,7 @@ Disconnect networking after downloading. Close the app, database clients and scr
 $ErrorActionPreference = 'Stop'
 $base = Join-Path $env:LOCALAPPDATA 'WarshipPG17\pgsql'
 $bin = Join-Path $base 'bin'
-$archive = Join-Path $env:LOCALAPPDATA 'WarshipExplorer-backup-20261227T222321Z\release.dump'
+$archive = Join-Path (Read-Host 'Absolute path to verified independent backup directory') 'release.dump'
 if (Get-ChildItem Env:PG*) { throw 'Use a clean shell without PG overrides.' }
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne
     (Get-Content -LiteralPath ($archive+'.sha256') -Raw).Trim()) { throw 'Digest mismatch' }
@@ -183,7 +185,7 @@ The [schema filter](https://www.postgresql.org/docs/17/app-pgdump.html) includes
 if ($LASTEXITCODE) { throw 'Do not delete anything until shutdown is confirmed.' }
 ~~~
 
-After confirmed shutdown, keep the aggregate report. In Explorer remove only the recorded WarshipRehearsal-<GUID> scratch directory, including private logs, under the applicable secure disposal procedure. Preserve the separate WarshipExplorer-backup-20261227T222321Z directory and encrypted independent copy. Reconnect networking after cleanup. The portable rehearsal tests recoverability of the selected database objects and data. It does not certify Supabase Auth sign-in, production ownership, role grants, automatic RLS, Storage or a full platform recovery.
+After confirmed shutdown, keep the aggregate report. In Explorer remove only the recorded WarshipRehearsal-<GUID> scratch directory, including private logs, under the applicable secure disposal procedure. Preserve the separate original backup directory and encrypted independent copy. Reconnect networking after cleanup. The portable rehearsal tests recoverability of the selected database objects and data. It does not certify Supabase Auth sign-in, production ownership, role grants, automatic RLS, Storage or a full platform recovery.
 
 ## Recovery limits
 

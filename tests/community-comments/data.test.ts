@@ -49,7 +49,10 @@ test("thread reads enforce published post, parent, reply, and same-post visibili
   assert.deepEqual(deletedQuery.where, {
     postId: "post-id",
     parentId: null,
-    status: "DELETED",
+    OR: [
+      { status: "DELETED" },
+      { status: "HIDDEN", moderationActions: { some: { action: "REMOVE" } } },
+    ],
     replies: { some: { postId: "post-id", status: "PUBLISHED" } },
   });
   assert.deepEqual(publishedQuery.orderBy, [{ createdAt: "asc" }, { id: "asc" }]);

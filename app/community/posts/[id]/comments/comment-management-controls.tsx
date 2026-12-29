@@ -49,7 +49,7 @@ export function DeleteCommentConfirmationView({
         </p>
       )}
       <fieldset disabled={isPending} className="mt-3 flex flex-wrap gap-2 disabled:opacity-75">
-        <Button type="submit" variant="outline" className="border-red-300 text-red-800 hover:bg-red-100">
+        <Button type="submit" variant="destructive">
           {isPending ? "Deleting…" : "Confirm delete"}
         </Button>
         <Button type="button" variant="ghost" onClick={onCancel}>

@@ -23,3 +23,14 @@ export const publicCommunityPostVisibility: Prisma.PostWhereInput = {
 };
 import type { Prisma } from "@prisma/client";
 
+// Do not expose replies under unrelated legacy hidden comments.
+export const moderatedParent: Prisma.CommentWhereInput = {
+  status: "HIDDEN",
+  moderationActions: { some: { action: "REMOVE" } },
+};
+
+export const visibleReplyParent: Prisma.CommentWhereInput = {
+  parentId: null,
+  OR: [{ status: { in: ["PUBLISHED", "DELETED"] } }, moderatedParent],
+};
+

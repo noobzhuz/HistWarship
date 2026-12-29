@@ -10,6 +10,7 @@
     "predev": "npm run dev:check",
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "test:moderation": "tsx --tsconfig tests/tsconfig.json --test tests/moderation/*.test.tsx",
     "test:release": "tsx --test tests/release/*.test.ts",
     "start": "next start",
     "lint": "eslint .",

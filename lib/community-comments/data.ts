@@ -1,3 +1,4 @@
+import { moderatedParent } from "../community-visibility";
 import { authorSelect, publicAuthor, type AuthorProfile } from "../identity";
 import { ContentStatus, type PrismaClient } from "@prisma/client";
 
@@ -10,6 +11,7 @@ export type PublishedCommentReply = {
   authorUsername: string | null;
   avatarUrl: string | null;
   createdAt: Date;
+  updatedAt?: Date;
   canManage: boolean;
 };
 
@@ -22,11 +24,12 @@ export type CommunityCommentThread =
       authorUsername: string | null;
       avatarUrl: string | null;
       createdAt: Date;
+      updatedAt?: Date;
       canManage: boolean;
       replies: PublishedCommentReply[];
     }
   | {
-      kind: "deleted";
+      kind: "deleted" | "removed";
       id: string;
       replies: PublishedCommentReply[];
     };
@@ -41,6 +44,7 @@ const replySelection = {
     id: true,
     body: true,
     createdAt: true,
+    updatedAt: true,
     authorId: true,
     author: { select: authorSelect },
   },
@@ -54,6 +58,7 @@ const mapReply = (reply: {
   id: string;
   body: string;
   createdAt: Date;
+  updatedAt?: Date;
   authorId: string;
   author: AuthorProfile;
 }, viewerId: string | null): PublishedCommentReply => ({
@@ -61,6 +66,7 @@ const mapReply = (reply: {
   body: reply.body,
   ...publicAuthor(reply.author),
   createdAt: reply.createdAt,
+  ...(reply.updatedAt && { updatedAt: reply.updatedAt }),
   canManage: viewerId !== null && reply.authorId === viewerId,
 });
 
@@ -98,6 +104,7 @@ export async function loadPublishedCommentThreadsForPost(
         id: true,
         body: true,
         createdAt: true,
+        updatedAt: true,
         authorId: true,
         author: { select: authorSelect },
         replies: repliesForPost,
@@ -111,7 +118,7 @@ export async function loadPublishedCommentThreadsForPost(
       where: {
         postId,
         parentId: null,
-        status: ContentStatus.DELETED,
+        OR: [{ status: ContentStatus.DELETED }, moderatedParent],
         replies: {
           some: {
             postId,
@@ -122,6 +129,7 @@ export async function loadPublishedCommentThreadsForPost(
       select: {
         id: true,
         createdAt: true,
+        status: true,
         replies: repliesForPost,
       },
       orderBy: [
@@ -141,6 +149,7 @@ export async function loadPublishedCommentThreadsForPost(
         body: comment.body,
         ...publicAuthor(comment.author),
         createdAt: comment.createdAt,
+        ...(comment.updatedAt && { updatedAt: comment.updatedAt }),
         canManage: viewerId !== null && comment.authorId === viewerId,
         replies: comment.replies.map((reply) => mapReply(reply, viewerId)),
       },
@@ -149,7 +158,7 @@ export async function loadPublishedCommentThreadsForPost(
       sortDate: comment.createdAt,
       sortId: comment.id,
       thread: {
-        kind: "deleted" as const,
+        kind: comment.status === "HIDDEN" ? "removed" as const : "deleted" as const,
         id: comment.id,
         replies: comment.replies.map((reply) => mapReply(reply, viewerId)),
       },

@@ -3,7 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 import { validateUsername, publicName, publicAvatar, validateBio } from "./identity";
 import { coverSelect, eligibleCover } from "./profile-cover";
 import { loadCommunityPagePosts, encodeCommunityCursor, parseCommunityCursor } from "./community-data";
-import { publicCommunityPostVisibility, HIDDEN_DEMO_COMMUNITY_AUTHOR_IDS } from "./community-visibility";
+import { visibleReplyParent, publicCommunityPostVisibility, HIDDEN_DEMO_COMMUNITY_AUTHOR_IDS } from "./community-visibility";
 import { loadMyComments, loadResponsesToMe } from "./account-activity";
 import { profileCollection } from "./collections/profile";
 import { visibilitySelect } from "./collections/read";
@@ -52,7 +52,7 @@ export async function loadProfilePage(db: PrismaClient, input: string, viewerNam
         authorId: { notIn: [...HIDDEN_DEMO_COMMUNITY_AUTHOR_IDS] },
         status: "PUBLISHED",
         post: { status: "PUBLISHED", type: { in: ["DISCUSSION", "TRIP_REPORT"] }, ...publicCommunityPostVisibility },
-        OR: [{ parentId: null }, { parent: { parentId: null, status: { in: ["PUBLISHED", "DELETED"] } } }],
+        OR: [{ parentId: null }, { parent: visibleReplyParent }],
         ...(cursor && { AND: [{ OR: [
           { createdAt: { lt: cursor.createdAt } },
           { createdAt: cursor.createdAt, id: { lt: cursor.id } },

@@ -30,12 +30,16 @@ function Test-ReleaseArchive([string]$File) {
     $entries = $toc -join [Environment]::NewLine
     foreach ($table in @('public UserProfile','public Ship','public MuseumSite','public Post',
         'public Comment','public PostTag','public _PostToPostTag','public EditProposal',
+        'public PersonalCollection','public ShipIntent','public SiteIntent','public Visit','public VisitShip',
         'public _prisma_migrations','auth users','auth identities')) {
         foreach ($kind in @('TABLE','TABLE DATA')) {
             if (!$entries.Contains(" $kind $table ")) { throw "Missing $kind $table" }
         }
     }
-    foreach ($entry in @(' FUNCTION public rls_auto_enable(', ' ACL public TABLE ', ' FK CONSTRAINT public ')) {
+    if ($entries.Contains(' TABLE public ModerationAction ')) { throw 'Expected the pre-moderation backup.' }
+    foreach ($entry in @(' TRIGGER public UserProfile UserProfile_username_immutable ',
+        ' TRIGGER public Visit Visit_origin ', ' TRIGGER public VisitShip VisitShip_association ',
+        ' FUNCTION public rls_auto_enable(', ' ACL public TABLE ', ' FK CONSTRAINT public ')) {
         if (!$entries.Contains($entry)) { throw "Missing expected archive metadata $entry" }
     }
     # Windows null device. No database target and no SQL to the console.
@@ -84,6 +88,10 @@ try {
     $env:PGGSSENCMODE = 'disable'
     $env:PGCONNECT_TIMEOUT = '15'
     $env:PGOPTIONS = '-c default_transaction_read_only=on'
+    $psql = Join-Path $Bin 'psql.exe'
+    $baseline = Join-Path $PSScriptRoot 'release-v202-baseline.sql'
+    $check = & $psql -X -qAt -v ON_ERROR_STOP=1 --host $SessionHost --port 5432 --dbname postgres --username postgres.ddsyfvmbxowseykvyozf --password --file $baseline
+    if ($LASTEXITCODE -ne 0 -or $check -cne 'V202_BASELINE_OK') { throw 'Expected the five verified production migrations before backup.' }
     $argsDump = @('--host',$SessionHost,'--port','5432','--dbname','postgres',
         '--username','postgres.ddsyfvmbxowseykvyozf','--password','--format=custom',
         '--schema=public','--schema=auth','--lock-wait-timeout=15s','--file',$partial)

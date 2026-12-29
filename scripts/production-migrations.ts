@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { databaseTarget, productionProject, productionSite } from "../lib/supabase/targets";
 
@@ -11,18 +11,42 @@ const reviewed = {
   "20261221000200_profile_cover": "1bfff3df6739ce236326b200ccb01f98e102474a6e50dfb306e8081fe3644301",
   "20261223000100_personal_collections": "8578b065dbb546842252acc3bbaed14de37fd65865e7f0462181f85825f3e1a0",
   "20261225000100_personal_map_visibility": "e912458477704b090cb0714127fd9210944b1655dcf12662079fbe5cc262fa32",
+  "20261228000100_community_moderation": "cd92fb00b70a4ef37cdd1fa38a025c93cb63432ab237cc2d71cfb24484f253eb",
 };
+
+export const moderationMigration = "20261228000100_community_moderation";
+const digest = (sql: string) => createHash("sha256").update(sql).digest("hex");
 
 export function checkMigrationFiles(directory: string) {
   const entries = readdirSync(directory, { withFileTypes: true });
   if (entries.some(e => e.isSymbolicLink() || (e.isDirectory() && !Object.hasOwn(reviewed, e.name)))) {
     throw new Error("Unreviewed migration directory.");
   }
-  for (const [name, expected] of Object.entries(reviewed)) {
+  const files = Object.entries(reviewed).map(([name, expected]) => {
+    if (!lstatSync(join(directory, name, "migration.sql")).isFile()) throw new Error("Invalid migration file.");
     const sql = readFileSync(join(directory, name, "migration.sql"), "utf8");
-    if (createHash("sha256").update(sql.replace(/\r\n/g, "\n")).digest("hex") !== expected) {
+    const lf = sql.replace(/\r\n/g, "\n");
+    const crlf = lf.replace(/\n/g, "\r\n");
+    if (digest(lf) !== expected || (sql !== lf && sql !== crlf)) {
       throw new Error("Reviewed migration SQL changed.");
     }
+    // Production recorded LF for init and CRLF for the four subsequent V2 files.
+    // The new migration must match the bytes used by the protected release checkout.
+    const checksum = digest(name === moderationMigration ? sql : name.endsWith("_init") ? lf : crlf);
+    return { name, checksum };
+  });
+  if (files.length !== 6 || files[5].name !== moderationMigration) throw new Error("Unexpected release set.");
+  return files;
+}
+
+type HistoryRow = { name: string; checksum: string; complete: boolean };
+
+export function checkProductionHistory(rows: HistoryRow[], phase: "before" | "after") {
+  const files = checkMigrationFiles("prisma/migrations");
+  const required = phase === "before" ? 5 : 6;
+  if (rows.length !== required || rows.some((row, i) => !row.complete ||
+      row.name !== files[i].name || row.checksum !== files[i].checksum)) {
+    throw new Error("Unexpected production migration history. Stop and review checksums and completion.");
   }
 }
 

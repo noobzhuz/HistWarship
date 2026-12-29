@@ -42,7 +42,7 @@ export function DeletePostControl({ postId }: { postId: string }) {
       )}
       <div className="mt-4 flex flex-wrap gap-3">
         <form action={formAction}>
-          <Button type="submit" disabled={isPending} className="bg-red-700 text-white hover:bg-red-600">
+          <Button type="submit" disabled={isPending} variant="destructive">
             {isPending ? "Deleting…" : "Confirm deletion"}
           </Button>
         </form>

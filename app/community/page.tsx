@@ -1,3 +1,4 @@
+import { RemovedContent } from "@/components/community/removed-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,6 +34,8 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
     filters.site ? getCommunityEntityTarget({ kind: "site", slug: filters.site }) : null,
   ]);
   if ((filters.ship && !ship) || (filters.site && !site)) notFound();
+  const removed = query.removed === "1";
+  if (removed && viewer?.role !== "ADMIN") notFound();
   const targets = [ship, site].filter((target): target is CommunityEntityTarget => target !== null);
 
   return (
@@ -50,9 +53,19 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
           </Link>{" "}to give your contributions a public identity. You can also do this later.
         </div>
       )}
-      <ConversationEntry viewer={viewer} target={ship ?? site} />
-      <FeedControls filters={filters} ship={ship?.name} site={site?.name} />
-      <CommunityFeed page={page} filters={filters} targets={targets} paginated={Boolean(cursor)} />
+      {viewer?.role === "ADMIN" && (
+        <Link prefetch={false} className="mb-4 inline-block text-sm font-semibold text-sky-900 underline"
+          href={removed ? "/community" : "/community?removed=1"}>
+          {removed ? "Back to published posts" : "Show removed posts"}
+        </Link>
+      )}
+      {removed ? <RemovedContent /> : (
+        <>
+          <ConversationEntry viewer={viewer} target={ship ?? site} />
+          <FeedControls filters={filters} ship={ship?.name} site={site?.name} />
+          <CommunityFeed page={page} filters={filters} targets={targets} paginated={Boolean(cursor)} />
+        </>
+      )}
     </div>
   );
 }

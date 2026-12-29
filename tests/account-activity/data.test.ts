@@ -109,7 +109,10 @@ test("comment reads enforce published posts, comments, and eligible top-level pa
         parent: {
           is: {
             parentId: null,
-            status: { in: [ContentStatus.PUBLISHED, ContentStatus.DELETED] },
+            OR: [
+              { status: { in: [ContentStatus.PUBLISHED, ContentStatus.DELETED] } },
+              { status: "HIDDEN", moderationActions: { some: { action: "REMOVE" } } },
+            ],
           },
         },
       },
@@ -171,7 +174,10 @@ test("response reads select only published non-self responses in eligible public
           is: {
             authorId: "verified-user-id",
             parentId: null,
-            status: { in: [ContentStatus.PUBLISHED, ContentStatus.DELETED] },
+            OR: [
+              { status: { in: [ContentStatus.PUBLISHED, ContentStatus.DELETED] } },
+              { status: "HIDDEN", moderationActions: { some: { action: "REMOVE" } } },
+            ],
           },
         },
       },

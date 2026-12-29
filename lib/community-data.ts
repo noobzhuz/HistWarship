@@ -99,6 +99,7 @@ export type CommunityPostTargetOptions = {
 };
 
 export type CommunityPostDetail = {
+  updatedAt: Date;
   id: string;
   authorId: string;
   title: string;
@@ -559,6 +560,7 @@ export const getPublishedCommunityPostById = cache(
         body: true,
         type: true,
         createdAt: true,
+        updatedAt: true,
         author: { select: authorSelect },
         tags: {
           select: {
@@ -592,6 +594,7 @@ export const getPublishedCommunityPostById = cache(
       type: post.type,
       ...publicAuthor(post.author),
       createdAt: post.createdAt,
+      updatedAt: post.updatedAt,
       tags: post.tags,
       ship: post.ship,
       site: post.site,

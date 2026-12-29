@@ -1,3 +1,5 @@
+import { ModerationControl } from "@/components/community/moderation-control";
+import { RemovedContent } from "@/components/community/removed-content";
 import { AuthorIdentity } from "@/components/community/author-identity";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -19,6 +21,7 @@ import {
 type PageProps = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{
+    removed?: string | string[];
     updated?: string | string[];
     comment?: string | string[];
   }>;
@@ -65,7 +68,8 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
     getViewer(),
   ]);
 
-  if (!post) notFound();
+  const admin = viewer?.role === "ADMIN";
+  if (!post || (query.removed === "1" && !admin)) notFound();
 
   const commentThreads = await getPublishedCommentThreadsForPost(id, viewer?.id ?? null);
 
@@ -169,6 +173,11 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
           </section>
         )}
 
+        {admin && (
+          <ModerationControl postId={post.id} commentId={null} action="REMOVE" label="post"
+            revision={post.updatedAt.getTime()} />
+        )}
+
         {canManage && (
           <section className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-6" aria-labelledby="manage-discussion-heading">
             <h2 id="manage-discussion-heading" className="text-lg font-black text-slate-950">
@@ -190,7 +199,17 @@ export default async function CommunityPostPage({ params, searchParams }: PagePr
         )}
       </article>
 
+      {admin && (
+        <div className="mt-8" id="removed">
+          <Link prefetch={false} className="text-sm font-semibold text-sky-900 underline"
+            href={query.removed === "1" ? `/community/posts/${post.id}#comments` : `/community/posts/${post.id}?removed=1#removed`}>
+            {query.removed === "1" ? "Hide removed comments" : "Show removed comments and replies"}
+          </Link>
+          {query.removed === "1" && <RemovedContent postId={post.id} />}
+        </div>
+      )}
       <CommentsSection
+        admin={admin}
         postId={post.id}
         threads={commentThreads ?? []}
         viewerUsername={viewer?.username}

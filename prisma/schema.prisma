@@ -9,6 +9,7 @@ datasource db {
 }
 
 model UserProfile {
+  moderationActions ModerationAction[]
   id                String   @id @db.Uuid
   username          String? @unique @db.VarChar(24)
   bioPublic         Boolean @default(true)
@@ -210,6 +211,7 @@ model VisitShip {
 }
 
 model Post {
+  moderationActions ModerationAction[]
   id    String  @id @default(cuid())
   slug  String? @unique
   title String
@@ -250,6 +252,7 @@ model PostTag {
 }
 
 model Comment {
+  moderationActions ModerationAction[]
   id     String        @id @default(cuid())
   body   String
   status ContentStatus @default(PUBLISHED)
@@ -270,6 +273,26 @@ model Comment {
   @@index([postId])
   @@index([authorId])
   @@index([parentId])
+}
+
+// A null commentId targets the post itself. Revision matches the resulting updatedAt.
+model ModerationAction {
+  id             BigInt        @id @default(autoincrement())
+  actorId        String        @db.Uuid
+  actor          UserProfile   @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  postId         String
+  post           Post          @relation(fields: [postId], references: [id], onDelete: Restrict)
+  commentId      String?
+  comment        Comment?      @relation(fields: [commentId], references: [id], onDelete: Restrict)
+  action         String
+  previousStatus ContentStatus
+  newStatus      ContentStatus
+  revision       DateTime
+  createdAt      DateTime      @default(now())
+
+  @@index([postId, commentId, id])
+  @@index([commentId, id])
+  @@index([actorId, createdAt])
 }
 
 model EditProposal {
