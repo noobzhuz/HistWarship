@@ -234,7 +234,7 @@ function ZoomSliderControl({ zoom }: { zoom: number }) {
   return (
     <div ref={controlRef} className="atlas-zoom-slider-control absolute left-14 top-3 z-[800] flex flex-col items-center rounded-xl bg-white px-2 py-3 shadow-lg">
       <output className="mb-2 min-w-12 rounded-md bg-slate-100 px-1.5 py-1 text-center text-xs font-bold tabular-nums text-slate-700">
-        {zoomPercent}%
+        {`${zoomPercent}%`}
       </output>
       <input
         aria-label={`Map zoom ${zoomPercent}%`}
@@ -267,8 +267,24 @@ type SiteMarkerProps = {
 
 function SiteMarker({ site, personal, showLabel, pinnedSiteSlug, onPin }: SiteMarkerProps) {
   const markerRef = useRef<L.Marker>(null);
+  const [showHint, setShowHint] = useState(false);
   const isPinned = pinnedSiteSlug === site.slug;
   const label = personal ? `${site.name}, ${personal.label}` : site.name;
+
+  // Leaflet 1.9 leaves focus handlers behind when a hover tooltip is unbound.
+  // Own the focus listeners for the marker's lifetime, even while a popup hides its hint.
+  useEffect(() => {
+    const icon = markerRef.current?.getElement();
+    if (!icon) return;
+    const show = () => setShowHint(true);
+    const hide = () => setShowHint(false);
+    icon.addEventListener("focus", show);
+    icon.addEventListener("blur", hide);
+    return () => {
+      icon.removeEventListener("focus", show);
+      icon.removeEventListener("blur", hide);
+    };
+  }, []);
 
   // Leaflet's DivIcon reuses its element on setIcon and ignores the alt option.
   useEffect(() => {
@@ -283,6 +299,9 @@ function SiteMarker({ site, personal, showLabel, pinnedSiteSlug, onPin }: SiteMa
       bubblingMouseEvents={false}
       zIndexOffset={isPinned ? 200000 : personal ? 100000 : 0}
       eventHandlers={{
+        mouseover: () => setShowHint(true),
+        mouseout: () => setShowHint(false),
+        tooltipclose: () => markerRef.current?.getElement()?.removeAttribute("aria-describedby"),
         click: () => onPin(site.slug),
         keydown: event => {
           if (event.originalEvent.key === "Enter" || event.originalEvent.key === " ") {
@@ -292,14 +311,15 @@ function SiteMarker({ site, personal, showLabel, pinnedSiteSlug, onPin }: SiteMa
         },
       }}
     >
+      {/* Leaflet portals must own elements, since translation can replace their text nodes. */}
       {showLabel && (
         <Tooltip key={personal?.labelOffset ?? 16} permanent interactive={false} direction="right"
           offset={[personal?.labelOffset ?? 16, -22]} opacity={1} className="atlas-site-label">
-          {site.name}
+          <span>{site.name}</span>
         </Tooltip>
       )}
-      {!showLabel && !pinnedSiteSlug && <Tooltip direction="top" offset={[0, -38]}>
-        <strong>{site.name}</strong><br />{formatSiteLocation(site)}
+      {showHint && !showLabel && !pinnedSiteSlug && <Tooltip permanent direction="top" offset={[0, -38]}>
+        <strong>{site.name}</strong><br /><span>{formatSiteLocation(site)}</span>
       </Tooltip>}
     </Marker>
   );
@@ -326,7 +346,7 @@ function ClusterMarker({ sites, position }: { sites: AtlasMapSite[]; position: L
       }}
     >
       <Tooltip direction="top" offset={[0, -18]}>
-        {sites.length} museum sites — select to zoom in
+        <span>{`${sites.length} museum sites — select to zoom in`}</span>
       </Tooltip>
     </Marker>
   );

@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 export function Submit({ children }: { children: React.ReactNode }) {
   const { pending } = useFormStatus();
   return <Button size="lg" className="w-full" type="submit" disabled={pending}>
-    {pending && <LoaderCircle size={17} className="animate-spin" />} {children}
+    {pending && <LoaderCircle size={17} className="animate-spin" />}
+    <span>{children}</span>
   </Button>;
 }
 

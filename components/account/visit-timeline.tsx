@@ -56,8 +56,8 @@ export function VisitTimeline({ timeline, base, preview }: { timeline: Timeline;
   return <>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <span className="text-sm font-semibold text-slate-600" role="status">
-        {events.length ? total + (total === 1 ? " visit" : " visits") : "Visit history"}
-        {!dates && " · By museum name"}
+        <span>{events.length ? total + (total === 1 ? " visit" : " visits") : "Visit history"}</span>
+        {!dates && <span> · By museum name</span>}
       </span>
       <CollectionForm key={search} base={base}>
         {Object.entries(params).map(([key, value]) => <input type="hidden" name={key} value={value} key={key}/>)}
@@ -87,7 +87,7 @@ export function VisitTimeline({ timeline, base, preview }: { timeline: Timeline;
     </div>
     {(more || page > 1) && <nav aria-label="Visit pages" className="flex items-center justify-center gap-5 py-3 text-sm">
       {page > 1 && <Link className={link} href={href(page - 1)}>Previous<CollectionPending /></Link>}
-      Page {page}
+      <span>{`Page ${page}`}</span>
       {more && <Link className={link} href={href(page + 1)}>Next<CollectionPending /></Link>}
     </nav>}
   </>;

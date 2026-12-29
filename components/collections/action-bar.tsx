@@ -219,7 +219,9 @@ export function ActionBar({ target, account, popup }: { target: Target; account:
             else if (popup) setPanel("options");
             else setMenu(!menu);
           }}>
-          <Check strokeWidth={3} aria-hidden="true" />{!compact && <>Visited{visits > 0 && <> · {visits}{!popup && <ChevronDown className="arrow" />}</>}</>}
+          <Check strokeWidth={3} aria-hidden="true" />
+          {!compact && <span>{visits > 0 ? `Visited · ${visits}` : "Visited"}</span>}
+          {!compact && !popup && visits > 0 && <ChevronDown className="arrow" />}
         </button>
         {menu && <div className="absolute right-0 z-30 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-1.5 text-sm font-semibold shadow-lg">{options}</div>}
       </div>

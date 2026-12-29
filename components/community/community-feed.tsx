@@ -126,7 +126,7 @@ export function CommunityFeed({ page, filters, targets, paginated }: {
               <Link href={`${href}#comments`} prefetch={false}
                 className="inline-flex items-center gap-1.5 text-slate-600 hover:text-sky-800 hover:underline sm:ml-auto">
                 <MessageCircle className="size-4" aria-hidden />
-                {post.commentCount} {post.commentCount === 1 ? "comment" : "comments"}
+                <span>{`${post.commentCount} ${post.commentCount === 1 ? "comment" : "comments"}`}</span>
               </Link>
             </div>
           </article>

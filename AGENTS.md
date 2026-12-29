@@ -55,3 +55,9 @@ Use professional judgment to determine the necessary scope of investigation, tes
 - Resolve routine local implementation and testing issues independently within the authorized scope. Avoid repeated approval requests, unnecessary dependencies and infrastructure changes.
 - Run appropriate regression tests, TypeScript checks and ESLint. Report failures and skipped checks. Update relevant documentation and progress records.
 - Provide a reviewed list of intended commit paths. Confirm it excludes credentials, environment files, backups, local screenshots, temporary scripts and development artifacts.
+
+## Browser translation compatibility
+
+- Account for automatic browser translation replacing text nodes when building dynamic React UI. Avoid bare conditional text among siblings. Prefer stable element wrappers, especially for portals, changing labels and counters.
+- Keep ordinary user-facing content translatable. Use `translate="no"` only on narrowly justified elements. Never disable translation globally, patch native DOM APIs or suppress errors as a workaround.
+- When changing vulnerable interactions, add or update regression tests that simulate translation replacing text nodes before React updates or unmounts them.

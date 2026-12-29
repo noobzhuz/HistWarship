@@ -53,7 +53,7 @@ export function CommentsSection({
           </h2>
         </div>
         <p className="text-sm font-semibold text-slate-500">
-          {visibleCommentCount} {visibleCommentCount === 1 ? "comment" : "comments"}
+          {`${visibleCommentCount} ${visibleCommentCount === 1 ? "comment" : "comments"}`}
         </p>
       </div>
 

@@ -97,7 +97,7 @@ export function VisitEditor({ target, entry, history, prompt, clearPrompt, send,
       </div>
     </div>
     {(!target.ship || entry) && available.length > 0 && <fieldset className="rounded-xl border border-slate-200 p-3">
-      <legend className="px-1 font-bold">Ships visited <span className="hint"> · {selected.length} selected</span></legend>
+      <legend className="px-1 font-bold">Ships visited <span className="hint">{` · ${selected.length} selected`}</span></legend>
       {available.length > 1 && <div className="mb-1 flex gap-4">
         <button className="link" onClick={() => { setSelected(available.map(s => s.id)); reset(); }}>Select all</button>
         <button className="link" onClick={() => { setSelected([]); reset(); }}>Clear all</button>
@@ -112,7 +112,7 @@ export function VisitEditor({ target, entry, history, prompt, clearPrompt, send,
     <div>
       <div className="mb-2 flex justify-between gap-2">
         <label htmlFor="visit-notes" className="font-bold">Private notes <span className="hint"> · Optional</span></label>
-        <span className="hint">{count} / 2,000</span>
+        <span className="hint">{`${count} / 2,000`}</span>
       </div>
       <textarea id="visit-notes" placeholder="What do you want to remember?" rows={3} value={notes}
         onChange={e => { setNotes(e.target.value); reset(); }} />
@@ -138,7 +138,7 @@ export function VisitEditor({ target, entry, history, prompt, clearPrompt, send,
         {!!review.removed.length && <p>Remove {review.removed.map(k => labels.get(k)).join(", ")} from this visit only. The museum visit stays.</p>}
         {review.original?.notes && review.original.notes !== notes && <p className="whitespace-pre-wrap">Replacing previous notes: {review.original.notes}</p>}
         {review.target && <>
-          <label className="block font-semibold">Merged private notes · {mergedLength} / 2,000
+          <label className="block font-semibold"><span>{`Merged private notes · ${mergedLength} / 2,000`}</span>
             <textarea className="mt-1" rows={3} value={mergedText} onChange={e => setResolved(e.target.value)} />
           </label>
           {mergedLength > 2000 && <p role="alert">Shorten the combined notes or save separately.</p>}

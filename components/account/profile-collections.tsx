@@ -44,12 +44,12 @@ function CollectionCard({ item, visible }: { item: Grid["items"][number]; visibl
       </h3>
       <p className="text-xs text-slate-600 sm:text-sm">{[item.city, item.country].filter(Boolean).join(", ")}</p>
       {(item.visits || item.latest) && <p className="mt-auto pt-2 text-xs font-semibold text-emerald-800">
-        {item.visits && <>{item.visits} {item.visits === 1 ? "visit" : "visits"}</>}
-        {item.visits && (item.latest || item.hasUndated) && " · "}
+        {!!item.visits && <span>{`${item.visits} ${item.visits === 1 ? "visit" : "visits"}`}</span>}
+        {!!item.visits && (item.latest || item.hasUndated) && <span> · </span>}
         {item.latest ? <>
-          {(!item.visits || item.hasUndated) && "Latest known "}
+          {(!item.visits || item.hasUndated) && <span>Latest known </span>}
           <time className="whitespace-nowrap" dateTime={item.latest}>{date.format(new Date(item.latest))}</time>
-        </> : item.hasUndated && "Undated"}
+        </> : item.hasUndated && <span>Undated</span>}
       </p>}
     </div>
   </article>;
@@ -153,7 +153,8 @@ export function ProfileCollections({ data: { visible, grid, timeline, overview, 
       </CollectionForm>
     </div>
     {items.length ? <>
-      <div className="flex justify-between text-xs text-slate-600" role="status">{offset + 1}–{offset + items.length} of {total}
+      <div className="flex justify-between text-xs text-slate-600" role="status">
+        <span>{`${offset + 1}–${offset + items.length} of ${total}`}</span>
         {filtered && <Link className={link} href={href(category, "all", { sort })}>Clear filters<CollectionPending /></Link>}
       </div>
       <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
@@ -161,7 +162,7 @@ export function ProfileCollections({ data: { visible, grid, timeline, overview, 
       </div>
       {total > limit && <nav aria-label="Collection pages" className="flex justify-center gap-5 py-4 text-sm">
         {offset > 0 && <Link className={link} href={href(category, scope, { ...extra, page: String(page - 1) })}>Previous<CollectionPending /></Link>}
-        Page {page} of {Math.ceil(total / limit)}
+        <span>{`Page ${page} of ${Math.ceil(total / limit)}`}</span>
         {offset + limit < total && <Link className={link} href={href(category, scope, { ...extra, page: String(page + 1) })}>Next<CollectionPending /></Link>}
       </nav>}
     </> : <div role="status" className="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-600">

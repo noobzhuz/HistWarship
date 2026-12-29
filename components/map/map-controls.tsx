@@ -80,7 +80,7 @@ export function MapFilters({ filter, groups, status, choose, profile }: {
   choose: (key: MapFilter) => void;
 }) {
   const item = (key: MapFilter) => <>
-    {symbols[key]}{names[key]}
+    {symbols[key]}<span>{names[key]}</span>
     <span className="ml-auto rounded-full bg-slate-400/20 px-2 py-0.5 text-xs tabular-nums">
       {key === "all" || status === "ready" ? groups[key].length : status === "error" ? "—" : "…"}
     </span>
@@ -106,7 +106,7 @@ export function MapFilters({ filter, groups, status, choose, profile }: {
     </Floating>
     {message && <Floating className={cn("top-20 right-3 rounded-xl bg-white px-4 py-2 shadow-lg lg:right-1/2 lg:translate-x-1/2",
       profile && !profile.full ? "max-w-[calc(100%-1.5rem)]" : "max-w-[calc(100%-9rem)]")}>
-      <div role="status">{message} {profile && status === "error"
+      <div role="status"><span>{message}</span> {profile && status === "error"
         ? <button type="button" className="p-2 text-sky-800 underline" onClick={() => collectionChanged()}>Retry</button>
         : filter !== reset && <button type="button" className="p-2 text-sky-800 underline" onClick={() => choose(reset)}>
           {profile ? "Show marked" : "Show all"}</button>}

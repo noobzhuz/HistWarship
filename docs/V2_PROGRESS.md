@@ -1,5 +1,12 @@
 # V2 handoff · 2026-12-29
 
+## V2.0.4-A · Browser translation compatibility
+
+- Follow-up on Full view → Favorites. Chrome reproduced four `_source` errors when closing a museum card after zooming across the label threshold. Leaflet 1.9 retains focus callbacks after unbinding hover tooltips. Site markers now own focus and hover state and mount their hints only when visible. The translation regression checks popup focus restoration, hint content and cleanup on blur.
+- Reproduced the Explore and home map crash in Chrome by replacing the two top-level cluster tooltip text nodes with translated font elements before clicking. React attempted to remove detached nodes during portal deletion (`NotFoundError` in `commitDeletionEffectsOnFiber`) and unmounted the map. Stable element children now protect cluster, location and permanent label portals. Translation stays enabled. Clustering, zoom animation and provider fallback are unchanged.
+- The same mutation exposed insertion and removal failures in the mobile map filter, pending Auth submit button, collection controls, profile cards and pagination. Visit and community counters could keep stale values. Run `npm run test:translation` with local Chrome or Chromium (`CHROME_PATH` if needed). It uses synthetic data and replaces actual DOM text before updates. No live translation service is required.
+- Desktop and touch emulation passed on OSM and ArcGIS with local tile responses. Explore, home, the compact variant and embedded/full owner, public and preview maps covered 24 cluster clicks and 72 hover/zoom cycles. Personal markers stay unclustered. Retest with native Chinese browser translation on the affected device. Investigate OSM 403 fallback separately.
+
 ## V2.0.3 E - Production preparation
 
 - The 32-file release list includes [AGENTS.md](../AGENTS.md). Follow its credential checks for both the Git index and working tree before recommending a commit.
