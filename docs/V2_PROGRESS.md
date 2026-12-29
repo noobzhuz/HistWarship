@@ -1,4 +1,10 @@
-# V2 handoff · 2026-12-28
+# V2 handoff · 2026-12-29
+
+## V2.0.3 E - Production preparation
+
+- The 32-file release list includes [AGENTS.md](../AGENTS.md). Follow its credential checks for both the Git index and working tree before recommending a commit.
+- [Release runbook and commit list](release-v203/README.md) · [Development evidence](V2_0_3_AUTH.md). Owner confirmed all five real inbox workflows. Disposable development tests preserved a Magic Link administrator and favorite. No migration required. Regression 299 passed, 4 skipped. TypeScript and optimized build passed. ESLint reported three existing warnings and no errors.
+- Production read-only verification is pending after a connector OAuth refresh failure. Check project, aggregates, administrator linkage, email settings and rollback credentials before switching. No production configuration or deployment was performed.
 
 ## V2.0.2 - Minimal Community Moderation
 

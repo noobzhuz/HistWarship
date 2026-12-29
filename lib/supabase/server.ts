@@ -18,6 +18,7 @@ export async function createClient(responseHeaders?: Record<string, string>) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
+      cookieOptions: { httpOnly: true, sameSite: "lax", secure: process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") },
       cookies: {
         getAll() {
           return cookieStore.getAll();

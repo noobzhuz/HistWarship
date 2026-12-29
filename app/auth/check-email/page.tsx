@@ -20,11 +20,11 @@ export default function CheckEmailPage() {
             We sent a one-time sign-in link if the address can receive messages. Open the link to continue.
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-500">
-            Open the link in the same browser where you requested it. The link is single-use and time-limited; if it expires, return to sign in and request another.
+            Open the link in the same browser where you requested it. The link is single-use and time-limited; if it expires, sign in with a password or email code.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild><Link href="/">Return home</Link></Button>
-            <Button asChild variant="outline"><Link href="/auth/login">Request another link</Link></Button>
+            <Button asChild variant="outline"><Link href="/auth/login?method=code">Use an email code</Link></Button>
           </div>
         </CardContent>
       </Card>

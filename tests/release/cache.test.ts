@@ -33,7 +33,7 @@ test("mock session refresh forwards the replacement cookie and cache policy toge
   const fetch = global.fetch;
   t.after(() => { process.env = env; global.fetch = fetch; });
   process.env = {
-    NODE_ENV: "test", NEXT_PUBLIC_SUPABASE_URL: "https://fixture.invalid",
+    NODE_ENV: "test", NEXT_PUBLIC_SITE_URL: "https://example.invalid", NEXT_PUBLIC_SUPABASE_URL: "https://fixture.invalid",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
   };
   const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
@@ -48,7 +48,11 @@ test("mock session refresh forwards the replacement cookie and cache policy toge
   const result = await updateSession(new NextRequest("https://example.invalid/", {
     headers: { cookie: name + "=" + expired },
   }));
-  const replacement = result.cookies.get(name)?.value;
+  const cookie = result.cookies.get(name);
+  assert.equal(cookie?.secure, true);
+  assert.equal(cookie?.httpOnly, true);
+  assert.equal(cookie?.sameSite, "lax");
+  const replacement = cookie?.value;
   assert(replacement && replacement !== expired);
   check(result.headers);
 });

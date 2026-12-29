@@ -3,6 +3,7 @@ import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { verified } from "@/lib/auth/flow";
 
 export type Viewer = {
   id: string;
@@ -12,15 +13,18 @@ export type Viewer = {
   role: "USER" | "MODERATOR" | "ADMIN";
 };
 
-export async function getVerifiedUserId() {
+export const getVerifiedUser = cache(async () => {
   if (!isSupabaseConfigured()) return null;
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
+  // Ask Auth for the live user. JWT subject and user-editable metadata alone
+  // cannot establish email confirmation or detect a revoked session.
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return !error && verified(user) ? user : null;
+});
 
-  if (error || !data?.claims.sub) return null;
-
-  return data.claims.sub;
+export async function getVerifiedUserId() {
+  return (await getVerifiedUser())?.id ?? null;
 }
 
 export const getViewer = cache(async (): Promise<Viewer | null> => {
@@ -54,6 +58,10 @@ export async function requireUser() {
   }
 
   return { id: userId };
+}
+
+export async function hasProfile(userId: string) {
+  return !!await prisma.userProfile.findUnique({ where: { id: userId }, select: { id: true } });
 }
 
 export function ensureUserProfile(userId: string) {

@@ -17,6 +17,7 @@ export async function updateSession(request: NextRequest) {
     supabaseUrl,
     supabasePublishableKey,
     {
+      cookieOptions: { httpOnly: true, sameSite: "lax", secure: process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") },
       cookies: {
         getAll() {
           return request.cookies.getAll();

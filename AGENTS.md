@@ -37,3 +37,21 @@ Important product rules:
 Development quality, correctness, security and appropriate verification take precedence over token efficiency.
 
 Use professional judgment to determine the necessary scope of investigation, testing and browser verification.
+
+## Credential protection
+
+- Never write real credentials to tracked files or print passwords, API secrets, tokens or database URLs. Keep environment files and database backups out of Git.
+- Before finishing changes or recommending a commit, automatically scan modified, staged and new files for secrets. Check staged blobs directly from the Git index and scan working-tree contents separately, including untracked files and unstaged edits to staged files.
+- Report suspected exposure by file, location and credential type only. Never show matching values. Block release on confirmed exposure until the credentials are revoked or rotated and the exposure is remediated.
+
+## Environment and Git
+
+- Default to Development Supabase. Verify the target before connecting. Preserve authentication, authorization and privacy safeguards.
+- Require explicit authorization for production changes. Never automatically reset, reseed or migrate production.
+- Preserve unrelated uncommitted work, including staged changes. Access GitHub, commit, push, merge, rewrite history or deploy only when the user explicitly requests that action.
+
+## Development and release checks
+
+- Resolve routine local implementation and testing issues independently within the authorized scope. Avoid repeated approval requests, unnecessary dependencies and infrastructure changes.
+- Run appropriate regression tests, TypeScript checks and ESLint. Report failures and skipped checks. Update relevant documentation and progress records.
+- Provide a reviewed list of intended commit paths. Confirm it excludes credentials, environment files, backups, local screenshots, temporary scripts and development artifacts.
