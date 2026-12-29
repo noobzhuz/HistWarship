@@ -83,11 +83,12 @@ function formatSiteLocation(site: AtlasMapSite) {
   return [site.city, site.region, site.country].filter(Boolean).join(", ");
 }
 
-function fitGlobalView(map: L.Map, sites: AtlasMapSite[]) {
+function fitGlobalView(map: L.Map, sites: AtlasMapSite[], animate?: boolean) {
   const siteBounds = getSiteBounds(sites);
   if (!siteBounds) return;
 
   map.fitBounds(siteBounds, {
+    animate,
     paddingTopLeft: [40, 40],
     paddingBottomRight: [40, 40],
     maxZoom: 3,
@@ -129,7 +130,7 @@ function MapController({
         map.flyTo(selectedSite.coordinates, 7, { duration: 1.1 });
       } else if (isInitialView) {
         map.once("moveend", onInitialViewReady);
-        fitGlobalView(map, sites);
+        fitGlobalView(map, sites, false);
       }
     }, 0);
 
@@ -229,6 +230,7 @@ function ZoomSliderControl({ zoom }: { zoom: number }) {
 
     L.DomEvent.disableClickPropagation(control);
     L.DomEvent.disableScrollPropagation(control);
+    return () => { L.DomEvent.off(control); };
   }, []);
 
   return (
@@ -475,6 +477,13 @@ function MapContents({
   const waiting = filter !== "all" && (status === "loading" || (!!profile && status === "error"));
   const [needsFit, setNeedsFit] = useState(() =>
     filter !== "all" && !resolveInitialMapNavigationState(initialView, window.location.href));
+  const [fitDelayed, setFitDelayed] = useState(false);
+  useEffect(() => {
+    if (!needsFit || !waiting) return;
+    // A slow collection response must not leave the entire map blank.
+    const timer = window.setTimeout(() => setFitDelayed(true), 1500);
+    return () => window.clearTimeout(timer);
+  }, [needsFit, waiting]);
 
   useMapEvents({
     zoom: () => setZoom(map.getZoom()),
@@ -571,7 +580,7 @@ function MapContents({
       <Floating className="atlas-toolbar right-3 flex items-center gap-2 whitespace-nowrap">
         {syncNavigation && <MapLegend profile={!!profile} personal={personal} pin={String(poiIcon.options.html)}
           cluster={String(createClusterIcon(3).options.html)} />}
-        <BasemapControl />
+        {initialViewReady && (!needsFit || fitDelayed || status === "error") && <BasemapControl />}
         {!compact && <ResetViewControl sites={results} filter={filter} />}
       </Floating>
       {markerGroups.map((group) => group.sites.length > 1 ? (
@@ -636,6 +645,7 @@ export function AtlasMap({ account, profile, sites, marks, status, compact = fal
       center={initialView?.center ?? [35, 5]}
       zoom={initialView?.zoom ?? (compact ? 2 : 3)}
       minZoom={profile ? 0 : 1}
+      maxZoom={sliderMaxZoom}
       maxBounds={[[-85, -190], [85, 190]]}
       maxBoundsViscosity={0.8}
       scrollWheelZoom={!compact}

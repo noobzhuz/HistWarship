@@ -1,5 +1,13 @@
 # V2 handoff · 2026-12-29
 
+## V2.0.4-B · Basemap reliability and tile requests
+
+- Auto still starts on OSM. Initial layers wait for the fitted viewport. Leaflet transforms the existing grid during fractional zoom, reconciles after 105 ms of inactivity and fills edges during drags. Waiting until pan end exposed large gaps in local Chrome. Keep the Leaflet 1.9 grid event tests when upgrading.
+- OSM uses one credential-free, normally cached CORS GET per in-flight URL, checks HTTP status and decodes the blob. Cancellation releases requests and object URLs. ArcGIS retains native 512px images and existing attribution. The site needs OSM in connect-src and blob: in img-src if a CSP is added. Valid but misleading HTTP 200 images cannot be identified. CORS can hide the status and Retry-After.
+- Visible grid area controls readiness (90%), early failure (50% failed) and the 5 s deadline (8 s at 80–89%). The watchdog pauses while hidden. Confirmed 403/429 stop the queue and apply a tab cooldown (5 min/1 min by default or Retry-After). Auto tries one alternate. Explicit choices offer Retry and the other available provider.
+- Chrome loopback comparison against `105e72e`, 99-site fixture, Explore 1366×836, cluster then 20 steps of +0.1. OSM HTTP requests 94 → 18 and tile elements 592 → 18. ArcGIS requests 35 → 6 and elements 201 → 6. Following pan added 9/6 requests previously covered by intermediate loads. Re-selecting the current healthy layer added no mounts. First 90% coverage in a cold sample was slower on Explore (332 → 537 ms OSM, 31 → 76 ms ArcGIS). These are local timings, not service benchmarks.
+- Run `npm run test:basemap` and `npm run test:translation` with Chrome or CHROME_PATH. Local scenario checks included phone touch emulation, full/compact maps, partial stalls, zero tracking, hidden/resumed views, late responses, missing ArcGIS and repeated switching. No live provider performance tests. Check real devices and hosting CSP during release review.
+
 ## V2.0.4-A · Browser translation compatibility
 
 - Follow-up on Full view → Favorites. Chrome reproduced four `_source` errors when closing a museum card after zooming across the label threshold. Leaflet 1.9 retains focus callbacks after unbinding hover tooltips. Site markers now own focus and hover state and mount their hints only when visible. The translation regression checks popup focus restoration, hint content and cleanup on blur.

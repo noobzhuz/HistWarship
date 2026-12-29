@@ -61,3 +61,9 @@ Use professional judgment to determine the necessary scope of investigation, tes
 - Account for automatic browser translation replacing text nodes when building dynamic React UI. Avoid bare conditional text among siblings. Prefer stable element wrappers, especially for portals, changing labels and counters.
 - Keep ordinary user-facing content translatable. Use `translate="no"` only on narrowly justified elements. Never disable translation globally, patch native DOM APIs or suppress errors as a workaround.
 - When changing vulnerable interactions, add or update regression tests that simulate translation replacing text nodes before React updates or unmounts them.
+
+## Map and basemap reliability
+
+- Follow official tile usage and attribution policies. Preserve browser HTTP caching, avoid unnecessary requests and layer remounts, and never expose provider credentials in diagnostics.
+- Where HTTP status matters, validate the response before accepting a decoded image. Preserve provider preferences, map state and browser translation compatibility during fallback.
+- Measure request efficiency and test failures, cancellation and recovery with controlled tile services. Never load-test public providers.

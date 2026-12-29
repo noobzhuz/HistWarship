@@ -13,6 +13,7 @@
     "test:moderation": "tsx --tsconfig tests/tsconfig.json --test tests/moderation/*.test.tsx",
     "test:auth": "tsx --tsconfig tests/tsconfig.json --test tests/auth/*.test.ts",
     "test:translation": "node --test tests/translation/browser.mjs",
+    "test:basemap": "node --test tests/basemap/browser.mjs",
     "test:release": "tsx --test tests/release/*.test.ts",
     "start": "next start",
     "lint": "eslint .",

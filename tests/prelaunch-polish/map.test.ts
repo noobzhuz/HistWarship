@@ -4,7 +4,7 @@ import test from "node:test";
 import { clusterProjectedItems, selectCollisionFreeLabels } from "../../lib/map-layout";
 import { groupSites, readFilter } from "../../lib/map-filters";
 import { markerStyle } from "../../lib/map-markers";
-import { startBasemap, tileHealth } from "../../lib/basemap";
+import { restrictionUntil, startBasemap, tileArea, tileHealth } from "../../lib/basemap";
 import {
   parseMapNavigationState,
   parseMapNavigationUrl,
@@ -29,20 +29,44 @@ test("explicit choices pin a single layer even with a remembered fallback", () =
   }
 });
 
-test("a visible majority of at least three errors can fail early, partial loads remain usable", () => {
-  assert.equal(tileHealth(2, 0, 2, 250), "waiting");
-  assert.equal(tileHealth(12, 0, 3, 250), "waiting");
-  assert.equal(tileHealth(5, 1, 3, 250), "failed");
-  assert.equal(tileHealth(6, 3, 3, 6000), "ready");
-  assert.equal(tileHealth(4, 3, 1, 6000), "ready");
+test("viewport area governs readiness and early failure even on a single tile", () => {
+  assert.equal(tileHealth(100, 90, 10, 250), "ready");
+  assert.equal(tileHealth(100, 89, 11, 250), "waiting");
+  assert.equal(tileHealth(100, 0, 49, 250), "waiting");
+  assert.equal(tileHealth(100, 50, 50, 250), "failed");
+  assert.equal(tileHealth(1, 0, 1, 0), "failed");
 });
 
-test("only an outstanding view without any successes times out after five seconds", () => {
+test("missing tiles, partial stalls and empty tracking have finite deadlines", () => {
   assert.equal(tileHealth(8, 0, 0, 4999), "waiting");
   assert.equal(tileHealth(8, 0, 0, 5000), "failed");
   assert.equal(tileHealth(1, 0, 1, 5000), "failed");
-  assert.equal(tileHealth(8, 1, 0, 5000), "ready");
-  assert.equal(tileHealth(0, 0, 0, 5000), "waiting");
+  assert.equal(tileHealth(8, 1, 0, 5000), "failed");
+  assert.equal(tileHealth(0, 0, 0, 5000), "failed");
+  assert.equal(tileHealth(100, 79, 0, 5000), "failed");
+  assert.equal(tileHealth(100, 80, 0, 5000), "waiting");
+  assert.equal(tileHealth(100, 89, 0, 7999), "waiting");
+  assert.equal(tileHealth(100, 89, 0, 8000), "failed");
+  assert.equal(tileHealth(100, 90, 0, 8000), "ready");
+});
+
+test("fractional viewport counts clipped and wrapped tiles but excludes old grids", () => {
+  const view = { zoom: 1, size: 512, left: -0.5, right: 560, top: 0, bottom: 400.5 };
+  assert.equal(tileArea(view, { x: -1, y: 0, z: 1 }), 0.5 * 400.5);
+  assert.equal(tileArea(view, { x: 0, y: 0, z: 1 }), 512 * 400.5);
+  assert.equal(tileArea(view, { x: 1, y: 0, z: 1 }), 48 * 400.5);
+  assert.equal(tileArea(view, { x: 0, y: -1, z: 1 }), 0);
+  assert.equal(tileArea(view, { x: 0, y: 0, z: 2 }), 0);
+  assert.equal(tileArea({ ...view, size: 256 }, { x: 2, y: 1, z: 1 }), 48 * 144.5);
+});
+
+test("restrictions honor Retry-After in both forms with bounded defaults", () => {
+  const now = Date.UTC(2026, 11, 29);
+  assert.equal(restrictionUntil(429, "120", now), now + 120000);
+  assert.equal(restrictionUntil(429, new Date(now + 3000).toUTCString(), now), now + 3000);
+  assert.equal(restrictionUntil(429, "invalid", now), now + 60000);
+  assert.equal(restrictionUntil(403, null, now), now + 300000);
+  assert.equal(restrictionUntil(500, "60", now), 0);
 });
 
 test("Explore retains explicit basemaps across marker, viewport and filter changes", () => {

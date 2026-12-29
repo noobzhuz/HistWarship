@@ -1,10 +1,10 @@
 import { Check, Map as MapIcon, RefreshCw } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMap } from "react-leaflet";
 import { fallbackKey, preferenceKey, startBasemap, type BasemapMode, type Provider } from "@/lib/basemap";
 import { readBasemap } from "@/lib/map-navigation";
-import { hasArcGIS, mountBasemap } from "./basemap-layer";
+import { hasArcGIS, mountBasemap, osmCooldown } from "./basemap-layer";
 import { Disclosure } from "./map-controls";
 
 const labels = { auto: "Auto", osm: "OpenStreetMap", arcgis: "ArcGIS" };
@@ -23,29 +23,63 @@ function rememberFallback(active: boolean) {
   } catch { /* Keep the current layer even without browser storage. */ }
 }
 
-export function BasemapControl() {
-  const override = readBasemap(useSearchParams());
-  return <Selector key={override ?? "default"} override={override} />;
+function FailureNotice({ provider, retry, choose }: {
+  provider: Provider; retry: () => void; choose: (provider: Provider) => void;
+}) {
+  const other = provider === "osm" ? "arcgis" : "osm";
+  const [until] = useState(osmCooldown);
+  const [now, setNow] = useState(Date.now);
+  const cooling = until > now;
+  useEffect(() => {
+    if (!cooling) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [cooling]);
+  const limited = cooling && provider === "osm";
+  return <div role="alert" className="atlas-panel atlas-retry absolute right-0 bottom-full mb-2 w-64 overflow-auto rounded-2xl bg-white p-3 shadow-lg">
+    <span>{limited ? "OpenStreetMap temporarily restricted." : labels[provider] + " unavailable. Check your connection."}</span>
+    {cooling && <span className="block text-xs">{`OpenStreetMap retry in ${Math.ceil((until - now) / 1000)}s`}</span>}
+    <div className="flex flex-wrap gap-2">
+      <button type="button" disabled={limited} onClick={retry}
+        className="flex min-h-11 items-center gap-1 text-sky-800 disabled:opacity-60">
+        <RefreshCw size={14} aria-hidden /><span>Retry</span>
+      </button>
+      {hasArcGIS && <button type="button" disabled={cooling && other === "osm"}
+        className="min-h-11 text-sky-800 disabled:opacity-60" onClick={() => choose(other)}>
+        {`Use ${labels[other]}`}
+      </button>}
+    </div>
+  </div>;
 }
 
-function Selector({ override }: { override?: Provider }) {
+export function BasemapControl() {
+  const override = readBasemap(useSearchParams());
   const map = useMap();
   const [attempt, setAttempt] = useState(() => initialAttempt(override));
+  const [lastOverride, setLastOverride] = useState(override);
+  const [retry, setRetry] = useState(0);
   const [failed, setFailed] = useState(false);
   const { provider, mode } = attempt;
+  if (lastOverride !== override) {
+    setLastOverride(override);
+    setAttempt(initialAttempt(override));
+    setFailed(false);
+  }
 
-  useEffect(() => {
-    const { provider, mode, alternate } = attempt;
-    return mountBasemap(map, provider, health => {
-      if (mode === "auto") rememberFallback(provider === "arcgis" && health === "ready");
-      if (health === "failed" && alternate) {
-        // Consume the only alternate. Further attempts require an explicit retry.
-        setAttempt({ mode, provider: alternate });
-      } else {
-        setFailed(health === "failed");
-      }
-    });
-  }, [map, attempt]);
+  // Mode and URL changes can update policy without replacing a healthy layer.
+  const policy = useRef(attempt);
+  useLayoutEffect(() => { policy.current = attempt; }, [attempt]);
+  useEffect(() => mountBasemap(map, provider, health => {
+    const current = policy.current;
+    if (current.provider !== provider) return;
+    if (current.mode === "auto") rememberFallback(provider === "arcgis" && health === "ready");
+    if (health === "failed" && current.alternate) {
+      // Consume the only alternate. Further attempts require an explicit retry.
+      setAttempt({ mode: current.mode, provider: current.alternate });
+    } else {
+      setFailed(health === "failed");
+    }
+  }), [map, provider, retry]);
 
   function choose(next: BasemapMode) {
     // Opening a test URL never writes a preference. An explicit choice exits it.
@@ -59,6 +93,7 @@ function Selector({ override }: { override?: Provider }) {
       else localStorage.setItem(preferenceKey, next);
     } catch { /* The choice still works in memory. */ }
     if (next === "auto") rememberFallback(false);
+    if (failed) setRetry(count => count + 1);
     setFailed(false);
     setAttempt(startBasemap(next, false, hasArcGIS));
   }
@@ -82,14 +117,10 @@ function Selector({ override }: { override?: Provider }) {
         })}
       </div>
     </Disclosure>
-    {failed && <div role="alert" className="atlas-panel atlas-retry absolute right-0 bottom-full mb-2 flex w-64 items-center justify-between rounded-2xl bg-white pl-4 pr-1 shadow-lg">
-      Basemap unavailable
-      <button type="button" onClick={() => {
-        setFailed(false);
-        setAttempt(startBasemap(mode, false, hasArcGIS));
-      }} className="flex min-h-11 items-center gap-1 rounded-xl px-2 text-sky-800 hover:bg-slate-100">
-        <RefreshCw size={14} aria-hidden />Retry
-      </button>
-    </div>}
+    {failed && <FailureNotice provider={provider} choose={choose} retry={() => {
+      setFailed(false);
+      setRetry(count => count + 1);
+      setAttempt(startBasemap(mode, false, hasArcGIS));
+    }} />}
   </>;
 }

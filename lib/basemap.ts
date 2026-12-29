@@ -23,11 +23,36 @@ export function startBasemap(
 }
 
 export const tileTimeout = 5000;
+export const tileGrace = 8000;
 
-// Count the whole view, including pending tiles. A few fast errors shouldn't
-// outrun a much larger set of successful responses on a slow connection.
-export function tileHealth(visible: number, loaded: number, failed: number, elapsed: number) {
-  if (failed >= 3 && failed > visible / 2) return "failed";
-  if (loaded > 0) return "ready";
-  return visible > 0 && elapsed >= tileTimeout ? "failed" : "waiting";
+// Areas are in native grid pixels. Missing and stalled tiles remain in the
+// denominator even when there have been no Leaflet events for the viewport.
+export function tileHealth(expected: number, loaded: number, failed: number, elapsed: number) {
+  if (expected > 0 && loaded >= expected * 0.9) return "ready";
+  if (expected > 0 && failed >= expected * 0.5) return "failed";
+  if (elapsed >= tileGrace || (elapsed >= tileTimeout && (!expected || loaded < expected * 0.8))) return "failed";
+  return "waiting";
+}
+
+export type TileViewport = {
+  zoom: number; size: number; left: number; right: number; top: number; bottom: number;
+};
+
+// tileloadstart supplies the original display coordinate, even for copies
+// whose wrapped network URL is identical. Only latitude is clipped to the world.
+export function tileArea(view: TileViewport, coords: { x: number; y: number; z: number }) {
+  if (coords.z !== view.zoom) return 0;
+  const x = coords.x * view.size, y = coords.y * view.size;
+  const width = Math.min(x + view.size, view.right) - Math.max(x, view.left);
+  const height = Math.min(y + view.size, view.bottom) - Math.max(y, view.top);
+  return Math.max(0, width) * Math.max(0, height);
+}
+
+export function restrictionUntil(status: number, retryAfter: string | null, now: number) {
+  if (status !== 403 && status !== 429) return 0;
+  if (retryAfter) {
+    const time = /^\d+$/.test(retryAfter) ? now + Number(retryAfter) * 1000 : Date.parse(retryAfter);
+    if (time > now && Number.isFinite(new Date(time).getTime())) return time;
+  }
+  return now + (status === 403 ? 300_000 : 60_000);
 }
