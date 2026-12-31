@@ -1,0 +1,47 @@
+# Warship Explorer · development entry point
+
+After [AGENTS](../AGENTS.md), start here. Warship Explorer helps casual visitors and enthusiasts find preserved naval vessels and their museums worldwide, plan visits and discuss them. Guests can explore and search. Changes require authentication and server authorization.
+
+**Local baseline** is main at `d780927` (V2.0.4-B). [README](../README.md) covers local setup. The owner reports V2.0.4 committed and generally working. **V2.5 is in planning** with no approved implementation order. Read the [roadmap](ROADMAP.md) for version scope, then [PRD EN](PRD_V2_EN.md) or [PRD 中文](PRD_V2_CN.md) for requirements. Use [progress](V2_PROGRESS.md) for dated test evidence and measurements, [content standards](CONTENT_STANDARDS.md) for editorial rules and the runbooks below for operations. Earlier plans explain design history.
+
+## Feature ledger
+
+Completed means the local application implements the named behavior. Rows with gaps distinguish remaining PRD details from released functionality. Commits are local landmarks. Paths start at repository root. PRD references apply to both languages.
+
+| Feature | Original priority | Target | Status | Implementation evidence | Reference | Remaining work |
+| --- | --- | --- | --- | --- | --- | --- |
+| Search, aliases, Shuffle, sites, ships and map | V1 | V1 | Completed | `lib/catalog-search.ts`, `lib/discovery-shuffle.ts`, `app/sites/[slug]/page.tsx`, `app/ships/[slug]/page.tsx`, `app/map/page.tsx` | [V1](PRD_EN.md), [map notes](TODO.md) | Preserve discovery and navigation |
+| Unified Community feed, discussion publishing, Trip Report browsing, comments and replies | V1 | V1 | Completed | `app/community/page.tsx`, `lib/community-feed.ts`, `lib/community-comments/mutations.ts` · c843c04 | [V1](PRD_EN.md) | Preserve filters and detail return. The composer creates discussions |
+| Identity, public preview, profile privacy, account and author links | P0 | V2.0 | Completed | `lib/identity.ts`, `lib/profile-data.ts`, `components/account/profile-view.tsx`, `app/settings/privacy/page.tsx` · e9b6015 | PRD §3 | Keep private Responses owner-only |
+| Avatar and credited cover | P0 | V2.0 | Completed | `components/account/avatar-editor.tsx`, `lib/avatars/request.ts`, `lib/profile-cover.ts` · 72f82f9 | [Profile plan](V2_1_IMPLEMENTATION_PLAN.md) | Monitor cleanup below |
+| Account navigation | P0 | V2.0 | Partially implemented | `components/layout/account-menu.tsx`, `app/account/activity/page.tsx` | PRD §3.3 | Activity redirects. My Map is in profile. Direct menu shortcut absent. Notifications await V2.5 |
+| Ship and site intentions, repeat visits, editing, Timeline and sharing | P0 | V2.0 | Completed | `lib/collections/states.ts`, `lib/collections/visits.ts`, `components/collections/visits.tsx`, `components/account/visit-timeline.tsx` · 6e2dab0 | [Collection plan](V2_2_IMPLEMENTATION_PLAN.md) | Former-site corrections need policy |
+| Collection browsing and totals | P0 | V2.0 | Partially implemented | `lib/collections/read.ts`, `lib/collections/profile.ts`, `components/account/profile-collections.tsx` | PRD §4.3–4.4 | Grid, search, scopes, sorting and recent visits exist. Country sort differs from a filter. Country and ship-type controls, list toggle and full aggregate display remain unscheduled |
+| Personal markers, filters, popups, embedded/full profile maps and privacy | P0 | V2.0 | Completed | `lib/map-markers.ts`, `lib/map-filters.ts`, `components/map/atlas-map.tsx`, `components/map/use-map-marks.ts` · d6a59a0, af34897 | PRD §5 | Preserve marker semantics |
+| Collapsible Explore statistics panel | P0 design | Unscheduled | Planned | Existing map controls in `components/map/map-controls.tsx` | PRD §5.4 | Decide metric rules and timing |
+| Provider choice and persistence | Increment | V2.0.1 | Completed | `lib/basemap.ts`, `components/map/basemap-control.tsx` · 0952a92 | [Progress](V2_PROGRESS.md) | Original error-count heuristic superseded by B |
+| Administrator moderation and audit | P1 subset | V2.0.2 | Completed | `app/community/moderation-actions.ts`, `lib/moderation.ts`, `lib/community-visibility.ts` · 1d66a37 | [Moderation](V2_MODERATION.md) | Keep role assignment separate |
+| Password, OTP, verified registration and recovery | V1 Auth + increment | V2.0.3 | Completed | `lib/auth/service.ts`, `lib/auth/flow.ts`, `app/settings/account/page.tsx` · c8ac1fa | [Auth](V2_0_3_AUTH.md) | Magic Link primary flow superseded. Preserve account UUIDs |
+| Translation mutations and tooltip focus | Fix | V2.0.4-A | Completed | `components/map/atlas-map.tsx`, `tests/translation/browser.mjs` · 105e72e | [Progress](V2_PROGRESS.md) | Native device check below |
+| Tile efficiency, HTTP errors and fallback | Fix | V2.0.4-B | Completed | `components/map/osm-tile-layer.ts`, `components/map/atlas-tile-layer.ts`, `components/map/basemap-layer.ts`, `tests/basemap/browser.mjs` · d780927 | [Progress](V2_PROGRESS.md) | Monitor real service behavior |
+| General photos and post images | P1 | V2.5 | Planned | No general flow. `lib/avatars/storage.ts` serves avatars | [Roadmap](ROADMAP.md) | Agree requirements |
+| Likes, reply alerts, center, visit links, further Community and moderation improvements | P1 | V2.5 | Planned | Existing `lib/account-activity.ts` and `lib/community-feed.ts` | [Roadmap](ROADMAP.md) | Define additions beyond delivered moderation |
+| Contributions, corrections, supplements and museum updates | P1 | V2.5 | Planned | `prisma/schema.prisma` includes EditProposal only as evidence of a model | [Roadmap](ROADMAP.md) | Define submission and review |
+| Visual identity | P1 | V2.5 | Planned | Existing `app/layout.tsx` | [Roadmap](ROADMAP.md) | Define design scope |
+| Localization, multilingual support and following | P2 | V3 | Deferred | No delivered workflow identified | [Roadmap](ROADMAP.md) | Outside V2 |
+| Live release state | Operational | V2.0.x | Requires verification | Local Git cannot identify the serving build | [Release archive](V2_RELEASE.md) | Verify separately with authorization |
+
+## Preserve during changes
+
+- Keep one centered Community feed with the conversation entry above All, Discussions and Trip Reports. Preserve searchable ship and museum selectors, URL filters, sorting, pagination and the separate administrator view. Maintain responsive navigation and accessible focus, touch and keyboard controls. Keep public caches separate from private snapshots. Recheck permissions on history restoration.
+- Only museums get markers. Ship intentions roll up to the current museum, never down to other ships. Confirm cascading removals. Repeat visits stay at the recorded site. Visited and Want to Visit coexist. Honor independent sharing before counting, filtering or fitting. Never expose private notes.
+- Follow PRD §5.3 for stars, flags and split colors. Cluster ordinary sites only. Keep mobile sheets, desktop popups, deep links and Back/Forward. Use stable React wrappers and mutation tests for translated content.
+
+## Operational checks and limitations
+
+- [Development isolation](DEVELOPMENT_ENVIRONMENT.md) and [README](../README.md) cover setup and tests. Use server Prisma, verify target and history, RLS and effective grants including inherited access. [B1](release/B1_B2.md) records V1 privilege remediation. Revalidate after restores and new migrations.
+- [Vercel and recovery](V2_RELEASE.md), [Windows backup](V2_WINDOWS_BACKUP.md), [moderation migration](V2_0_2_RELEASE.md) and [Auth cutover](release-v203/README.md) are version-specific. The [production history guard](../scripts/check-production-history.ts) and [migration wrapper](../scripts/production-migrations.ts) have release-specific assumptions. Review before reuse. The moderation and Auth records note preflight or connector limits. Their old holds do not establish today's deployment, administrator, bucket or email state. Verify the served SHA, configuration, migration checksums, rollback readiness and smoke results separately. Never infer approval from a historical exception.
+- Avatar retirement is best effort. Check orphan references before deletion, monitor growth, egress and abuse. Per-process limits do not coordinate across instances. Assess capacity before extending uploads.
+- Development inbox checks and generated codes cover different paths. Verify intended mailbox delivery, provider throttling, HTTPS cookies, old tabs, callback compatibility and revocation in the authorized environment. Preserve protected audit revisions and private removed-content views.
+- Auto defaults to OSM with optional ArcGIS Streets. Keep manual preferences, attribution, caching and cancellation. Monitor ArcGIS usage, restrictions and expiry. CORS may hide status and a misleading HTTP 200 image may decode. Controlled tests showed fewer zoom requests but slower cold coverage in one sample. Measure representative devices before tuning. Never benchmark public tiles.
+- Retest physical touch devices and native Chinese translation. Historical overlap at global zoom and an intermittent hydration warning are observations to reproduce before changes. The translated portal crash, stale shared markers on Back and OSM HTTP-status handling have fixes and regression evidence. See [progress](V2_PROGRESS.md) for measurements and past lint results. Current ESLint has three warnings, anonymous default exports in `eslint.config.mjs` and `postcss.config.mjs`, plus unused readFile in `prisma/update-catalog-hero-images.ts`.

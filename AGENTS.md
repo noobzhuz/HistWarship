@@ -67,3 +67,10 @@ Use professional judgment to determine the necessary scope of investigation, tes
 - Follow official tile usage and attribution policies. Preserve browser HTTP caching, avoid unnecessary requests and layer remounts, and never expose provider credentials in diagnostics.
 - Where HTTP status matters, validate the response before accepting a decoded image. Preserve provider preferences, map state and browser translation compatibility during fallback.
 - Measure request efficiency and test failures, cancellation and recovery with controlled tile services. Never load-test public providers.
+
+## Documentation maintenance
+
+- Before substantial development start with [project status](docs/PROJECT_STATUS.md) and [roadmap](docs/ROADMAP.md). Consult the relevant PRD before implementation and preserve approved decisions.
+- Update the relevant source when features, architecture, requirements or version boundaries change. Record scope changes and deferrals explicitly. Keep proposals separate and synchronize both PRD languages for shared requirements.
+- Update the feature ledger after implementation and verification. Distinguish local code, tests, deployment and production verification. Link existing guidance to avoid duplicate or contradictory instructions.
+- Never include real credentials in documentation, examples or templates.

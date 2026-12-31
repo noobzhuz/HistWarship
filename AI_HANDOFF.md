@@ -1,5 +1,7 @@
 # AI Handoff Guide
 
+> **Historical V1 archive.** The startup prompts, status, workflow and roadmap below are retired. Follow [AGENTS](AGENTS.md) and start at [Project status](docs/PROJECT_STATUS.md).
+
 This document explains how AI coding assistants should begin working on the Warship Explorer project.
 
 It is intended for ChatGPT, Codex, Claude, Gemini, or any future AI assistant.

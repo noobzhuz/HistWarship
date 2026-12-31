@@ -1,5 +1,7 @@
 # Warship Explorer V2.0.3 production runbook
 
+> [Release context](../V2_RELEASE.md) · The hold below records the candidate review. Confirm current deployment and configuration independently before considering a new cutover.
+
 Release candidate prepared on 2026-12-29. **Hold the production switch pending read-only verification.** No release step in this document was executed against production. The Supabase connector could not refresh OAuth. Development acceptance and a prior production baseline cannot establish the current account counts or configuration.
 
 ## Review and evidence

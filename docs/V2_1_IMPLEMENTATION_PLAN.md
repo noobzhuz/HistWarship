@@ -1,5 +1,7 @@
 # V2.1 implementation plan — Profiles and accounts
 
+> **Historical V2.0 work package.** Baseline findings, environment warnings, migration steps and next tasks below describe that stage only. See [current status](PROJECT_STATUS.md) and [development safeguards](DEVELOPMENT_ENVIRONMENT.md).
+
 Baseline `56ad1f0` · [English PRD §3](PRD_V2_EN.md#3-v21--profiles-and-accounts) · [中文需求](PRD_V2_CN.md)
 
 This is a plan for separate implementation tasks. §§1–3 describe the checkout. §§4–10 propose engineering choices subject to the PRD. §11 lists decisions to confirm. No schema, infrastructure or runtime change is part of this document.
@@ -55,7 +57,7 @@ Use local first if the machine supports it. Choose the hosted option if containe
 | `components/community/community-feed.tsx`, related post list, home preview, post page, comments section, profile activity and composer | Preserve existing nonempty public names and safe fallbacks across all surfaces. No profile link until a username exists. Keep deleted-parent tombstones anonymous. Avoid nested links in clickable cards. |
 | `app/community/posts/[id]` pages/actions and `lib/community-comments/mutations.ts` | Author UUID drives management checks. Retain ownership, status, post type, rate and conditional-write checks. Keep management flags viewer-specific. |
 | `components/account/profile-activity.tsx`, `lib/account-activity.ts` | The owner profile retains paginated Comments and Responses with exact conversation links. Posts include published Discussions and Trip Reports. Only owners see discussion edit links. |
-| `components/layout/site-header.tsx`, `components/community/feed-avatar.tsx`, `components/ui/*` | V2.1-B.2 keeps the Profile icon and separate Log out button. An accessible avatar menu is deferred. Extend the existing initials/HTTPS-image fallback with deterministic colors, Unicode handling and error reset on URL change. Reuse Button, Input and Card. |
+| `components/layout/site-header.tsx`, `components/avatar.tsx`, `components/ui/*` | V2.1-B.2 keeps the Profile icon and separate Log out button. The later V2.1-D menu is in `components/layout/account-menu.tsx`. Extend the existing initials/HTTPS-image fallback with deterministic colors, Unicode handling and error reset on URL change. Reuse Button, Input and Card. |
 
 ## 4. Minimal schema proposal
 

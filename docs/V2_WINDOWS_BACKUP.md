@@ -1,5 +1,7 @@
 # Manual V2 database backup on Windows
 
+> [Release context](V2_RELEASE.md) · The V1 dump, counts and rehearsal apply only to that snapshot. Revalidate tooling, schema, triggers, access and recovery coverage for each release.
+
 For V2.0.2 follow the [release instructions](V2_0_2_RELEASE.md) for commands, backup selection and expected results. The December 27 counts, paths and V1-only SQL are historical. Never use the old archive for this release.
 
 ## Before approval

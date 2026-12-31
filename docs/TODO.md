@@ -1,17 +1,7 @@
-# Map Interaction Improvements
+# Map interaction review
 
-Status: Deferred until the database migration is complete.
+The database-migration hold is historical. See [current status](PROJECT_STATUS.md) and [map requirements](PRD_V2_EN.md#5-v23--personalized-map).
 
-Items:
+[AtlasMap](../components/map/atlas-map.tsx) resolves site selection, renders the pinned museum popup, manages marker focus and hover hints, and restores navigation with [map navigation](../lib/map-navigation.ts). Preserve selected marker priority and responsive sheets. See [progress](V2_PROGRESS.md) for navigation checks and tooltip fixes.
 
-- Improve "Show on map" behavior.
-- When a search result is selected, zoom closer to the target museum site.
-- Automatically open the site's preview popup after the map finishes moving.
-- Visually highlight the selected marker (for example: pulse animation, temporary color change, or halo).
-- If multiple museum sites are close together, make it immediately obvious which marker was selected.
-- Preserve existing hover preview and pinned popup behavior.
-- Review zoom level after homepage and full-map migration are complete.
-
-Note:
-
-These items should be addressed together during the future UI/UX polish phase rather than during the current database migration.
+The original suggestions for closer search zoom, exact popup timing after motion and extra highlighting in crowded areas remain optional UX review points. No pulse effect or additional zoom change is scheduled.

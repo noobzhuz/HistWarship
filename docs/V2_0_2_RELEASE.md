@@ -1,5 +1,7 @@
 # V2.0.2 production release procedure
 
+> [Release context](V2_RELEASE.md) · The pending migration, baseline and role checks below are historical.
+
 **Status on December 28, 2026.** The read-only production preflight passed for the moderation migration. Backup, independent copy, restore rehearsal, migration, deployment and role assignment have not occurred in this procedure. The connector later failed OAuth refresh on an additional read-only check. Refresh the preflight in the release window. Treat each live phase as a separate authorization. Never paste credentials into commands, output or chat.
 
 ## Recorded preflight

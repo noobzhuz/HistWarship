@@ -12,17 +12,22 @@ Keep discovery welcoming to casual visitors. Guests can browse, search both ship
 
 ## 2. Roadmap
 
-| Phase | Priority | Scope |
-| --- | --- | --- |
-| V2.1 | P0 | Profiles and accounts, including avatars |
-| V2.2 | P0 | Personal collections and visit tracking |
-| V2.3 | P0 | Personalized map |
-| V2.4 | P1 | Photography uploads, post images, likes, reply notifications, notification center, Community improvements and links from visits to Trip Reports |
-| V2.5 | P1 | Content contributions and corrections, museum information updates, moderation improvements and visual identity refinement |
-| After V2 | — | SEO, search engine indexing and public promotion |
-| V3 | — | Localization, multilingual support, following and the social graph |
+Use the [roadmap](ROADMAP.md) for version scope and [feature ledger](PROJECT_STATUS.md) for delivery. Original V2 splits into V2.0 and V2.5 with P2 deferred to V3. V2.1, V2.2 and V2.3 in §§3–5 identify historical V2.0 work packages. Former V2.4 and V2.5 P1 work shares the V2.5 target.
 
-V2.4 and V2.5 need further product discussion. Defer their details, schemas and implementation. Keep the [Airbnb-inspired Community exploration layout](future-community-exploration.md) as an independent idea without a release commitment.
+| Version | Priority | Scope |
+| --- | --- | --- |
+| V1 | Foundation | Completed global ship and museum discovery, map, details, alias search, Shuffle, Community, authentication and production deployment |
+| V2.0 | P0 | Released profiles, usernames, avatars, Bio, covers, public preview, ship and museum collections, Want to Visit and Visited, repeat visits, personalized maps and filters, privacy, account and Community integration |
+| V2.0.1 | Increment | Automatic and manual OpenStreetMap and ArcGIS switching with persistent manual preferences |
+| V2.0.2 | Early P1 subset | Administrator removal and restoration of posts, comments and replies with protected audit history |
+| V2.0.3 | Increment | Email and password first, optional email OTP, mandatory registration verification, password recovery and management, existing Magic Link accounts preserved |
+| V2.0.4-A | Fix | Browser translation compatibility, React text replacement resilience, Leaflet tooltip and focus lifecycle fixes |
+| V2.0.4-B | Fix | Fewer tile requests, OSM HTTP failure detection, visible-area switching, cooldown, retry and map interaction improvements |
+| V2.5 | P1 | Member photography, post images, likes, reply notifications, notification center, Community improvements and links from visits to Trip Reports |
+| V2.5 | P1 | Contributions, corrections, supplementary information, museum information updates, moderation improvements beyond existing administrator tools and visual identity refinement |
+| V3 | P2 | Localization, multilingual support, following and social relationships |
+
+V2.0.x records product releases. Track production verification separately. Browser translation support is distinct from native localization. General image uploads are a candidate next step. V2.5 order and upload details await approval. SEO, indexing and public promotion remain unscheduled after V2. The [Community exploration layout](future-community-exploration.md) is speculative.
 
 ## 3. V2.1 — Profiles and accounts
 
@@ -30,13 +35,13 @@ V2.4 and V2.5 need further product discussion. Defer their details, schemas and 
 
 - **Username** uniquely identifies a public account, case-insensitively, at `/u/{username}`. **Display Name** is the primary visible author name, supports Unicode and need not be unique.
 - Offer profile completion to new members and existing members without a username. Preserve sign-in, Auth identities, profiles, existing public names, contributions and ownership. Keep a safe author fallback for incomplete accounts. Never publish authentication email or derive a username from it.
-- **Proposed** limits are 3–24 ASCII letters, digits or underscores for Username, 50 characters for Display Name and 300 for Bio.
+- Implemented limits are 3–24 ASCII letters, digits or underscores for Username, 1–50 characters for Display Name and 300 for Bio.
 
 ### 3.2 Avatars
 
 Generate initials on a deterministic soft background. Allow authenticated owners to upload, replace and remove their own image and restore the generated default. Account for storage, transfer and cleanup of superseded or removed files.
 
-**Proposed** defaults are JPEG, PNG or WebP originals up to 5 MB, square cropping with circular preview, server validation, safe decoding with dimension limits and normalized 512×512 WebP output stripped of unnecessary metadata including GPS. **Preferred** storage is Supabase Storage. Reuse processing utilities where practical. General photography waits for V2.4.
+The browser accepts JPEG, PNG or WebP originals up to 5 MiB and crops locally. The server validates a 512×512 PNG and re-encodes a metadata-free WebP up to 512 KiB for Supabase Storage. General uploads wait for V2.5.
 
 ### 3.3 Profile and navigation
 
@@ -48,7 +53,7 @@ Show avatar, Display Name, @Username, Bio and optional join date subject to §3.
 | Avatar dropdown | My Profile, My Map, Notifications, Settings, Log out |
 | Settings | Edit Profile, Privacy, Account |
 
-V2.1-B.2 retires My Activity. Profile opens the owner profile or username setup. Owners retain Posts, Comments, private Responses and Settings. Keep Log out separate until the avatar dropdown ships. Keep desktop and mobile navigation accessible. Expose only functional destinations with real data. Never invent counts.
+V2.1-B.2 retires My Activity. Profile opens the owner profile or username setup. Owners retain Posts, Comments, private Responses and Settings. The dropdown now offers My profile, Settings and Log out. My Map opens from the profile. The table includes future destinations. Keep desktop and mobile navigation accessible. Expose only functional destinations with real data. Never invent counts.
 
 The full-width horizontal banner holds the avatar and identity at bottom left. Below it, place vertical navigation on the left and content on the right. Use compact tabs on mobile. Owners can choose, reposition vertically or remove a credited catalog ship photograph. Save a 0–100% vertical position, centered by default. A navy banner replaces unavailable covers. Covers are public and independent of personal collections.
 
@@ -91,7 +96,7 @@ One event covers one museum, zero or more of its ships, an optional calendar dat
 
 ### 4.3 Detail pages and My Collection
 
-Below each ship and museum hero, provide three independent actions for Favorite / Favorited, Want to Visit and Mark as Visited / Visited. Give guests a compact sign-in flow and preserve the destination where supported. Defer visit photography and linked Community Trip Reports beyond V2.2.
+Below each ship and museum hero, provide three independent actions for Favorite / Favorited, Want to Visit and Mark as Visited / Visited. Give guests a compact sign-in flow and preserve the destination where supported. Defer visit photography and linked Community Trip Reports to V2.5.
 
 Use one **My Collection** profile entry. Within it offer Favorites / Want to Visit / Visited, each with All / Ships / Museums. Support search, country filters, ship-type filters where relevant, list/grid layouts and applicable sorting by recently added, name, country or visit date. Visited supports a **Collection** of distinct entities and a **Timeline** of events. Owners can open full histories, including repeat visits.
 
@@ -139,18 +144,20 @@ Represent each matching MuseumSite exactly once. Personal markers never cluster,
 
 ### 5.3 Approved marker design
 
-Shape encodes Favorite. Color encodes visit intent and history. Gold is `#FFBF00`, Deep Sky Blue is `#00BFFF`, Emerald Green is `#10B981`. All personalized markers have Dark Navy `#0F172A` outlines. The table uses 1 for true and 0 for false.
+Use the palette from af34897, replacing the original #00BFFF and #10B981 while preserving shape and color meanings.
+
+Shape encodes Favorite. Color encodes visit intent and history. Gold is `#FFBF00`, Blue is `#66D4FF`, Green is `#047857`. All personalized markers have Dark Navy `#0F172A` outlines. The table uses 1 for true and 0 for false.
 
 | State | Favorite | Want to Visit | Visited | Appearance |
 | --- | --- | --- | --- | --- |
 | 1 | 0 | 0 | 0 | Existing V1 marker unchanged |
-| 2 | 0 | 1 | 0 | Blue flag `#00BFFF` |
-| 3 | 0 | 0 | 1 | Green flag `#10B981` |
-| 4 | 0 | 1 | 1 | Flag, left `#00BFFF`, right `#10B981` |
+| 2 | 0 | 1 | 0 | Blue flag `#66D4FF` |
+| 3 | 0 | 0 | 1 | Green flag `#047857` |
+| 4 | 0 | 1 | 1 | Flag, left `#66D4FF`, right `#047857` |
 | 5 | 1 | 0 | 0 | Gold star `#FFBF00` |
-| 6 | 1 | 1 | 0 | Blue star `#00BFFF` |
-| 7 | 1 | 0 | 1 | Green star `#10B981` |
-| 8 | 1 | 1 | 1 | Star, left `#00BFFF`, right `#10B981` |
+| 6 | 1 | 1 | 0 | Blue star `#66D4FF` |
+| 7 | 1 | 0 | 1 | Green star `#047857` |
+| 8 | 1 | 1 | 1 | Star, left `#66D4FF`, right `#047857` |
 
 Use original SVG five-point stars and flags with poles. Split states 4 and 8 vertically into equal halves with a sharp boundary. Avoid gradients and stacked badges. Keep anchors accurate, visual weight consistent and touch targets accessible. Name the museum and all active states in each accessible label. Explore Map includes a compact legend. Guests see only public symbols.
 
@@ -186,4 +193,4 @@ Preserve shared public catalog, map, Shuffle candidate and search caching, publi
 
 ## 7. Open decisions
 
-V2.1 avatar delivery limits and cleanup remain launch review items. For V2.2 review former-site corrections, country attribution and recently added ordering. See the [V2.2 implementation plan](V2_2_IMPLEMENTATION_PLAN.md). Before adding a statistics panel, clarify which metrics follow the active map filter.
+Former-site additions and event relocation need a correction policy. Current country counts use the recorded museum’s current country. Recently added uses surviving sources and is owner-only. See the [ledger](PROJECT_STATUS.md) for §4 filter, layout and totals gaps. Explore statistics need filter rules and scheduling. See [release notes](V2_RELEASE.md) for avatar cleanup and traffic monitoring.

@@ -1,10 +1,12 @@
 # V2.0.2 moderation release checks
 
+> [Release context](V2_RELEASE.md) · The initial rollout checks are historical. Operating rules still apply. Role changes require separate authorization.
+
 ## Before enabling this build
 
 The sixth migration, [community_moderation](../prisma/migrations/20261228000100_community_moderation/migration.sql), is required even for public comment reads. Keep the previous build serving until verification passes. Use the [V2.0.2 Windows release procedure](V2_0_2_RELEASE.md) and obtain separate authorization for each environment. Never run a production job with local environment files.
 
-- Check the actual project, schema, completed migration names and checksums, backup and recovery owner. For a current V2 baseline require exactly the first five migrations and only this addition pending. Stop on drift, partial migration, unexpected grants or an existing conflicting object.
+- Check the actual project, schema, completed migration names and checksums, backup and recovery owner. For the original V2.0.2 upgrade only require exactly the first five migrations and only this addition pending. Stop on drift, partial migration, unexpected grants or an existing conflicting object.
 - Record counts by status and role privately before and after. This migration changes no roles or content. Existing hidden rows stay hidden without audit entries. Never infer a removal from status alone.
 - After authorized migration verify six completed migrations, no pending or failed entries, an empty ModerationAction table, its three FKs, transition check, three secondary indexes, enabled RLS and append-only trigger. Verify no browser access through policies, inherited grants, sequence, function, views or RPCs. Confirm the server connection can read the table, insert audit rows and use the sequence.
 - In an isolated development environment test all three post types, comments and replies with separate authorized sessions. Verify guest and ordinary accounts cannot see removed content even with a copied URL. Check private/no-store responses, home and related previews, activity, profiles, direct links, and cache invalidation. Verify a removed parent preserves published replies without revealing its body or author. Restore the post before moderating its children. Verify independent removals survive post restoration.

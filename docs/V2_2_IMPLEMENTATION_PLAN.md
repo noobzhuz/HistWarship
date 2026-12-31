@@ -1,5 +1,7 @@
 # V2.2 — Personal collections and visit tracking
 
+> **Historical V2.0 work package.** Baseline findings, environment warnings, migration steps and next tasks below describe that stage only. See [current status](PROJECT_STATUS.md) and [development safeguards](DEVELOPMENT_ENVIRONMENT.md).
+
 **V2.2-B · 2026-12-23 · v2**
 The five-model architecture is approved. See the [English](PRD_V2_EN.md) and [Chinese](PRD_V2_CN.md) PRDs, §§3–5. The migration was applied and verified on development only. No collection UI, routes or map changes.
 

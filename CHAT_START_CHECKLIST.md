@@ -1,5 +1,7 @@
 # Chat Startup Checklist
 
+> **Historical V1 archive.** The startup prompts, status, workflow and roadmap below are retired. Follow [AGENTS](AGENTS.md) and start at [Project status](docs/PROJECT_STATUS.md).
+
 This checklist is for starting a new AI conversation on the Warship Explorer project.
 
 The goal is to quickly determine whether the AI has correctly understood the project before beginning implementation.

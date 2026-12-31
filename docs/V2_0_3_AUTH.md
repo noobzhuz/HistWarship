@@ -1,5 +1,7 @@
 # V2.0.3 authentication
 
+> See [project status](PROJECT_STATUS.md) for the current baseline and [release archive](release-v203/README.md) for the original cutover. The development checks below do not verify production.
+
 ## Phase D development checks · 2026-12-29
 
 The local server ran on `http://localhost:3000` with hosted development project `djxhoinbjqwrksgguvnz`. Auth settings returned email enabled, signup enabled and automatic email confirmation disabled. The pooled and direct database checks passed. No configuration change, migration or production request was made.

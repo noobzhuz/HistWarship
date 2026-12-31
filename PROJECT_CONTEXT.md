@@ -1,5 +1,7 @@
 # Project Context
 
+> **Historical V1 archive.** The startup prompts, status, workflow and roadmap below are retired. Follow [AGENTS](AGENTS.md) and start at [Project status](docs/PROJECT_STATUS.md).
+
 This document answers one question: what does a new AI coding assistant need to know to immediately continue development on Warship Explorer?
 
 It is not a PRD, README, changelog, or complete project encyclopedia. Keep it focused on current implementation context and durable engineering decisions.

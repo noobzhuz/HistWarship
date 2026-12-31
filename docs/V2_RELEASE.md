@@ -1,6 +1,8 @@
 # Warship Explorer V2 release runbook
 
-Use the [V2.0.2 protected Windows procedure](V2_0_2_RELEASE.md) for this release. Keep the current V2 deployment serving until the database passes verification. Never load production secrets in development or Preview.
+**Archive for the V2.0.2 baseline.** The branch, five-migration preflight, pending moderation change, environment table and cutover below belong to that release. Do not replay them on current main. See [project status](PROJECT_STATUS.md), [moderation procedure](V2_0_2_RELEASE.md) and [later Auth requirements](release-v203/README.md), including the separate flow secret and email templates.
+
+For each future release obtain explicit production authorization. Verify the actual candidate, Vercel scopes, target, migration history and checksums, reviewed SQL, RLS, effective grants and rollback plan. Before database changes require recoverable backups, independent verification and a restore rehearsal appropriate to that schema. Protect Auth and Storage separately. No past backup exception carries forward. Record deployment and production checks independently.
 
 ## 1. Freeze and verify the candidate
 

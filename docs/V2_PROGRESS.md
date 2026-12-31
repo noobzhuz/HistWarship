@@ -1,4 +1,8 @@
-# V2 handoff · 2026-12-29
+# V2 technical handoff
+
+Start at [project status](PROJECT_STATUS.md) and [roadmap](ROADMAP.md). Local main includes V2.0.4-A (105e72e) and B (d780927). V2.5 is in planning. Image uploads are a candidate only.
+
+The entries below preserve evidence at each checkpoint. V2.1–V2.3 are V2.0 work packages. Earlier pending tasks, environment observations and test results describe their original review only.
 
 ## V2.0.4-B · Basemap reliability and tile requests
 
@@ -13,7 +17,7 @@
 - Follow-up on Full view → Favorites. Chrome reproduced four `_source` errors when closing a museum card after zooming across the label threshold. Leaflet 1.9 retains focus callbacks after unbinding hover tooltips. Site markers now own focus and hover state and mount their hints only when visible. The translation regression checks popup focus restoration, hint content and cleanup on blur.
 - Reproduced the Explore and home map crash in Chrome by replacing the two top-level cluster tooltip text nodes with translated font elements before clicking. React attempted to remove detached nodes during portal deletion (`NotFoundError` in `commitDeletionEffectsOnFiber`) and unmounted the map. Stable element children now protect cluster, location and permanent label portals. Translation stays enabled. Clustering, zoom animation and provider fallback are unchanged.
 - The same mutation exposed insertion and removal failures in the mobile map filter, pending Auth submit button, collection controls, profile cards and pagination. Visit and community counters could keep stale values. Run `npm run test:translation` with local Chrome or Chromium (`CHROME_PATH` if needed). It uses synthetic data and replaces actual DOM text before updates. No live translation service is required.
-- Desktop and touch emulation passed on OSM and ArcGIS with local tile responses. Explore, home, the compact variant and embedded/full owner, public and preview maps covered 24 cluster clicks and 72 hover/zoom cycles. Personal markers stay unclustered. Retest with native Chinese browser translation on the affected device. Investigate OSM 403 fallback separately.
+- Desktop and touch emulation passed on OSM and ArcGIS with local tile responses. Explore, home, the compact variant and embedded/full owner, public and preview maps covered 24 cluster clicks and 72 hover/zoom cycles. Personal markers stay unclustered. Retest with native Chinese browser translation on the affected device. V2.0.4-B subsequently addressed HTTP failures.
 
 ## V2.0.3 E - Production preparation
 
@@ -29,7 +33,7 @@
 
 ## V2.0.1 · Basemap switching
 
-- The homepage, Explore and profile maps share a Leaflet tile switcher. Auto starts with OSM and tries one alternate after at least three errors affecting a majority of visible tiles or five seconds without a visible success. Retry starts a new attempt. ArcGIS Streets uses the existing optional public key.
+- The homepage, Explore and profile maps share a Leaflet tile switcher. At V2.0.1 Auto started with OSM and tried one alternate after at least three errors affecting a majority of visible tiles or five seconds without a visible success. V2.0.4-B replaced that threshold with visible area. Retry starts a new attempt. ArcGIS Streets uses the existing optional public key.
 - A successful automatic switch to ArcGIS lasts for the tab session. Manual choices persist locally. A single `?basemap=osm` or `?basemap=arcgis` overrides storage until a deliberate selection exits the override. Selecting Auto clears both preferences.
 - Local Chrome on `localhost:3000` covered real tiles, simulated failures, timeout, partial loads, retry, keyboard controls and responsive maps with cached catalog and fixture profiles. The temporary port 3179 failed to load ArcGIS. Prelaunch and collection suites passed 56 tests. Two opt-in database tests stayed disabled. Screenshots are in ignored `.local/basemap-qa/shots/`. No database, infrastructure or release changes.
 
@@ -69,7 +73,7 @@
 - Mutation POSTs included the returned popup state. Each changed the revision and expected state. The V2.2-F detail-state and removal traces (~935 and 1983 ms) are context only. Pooler `SELECT 1` measured 383 ms vs ~395 in F and 512 in A. Different runs and fixtures limit comparisons. Several sequential database exchanges remain visible over this cross-region connection. Recheck public and private maps, popup reads, writes and return navigation in an authorized same-region Preview before optimizing. No connection changes.
 
 - Non-blocking observations include 89 of 99 hit areas overlapping another at global zoom 2.62. Zoom in for separation. One intermittent React hydration warning (#418) appeared around logout and navigation. Two focused reruns including guest reload and a second account did not reproduce it. No private data appeared after logout. Recheck with browser console monitoring in Preview and on real mobile devices, including persisted-page restoration.
-- The checkpoint includes the reviewed migration, regression tests and both PRDs. Screenshots, measurements and temporary test tools remain outside Git. V2.4 has not started.
+- The checkpoint includes the reviewed migration, regression tests and both PRDs. Screenshots, measurements and temporary test tools remain outside Git. The former V2.4 scope now belongs to V2.5.
 
 ## V2.3-D · My Map and map privacy
 
@@ -155,6 +159,6 @@ Chrome checks used local profile and session fixtures with the real logout actio
 
 ## Environment status
 
-The [development avatar Storage integration](DEVELOPMENT_ENVIRONMENT.md#v21-c-avatar-development) was successfully verified. **Production Storage configuration remains pending.** The public development `avatars` bucket accepts only WebP up to 524,288 bytes. RLS is enabled with no Storage policies. Keep the dedicated secret server-side in the ignored root `.env`.
+The [development avatar Storage integration](DEVELOPMENT_ENVIRONMENT.md#v21-c-avatar-development) was successfully verified. **Production Storage was pending at this development checkpoint.** The public development `avatars` bucket accepts only WebP up to 524,288 bytes. RLS is enabled with no Storage policies. Keep the dedicated secret server-side in the ignored root `.env`.
 
 Live Storage and signed-in Chrome tests passed for public retrieval, replacement, stale and cross-owner denial, direct client restrictions, deletion and initials fallback. The real database race produced one winner. All temporary accounts and profiles were removed. Final inspection counted zero avatar objects. Keep live integration tests opt-in.

@@ -1,5 +1,7 @@
 # Warship Explorer
 
+> V1 design archive. The [roadmap](ROADMAP.md) and [current PRD](PRD_V2_EN.md) supersede future version lists and changed behavior.
+
 Version 1 Product Requirements Document (PRD)
 
 ## Project Vision

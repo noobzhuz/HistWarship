@@ -4,7 +4,7 @@
 
 Local V2 development uses the separate **hosted** Supabase project `djxhoinbjqwrksgguvnz` in `us-west-2`. Production is `ddsyfvmbxowseykvyozf`. Keep production secrets out of the checkout, developer shell and previews. Vercel production uses its own deployment settings. Switching Git branches does not switch ignored files.
 
-The root `.env` is the only active source for the five settings below. `.env.local` contains a comment. The original `.env.v2.local` is an inactive input file. Editing it does not change the running target. Keep all real environment files ignored. Only `.env.example` is a tracked template. Original files were archived in an owner-only, timestamped `WarshipExplorer-env-backup-*` folder under the Windows user's Local Application Data directory. Never restore production credentials into this checkout.
+Configure the five base values in the ignored root `.env`. There is no tracked environment template. Check shell and local overrides before startup. For code and password flows configure the separate server-only `AUTH_FLOW_SECRET` and [development email settings](V2_0_3_AUTH.md). Avatar publishing has its own server credential below. Optional ArcGIS Streets uses a restricted development `NEXT_PUBLIC_ARCGIS_API_KEY`. Never reuse production values.
 
 | Variable | Required development setting |
 | --- | --- |
@@ -27,13 +27,15 @@ npm run dev:verify
 
 - `dev:check` is offline. It rejects missing or conflicting settings, production or unknown targets, malformed credentials and unexpected overrides. Remove stale shell values and conflicting settings in Next.js override files or `prisma/.env`. Do not put credentials on the command line.
 - `dev:verify` repeats validation, then checks Auth settings, REST with a zero-row request, Storage status, both Prisma connections with `SELECT 1` and the public table count. A REST `PGRST205` is expected before the MuseumSite table exists. After reconstruction investigate it as a missing table or stale schema cache. Storage status does not verify bucket policies.
-- After the V1 schema is ready, run `npm run dev`. Confirm local callback allowlisting in development Auth before testing sign-in. Use synthetic accounts. Avoid stale builds or browser sessions from another project.
+- After verifying the current development schema, run `npm run dev`. Confirm local callback allowlisting in development Auth before testing sign-in. Use synthetic accounts. Avoid stale builds or browser sessions from another project.
 
 ## Database safeguards
 
 Next development and Prisma CLI commands use the same validator. The production Next build/runtime and ordinary Prisma client generation do not require the local file. Existing database scripts check their targets even when Node explicitly reads `.env`. For a new database script, import `../scripts/require-development` before constructing any client. Raw database tools, alternate CLI configs and arbitrary scripts can bypass repository checks.
 
 ## V1 schema and development access
+
+Historical bootstrap and identity rollout notes follow. Check all current migrations against the target before considering any separately authorized schema work.
 
 The hosted development database was initialized from an empty public schema using the unchanged `20260623002754_init` migration. For an authorized fresh development setup, verify the target and empty state first, review all pending SQL, then use `npx --no-install prisma migrate deploy` and `npx --no-install prisma migrate status`. Never reset, use db push or run migrate dev on this hosted project. Plan migration authoring with a separate disposable shadow database.
 
@@ -72,7 +74,7 @@ Check `/mcp` or `codex mcp list` for OAuth. Verify the server URL is scoped to t
 
 ## V2.1-C avatar development
 
-Only `djxhoinbjqwrksgguvnz` is enabled. Keep the existing five required settings. Avatar publishing also needs a dedicated [Supabase secret key](https://supabase.com/docs/guides/getting-started/api-keys) from that development project as `AVATAR_STORAGE_SECRET_KEY` in the ignored root `.env`. The key bypasses RLS across the project. Never give it a public prefix, send it in chat, copy it to a browser, or reuse it for SSR Auth. The server checks the API origin, site URL and development database target. The SDK checks the bucket before publishing. Missing or invalid configuration blocks publication without clearing existing avatars.
+For development use only the Development project above. Production has separate target checks. Keep the existing five required settings. Avatar publishing also needs a dedicated [Supabase secret key](https://supabase.com/docs/guides/getting-started/api-keys) from that development project as `AVATAR_STORAGE_SECRET_KEY` in the ignored root `.env`. The key bypasses RLS across the project. Never give it a public prefix, send it in chat, copy it to a browser, or reuse it for SSR Auth. The server checks the API origin, site URL and development database target. The SDK checks the bucket before publishing. Missing or invalid configuration blocks publication without clearing existing avatars.
 
 ### Approved development setup
 
